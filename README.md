@@ -1,21 +1,21 @@
 # GMSM-calculator
-此工具用於楓之谷M (GMSM) 
-也許未來會新增其他東西<br><br>
+Tools for MapleStory M (GMSM).
+More things may be added in the future.<br><br>
 
 https://remus1224.github.io/GMSM-calculator/<br><br>
 
-2026/06/24：重新設計全站UI、加入了夜覽模式<br>
-2026/06/21：增加威爾練習機<br>
-2026/06/06：增加製作模擬器<br>
-2026/05/31：增加六轉進度計算機、將index.html拆分css和js<br>
-2026/05/30：增加超越模擬器製作完成<br>
-2026/05/24：增加HEXA屬性模擬器<br>
-2026/05/23：增加HEXA相關功能<br>
-2026/05/10：做了一個計算無視防禦的東西。
+2026/06/24: Redesigned the entire site UI and added Dark Mode<br>
+2026/06/21: Added the Will Practice Tool<br>
+2026/06/06: Added the Crafting Simulator<br>
+2026/05/31: Added the 6th Job progress calculator; split index.html into separate CSS and JS files<br>
+2026/05/30: Finished the Transcendence simulator<br>
+2026/05/24: Added the HEXA Stat simulator<br>
+2026/05/23: Added HEXA-related features<br>
+2026/05/10: Built a tool for calculating Ignore Defense.
 
-🤖 關於這個網頁
+🤖 About this site
 
-這個網頁是我出於個人好奇與興趣所嘗試的練習作品。
-專案內的所有程式碼皆是由 AI (如 Gemini / ChatGPT) 輔助生成，我主要負責提供需求邏輯、公式計算方法，以及介面的設計想法。
+This site is a practice project I built out of personal curiosity and interest.
+All of the code in this project was generated with the help of AI (such as Gemini / ChatGPT); my main role was providing the requirements and logic, the calculation formulas, and the UI design ideas.
 
-身為非程式領域的小白，這個專案是個很有好玩的學習經驗。如果程式碼中有不夠完美或可以改進的地方，還請多多包涵！
+As a complete beginner with no programming background, this project has been a really fun learning experience. If any of the code is imperfect or could be improved, please bear with me!

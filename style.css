@@ -1,8 +1,8 @@
 /* ========================================== */
-/* 0. 核心主題變數 (CSS Variables)             */
+/* 0. Core Theme Variables (CSS Variables)     */
 /* ========================================== */
 :root {
-    /* 🌞 預設淺色模式 (明亮極光) */
+    /* 🌞 Default light mode (bright aurora) */
     --bg-base: #F3E8FF;
     --bg-grad-1: rgba(156, 234, 254, 0.9);
     --bg-grad-2: rgba(200, 141, 221, 0.9);
@@ -22,7 +22,7 @@
 }
 
 /* ========================================== */
-/* 🌙 夜間模式：終極雙色極光 (50% 粉藍 / 50% 粉紫) */
+/* 🌙 Dark Mode: ultimate two-tone aurora (50% pink-blue / 50% pink-purple) */
 /* ========================================== */
 [data-theme="dark"] {
     --bg-base: #070B14; 
@@ -43,10 +43,10 @@
 }
 
 /* ------------------------------------------ */
-/* 🎯 夜間專屬覆蓋：全局與獨立面板玻璃化 */
+/* 🎯 Dark-mode-only overrides: glassmorphism for global and standalone panels */
 /* ------------------------------------------ */
 
-/* 1. 頂部大廳選單標題 (收緊雙色邊緣光暈) */
+/* 1. Top lobby menu title (tightened two-tone edge glow) */
 [data-theme="dark"] .nav-title-glass {
     background-image: linear-gradient(rgba(10, 15, 25, 0.7), rgba(10, 15, 25, 0.4)), linear-gradient(135deg, #55C3FF 0%, #C88DDD 100%) !important; 
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), -4px 0 12px rgba(85, 195, 255, 0.7), 4px 0 12px rgba(200, 141, 221, 0.7), inset 0 0 6px rgba(255, 255, 255, 0.4) !important; 
@@ -54,7 +54,7 @@
     color: #FFFFFF !important;
 }
 
-/* 2. 左右小按鈕 (收緊 Hover 光暈) */
+/* 2. Left/right small buttons (tightened hover glow) */
 [data-theme="dark"] .nav-btn { 
     background: rgba(15, 20, 30, 0.6) !important; 
     color: #E0F2FE !important; 
@@ -66,13 +66,13 @@
     box-shadow: -3px 0 10px rgba(85, 195, 255, 0.6), 3px 0 10px rgba(200, 141, 221, 0.6), inset 0 0 6px rgba(178, 187, 237, 0.2) !important; 
 }
 
-/* 3. 首頁大標題 (文字光芒集中) */
+/* 3. Home page main title (focused text glow) */
 [data-theme="dark"] .main-site-title { 
     color: #FFFFFF !important; 
     text-shadow: -2px 0 8px rgba(85, 195, 255, 0.8), 2px 0 8px rgba(200, 141, 221, 0.8); 
 }
 
-/* 4. 主選單工具卡片 (移除光害，改為銳利邊框發光) */
+/* 4. Main Menu tool cards (light pollution removed, sharp border glow instead) */
 [data-theme="dark"] .app-card { 
     border: 1px solid rgba(178, 187, 237, 0.2); 
 }
@@ -93,7 +93,7 @@
     box-shadow: -3px 0 10px rgba(85, 195, 255, 0.5), 3px 0 10px rgba(200, 141, 221, 0.5); 
 }
 
-/* 5. 全局獨立面板套用夜間科技玻璃 */
+/* 5. Apply dark-mode tech glass to all standalone panels */
 [data-theme="dark"] .settings-panel, 
 [data-theme="dark"] .instructions-panel, 
 [data-theme="dark"] .memo-card, 
@@ -106,7 +106,7 @@
     color: #E0F2FE !important;
 }
 
-/* 6. 布告欄夜間專屬標題與底線 */
+/* 6. Notice Board dark-mode title and underline */
 [data-theme="dark"] #tab-home .memo-title { 
     color: #ff6b6b !important; 
     text-shadow: 0 0 8px rgba(255,107,107,0.4); 
@@ -115,7 +115,7 @@
     border-bottom: 1px solid rgba(178, 187, 237, 0.25) !important; 
 }
 
-/* 7. 夜間模式：所有隱形文字強制提亮 (精準排除無視卡片與六轉卡片) */
+/* 7. Dark Mode: force-brighten all dim text (precisely excluding Ignore Defense and 6th Job cards) */
 [data-theme="dark"] .stats-text { 
     background: rgba(15, 20, 30, 0.6) !important; 
     border: 1px solid rgba(178, 187, 237, 0.2) !important; 
@@ -146,7 +146,7 @@
 }
 
 /* ========================================== */
-/* 1. 基礎全域設定與導覽 (Global & Layout)       */
+/* 1. Base Global Settings & Navigation (Global & Layout) */
 /* ========================================== */
 html, body { 
     width: 100%; 
@@ -200,7 +200,7 @@ body {
 .right-side { justify-self: start; }
 .home-hide { display: none !important; }
 
-/* 🌟 導航列按鈕與返回切換修復 */
+/* 🌟 Nav bar buttons and back-toggle fix */
 .nav-btn {
     background: rgba(255, 255, 255, 0.6) !important; 
     border: 1px solid rgba(255, 255, 255, 0.9) !important;
@@ -226,7 +226,7 @@ body {
     box-shadow: 0 6px 16px rgba(85, 195, 255, 0.3) !important; 
 }
 
-/* 修正：主選單按鈕點擊後瞬間隱藏，不延遲 */
+/* Fix: Main Menu buttons hide instantly on click, no delay */
 .nav-btn[style*="visibility: hidden"], 
 .nav-btn[style*="opacity: 0"], 
 .nav-btn[style*="display: none"], 
@@ -256,7 +256,7 @@ body {
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8); 
 }
 
-/* 🌟 日夜切換按鈕 (滑動膠囊 - 100% 絕對置中版) */
+/* 🌟 Day/night toggle button (sliding pill - 100% absolutely centered version) */
 .theme-toggle {
     position: relative; display: flex; align-items: center; justify-content: space-between;
     width: 72px; height: 34px; padding: 0 2px; border-radius: 34px; box-sizing: border-box; cursor: pointer; border: none; outline: none;
@@ -274,7 +274,7 @@ body {
 .theme-toggle .icon-sun { opacity: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2)); transform: scale(1.05); }
 .theme-toggle .icon-moon { opacity: 0.4; filter: grayscale(1); transform: scale(0.9); }
 
-/* --- 🌙 夜間模式切換 --- */
+/* --- 🌙 Dark Mode toggle --- */
 [data-theme="dark"] .theme-toggle {
     background: rgba(10, 15, 25, 0.6);
     border: 1px solid rgba(178, 187, 237, 0.3);
@@ -306,7 +306,7 @@ body {
 }
 
 /* ========================================== */
-/* 🌟 日間模式：清除/重置按鈕 (科技霓虹紅)     */
+/* 🌟 Light mode: clear/reset buttons (tech neon red) */
 /* ========================================== */
 .btn-reset-tr, .action-btn.clear-btn { 
     width: 100%; 
@@ -329,7 +329,7 @@ body {
 }
 
 /* ========================================== */
-/* 🌙 夜間模式：清除/重置按鈕 (科技霓虹紅)     */
+/* 🌙 Dark Mode: clear/reset buttons (tech neon red) */
 /* ========================================== */
 [data-theme="dark"] .btn-reset-tr,
 [data-theme="dark"] .action-btn.clear-btn {
@@ -350,7 +350,7 @@ body {
     color: #FFFFFF !important; 
 }
 
-/* 全局容器與卡片 */
+/* Global containers and cards */
 .container { 
     background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
     padding: 10px 20px; max-width: 1000px; width: 100%; display: flex; flex-wrap: wrap;  align-content: flex-start; transition: max-width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); margin: 3vh auto 20px auto;
@@ -493,7 +493,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 20px; }
 
 /* ========================================== */
-/* 🎯 全局輸入框與焦點光暈 (極簡純淨版)         */
+/* 🎯 Global inputs and focus glow (minimal clean version) */
 /* ========================================== */
 .input-group label { font-size: 14px; color: var(--text-main); font-weight: 500; }
 .input-group input, .setting-row input[type="text"], .setting-row input[type="number"], .setting-row select, .hexa-inputs input, .inv-grid input { 
@@ -501,12 +501,12 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important; outline: none !important;
 }
 
-/* 🌞 日間全域輸入格基礎 */
+/* 🌞 Light-mode global input base */
 :not([data-theme="dark"]) .input-group input, :not([data-theme="dark"]) .setting-row input[type="text"], :not([data-theme="dark"]) .setting-row input[type="number"], :not([data-theme="dark"]) .setting-row select, :not([data-theme="dark"]) .hexa-inputs input, :not([data-theme="dark"]) .inv-grid input {
     background: #FFFFFF !important; border: 1px solid rgba(0, 0, 0, 0.12) !important; color: #0071E3 !important; box-shadow: inset 0 2px 4px rgba(0,0,0,0.04) !important;
 }
 
-/* 🌙 夜間全域輸入格基礎 */
+/* 🌙 Dark-mode global input base */
 [data-theme="dark"] .input-group input, 
 [data-theme="dark"] .setting-row input[type="text"], 
 [data-theme="dark"] .setting-row input[type="number"], 
@@ -519,12 +519,12 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
     box-shadow: inset 0 2px 6px rgba(0,0,0,0.6) !important;
 }
 
-/* 🌞 日間全域輸入格 Focus (柔和空氣光暈) */
+/* 🌞 Light-mode global input focus (soft airy glow) */
 :not([data-theme="dark"]) input:focus, :not([data-theme="dark"]) select:focus {
     background: #FFFFFF !important; border-color: rgba(200, 141, 221, 0.7) !important; box-shadow: 0 0 8px rgba(200, 141, 221, 0.35), inset 0 1px 3px rgba(0,0,0,0.02) !important; transform: translateY(-1px) !important;
 }
 
-/* 🌙 夜間全域輸入格 Focus (純淨科技藍光暈) */
+/* 🌙 Dark-mode global input focus (clean tech-blue glow) */
 [data-theme="dark"] input:focus, 
 [data-theme="dark"] select:focus {
     background: rgba(10, 12, 20, 0.95) !important; 
@@ -533,7 +533,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
     transform: translateY(-1px) !important;
 }
 
-/* 按鈕樣式 */
+/* Button styles */
 .btn-group { display: flex; gap: 10px; margin-top: 10px; width: 100%; }
 .action-btn { background: linear-gradient(135deg, var(--btn-grad-1), var(--btn-grad-2)); color: var(--btn-text); border: none; padding: 12px; font-size: 15px; font-weight: 700; border-radius: 10px; transition: all 0.2s; flex: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(200, 141, 221, 0.2); }
 .action-btn:hover { filter: brightness(1.05); transform: scale(1.01); box-shadow: 0 6px 16px rgba(200, 141, 221, 0.4); }
@@ -542,7 +542,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 .clear-btn:hover { background: #D1D1D6; transform: scale(1.01); box-shadow: none; filter: none;}
 .error-msg { font-size: 14px; color: var(--text-main); line-height: 1.6; font-weight: 600; text-align: center; }
 
-/* 主選單：資料備份與還原 */
+/* Main Menu: data backup and restore */
 #tab-home .data-backup-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -766,7 +766,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
     }
 }
 
-/* 手機版：返回頁面頂部 */
+/* Mobile: back to top of page */
 .mobile-back-to-top {
     display: none;
 }
@@ -835,7 +835,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
     }
 }
 
-/* 🌟 DISCORD 布告欄修復 */
+/* 🌟 DISCORD Notice Board fix */
 #tab-home .memo-card { width: 100% !important; max-width: none !important; box-sizing: border-box !important; padding: 25px !important; background: var(--glass-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--glass-border); border-radius: 16px; }
 #tab-home .memo-content { display: flex; align-items: center; gap: 50px; }
 #tab-home .memo-apng { width: 300px; height: auto; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); flex-shrink: 0; }
@@ -845,7 +845,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 #tab-home .memo-simple-text { margin-top: 5px !important; }
 
 /* ========================================== */
-/* 2. 無視防禦計算機 (全玻璃化與連動發光升級)    */
+/* 2. Ignore Defense Calculator (full glassmorphism and linked-glow upgrade) */
 /* ========================================== */
 #equip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .equip-section { margin-bottom: 20px; }
@@ -857,28 +857,28 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 .card-input-wrapper input { flex: 1; width: 100%; text-align: center; font-size: 16px; font-weight: bold; outline: none; border-radius: 6px; padding: 4px; transition: all 0.3s ease; }
 .card-percent { font-size: 12px; margin-left: 4px; font-weight: bold; }
 
-/* 🌟 卡片本體玻璃化 */
+/* 🌟 Card body glassmorphism */
 .equip-card { border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; transition: all 0.3s ease !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-style: solid; border-width: 1.5px; }
 
-/* 裝備卡片底色 (日間微透淡色) */
+/* Equipment card background (light mode: subtle translucent tint) */
 #equip-grid .bg-armor { background: rgba(0, 122, 255, 0.06) !important; border-color: rgba(0, 122, 255, 0.2) !important; }
 #equip-grid .bg-weapon { background: rgba(255, 59, 48, 0.06) !important; border-color: rgba(255, 59, 48, 0.2) !important; }
 #equip-grid .bg-acc { background: rgba(175, 82, 222, 0.06) !important; border-color: rgba(175, 82, 222, 0.2) !important; }
 #equip-grid .bg-ability { background: rgba(52, 199, 89, 0.06) !important; border-color: rgba(52, 199, 89, 0.2) !important; }
 #equip-grid .bg-special { background: rgba(255, 149, 0, 0.06) !important; border-color: rgba(255, 149, 0, 0.2) !important; }
 
-/* 裝備卡片底色 (夜間深色) */
+/* Equipment card background (dark mode: dark) */
 [data-theme="dark"] #equip-grid .bg-armor { background: rgba(0, 122, 255, 0.12) !important; border-color: rgba(0, 122, 255, 0.6) !important; }
 [data-theme="dark"] #equip-grid .bg-weapon { background: rgba(255, 59, 48, 0.12) !important; border-color: rgba(255, 59, 48, 0.6) !important; }
 [data-theme="dark"] #equip-grid .bg-acc { background: rgba(175, 82, 222, 0.12) !important; border-color: rgba(175, 82, 222, 0.6) !important; }
 [data-theme="dark"] #equip-grid .bg-ability { background: rgba(52, 199, 89, 0.12) !important; border-color: rgba(52, 199, 89, 0.6) !important; }
 [data-theme="dark"] #equip-grid .bg-special { background: rgba(255, 149, 0, 0.12) !important; border-color: rgba(255, 149, 0, 0.6) !important; }
 
-/* 標題與 % 符號回歸原本的文字顏色 */
+/* Titles and % signs revert to the original text color */
 #equip-grid .card-title, #equip-grid .card-percent { color: var(--text-main) !important; }
 [data-theme="dark"] #equip-grid .card-title, [data-theme="dark"] #equip-grid .card-percent { color: var(--text-main) !important; text-shadow: none !important; }
 
-/* 裝備輸入框內部數字色彩 (日/夜) */
+/* Equipment input number colors (light/dark) */
 :not([data-theme="dark"]) #equip-grid .bg-armor .card-input-wrapper input { color: #007AFF !important; }
 :not([data-theme="dark"]) #equip-grid .bg-weapon .card-input-wrapper input { color: #FF3B30 !important; }
 :not([data-theme="dark"]) #equip-grid .bg-acc .card-input-wrapper input { color: #AF52DE !important; }
@@ -891,18 +891,18 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 [data-theme="dark"] #equip-grid .bg-ability .card-input-wrapper input { color: #80ff99 !important; }
 [data-theme="dark"] #equip-grid .bg-special .card-input-wrapper input { color: #ffcc80 !important; }
 
-/* 裝備輸入框基礎 (加入各色淡邊框與專屬底色) */
+/* Equipment input base (per-color subtle borders and dedicated backgrounds) */
 :not([data-theme="dark"]) #equip-grid .card-input-wrapper input { background: #FFFFFF !important; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05) !important; }
 [data-theme="dark"] #equip-grid .card-input-wrapper input { background: rgba(0, 0, 0, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; box-shadow: inset 0 2px 6px rgba(0,0,0,0.6) !important; }
 
-/* 日間裝備輸入框邊框色彩 */
+/* Light-mode equipment input border colors */
 :not([data-theme="dark"]) #equip-grid .bg-armor .card-input-wrapper input { border: 1px solid rgba(0, 122, 255, 0.3) !important; }
 :not([data-theme="dark"]) #equip-grid .bg-weapon .card-input-wrapper input { border: 1px solid rgba(255, 59, 48, 0.3) !important; }
 :not([data-theme="dark"]) #equip-grid .bg-acc .card-input-wrapper input { border: 1px solid rgba(175, 82, 222, 0.3) !important; }
 :not([data-theme="dark"]) #equip-grid .bg-ability .card-input-wrapper input { border: 1px solid rgba(52, 199, 89, 0.3) !important; }
 :not([data-theme="dark"]) #equip-grid .bg-special .card-input-wrapper input { border: 1px solid rgba(255, 149, 0, 0.3) !important; }
 
-/* 裝備卡片 Hover 發光聯動 */
+/* Equipment card hover glow link-up */
 .bg-armor:hover { box-shadow: 0 4px 15px rgba(0, 122, 255, 0.25) !important; border-color: rgba(0, 122, 255, 0.5) !important; }
 .bg-armor:focus-within { box-shadow: 0 0 15px rgba(0, 122, 255, 0.5), inset 0 0 10px rgba(0, 122, 255, 0.1) !important; border-color: #007AFF !important; transform: translateY(-2px); }
 .bg-weapon:hover { box-shadow: 0 4px 15px rgba(255, 59, 48, 0.25) !important; border-color: rgba(255, 59, 48, 0.5) !important; }
@@ -914,14 +914,14 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 .bg-special:hover { box-shadow: 0 4px 15px rgba(255, 149, 0, 0.25) !important; border-color: rgba(255, 149, 0, 0.5) !important; }
 .bg-special:focus-within { box-shadow: 0 0 15px rgba(255, 149, 0, 0.5), inset 0 0 10px rgba(255, 149, 0, 0.1) !important; border-color: #FF9500 !important; transform: translateY(-2px); }
 
-/* 日間裝備輸入框 Focus (5色柔和空氣光暈) */
+/* Light-mode equipment input focus (5-color soft airy glow) */
 :not([data-theme="dark"]) #equip-grid .bg-armor .card-input-wrapper input:focus { border-color: rgba(0, 122, 255, 0.6) !important; box-shadow: 0 0 8px rgba(0, 122, 255, 0.35), inset 0 1px 3px rgba(0,0,0,0.02) !important; }
 :not([data-theme="dark"]) #equip-grid .bg-weapon .card-input-wrapper input:focus { border-color: rgba(255, 59, 48, 0.6) !important; box-shadow: 0 0 8px rgba(255, 59, 48, 0.35), inset 0 1px 3px rgba(0,0,0,0.02) !important; }
 :not([data-theme="dark"]) #equip-grid .bg-acc .card-input-wrapper input:focus { border-color: rgba(175, 82, 222, 0.6) !important; box-shadow: 0 0 8px rgba(175, 82, 222, 0.35), inset 0 1px 3px rgba(0,0,0,0.02) !important; }
 :not([data-theme="dark"]) #equip-grid .bg-ability .card-input-wrapper input:focus { border-color: rgba(52, 199, 89, 0.6) !important; box-shadow: 0 0 8px rgba(52, 199, 89, 0.35), inset 0 1px 3px rgba(0,0,0,0.02) !important; }
 :not([data-theme="dark"]) #equip-grid .bg-special .card-input-wrapper input:focus { border-color: rgba(255, 149, 0, 0.6) !important; box-shadow: 0 0 8px rgba(255, 149, 0, 0.35), inset 0 1px 3px rgba(0,0,0,0.02) !important; }
 
-/* 🌟 右側套組選擇區玻璃化 */
+/* 🌟 Right-side set selection area glassmorphism */
 .radio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .radio-label { background: rgba(255, 255, 255, 0.5) !important; border: 1px solid rgba(255, 255, 255, 0.8) !important; border-radius: 8px; padding: 10px 5px; text-align: center; font-size: 14px; color: var(--text-muted) !important; cursor: pointer; transition: all 0.2s ease; user-select: none; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 4px 10px rgba(0,0,0,0.02) !important; }
 .radio-label:hover { background: rgba(255, 255, 255, 0.8) !important; }
@@ -931,7 +931,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 .panel-arcane .section-title { color: #AF52DE; }
 .arcane-group .radio-label:has(input:checked) { background: rgba(175, 82, 222, 0.1) !important; border-color: rgba(175, 82, 222, 0.4) !important; color: #AF52DE !important; box-shadow: 0 4px 12px rgba(175, 82, 222, 0.15), inset 0 0 8px rgba(255,255,255,0.8) !important; text-shadow: 0 1px 2px rgba(255,255,255,0.8); font-weight: bold; }
 
-/* 🌟 右側套組選擇區 (夜間修復：去除模糊與灰白) */
+/* 🌟 Right-side set selection area (dark-mode fix: remove blur and grayish white) */
 [data-theme="dark"] .radio-label { background: rgba(0, 0, 0, 0.3) !important; border: 1px solid rgba(255, 255, 255, 0.2) !important; color: #E0F2FE !important; box-shadow: none !important; }
 [data-theme="dark"] .radio-label:hover { background: rgba(255, 255, 255, 0.1) !important; }
 [data-theme="dark"] .absolab-group .radio-label:has(input:checked) { background: rgba(0, 122, 255, 0.15) !important; border: 1.5px solid #66b3ff !important; box-shadow: none !important; }
@@ -939,7 +939,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 .absolab-group .radio-label:has(input:checked), .arcane-group .radio-label:has(input:checked),
 [data-theme="dark"] .absolab-group .radio-label:has(input:checked), [data-theme="dark"] .arcane-group .radio-label:has(input:checked) { text-shadow: none !important; }
 
-/* 🌟 總結果面板與清除按鈕 */
+/* 🌟 Total results panel and clear button */
 .result-gradient { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; border-radius: 12px; margin: 0; background: rgba(255, 255, 255, 0.6) !important; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(0, 113, 227, 0.3) !important; color: #0071E3 !important; box-shadow: 0 8px 24px rgba(0, 113, 227, 0.08), inset 0 0 15px rgba(255, 255, 255, 0.9) !important; }
 [data-theme="dark"] .result-gradient { background: rgba(0, 0, 0, 0.4) !important; border: 1px solid rgba(85, 195, 255, 0.4) !important; color: #55C3FF !important; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important; }
 .btn-clear { width: 100%; padding: 14px; font-size: 17px; font-weight: bold; border-radius: 12px; cursor: pointer; transition: all 0.2s; background: rgba(255, 59, 48, 0.08) !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 59, 48, 0.2) !important; color: #FF3B30 !important; }
@@ -952,32 +952,32 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 .ignore-right-panel { flex: 1; display: flex; flex-direction: column; gap: 15px; }
 
 /* ========================================== */
-/* 🌟 3. 六轉進度與懶人決策 (四色玻璃全框發光)   */
+/* 🌟 3. 6th Job Progress & Lazy Decision Helper (four-color glass full-frame glow) */
 /* ========================================== */
 .core-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
 
-/* --- 四色專屬變數設定 --- */
+/* --- Four-color dedicated variable settings --- */
 .prog-item[id*="sk"] { --hx-color-light: #673AB7; --hx-bg-light: rgba(103, 58, 183, 0.08); --hx-glow-light: rgba(103, 58, 183, 0.35); --hx-color-dark: #9575CD; --hx-bg-dark: rgba(149, 117, 205, 0.15); --hx-glow-dark: rgba(149, 117, 205, 0.6); }
 .prog-item[id*="ma"] { --hx-color-light: #D279E6; --hx-bg-light: rgba(210, 121, 230, 0.08); --hx-glow-light: rgba(210, 121, 230, 0.35); --hx-color-dark: #E1BEE7; --hx-bg-dark: rgba(225, 190, 231, 0.15); --hx-glow-dark: rgba(225, 190, 231, 0.6); }
 .prog-item[id*="en"] { --hx-color-light: #00BFFF; --hx-bg-light: rgba(0, 191, 255, 0.08); --hx-glow-light: rgba(0, 191, 255, 0.35); --hx-color-dark: #80D8FF; --hx-bg-dark: rgba(128, 216, 255, 0.15); --hx-glow-dark: rgba(128, 216, 255, 0.6); }
 .prog-item[id*="co"] { --hx-color-light: #90A4AE; --hx-bg-light: rgba(144, 164, 174, 0.08); --hx-glow-light: rgba(144, 164, 174, 0.35); --hx-color-dark: #CFD8DC; --hx-bg-dark: rgba(207, 216, 220, 0.15); --hx-glow-dark: rgba(207, 216, 220, 0.5); }
 
-/* 卡片本體玻璃化 */
+/* Card body glassmorphism */
 .prog-item { border-radius: 12px; padding: 12px 10px; text-align: center; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1.5px solid var(--hx-color-light) !important; background: var(--hx-bg-light) !important; transition: all 0.3s ease !important; }
 .prog-item label, .prog-item span { color: var(--hx-color-light) !important; font-weight: 800 !important; font-size: 13px; display: flex; align-items: center; justify-content: center; }
 .prog-item:hover { box-shadow: 0 4px 15px var(--hx-glow-light) !important; transform: translateY(-2px); }
 .prog-item:focus-within { box-shadow: 0 0 15px var(--hx-glow-light), inset 0 0 8px var(--hx-bg-light) !important; transform: translateY(-2px); }
 
-/* 輸入框下拉選單玻璃化 */
+/* Input dropdown glassmorphism */
 .prog-item select { width: 100%; padding: 6px; border-radius: 6px; text-align: center; font-weight: bold; font-size: 14px; background: rgba(255, 255, 255, 0.7) !important; border: 1px solid var(--hx-color-light) !important; color: var(--hx-color-light) !important; backdrop-filter: blur(4px); transition: all 0.3s ease; box-shadow: none !important; outline: none; }
 .prog-item select:focus { background: #fff !important; border-color: var(--hx-color-light) !important; box-shadow: 0 0 8px var(--hx-glow-light) !important; }
 
-/* 禁用狀態 (未解鎖) */
+/* Disabled state (not unlocked) */
 .prog-item:has(select:disabled) { border-color: rgba(134, 134, 139, 0.3) !important; background: rgba(134, 134, 139, 0.05) !important; box-shadow: none !important; transform: none !important; }
 .prog-item:has(select:disabled) label { color: #86868B !important; }
 .prog-item select:disabled { background-color: rgba(0,0,0,0.03) !important; color: #86868B !important; border-color: transparent !important; box-shadow: none !important;}
 
-/* 夜間模式對應 */
+/* Dark Mode counterpart */
 [data-theme="dark"] .prog-item { border-color: var(--hx-color-dark) !important; background: var(--hx-bg-dark) !important; }
 [data-theme="dark"] .prog-item label, [data-theme="dark"] .prog-item span { color: var(--hx-color-dark) !important; text-shadow: 0 1px 3px rgba(0,0,0,0.8) !important; }
 [data-theme="dark"] .prog-item:hover { box-shadow: 0 4px 15px var(--hx-glow-dark) !important; }
@@ -1030,7 +1030,7 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 .desktop-space { display: inline; }
 
 /* ========================================== */
-/* 🛡️ 4. HEXA 屬性模擬器 (1:1 復刻防護網)         */
+/* 🛡️ 4. HEXA Stat Simulator (1:1 replica safety net) */
 /* ========================================== */
 #tab-hexa-visual .visual-container { width: 100%; max-width: 720px; margin: 0 auto; background-color: #171b2f !important; padding: 25px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.8) !important; color: white !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border: none !important; }
 #tab-hexa-visual .visual-header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.1) !important; }
@@ -1070,12 +1070,12 @@ h1 { width: 100%; text-align: center; color: var(--text-main); margin-bottom: 5p
 #tab-hexa-visual .v-btn-reset.highlight:hover { filter: brightness(1.2) !important; transform: none !important;}
 
 /* ========================================== */
-/* 5. 鐵匠鋪共用UI (Transcend & Craft)           */
+/* 5. Shared Forge UI (Transcend & Craft)        */
 /* ========================================== */
 .msm-forge-ui, .msm-forge-ui *, .msm-forge-ui *:before, .msm-forge-ui *:after,
 .modal-box, .modal-box *, .modal-box *:before, .modal-box *:after,
 .cr-confirm-box, .cr-confirm-box *, .cr-confirm-box *:before, .cr-confirm-box *:after { box-sizing: content-box !important; }
-.msm-forge-ui, .modal-box { color: #333 !important; font-family: "微軟正黑體", Arial, sans-serif !important; }
+.msm-forge-ui, .modal-box { color: #333 !important; font-family: "Microsoft JhengHei", Arial, sans-serif !important; }
 .msm-forge-ui { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column;  box-shadow: 0 10px 40px rgba(0,0,0,0.15); position: relative; border-radius: 6px; overflow: hidden; }
 .forge-header { background-color: #455468; color: white !important; padding: 12px 20px; font-size: 22px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
 .forge-info-icon { display: inline-flex; justify-content: center; align-items: center; width: 22px; height: 22px; border: 2px solid white; border-radius: 4px; font-size: 14px; transform: rotate(45deg); }
@@ -1119,7 +1119,7 @@ hr.divider { border: none; border-top: 2px solid #E0E0E0; margin: 10px 0 15px 0;
 .btn-action-tr:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
 .btn-action-tr:disabled { background-color: #bdc3c7; box-shadow: 0 3px 0 #95a5a6; cursor: not-allowed; }
 
-/* 🌟 鐵匠鋪下方設定面板 */
+/* 🌟 Forge lower settings panel */
 .settings-panel { width: 100%; max-width: 720px; margin: 0px auto 0 auto; background: var(--glass-bg) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; border: 1px solid var(--glass-border) !important; border-radius: 16px !important; padding: 20px; box-sizing: border-box; box-shadow: 0 4px 20px rgba(0,0,0,0.03) !important; color: var(--text-main); }
 .settings-title { font-size: 16px; font-weight: 700; color: #0071E3 !important; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 6px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;}
 .setting-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 14px; color: var(--text-main) !important; flex-wrap: wrap; }
@@ -1171,7 +1171,7 @@ hr.divider { border: none; border-top: 2px solid #E0E0E0; margin: 10px 0 15px 0;
 @keyframes strike-flicker { 0% { opacity: 0; transform: scale(0.9) rotate(-15deg); } 20% { opacity: 1; transform: scale(1.2) rotate(-15deg); } 40% { opacity: 0.2; } 60% { opacity: 1; transform: scale(1.0) rotate(-15deg); } 80% { opacity: 0; } 100% { opacity: 1; transform: scale(1.1) rotate(-15deg); } }
 
 /* ========================================== */
-/* 7. 製作模擬器特定設定 (Craft Specific)        */
+/* 7. Crafting Simulator Specific Settings (Craft Specific) */
 /* ========================================== */
 #cr-game-ui-container .sec-top { display: flex !important; justify-content: center !important; align-items: flex-start !important; gap: 15px !important; padding: 20px 0 15px 0 !important; flex-wrap: nowrap !important; }
 #cr-game-ui-container .item-col { display: flex !important; flex-direction: column !important; align-items: center !important; width: 130px !important; min-width: 130px !important; max-width: 130px !important; flex: 0 0 130px !important; margin: 0 !important; padding: 0 !important; }
@@ -1182,7 +1182,7 @@ hr.divider { border: none; border-top: 2px solid #E0E0E0; margin: 10px 0 15px 0;
 #cr-game-ui-container .item-col:nth-child(4) .equip-name { font-size: 11px !important; letter-spacing: -0.5px !important; }
 #cr-game-ui-container .forge-main { height: 520px; }
 
-/* 製作確認後，背景材料槽維持遊戲內的空槽狀態，直到關閉結果視窗。 */
+/* After confirming a craft, background material slots keep the in-game empty state until the result window closes. */
 #cr-game-ui-container.cr-crafting-slots-empty #cr-ui-diamond-badge,
 #cr-game-ui-container.cr-crafting-slots-empty #cr-ui-star-badge,
 #cr-game-ui-container.cr-crafting-slots-empty #cr-ui-lv-badge {
@@ -1409,7 +1409,7 @@ hr.divider { border: none; border-top: 2px solid #E0E0E0; margin: 10px 0 15px 0;
 }
 
 /* ========================================== */
-/* 🌟 8. 威爾練習機 (全面變數玻璃化) */
+/* 🌟 8. Will Practice Tool (fully variable-driven glassmorphism) */
 /* ========================================== */
 .container:has(#tab-will.active) { padding: 0 !important; max-width: 100% !important; border-radius: 0 !important; margin: 3vh auto 20px auto !important; background: transparent !important; border: none !important; box-shadow: none !important; }
 #tab-will.active { padding: 0; margin: 0; width: 100%; display: flex; flex-direction: column; }
@@ -1425,9 +1425,9 @@ hr.divider { border: none; border-top: 2px solid #E0E0E0; margin: 10px 0 15px 0;
 #tab-will .will-ml-4 { margin-left: 4px; }
 #tab-will input:focus,
 #tab-will select:focus {
-    /* 強制覆蓋全域的死白背景，改回原本的半透明微黑底色 */
+    /* Force-override the global flat white background back to the original semi-transparent dark tint */
     background-color: rgba(0, 0, 0, 0.5) !important; 
-    /* 確保打字時的文字依然是清楚的白色 */
+    /* Keep typed text clearly white    */
     color: #ffffff !important; 
 }
 
@@ -1560,7 +1560,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 #will-game-wrapper:fullscreen canvas, #will-game-wrapper:-webkit-full-screen canvas, #will-game-wrapper.fake-fullscreen canvas { width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; object-fit: fill !important; }
 
 /* ========================================================= */
-/* 💍 飾品強化模擬器：專屬排版與樣式 */
+/* 💍 Accessory Enhancement Simulator: dedicated layout and styles */
 /* ========================================================= */
 #tab-acc-enhance * { box-sizing: border-box !important; }
 #tab-acc-enhance .sec-top { padding: 20px 10px; gap: 60px; justify-content: center; }
@@ -1601,7 +1601,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .val-success { font-size: 22px; color: #f3724c; font-weight: bold; }
 .val-neutral { font-size: 14px; color: #555555; font-weight: bold; }
 
-/* 飾品強化彈出視窗 */
+/* Accessory enhancement popup */
 .acc-m-attempts { margin-top: 5px; font-size: 12px; color: #888888; }
 .acc-m-attempts-num { color: #f3724c; font-weight: bold; }
 .m-enh-white-mid { background-color: #ffffff; padding: 25px 0; text-align: center; }
@@ -1611,7 +1611,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 #acc-m-white-mid .acc-stat-base { margin: 0 3px; }
 .acc-modal-stat { padding-bottom: 0 !important; }
 
-/* 飾品專屬星星遮罩 (已合併去背圖設定) */
+/* Accessory-specific star badge (background-removed image settings merged in) */
 .acc-star-badge { 
     position: absolute; top: -3.5px; right: 0px; width: 22px; height: 28px; 
     display: flex; align-items: center; justify-content: center; z-index: 10; 
@@ -1624,7 +1624,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     margin-top: 3.5px; margin-right: -1px; letter-spacing: 0.5px;
 }
 
-/* 飾品消耗統計面板 */
+/* Accessory consumption stats panel */
 .acc-stats-header { font-weight: bold; color: var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-end; }
 .acc-stats-hint, .acc-stats-hint-ev { font-size: 11px; color: var(--text-muted) !important; font-weight: normal; margin-left: 2px; }
 .acc-stats-body { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
@@ -1645,7 +1645,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .acc-stats-footer .val-fail { color: #c0392b !important; }
 
 /* ========================================================= */
-/* 🛡️ 紋章強化模擬器：專屬排版與樣式 */
+/* 🛡️ Emblem Enhancement Simulator: dedicated layout and styles */
 /* ========================================================= */
 .emb-tabs { display: flex; padding: 15px 15px 0 15px; background-color: #F0F0F0; }
 .emb-tab { flex: 1; display: flex; align-items: center; justify-content: center; height: 42px; font-size: 16px; font-weight: bold; cursor: default; }
@@ -1671,7 +1671,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .emb-stat-list { display: flex; flex-direction: column;}
 .emb-stat-item { display: flex; justify-content: space-between; font-size: 12px; }
 .emb-stat-label { color: #555; font-weight: bold; }
-.emb-stat-val { color: #777; font-family: "微軟正黑體", Arial, sans-serif; font-weight: bold; }
+.emb-stat-val { color: #777; font-family: "Microsoft JhengHei", Arial, sans-serif; font-weight: bold; }
 .emb-val-highlight { color: #58C701; }
 
 .emb-mid-section { background-color: #F0F0F0; flex: 1; display: flex; flex-direction: column; align-items: stretch; padding-bottom: 25px; }
@@ -1804,7 +1804,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     .emb-material-summary { gap: 7px 14px; font-size: 12px; }
 }
 
-/* 紋章彈出視窗 */
+/* Emblem popup */
 .emb-modal-body { background: #ffffff; width: 100%; display: flex; flex-direction: column; }
 #emb-result-modal .m-enh-grey-top { padding: 20px 20px 0 20px !important; border-bottom: 1px solid #e1e4e8; }
 #emb-result-modal .m-item-name { margin-top: 5px; font-size: 14px; color: #333; }
@@ -1822,22 +1822,22 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .emb-m-stat-label { color: #555; }
 .emb-m-stat-label.success { color: #58C701; }
 .emb-m-stat-val.success-val { color: #f3724c; }
-.emb-m-stat-val.fail-val { color: #f3724c; font-family: "微軟正黑體", Arial, sans-serif; } 
+.emb-m-stat-val.fail-val { color: #f3724c; font-family: "Microsoft JhengHei", Arial, sans-serif; } 
 .emb-m-stat-val span { color: #58C701; margin-left: 4px; }
 
 .emb-m-bottom-cost { background-color: #EAEAEA; padding: 15px 25px; text-align: right; font-size: 16px; font-weight: bold; color: #E42123; }
 .emb-m-bottom-cost span { color: #58C701; font-size: 14px; margin-left: 5px; }
 #emb-result-modal .m-enh-grey-bot { background-color: #F4F4F4; }
 
-/* 修復下拉選單過長的問題 */
+/* Fix overly long dropdowns */
 #emb-equip-select, #tr-equip-select { width: auto !important; min-width: 180px; max-width: 100%; cursor: pointer; }
 
 
 /* ========================================================= */
-/* 🌟 全域通用組件：裝備遮罩 (星力、等級、菱形紋章) */
+/* 🌟 Global shared components: equipment badges (Starforce, level, diamond Emblem) */
 /* ========================================================= */
 
-/* 1. 星力遮罩 */
+/* 1. Starforce badge */
 .equip-badge-star {
     position: absolute; top: -1px; right: -3px; width: 29px; height: 23px;
     display: flex; align-items: center; justify-content: center; z-index: 15;
@@ -1849,7 +1849,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     margin-top: 2px; margin-right: -1px; color: #111 !important;
 }
 
-/* 2. 裝備等級遮罩 */
+/* 2. Equipment level badge */
 .equip-badge-lv {
     position: absolute; bottom: 4px; right: 5px;
     font-size: 11px;
@@ -1860,7 +1860,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     padding: 1px 5px !important; 
 }
 
-/* 3. 菱形紋章遮罩 */
+/* 3. Diamond Emblem badge */
 .emb-diamond-badge {
     position: absolute; top: 15px; left: -4.5px; width: 25px; height: 34px;
     display: flex; align-items: center; justify-content: center; z-index: 10;
@@ -1869,17 +1869,17 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 }
 
 /* ========================================================= */
-/* 🌟 菱形紋章數字設定 (分離紫/藍色邊框) */
+/* 🌟 Diamond Emblem number settings (separate purple/blue outlines) */
 /* ========================================================= */
 
-/* 共通文字設定 */
+/* Shared text settings */
 .emb-diamond-badge span {
     position: relative; z-index: 1; color: #ffffff !important;
     font-size: 13px !important; font-family: Arial, Tahoma, sans-serif !important;
     letter-spacing: -1.2px !important; margin-top: -1px !important; margin-left: 0px !important;
 }
 
-/* 紫/藍色紋章文字外框 */
+/* Purple/blue Emblem text outlines */
 .emb-bg-purple span {
     text-shadow: -1px -1px 0 #5b277b, 1px -1px 0 #5b277b, -1px 1px 0 #5b277b, 1px 1px 0 #5b277b, 0px 2px 0 rgba(0, 0, 0, 0.8) !important;
 }
@@ -1887,38 +1887,38 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     text-shadow: -1px -1px 0 #1b3b6f, 1px -1px 0 #1b3b6f, -1px 1px 0 #1b3b6f, 1px 1px 0 #1b3b6f, 0px 2px 0 rgba(0, 0, 0, 0.8) !important;
 }
 
-/* 雙位數專屬微調 */
+/* Two-digit-specific tweaks */
 .emb-diamond-badge.is-double span { margin-left: -2px !important; }
 
-/* 紋章底圖 */
+/* Emblem background images */
 .emb-bg-blue { background-image: url('assets/common/icon_藍紋章等級.png') !important; }
 .emb-bg-purple { background-image: url('assets/common/icon_紫紋章等級.png') !important; }
 
 /* ========================================================= */
-/* 🎯 終極防跑版：各模擬器遮罩「獨立位置控制台」 (電腦版) */
+/* 🎯 Ultimate anti-drift: per-simulator badge "independent position console" (desktop) */
 /* ========================================================= */
-/* 💍 紋章強化模擬器 */
+/* 💍 Emblem Enhancement Simulator */
 #emb-ui-diamond-badge  { top: 14px !important; left: -2.5px !important; } 
 #emb-m-diamond-badge   { top: 14px !important; left: -2px !important; }   
 #emb-result-modal .emb-diamond-badge { top: 13px !important; left: -3px !important; }
 
-/* ⚔️ 超越強化模擬器 */
+/* ⚔️ Transcendence Enhancement Simulator */
 #tr-ui-diamond-badge   { top: 16px !important; left: -3.5px !important; } 
 #tr-m-diamond-badge    { top: 14px !important; left: -3px !important; }   
 #tr-m-scr-diamond-badge{ top: 22px !important; left: -6px !important; }   
 
-/* 🔨 製作模擬器 */
+/* 🔨 Crafting Simulator */
 #cr-ui-diamond-badge   { top: 16px !important; left: -2px !important; } 
 #cr-m-diamond-badge    { top: 13px !important; left: -3px !important; }
 #cr-m-lv-badge { bottom: 3px !important; right: 4px !important; padding: 1px 7px !important;}   
 
-/* ⭐ 星星遮罩通用微調 */
+/* ⭐ Star badge shared tweaks */
 #tr-m-star-badge, #cr-m-star-badge { top: -2px !important; right: -4px !important; }
 #emb-m-star-badge { top: -2px !important; right: -4px !important; }
 
 
 /* ========================================================= */
-/* 🚀 修復：彈出視窗動畫結束跳動/閃移 */
+/* 🚀 Fix: popup jitter/flicker at end of animation */
 /* ========================================================= */
 .modal-box {
     will-change: transform, opacity;
@@ -1935,7 +1935,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 }
 
 /* ========================================================= */
-/* 🎭 星力模擬器：嘲諷公告 (現代毛玻璃風格) */
+/* 🎭 Starforce Simulator: sarcastic banner (modern frosted-glass style) */
 /* ========================================================= */
 .sarcasm-banner {
     max-width: 550px; margin: 15px auto; 
@@ -1954,7 +1954,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 
 
 /* ================================================= */
-/* 📱 響應式佈局 (Mobile & Tablet RWD)               */
+/* 📱 Responsive Layout (Mobile & Tablet RWD)        */
 /* ================================================= */
 
 @media (max-width: 768px) {
@@ -2091,7 +2091,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     .container { padding: 12px 8px; border-radius: 16px; }
     .panel, .detail-box { padding: 10px 6px; border-radius: 12px; }
 
-    /* 通用與其他模擬器微調 */
+    /* General and other simulator tweaks */
     .lazy-table th, .lazy-table td { font-size: clamp(10px, 3.2vw, 14px); padding: 10px 4px; }
     .lazy-table th { white-space: nowrap; }
     .mobile-br { display: block; }
@@ -2209,7 +2209,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     #tab-hexa-visual .v-control-group { width: 100% !important; justify-content: space-between !important; }
     #tab-hexa-visual .v-btn-10x, #tab-hexa-visual .v-btn { flex: 1 !important; padding: 12px 10px !important; font-size: 15px !important; text-align: center !important; border-radius: 8px !important;}
     
-    /* 飾品強化 */
+    /* Accessory enhancement */
     .acc-stat-wrapper { font-size: 11px !important; }
     #acc-stat-detail { flex-direction: row !important; justify-content: space-between !important; font-size: 11px !important; }
     #acc-stat-detail > div { white-space: nowrap !important; }
@@ -2223,7 +2223,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     #tab-acc-enhance .acc-star-badge { top: -5px !important; right: 0px !important; width: 20px; }
     #tab-acc-enhance .acc-star-badge span { margin-top: 2px !important; }
     
-    /* 紋章強化：保持左右並排 */
+    /* Emblem enhancement: keep side-by-side layout */
     .emb-top-section { flex-direction: row !important; align-items: stretch !important; }
     .emb-equip-col { width: 110px !important; padding: 12px 5px !important; border-right: none; border-bottom: 1px solid #e1e4e8; }
     .emb-equip-col::after { display: block !important; }
@@ -2237,20 +2237,20 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     .emb-mat-section { margin: 0 10px; padding: 15px; flex-direction: column; gap: 10px; }
     .emb-rate-row { min-width: 150px; }
 
-    /* 🌟 星力嘲諷公告：手機版優化 */
+    /* 🌟 Starforce sarcastic banner: mobile optimization */
     .sarcasm-banner { padding: 25px 15px; margin: 10px auto; }
     .sarcasm-content { font-size: 14px; }
     .sarcasm-img { margin-top: 20px; }
 
     /* ---------------------------------------------------------
-       📱 【手機版】裝備遮罩：縮放與獨立位置控制台
+       📱 [Mobile] Equipment badges: scaling and independent position console
     --------------------------------------------------------- */
-    /* 🌟 魔法招式：等比例縮小！ */
+    /* 🌟 The magic trick: uniform scale-down! */
     .emb-diamond-badge { transform: scale(0.9) !important; transform-origin: top left !important; }
     .equip-badge-star { transform: scale(0.9) !important; transform-origin: top right !important; }
     .equip-badge-lv { transform: scale(1) !important; transform-origin: bottom right !important; bottom: 3px !important; right: 3px !important;  padding: 1px 3px !important; font-size: 10px;}
 
-    /* 👇 菱形遮罩：手機版個別位置微調 */
+    /* 👇 Diamond badge: per-element mobile position tweaks */
     #emb-ui-diamond-badge  { top: 10px !important; left: -3px !important; }
     #emb-m-diamond-badge   { top: 11px !important; left: -1px !important; }
     #tr-ui-diamond-badge   { top: 11px !important; left: -4px !important; }
@@ -2259,12 +2259,12 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     #cr-ui-diamond-badge   { top: 10px !important; left: -4px !important; }
     #cr-m-diamond-badge    { top: 14px !important; left: -3px !important; width: 27px; }
 
-    /* 👇 等級遮罩：手機版個別位置微調 */
+    /* 👇 Level badge: per-element mobile position tweaks */
     #cr-m-lv-badge { bottom: 3px !important; right: 4px !important; padding: 1px 7px !important; min-width: 16px !important;}
     #tr-m-lv-badge, #tr-m-scr-lv-badge { bottom: 3px !important; right: 4px !important; padding: 1px 5px !important;}
     #emb-m-lv-badge { bottom: 2px !important; right: 3px !important; padding: 1px 4px !important; }
 
-    /* 👇 星星遮罩：手機版個別位置微調 */
+    /* 👇 Star badge: per-element mobile position tweaks */
     #tr-ui-star-badge      { top: -1px !important; right: -3px !important; }
     #tr-m-star-badge, #tr-m-scr-star-badge { top: 0px !important; right: -2px !important; height: 21px; }
     #emb-ui-star-badge     { top: 0px !important; right: -3px !important; }
@@ -2325,7 +2325,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 @keyframes popInPortraitResult { 0% { opacity: 0; transform: scale(0.2); } 100% { opacity: 1; transform: scale(0.46); } }
 
 /* ========================================================= */
-/* 極限屬性計算機                                             */
+/* Hyper Stat Calculator                                      */
 /* ========================================================= */
 #tab-hyper-stat {
     --hyper-accent: #7557dc;
@@ -2829,7 +2829,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 }
 
 /* ========================================================= */
-/* 符文計算機                                                 */
+/* Rune Calculator                                            */
 /* ========================================================= */
 .rune-menu-icon {
     width: 34px;
@@ -3308,7 +3308,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     .authentic-symbol-card > strong { display: none; }
 }
 
-/* 符文計算機：獨立符文卡片與圖片 */
+/* Rune Calculator: standalone rune cards and images */
 .rune-menu-icon,
 .rune-category-glyph,
 .rune-card-symbol,
@@ -3983,7 +3983,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 }
 
 /* ========================================== */
-/* 布告欄：最新摘要、更新時間軸與網站說明 */
+/* Notice Board: latest summary, update timeline, and site info */
 /* ========================================== */
 #tab-notice {
     --notice-cyan: #14b8d4;
@@ -4676,7 +4676,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 }
 
 /* ========================================================= */
-/* 🚧 系統更新中：卡片禁用狀態 */
+/* 🚧 System updating: card disabled state */
 /* ========================================================= */
 /*.app-card{
     opacity: 0.5; 
@@ -4699,7 +4699,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 
 
 /* ========================================================= */
-/* 解放進度計算機                                             */
+/* Liberation Progress Calculator                             */
 /* ========================================================= */
 #tab-liberation {
     --liberation-accent: #6f73ec;
@@ -4959,7 +4959,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .liberation-stage-card.is-current { border-color: rgba(105, 97, 231, 0.72); background: rgba(112, 107, 239, 0.11); box-shadow: 0 6px 17px rgba(105, 97, 231, 0.17); transform: translateY(-2px); }
 .liberation-stage-card.is-current .liberation-stage-number { color: #625ce3; }
 .liberation-stage-card.is-complete { border-color: rgba(54, 173, 150, 0.34); background: rgba(61, 192, 164, 0.1); }
-.liberation-stage-card.is-complete::after { content: '完成'; position: absolute; right: 7px; top: 7px; padding: 2px 5px; border-radius: 999px; background: rgba(30, 144, 119, 0.88); color: #fff; font-size: 9px; font-weight: 800; }
+.liberation-stage-card.is-complete::after { content: 'Done'; position: absolute; right: 7px; top: 7px; padding: 2px 5px; border-radius: 999px; background: rgba(30, 144, 119, 0.88); color: #fff; font-size: 9px; font-weight: 800; }
 
 .liberation-layout { width: 100%; display: grid; grid-template-columns: minmax(230px, 0.75fr) minmax(0, 1.65fr); gap: 14px; align-items: start; }
 .liberation-panel { padding: 18px; }
@@ -5013,7 +5013,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .liberation-ticket-field input { min-height: 32px; padding: 0 7px; text-align: center; }
 .liberation-ticket-field em { grid-column: 1 / -1; color: #9390a8; font-size: 9px; font-style: normal; white-space: nowrap; }
 
-/* 解放頁面：總覽與設定改為兩張水平主面板 */
+/* Liberation page: overview and settings become two horizontal main panels */
 .liberation-journey-panel {
     width: 100%;
     display: block;
@@ -5256,7 +5256,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     .liberation-workspace-panel .liberation-ticket-field em { white-space: normal; }
 }
 
-/* 創世系統分頁與解放計算機版面整理 */
+/* Genesis system tabs and Liberation calculator layout cleanup */
 .genesis-subtabs {
     width: min(100%, 560px);
     margin: 0 auto;
@@ -5325,7 +5325,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .genesis-empty-state strong { color: var(--text-main); font-size: 18px; }
 .genesis-empty-state p { margin: 0; font-size: 12px; }
 
-/* 上方資訊分成三個清楚的視覺區塊，階段列只保留辨識所需資訊。 */
+/* Top info splits into three clear visual blocks; stage rows keep only identification info. */
 .liberation-journey-panel .liberation-hero {
     --liberation-progress-width: 0%;
     position: relative;
@@ -5490,7 +5490,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 }
 .liberation-journey-panel .liberation-stage-card small { font-size: 11px; }
 
-/* 設定列保留水平閱讀，但降低重設按鈕與勾選項的視覺重量。 */
+/* Settings row stays horizontally readable, but reset button and checkboxes get less visual weight. */
 .liberation-status-controls {
     grid-template-columns: minmax(130px, 1.1fr) minmax(145px, 1fr) minmax(150px, 1fr) auto auto 120px;
     gap: 9px;
@@ -5502,7 +5502,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 }
 .liberation-status-controls .liberation-reset-btn { width: 120px; }
 
-/* BOSS 維持桌面四欄、手機兩欄，刪除每張卡片重複的輔助句。 */
+/* Bosses stay four columns on desktop and two on mobile; repeated helper text removed from each card. */
 .liberation-workspace-panel .liberation-boss-card { grid-template-columns: 68px minmax(0, 1fr); }
 .liberation-workspace-panel .liberation-boss-art { min-height: 126px; }
 .liberation-workspace-panel .liberation-boss-body { padding: 9px; }
@@ -5691,11 +5691,11 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     .liberation-workspace-panel .liberation-ticket-stepper { grid-template-columns: 19px minmax(21px, 1fr) 19px; }
 }
 
-/* 黑魔法師四字固定單行，避免兩欄手機版只剩最後一字換行。 */
+/* Keep "Black Mage" on a single line so two-column mobile does not wrap only its last character. */
 .liberation-boss-card header > strong { white-space: nowrap; }
 
-/* 創世鍊成 */
-/* 創世解放：目前狀態與每週／每月痕跡各自成為獨立面板 */
+/* Genesis Alchemy */
+/* Genesis Liberation: current status and weekly/monthly traces each become standalone panels */
 .liberation-layout.liberation-workspace-panel {
     padding: 0;
     display: grid;
@@ -5987,7 +5987,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .genesis-alchemy-boss-panel .liberation-ticket-icon img { max-width: 24px; max-height: 24px; }
 .genesis-alchemy-attack-summary small { color: #7568d8; font-size: 10px; font-weight: 700; }
 
-/* 鍊成階段資料：每階獨立玻璃資料列 */
+/* Alchemy stage data: each stage gets its own glass data row */
 .genesis-alchemy-table-panel { padding: 18px; }
 .genesis-alchemy-table-panel .liberation-section-heading { align-items: center; }
 .genesis-alchemy-table-rate {
@@ -6003,7 +6003,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     white-space: nowrap;
 }
 
-/* 創世鍊成石：單一兌換進度 */
+/* Genesis alchemy stone: single exchange progress */
 .genesis-stone-panel {
     width: 100%;
     padding: 22px;
@@ -6280,7 +6280,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 .genesis-stone-reset:focus { outline: 0; }
 .genesis-stone-reset:focus-visible { outline: 2px solid rgba(117,104,228,0.58); outline-offset: 2px; }
 
-/* 依設定面板本身的可用寬度換列，避免不同縮放比例下重設按鈕被擠出。 */
+/* Wrap based on the settings panel's own available width so the reset button is not pushed out at other zoom levels. */
 .liberation-status-panel,
 .genesis-alchemy-settings { container-type: inline-size; }
 
@@ -6372,7 +6372,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     .genesis-stone-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .genesis-stone-settings,
     .genesis-stone-boss-panel { padding: 10px; }
-    /* 手機版設定區：避免 grid 子項以內容最小寬度撐破外層卡片。 */
+    /* Mobile settings area: keep grid children from bursting the outer card via content min-width. */
     .genesis-stone-controls,
     .genesis-stone-date-field,
     .genesis-stone-status-group,
@@ -6495,7 +6495,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 }
 .genesis-alchemy-table-row.is-target .genesis-alchemy-table-level b { color: #fff; background: linear-gradient(135deg, #6d75dc, #a65fd1); }
 
-/* 每個痕跡面板只保留一個總開關，避免每張 BOSS 卡片增加控制項。 */
+/* Each trace panel keeps only one master toggle, avoiding extra controls on every boss card. */
 .liberation-section-heading:has(.liberation-custom-toggle) { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .liberation-custom-toggle {
     display: inline-flex;
@@ -6649,8 +6649,8 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 /*
     <div id="tab-home" class="tab-content active">
             <div style="text-align: center; margin: 50px auto; color: #555;">
-                <h2>🚧 更新中 🚧</h2>
-                <p>請稍後再回來看看！</p>
+                <h2>🚧 Updating 🚧</h2>
+                <p>Please check back later!</p>
             </div>
             
         <div class="app-grid">
@@ -6658,11 +6658,11 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
 */
 
 /* ========================================== */
-/* 創世解放：iOS Safari 實機相容性最終整理版 */
+/* Genesis Liberation: final iOS Safari on-device compatibility cleanup */
 /* 2026-08-16                                */
 /* ========================================== */
 
-/* Safari fieldset / Grid 最小寬度修正 */
+/* Safari fieldset / Grid min-width fix */
 #tab-liberation .genesis-unified-field-group,
 #tab-liberation .genesis-stone-status-group,
 #tab-liberation .genesis-stone-controls > *,
@@ -6681,7 +6681,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     writing-mode: horizontal-tb;
 }
 
-/* iOS Safari date input：限制寬度並修正文字垂直位置 */
+/* iOS Safari date input: constrain width and fix vertical text position */
 #tab-liberation input[type="date"] {
     width: 100%;
     min-width: 0;
@@ -6712,7 +6712,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     line-height: 39px;
 }
 
-/* 手機：明確鎖定可縮 Grid，避免 Safari intrinsic size 撐破卡片 */
+/* Mobile: explicitly lock shrinkable Grid so Safari intrinsic size does not burst cards */
 @media (max-width: 700px) {
     #tab-liberation .genesis-stone-controls,
     #tab-liberation .genesis-unified-controls,
@@ -6752,7 +6752,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     }
 }
 
-/* iPhone 16 Pro Max 橫向等中間寬度：取消原三欄硬性最小寬度 */
+/* iPhone 16 Pro Max landscape / mid widths: drop the original hard three-column min-width */
 @media (min-width: 701px) and (max-width: 1100px) {
     #tab-liberation .genesis-stone-controls {
         grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.68fr) minmax(132px, 0.68fr);
@@ -6762,7 +6762,7 @@ body.body-no-scroll { overflow: hidden !important; touch-action: none !important
     }
 }
 
-/* iPhone X / 375px 級 Safari：避開舊版 Grid phantom track */
+/* iPhone X / 375px-class Safari: avoid legacy Grid phantom tracks */
 @media (max-width: 410px) {
     #tab-liberation #genesis-panel-liberation .liberation-layout.liberation-workspace-panel {
         display: block;
