@@ -1,5 +1,5 @@
 // ==========================================
-// 🌙 主題切換系統 (Dark/Light Mode)
+// 🌙 Theme Toggle System (Dark/Light Mode)
 // ==========================================
 function applyTheme(theme, shouldSave = false) {
     const isDark = theme === 'dark';
@@ -14,15 +14,15 @@ function applyTheme(theme, shouldSave = false) {
 
     if (themeBtn) {
         themeBtn.setAttribute('aria-pressed', String(isDark));
-        themeBtn.setAttribute('aria-label', isDark ? '切換至日間模式' : '切換至夜間模式');
-        themeBtn.title = isDark ? '切換至日間模式' : '切換至夜間模式';
+        themeBtn.setAttribute('aria-label', isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+        themeBtn.title = isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
     }
 
     if (shouldSave) {
         try {
             localStorage.setItem('msm-theme', isDark ? 'dark' : 'light');
         } catch (error) {
-            console.warn('無法儲存主題設定：', error);
+            console.warn('Unable to save theme setting:', error);
         }
     }
 }
@@ -32,13 +32,13 @@ function toggleTheme() {
     applyTheme(isDark ? 'light' : 'dark', true);
 }
 
-// 網頁載入時，還原使用者先前選擇的模式。
+// On page load, restore the user's previously selected mode.
 document.addEventListener('DOMContentLoaded', () => {
     let savedTheme = 'light';
     try {
         savedTheme = localStorage.getItem('msm-theme') === 'dark' ? 'dark' : 'light';
     } catch (error) {
-        console.warn('無法讀取主題設定：', error);
+        console.warn('Unable to read theme setting:', error);
     }
 
     applyTheme(savedTheme);
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ========================================== */
-/* 1. 全域系統與頁籤路由 (已加入 GA4 追蹤)     */
+/* 1. Global System & Tab Routing (GA4 tracking added) */
 /* ========================================== */
 function clearReset() {
     document.getElementById('reset-a').value = '';
@@ -60,7 +60,7 @@ function clearReset() {
         document.getElementById('sim-million-reset').checked = false;
     }
 
-    // 隱藏新的兩張結果面板
+    // Hide the two new result panels
     let mp = document.getElementById('res-main-panel');
     let dp = document.getElementById('res-detail-panel');
     if (mp) mp.style.display = 'none';
@@ -91,8 +91,8 @@ let ignoreInitialized = false;
 let hyperStatInitialized = false;
 let runeInitialized = false;
 let liberationInitialized = false;
-let willInitialized = false; // 新增這行
-let willGameActive = false;  // 新增這行
+let willInitialized = false; // Newly added line
+let willGameActive = false;  // Newly added line
 
 const calculatorPersistenceConfig = {
     'ignore': {
@@ -171,7 +171,7 @@ function updateNoticeUnreadBadge() {
     try {
         lastReadVersion = localStorage.getItem(noticeReadStorageKey) || '';
     } catch (error) {
-        console.warn('無法讀取布告欄未讀狀態：', error);
+        console.warn('Unable to read Notice Board unread status:', error);
     }
 
     badge.hidden = lastReadVersion === latestNoticeVersion;
@@ -181,7 +181,7 @@ function markNoticeAsRead() {
     try {
         localStorage.setItem(noticeReadStorageKey, latestNoticeVersion);
     } catch (error) {
-        console.warn('無法儲存布告欄已讀狀態：', error);
+        console.warn('Unable to save Notice Board read status:', error);
     }
 
     const badge = document.getElementById('notice-unread-badge');
@@ -197,7 +197,7 @@ function updateMenuToolBadges() {
         try {
             seenVersion = localStorage.getItem(menuToolBadgeStoragePrefix + tabId) || '';
         } catch (error) {
-            console.warn(`無法讀取 ${tabId} 選單標籤狀態：`, error);
+            console.warn(`Unable to read menu badge status for ${tabId}:`, error);
         }
 
         badge.hidden = seenVersion === config.version;
@@ -211,7 +211,7 @@ function markMenuToolBadgeAsRead(tabId) {
     try {
         localStorage.setItem(menuToolBadgeStoragePrefix + tabId, config.version);
     } catch (error) {
-        console.warn(`無法儲存 ${tabId} 選單標籤狀態：`, error);
+        console.warn(`Unable to save menu badge status for ${tabId}:`, error);
     }
 
     const badge = document.getElementById(config.elementId);
@@ -250,14 +250,14 @@ function exportSiteDataBackup() {
             if (value !== null) data[key] = value;
         });
     } catch (error) {
-        console.warn('無法讀取計算機備份資料：', error);
-        setDataBackupStatus('無法讀取瀏覽器內的計算資料。', 'error');
+        console.warn('Unable to read calculator backup data:', error);
+        setDataBackupStatus('Unable to read calculator data stored in the browser.', 'error');
         return;
     }
 
     const savedItemCount = Object.keys(data).length;
     if (savedItemCount === 0) {
-        setDataBackupStatus('目前沒有可匯出的計算資料。');
+        setDataBackupStatus('There is no calculator data to export.');
         return;
     }
 
@@ -282,13 +282,13 @@ function exportSiteDataBackup() {
     const downloadUrl = URL.createObjectURL(blob);
     const downloadLink = document.createElement('a');
     downloadLink.href = downloadUrl;
-    downloadLink.download = `楓之谷M也許有用的工具_備份_${fileTimestamp}.json`;
+    downloadLink.download = `MapleStoryM_Maybe-Useful-Tools_Backup_${fileTimestamp}.json`;
     document.body.appendChild(downloadLink);
     downloadLink.click();
     downloadLink.remove();
     setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
 
-    setDataBackupStatus(`已匯出 ${savedItemCount} 項計算資料。`, 'success');
+    setDataBackupStatus(`Exported ${savedItemCount} calculator data item(s).`, 'success');
 }
 
 function openSiteDataBackupImport() {
@@ -300,7 +300,7 @@ async function importSiteDataBackup(file) {
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
-        setDataBackupStatus('備份檔案過大，請確認是否選到正確檔案。', 'error');
+        setDataBackupStatus('Backup file is too large. Please make sure you selected the correct file.', 'error');
         return;
     }
 
@@ -308,7 +308,7 @@ async function importSiteDataBackup(file) {
     try {
         payload = JSON.parse(await file.text());
     } catch (error) {
-        setDataBackupStatus('無法讀取檔案，請選擇本站匯出的 JSON 備份。', 'error');
+        setDataBackupStatus('Unable to read the file. Please select a JSON backup exported from this site.', 'error');
         return;
     }
 
@@ -320,7 +320,7 @@ async function importSiteDataBackup(file) {
         typeof payload.data !== 'object' ||
         Array.isArray(payload.data)
     ) {
-        setDataBackupStatus('備份格式不正確或版本不支援。', 'error');
+        setDataBackupStatus('Backup format is invalid or the version is not supported.', 'error');
         return;
     }
 
@@ -339,20 +339,20 @@ async function importSiteDataBackup(file) {
             importedEntries.push([key, value]);
         });
     } catch (error) {
-        setDataBackupStatus('備份內容損壞，沒有匯入任何資料。', 'error');
+        setDataBackupStatus('Backup content is corrupted. No data was imported.', 'error');
         return;
     }
 
     if (importedEntries.length === 0) {
-        setDataBackupStatus('備份內沒有可還原的計算資料。', 'error');
+        setDataBackupStatus('The backup contains no calculator data to restore.', 'error');
         return;
     }
 
     const shouldImport = window.confirm(
-        `將匯入 ${importedEntries.length} 項計算資料，並覆蓋目前已保存的內容。確定繼續嗎？`
+        `This will import ${importedEntries.length} calculator data item(s) and overwrite the currently saved content. Continue?`
     );
     if (!shouldImport) {
-        setDataBackupStatus('已取消匯入。');
+        setDataBackupStatus('Import cancelled.');
         return;
     }
 
@@ -370,33 +370,33 @@ async function importSiteDataBackup(file) {
             allowedKeys.forEach(key => localStorage.removeItem(key));
             Object.entries(previousData).forEach(([key, value]) => localStorage.setItem(key, value));
         } catch (rollbackError) {
-            console.warn('還原匯入前資料時發生錯誤：', rollbackError);
+            console.warn('Error while restoring pre-import data:', rollbackError);
         }
 
-        console.warn('匯入計算機備份失敗：', error);
-        setDataBackupStatus('匯入失敗，原有資料已盡可能保留。', 'error');
+        console.warn('Failed to import calculator backup:', error);
+        setDataBackupStatus('Import failed. Existing data has been preserved as much as possible.', 'error');
         return;
     }
 
-    window.alert('資料匯入完成，頁面將重新載入。');
+    window.alert('Data import complete. The page will now reload.');
     window.location.reload();
 }
 
 function clearSavedCalculatorData() {
     const shouldClear = window.confirm(
-        '確定要清除所有已保存的計算機輸入嗎？'
+        'Are you sure you want to clear all saved calculator inputs?'
     );
     if (!shouldClear) return;
 
     try {
         getSiteDataStorageKeys().forEach(key => localStorage.removeItem(key));
     } catch (error) {
-        console.warn('清除計算機資料失敗：', error);
-        setDataBackupStatus('無法清除瀏覽器內的計算資料。', 'error');
+        console.warn('Failed to clear calculator data:', error);
+        setDataBackupStatus('Unable to clear calculator data stored in the browser.', 'error');
         return;
     }
 
-    window.alert('計算資料已清除，頁面將重新載入。');
+    window.alert('Calculator data cleared. The page will now reload.');
     window.location.reload();
 }
 
@@ -427,7 +427,7 @@ function scrollToPageTop() {
 }
 
 function switchTab(tabId) {
-    // 跨分頁靜音與解除鎖定防護
+    // Cross-tab mute and unlock protection
     if (tabId !== 'will') {
         if (typeof willBgm !== 'undefined') willBgm.pause();
         isBgmPlaying = false;
@@ -441,11 +441,11 @@ function switchTab(tabId) {
         }
     }
 
-    // 1. 隱藏所有選單按鈕與分頁內容 (單純移除 active，不強制覆蓋 display 屬性，保護你的 CSS 排版)
+    // 1. Hide all menu buttons and tab contents (only remove active; do not force-override display, to protect your CSS layout)
     document.querySelectorAll('.tab-menu button').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
 
-    // 2. 顯示目標按鈕與分頁內容
+    // 2. Show the target button and tab content
     const targetBtn = document.getElementById('btn-' + tabId);
     if (targetBtn) targetBtn.classList.add('active');
 
@@ -457,7 +457,7 @@ function switchTab(tabId) {
     }
     markMenuToolBadgeAsRead(tabId);
 
-    // ... (保留你原本所有的分頁初始化與更新邏輯) ...
+    // ... (all of your original tab initialization and update logic preserved) ...
     if (tabId === 'hexa-lazy' && !lazyTableGenerated) {
         setTimeout(generateLazyTable, 50);
         lazyTableGenerated = true;
@@ -514,47 +514,47 @@ function switchTab(tabId) {
     }
 
     // ==========================================
-    // 🌟 頂部導航列動態控制 (保護 Grid 完美排版)
+    // 🌟 Top navigation bar dynamic control (protects the perfect Grid layout)
     // ==========================================
     const subPageTitle = document.getElementById('sub-page-title');
     const backBtn = document.getElementById('btn-home');
 
     if (subPageTitle && backBtn) {
-        // 定義每個分頁的專屬副標題
+        // Define the dedicated subtitle for each tab
         const titleMap = {
-            'home': '主選單',
-            'notice': '布告欄',
-            'ignore': '無視防禦計算機',
-            'hyper-stat': '極限屬性計算機',
-            'rune': '符文計算機',
-            'transcend': '超越模擬器',
-            'craft': '製作模擬器',
-            'hexa-prog': '六轉進度計算機',
-            'liberation': '創世解放計算機',
-            'hexa-visual': 'HEXA屬性模擬器',
-            'hexa-lazy': 'HEXA懶人決策表',
-            'hexa-reset': 'HEXA重置決策模擬',
-            'hexa-sim': 'HEXA目標機率模擬',
-            'will': '威爾二階練習機',
-            'acc-enhance': '飾品強化模擬器',
-            'emb-enhance': '紋章模擬器',
-            'star': '星力強化模擬器',
+            'home': 'Main Menu',
+            'notice': 'Notice Board',
+            'ignore': 'Ignore Defense Calculator',
+            'hyper-stat': 'Hyper Stat Calculator',
+            'rune': 'Rune Calculator',
+            'transcend': 'Transcendence Simulator',
+            'craft': 'Crafting Simulator',
+            'hexa-prog': '6th Job Progress Calculator',
+            'liberation': 'Genesis Liberation Calculator',
+            'hexa-visual': 'HEXA Stat Simulator',
+            'hexa-lazy': 'HEXA Quick Decision Table',
+            'hexa-reset': 'HEXA Reset Decision Simulator',
+            'hexa-sim': 'HEXA Target Probability Simulator',
+            'will': 'Will Phase 2 Practice Tool',
+            'acc-enhance': 'Accessory Enhancement Simulator',
+            'emb-enhance': 'Emblem Simulator',
+            'star': 'Starforce Enhancement Simulator',
         };
 
         if (titleMap[tabId]) {
             subPageTitle.innerText = titleMap[tabId];
         }
 
-        // 判斷是否在首頁
+        // Determine whether we are on the home page
         if (tabId === 'home') {
-            // 首頁：將返回鍵「隱形」但保留佔據的空間，這樣中間的大廳選單才不會歪掉
+            // Home page: make the back button "invisible" but keep the space it occupies, so the central lobby menu doesn't shift
             backBtn.style.visibility = 'hidden';
 
-            // 強制移除 home-hide，確保按鈕與標題的本體還在畫面上
+            // Force-remove home-hide to make sure the button and title elements stay in the layout
             backBtn.classList.remove('home-hide');
             subPageTitle.classList.remove('home-hide');
         } else {
-            // 其他頁面：顯示返回鍵
+            // Other pages: show the back button
             backBtn.style.visibility = 'visible';
             backBtn.classList.remove('home-hide');
             subPageTitle.classList.remove('home-hide');
@@ -616,7 +616,7 @@ function saveCalculatorTabState(tabId) {
     try {
         localStorage.setItem(config.storageKey, JSON.stringify(state));
     } catch (error) {
-        console.warn(`無法儲存 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to save calculator data for ${tabId}:`, error);
     }
 }
 
@@ -632,7 +632,7 @@ function restoreCalculatorTabState(tabId) {
         const savedState = localStorage.getItem(config.storageKey);
         state = savedState ? JSON.parse(savedState) : null;
     } catch (error) {
-        console.warn(`無法讀取 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to read calculator data for ${tabId}:`, error);
     }
 
     if (state && typeof state === 'object') {
@@ -654,31 +654,31 @@ function restoreCalculatorTabState(tabId) {
     }
 }
 
-// 確保網頁一開啟時，預設執行一次首頁狀態，避免任何跑版
+// Make sure the home-page state runs once when the page first opens, to avoid any layout glitches
 /* ========================================== */
-/* 解放進度計算機                              */
+/* Liberation Progress Calculator              */
 /* ========================================== */
 const LIBERATION_TOTAL_TRACES = 13500;
 const liberationStages = [
-    { phase: '階段 II', roman: 'II', name: '黑暗的痕跡', traces: 500, image: 'assets/liberation/stage/Img_Quest_02.png' },
-    { phase: '階段 III', roman: 'III', name: '時間大神官阿卡伊農的行蹤', traces: 1000, image: 'assets/liberation/stage/Img_Quest_03.png' },
-    { phase: '階段 V', roman: 'V', name: '暴君梅格耐斯和赤紅魔女希拉的痕跡', traces: 1500, image: 'assets/liberation/stage/Img_Quest_05.png' },
-    { phase: '階段 VI', roman: 'VI', name: '翼之主史烏的痕跡', traces: 1500, image: 'assets/liberation/stage/Img_Quest_06.png' },
-    { phase: '階段 VIII', roman: 'VIII', name: '獅子王凡雷恩和破滅的劍戴米安的痕跡', traces: 2000, image: 'assets/liberation/stage/Img_Quest_08.png' },
-    { phase: '階段 IX', roman: 'IX', name: '惡夢的主人露希妲的痕跡', traces: 2000, image: 'assets/liberation/stage/Img_Quest_09.png' },
-    { phase: '階段 X', roman: 'X', name: '蜘蛛之王威爾的痕跡', traces: 2500, image: 'assets/liberation/stage/Img_Quest_10.png' },
-    { phase: '階段 XI', roman: 'XI', name: '最後的痕跡', traces: 2500, image: 'assets/liberation/stage/Img_Quest_11.png' }
+    { phase: 'Phase II', roman: 'II', name: 'Traces of Darkness', traces: 500, image: 'assets/liberation/stage/Img_Quest_02.png' },
+    { phase: 'Phase III', roman: 'III', name: 'Whereabouts of Arkarium, High Priest of Time', traces: 1000, image: 'assets/liberation/stage/Img_Quest_03.png' },
+    { phase: 'Phase V', roman: 'V', name: 'Traces of Tyrant Magnus and Crimson Witch Hilla', traces: 1500, image: 'assets/liberation/stage/Img_Quest_05.png' },
+    { phase: 'Phase VI', roman: 'VI', name: 'Traces of Lotus, Master of Wings', traces: 1500, image: 'assets/liberation/stage/Img_Quest_06.png' },
+    { phase: 'Phase VIII', roman: 'VIII', name: 'Traces of Lion King Von Leon and Damien, Sword of Destruction', traces: 2000, image: 'assets/liberation/stage/Img_Quest_08.png' },
+    { phase: 'Phase IX', roman: 'IX', name: 'Traces of Lucid, Master of Nightmares', traces: 2000, image: 'assets/liberation/stage/Img_Quest_09.png' },
+    { phase: 'Phase X', roman: 'X', name: 'Traces of Will, King of Spiders', traces: 2500, image: 'assets/liberation/stage/Img_Quest_10.png' },
+    { phase: 'Phase XI', roman: 'XI', name: 'The Final Trace', traces: 2500, image: 'assets/liberation/stage/Img_Quest_11.png' }
 ];
 
 const liberationBosses = [
-    { id: 'black-mage', name: '黑魔法師', cycle: '每月', image: 'assets/liberation/boss/黑魔法師.png', ticket: 'assets/liberation/ticket/黑魔法師入場券.png', options: [{ value: 'hard', label: '困難', traces: 300 }], monthly: true },
-    { id: 'dunkel', name: '頓凱爾', cycle: '每週', image: 'assets/liberation/boss/頓凱爾.png', ticket: 'assets/liberation/ticket/頓凱爾入場券.png', options: [{ value: 'hard', label: '困難', traces: 50 }] },
-    { id: 'verus-hilla', name: '真希拉', cycle: '每週', image: 'assets/liberation/boss/真希拉.png', ticket: 'assets/liberation/ticket/真希拉入場券.png', options: [{ value: 'hard', label: '困難', traces: 35 }, { value: 'normal', label: '普通', traces: 30 }] },
-    { id: 'will', name: '威爾', cycle: '每週', image: 'assets/liberation/boss/威爾.png', ticket: 'assets/liberation/ticket/威爾入場券.png', options: [{ value: 'chaos', label: '混沌', traces: 45 }, { value: 'hard', label: '困難', traces: 25 }] },
-    { id: 'darknell', name: '戴斯克', cycle: '每週', image: 'assets/liberation/boss/戴斯克.png', ticket: 'assets/liberation/ticket/戴斯克入場券.png', options: [{ value: 'hard', label: '困難', traces: 20 }] },
-    { id: 'lucid', name: '露希妲', cycle: '每週', image: 'assets/liberation/boss/露希妲.png', ticket: 'assets/liberation/ticket/露希妲入場券.png', options: [{ value: 'chaos', label: '混沌', traces: 40 }, { value: 'hard', label: '困難', traces: 15 }] },
-    { id: 'damien', name: '戴米安', cycle: '每週', image: 'assets/liberation/boss/戴米安.png', ticket: 'assets/liberation/ticket/戴米安入場券.png', options: [{ value: 'hard', label: '困難', traces: 15 }, { value: 'normal', label: '普通', traces: 10 }] },
-    { id: 'lotus', name: '史烏', cycle: '每週', image: 'assets/liberation/boss/史烏.png', ticket: 'assets/liberation/ticket/史烏入場券.png', options: [{ value: 'hard', label: '困難', traces: 5 }] }
+    { id: 'black-mage', name: 'Black Mage', cycle: 'Monthly', image: 'assets/liberation/boss/黑魔法師.png', ticket: 'assets/liberation/ticket/黑魔法師入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 300 }], monthly: true },
+    { id: 'dunkel', name: 'Darknell', cycle: 'Weekly', image: 'assets/liberation/boss/頓凱爾.png', ticket: 'assets/liberation/ticket/頓凱爾入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 50 }] },
+    { id: 'verus-hilla', name: 'Verus Hilla', cycle: 'Weekly', image: 'assets/liberation/boss/真希拉.png', ticket: 'assets/liberation/ticket/真希拉入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 35 }, { value: 'normal', label: 'Normal', traces: 30 }] },
+    { id: 'will', name: 'Will', cycle: 'Weekly', image: 'assets/liberation/boss/威爾.png', ticket: 'assets/liberation/ticket/威爾入場券.png', options: [{ value: 'chaos', label: 'Chaos', traces: 45 }, { value: 'hard', label: 'Hard', traces: 25 }] },
+    { id: 'darknell', name: 'Gloom', cycle: 'Weekly', image: 'assets/liberation/boss/戴斯克.png', ticket: 'assets/liberation/ticket/戴斯克入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 20 }] },
+    { id: 'lucid', name: 'Lucid', cycle: 'Weekly', image: 'assets/liberation/boss/露希妲.png', ticket: 'assets/liberation/ticket/露希妲入場券.png', options: [{ value: 'chaos', label: 'Chaos', traces: 40 }, { value: 'hard', label: 'Hard', traces: 15 }] },
+    { id: 'damien', name: 'Damien', cycle: 'Weekly', image: 'assets/liberation/boss/戴米安.png', ticket: 'assets/liberation/ticket/戴米安入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 15 }, { value: 'normal', label: 'Normal', traces: 10 }] },
+    { id: 'lotus', name: 'Lotus', cycle: 'Weekly', image: 'assets/liberation/boss/史烏.png', ticket: 'assets/liberation/ticket/史烏入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 5 }] }
 ];
 
 function liberationTodayValue() {
@@ -712,7 +712,7 @@ function liberationGetCustomBossOption(prefix, boss, toggleId) {
     const input = document.getElementById(`${prefix}-${boss.id}-custom-traces`);
     const raw = String(input?.value || '').trim();
     if (!raw) return null;
-    return { value: 'custom', label: '自訂', traces: liberationReadNumber(input.id) };
+    return { value: 'custom', label: 'Custom', traces: liberationReadNumber(input.id) };
 }
 
 function liberationSyncBossCustomMode(prefix, toggleId, listId) {
@@ -819,13 +819,13 @@ function initLiberationCalculator() {
             ? `<img src="${stage.image}" alt="${stage.phase} ${stage.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span hidden>${stage.roman}</span>`
             : `<span>${stage.roman}</span>`;
         const artClass = stage.image ? 'liberation-stage-art has-image' : 'liberation-stage-art';
-        return `<button type="button" class="liberation-stage-card" data-stage-index="${index}" aria-pressed="false" onclick="liberationSelectStage(${index})" title="選擇${stage.phase}｜${stage.name}｜需求 ${liberationFormatNumber(stage.traces)} 痕跡"><div class="${artClass}">${stageArt}</div><div class="liberation-stage-copy"><span class="liberation-stage-number">${stage.phase}</span><strong>${stage.name}</strong><small>${liberationFormatNumber(stage.traces)} 痕跡</small><span class="liberation-stage-cumulative">累積 ${liberationFormatNumber(cumulative)}</span></div></button>`;
+        return `<button type="button" class="liberation-stage-card" data-stage-index="${index}" aria-pressed="false" onclick="liberationSelectStage(${index})" title="Select ${stage.phase} | ${stage.name} | Requires ${liberationFormatNumber(stage.traces)} Traces"><div class="${artClass}">${stageArt}</div><div class="liberation-stage-copy"><span class="liberation-stage-number">${stage.phase}</span><strong>${stage.name}</strong><small>${liberationFormatNumber(stage.traces)} Traces</small><span class="liberation-stage-cumulative">Cumulative ${liberationFormatNumber(cumulative)}</span></div></button>`;
     }).join('');
 
     bossList.innerHTML = liberationBosses.map(boss => {
-        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} 痕跡</option>`).join('');
-        const difficultyControl = `<select class="liberation-boss-difficulty" id="liberation-${boss.id}-difficulty"><option value="">未設定</option>${options}</select><input class="liberation-boss-custom-traces" id="liberation-${boss.id}-custom-traces" type="text" inputmode="numeric" placeholder="自訂痕跡" autocomplete="off">`;
-        return `<article class="liberation-boss-card" data-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>可得 <b class="liberation-boss-reward">0</b> 痕跡</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name}入場券"><img src="${boss.ticket}" alt="${boss.name}入場券" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>券</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name}入場券張數"><button type="button" onclick="liberationAdjustTickets('${boss.id}', -1)" aria-label="減少${boss.name}入場券">−</button><input id="liberation-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name}入場券張數" autocomplete="off"><button type="button" onclick="liberationAdjustTickets('${boss.id}', 1)" aria-label="增加${boss.name}入場券">＋</button></div></div></div></article>`;
+        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} Traces</option>`).join('');
+        const difficultyControl = `<select class="liberation-boss-difficulty" id="liberation-${boss.id}-difficulty"><option value="">Not set</option>${options}</select><input class="liberation-boss-custom-traces" id="liberation-${boss.id}-custom-traces" type="text" inputmode="numeric" placeholder="Custom Traces" autocomplete="off">`;
+        return `<article class="liberation-boss-card" data-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>Gain <b class="liberation-boss-reward">0</b> Traces</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name} Entry Ticket"><img src="${boss.ticket}" alt="${boss.name} Entry Ticket" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>Tix</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name} Entry Ticket count"><button type="button" onclick="liberationAdjustTickets('${boss.id}', -1)" aria-label="Decrease ${boss.name} Entry Tickets">−</button><input id="liberation-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name} Entry Ticket count" autocomplete="off"><button type="button" onclick="liberationAdjustTickets('${boss.id}', 1)" aria-label="Increase ${boss.name} Entry Tickets">＋</button></div></div></div></article>`;
     }).join('');
 
     const dateInput = document.getElementById('liberation-reference-date');
@@ -961,7 +961,7 @@ function liberationUpdateUI() {
         }
     });
     const stageElement = document.getElementById('liberation-current-stage');
-    if (stageElement) stageElement.textContent = traces >= LIBERATION_TOTAL_TRACES ? '已完成解放' : `${selectedStage.phase} · ${selectedStage.name}`;
+    if (stageElement) stageElement.textContent = traces >= LIBERATION_TOTAL_TRACES ? 'Liberation Complete' : `${selectedStage.phase} · ${selectedStage.name}`;
 
     const visualStage = selectedStage;
     const visualImage = document.getElementById('liberation-current-stage-image');
@@ -989,10 +989,10 @@ function liberationUpdateUI() {
     const forecastDate = document.getElementById('liberation-forecast-date');
     const remainingDays = document.getElementById('liberation-remaining-days');
     if (!forecast) {
-        if (forecastDate) forecastDate.textContent = '請設定可完成王';
+        if (forecastDate) forecastDate.textContent = 'Set clearable bosses first';
         if (remainingDays) remainingDays.textContent = '—';
     } else if (forecast.completed) {
-        if (forecastDate) forecastDate.textContent = '已完成解放';
+        if (forecastDate) forecastDate.textContent = 'Liberation Complete';
         if (remainingDays) remainingDays.textContent = '0';
     } else {
         if (forecastDate) forecastDate.textContent = liberationFormatDate(forecast.date);
@@ -1022,7 +1022,7 @@ function liberationReset() {
 }
 
 /* ========================================== */
-/* 創世鍊成計算機                              */
+/* Genesis Alchemy Calculator                  */
 /* ========================================== */
 const GENESIS_ALCHEMY_MAX_LEVEL = 20;
 const GENESIS_ALCHEMY_AFTERIMAGE_PER_LEVEL = 1000;
@@ -1068,7 +1068,7 @@ function genesisAlchemyNormalizeState() {
     try {
         applyFreshDefaults = localStorage.getItem(GENESIS_ALCHEMY_DEFAULTS_VERSION_KEY) !== '1';
     } catch (error) {
-        console.warn('無法讀取創世鍊成預設設定：', error);
+        console.warn('Unable to read Genesis Alchemy default settings:', error);
     }
 
     if (current && (!validCurrent || current.value === '')) current.value = '0';
@@ -1087,7 +1087,7 @@ function genesisAlchemyNormalizeState() {
         try {
             localStorage.setItem(GENESIS_ALCHEMY_DEFAULTS_VERSION_KEY, '1');
         } catch (error) {
-            console.warn('無法儲存創世鍊成預設設定：', error);
+            console.warn('Unable to save Genesis Alchemy default settings:', error);
         }
     }
 }
@@ -1146,7 +1146,7 @@ function initGenesisAlchemyCalculator() {
     const tableRows = document.getElementById('genesis-alchemy-table-rows');
     if (!panel || !currentSelect || !targetSelect || !levelGrid || !bossList || !tableRows || panel.dataset.initialized === 'true') return;
 
-    currentSelect.innerHTML = '<option value="0">尚未鍊成</option>' + Array.from(
+    currentSelect.innerHTML = '<option value="0">Not alchemized yet</option>' + Array.from(
         { length: GENESIS_ALCHEMY_MAX_LEVEL },
         (_, index) => `<option value="${index + 1}">Lv.${index + 1}</option>`
     ).join('');
@@ -1157,7 +1157,7 @@ function initGenesisAlchemyCalculator() {
 
     levelGrid.innerHTML = Array.from({ length: GENESIS_ALCHEMY_MAX_LEVEL }, (_, index) => {
         const level = index + 1;
-        const material = level === 1 ? '鍊成石 ×1' : '殘像 1,000';
+        const material = level === 1 ? 'Alchemy Stone ×1' : 'Traces 1,000';
         const materialImage = level === 1
             ? 'assets/liberation/material/創世鍊成石.png'
             : 'assets/liberation/material/黑暗的殘像.png';
@@ -1165,9 +1165,9 @@ function initGenesisAlchemyCalculator() {
     }).join('');
 
     bossList.innerHTML = liberationBosses.map(boss => {
-        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} 殘像</option>`).join('');
-        const difficultyControl = `<select class="liberation-boss-difficulty" id="genesis-alchemy-${boss.id}-difficulty"><option value="">不計入</option>${options}</select><input class="liberation-boss-custom-traces" id="genesis-alchemy-${boss.id}-custom-traces" type="text" inputmode="numeric" placeholder="自訂殘像" autocomplete="off">`;
-        return `<article class="liberation-boss-card" data-alchemy-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>可得 <b class="genesis-alchemy-boss-reward">0</b> 殘像</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name}入場券"><img src="${boss.ticket}" alt="${boss.name}入場券" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>券</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name}入場券張數"><button type="button" onclick="genesisAlchemyAdjustTickets('${boss.id}', -1)" aria-label="減少${boss.name}入場券">−</button><input id="genesis-alchemy-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name}入場券張數" autocomplete="off"><button type="button" onclick="genesisAlchemyAdjustTickets('${boss.id}', 1)" aria-label="增加${boss.name}入場券">＋</button></div></div></div></article>`;
+        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} Traces</option>`).join('');
+        const difficultyControl = `<select class="liberation-boss-difficulty" id="genesis-alchemy-${boss.id}-difficulty"><option value="">Not counted</option>${options}</select><input class="liberation-boss-custom-traces" id="genesis-alchemy-${boss.id}-custom-traces" type="text" inputmode="numeric" placeholder="Custom Traces" autocomplete="off">`;
+        return `<article class="liberation-boss-card" data-alchemy-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>Gain <b class="genesis-alchemy-boss-reward">0</b> Traces</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name} Entry Ticket"><img src="${boss.ticket}" alt="${boss.name} Entry Ticket" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>Tix</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name} Entry Ticket count"><button type="button" onclick="genesisAlchemyAdjustTickets('${boss.id}', -1)" aria-label="Decrease ${boss.name} Entry Tickets">−</button><input id="genesis-alchemy-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name} Entry Ticket count" autocomplete="off"><button type="button" onclick="genesisAlchemyAdjustTickets('${boss.id}', 1)" aria-label="Increase ${boss.name} Entry Tickets">＋</button></div></div></div></article>`;
     }).join('');
 
     tableRows.innerHTML = Array.from({ length: GENESIS_ALCHEMY_MAX_LEVEL }, (_, index) => {
@@ -1176,9 +1176,9 @@ function initGenesisAlchemyCalculator() {
         const materialImage = isFirstLevel
             ? 'assets/liberation/material/創世鍊成石.png'
             : 'assets/liberation/material/黑暗的殘像.png';
-        const materialText = isFirstLevel ? '創世鍊成石 ×1' : '黑暗的殘像 ×1,000';
+        const materialText = isFirstLevel ? 'Genesis Alchemy Stone ×1' : 'Trace of Darkness ×1,000';
         const increase = isFirstLevel ? 1000 : 300;
-        return `<button type="button" class="genesis-alchemy-table-row" data-alchemy-level="${level}" onclick="genesisAlchemySelectTarget(${level})" aria-label="鍊成 Lv.${level}，${materialText}，楓幣 500,000,000，累積攻擊力 ${liberationFormatNumber(genesisAlchemyAttack(level))}"><span class="genesis-alchemy-table-level"><small>鍊成階段</small><b>Lv.${level}</b></span><span class="genesis-alchemy-table-material"><small>需求材料</small><span><img src="${materialImage}" alt="">${materialText}</span></span><span class="genesis-alchemy-table-meso"><small>楓幣</small><b>500,000,000</b></span><span class="genesis-alchemy-table-attack"><small>累積攻擊力</small><b>${liberationFormatNumber(genesisAlchemyAttack(level))}</b></span><span class="genesis-alchemy-table-increase"><small>本階增加</small><b>+${liberationFormatNumber(increase)}</b></span></button>`;
+        return `<button type="button" class="genesis-alchemy-table-row" data-alchemy-level="${level}" onclick="genesisAlchemySelectTarget(${level})" aria-label="Alchemy Lv.${level}, ${materialText}, Mesos 500,000,000, cumulative attack ${liberationFormatNumber(genesisAlchemyAttack(level))}"><span class="genesis-alchemy-table-level"><small>Alchemy Stage</small><b>Lv.${level}</b></span><span class="genesis-alchemy-table-material"><small>Required Materials</small><span><img src="${materialImage}" alt="">${materialText}</span></span><span class="genesis-alchemy-table-meso"><small>Mesos</small><b>500,000,000</b></span><span class="genesis-alchemy-table-attack"><small>Cumulative Attack</small><b>${liberationFormatNumber(genesisAlchemyAttack(level))}</b></span><span class="genesis-alchemy-table-increase"><small>This Stage Adds</small><b>+${liberationFormatNumber(increase)}</b></span></button>`;
     }).join('');
 
     const dateInput = document.getElementById('genesis-alchemy-reference-date');
@@ -1233,10 +1233,10 @@ function genesisAlchemyUpdateUI() {
     const forecastDate = document.getElementById('genesis-alchemy-forecast-date');
     const remainingDays = document.getElementById('genesis-alchemy-remaining-days');
     if (!forecast) {
-        if (forecastDate) forecastDate.textContent = '請設定可完成王';
+        if (forecastDate) forecastDate.textContent = 'Set clearable bosses first';
         if (remainingDays) remainingDays.textContent = '—';
     } else if (forecast.completed) {
-        if (forecastDate) forecastDate.textContent = '材料已足夠';
+        if (forecastDate) forecastDate.textContent = 'Materials sufficient';
         if (remainingDays) remainingDays.textContent = '0';
     } else {
         if (forecastDate) forecastDate.textContent = liberationFormatDate(forecast.date);
@@ -1252,7 +1252,7 @@ function genesisAlchemyUpdateUI() {
     if (mesos) mesos.textContent = liberationFormatNumber(neededMesos);
     if (stones) stones.textContent = liberationFormatNumber(neededStones);
     if (currentAttack) currentAttack.textContent = liberationFormatNumber(genesisAlchemyAttack(currentLevel));
-    if (attackGain) attackGain.textContent = `預計再增加 ${liberationFormatNumber(genesisAlchemyAttack(targetLevel) - genesisAlchemyAttack(currentLevel))}`;
+    if (attackGain) attackGain.textContent = `Expected additional gain ${liberationFormatNumber(genesisAlchemyAttack(targetLevel) - genesisAlchemyAttack(currentLevel))}`;
 
     panel.querySelectorAll('[data-alchemy-level]').forEach(button => {
         const level = Number(button.dataset.alchemyLevel);
@@ -1291,7 +1291,7 @@ function genesisAlchemyReset() {
 }
 
 /* ========================================== */
-/* 創世鍊成石兌換                              */
+/* Genesis Alchemy Stone Exchange              */
 /* ========================================== */
 const GENESIS_STONE_EXCHANGE_COST = 20000;
 
@@ -1334,9 +1334,9 @@ function initGenesisStoneCalculator() {
     if (!panel || !input || !bossList || panel.dataset.initialized === 'true') return;
 
     bossList.innerHTML = liberationBosses.map(boss => {
-        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} 殘像</option>`).join('');
-        const difficultyControl = `<select class="liberation-boss-difficulty" id="genesis-stone-${boss.id}-difficulty"><option value="">不計入</option>${options}</select><input class="liberation-boss-custom-traces" id="genesis-stone-${boss.id}-custom-traces" type="text" inputmode="numeric" placeholder="自訂殘像" autocomplete="off">`;
-        return `<article class="liberation-boss-card" data-stone-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>可得 <b class="genesis-stone-boss-reward">0</b> 殘像</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name}入場券"><img src="${boss.ticket}" alt="${boss.name}入場券" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>券</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name}入場券張數"><button type="button" onclick="genesisStoneAdjustTickets('${boss.id}', -1)" aria-label="減少${boss.name}入場券">−</button><input id="genesis-stone-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name}入場券張數" autocomplete="off"><button type="button" onclick="genesisStoneAdjustTickets('${boss.id}', 1)" aria-label="增加${boss.name}入場券">＋</button></div></div></div></article>`;
+        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} Traces</option>`).join('');
+        const difficultyControl = `<select class="liberation-boss-difficulty" id="genesis-stone-${boss.id}-difficulty"><option value="">Not counted</option>${options}</select><input class="liberation-boss-custom-traces" id="genesis-stone-${boss.id}-custom-traces" type="text" inputmode="numeric" placeholder="Custom Traces" autocomplete="off">`;
+        return `<article class="liberation-boss-card" data-stone-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>Gain <b class="genesis-stone-boss-reward">0</b> Traces</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name} Entry Ticket"><img src="${boss.ticket}" alt="${boss.name} Entry Ticket" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>Tix</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name} Entry Ticket count"><button type="button" onclick="genesisStoneAdjustTickets('${boss.id}', -1)" aria-label="Decrease ${boss.name} Entry Tickets">−</button><input id="genesis-stone-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name} Entry Ticket count" autocomplete="off"><button type="button" onclick="genesisStoneAdjustTickets('${boss.id}', 1)" aria-label="Increase ${boss.name} Entry Tickets">＋</button></div></div></div></article>`;
     }).join('');
 
     const dateInput = document.getElementById('genesis-stone-reference-date');
@@ -1395,7 +1395,7 @@ function genesisStoneUpdateUI() {
     if (neededElement) neededElement.textContent = liberationFormatNumber(needed);
 
     if (!forecast) {
-        if (forecastDate) forecastDate.textContent = '請設定可完成王';
+        if (forecastDate) forecastDate.textContent = 'Set clearable bosses first';
         if (remainingDays) remainingDays.textContent = '—';
     } else {
         if (forecastDate) forecastDate.textContent = liberationFormatDate(forecast.date);
@@ -1461,13 +1461,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 
-// 全新 iOS 友善的全螢幕按鈕邏輯 (鐵桶鎖死版)
+// Brand-new iOS-friendly fullscreen button logic (fully locked-down edition)
 window.toggleWillFullscreen = function() {
     const wrapper = document.getElementById('will-game-wrapper');
     const isNativeFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
     const isFakeFullscreen = wrapper.classList.contains('fake-fullscreen');
 
-    // 狀態 1：退出全螢幕
+    // State 1: exit fullscreen
     if (isNativeFullscreen || isFakeFullscreen) {
         if (isNativeFullscreen) {
             if (document.exitFullscreen) document.exitFullscreen();
@@ -1480,43 +1480,43 @@ window.toggleWillFullscreen = function() {
         return;
     }
 
-    // 狀態 2：進入全螢幕
+    // State 2: enter fullscreen
     const isAppleDevice = /Mac|iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
     if (!isAppleDevice && (wrapper.requestFullscreen || wrapper.webkitRequestFullscreen)) {
-        // 安卓與電腦：完美原生全螢幕
+        // Android and desktop: perfect native fullscreen
         if (wrapper.requestFullscreen) wrapper.requestFullscreen();
         else wrapper.webkitRequestFullscreen();
     } else {
-        // iOS 方案：強制套用 fake-fullscreen 與背景鎖死
+        // iOS fallback: force-apply fake-fullscreen and lock the background
         wrapper.classList.add('fake-fullscreen');
         document.body.classList.add('body-no-scroll');
         window.scrollTo(0, 0);
     }
 };
 
-// ⚔️ 系統共通裝備資料庫 (供紋章與超越模擬器使用)
+// ⚔️ Shared equipment database (used by the Emblem and Transcendence simulators)
 const shared_equip_items = [
     { 
-        name: "神秘冥界幽靈天之星光權杖", 
+        name: "Arcane Umbra Heavenly Starlight Scepter", 
         img: "assets/equipment/神秘冥界幽靈天之星光權杖.webp", 
         hasStar: true, starText: "M", 
         hasLv: true, lvText: "Lv.70",
-        hasEmblem: true // 🌟 新增：控制菱形紋章顯示
+        hasEmblem: true // 🌟 New: controls display of the diamond emblem
     }/*,
     { 
-        name: "神秘冥界幽靈克拉", 
+        name: "Arcane Umbra Kalla", 
         img: "assets/equipment/神秘冥界幽靈克拉.webp", 
         hasStar: false, starText: "M", 
         hasLv: true, lvText: "Lv.70",
-        hasEmblem: true // 🌟 新增：控制菱形紋章顯示
+        hasEmblem: true // 🌟 New: controls display of the diamond emblem
     }*/
 ];
 
-let emb_equip_idx = 0; // 紋章預設裝備 (星光權杖)
-let tr_equip_idx = 0;  // 超越預設裝備 (星光權杖)
+let emb_equip_idx = 0; // Emblem default equipment (Starlight Scepter)
+let tr_equip_idx = 0;  // Transcendence default equipment (Starlight Scepter)
 
-// 網頁載入時，自動填入裝備選單
+// Automatically populate the equipment dropdowns on page load
 document.addEventListener('DOMContentLoaded', () => {
     let embSelect = document.getElementById('emb-equip-select');
     let trSelect = document.getElementById('tr-equip-select');
@@ -1529,16 +1529,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (embSelect) {
         embSelect.innerHTML = optionsHtml;
         embSelect.value = emb_equip_idx;
-        emb_changeEquip(); // 初始化紋章圖片
+        emb_changeEquip(); // Initialize emblem image
     }
     if (trSelect) {
         trSelect.innerHTML = optionsHtml;
         trSelect.value = tr_equip_idx;
-        tr_changeEquip(); // 初始化超越圖片
+        tr_changeEquip(); // Initialize transcendence image
     }
 });
 
-// 🌟 紋章裝備切換邏輯
+// 🌟 Emblem equipment switching logic
 function emb_changeEquip() {
     let select = document.getElementById('emb-equip-select');
     if (!select) return;
@@ -1546,22 +1546,22 @@ function emb_changeEquip() {
     emb_equip_idx = parseInt(select.value) || 0;
     let item = shared_equip_items[emb_equip_idx];
     
-    // 更新主畫面
+    // Update main screen
     let uiImg = document.getElementById('emb-ui-img-equip');
     let uiName = document.getElementById('emb-ui-equip-name');
     if (uiImg) { 
         uiImg.src = item.img; 
-        uiImg.style.display = ''; // 👈 補上這行：強制解除 onerror 造成的 display: none
+        uiImg.style.display = ''; // 👈 Add this line: force-clear the display:none caused by onerror
     }
     if (uiName) uiName.innerText = item.name;
 
-    // 動態控制主畫面遮罩
+    // Dynamically control the main-screen overlays
     let uiStar = document.getElementById('emb-ui-star-badge');
     let uiLv = document.getElementById('emb-ui-lv-badge');
     if (uiStar) { uiStar.style.display = item.hasStar ? 'flex' : 'none'; uiStar.innerHTML = `<span>${item.starText}</span>`; }
     if (uiLv) { uiLv.style.display = item.hasLv ? 'block' : 'none'; uiLv.innerHTML = `<span>${item.lvText}</span>`; }
 
-    // 更新彈出視窗
+    // Update popup window
     let mImg = document.getElementById('emb-m-img');
     let mName = document.getElementById('emb-m-equip-name');
     if (mImg) { 
@@ -1570,14 +1570,14 @@ function emb_changeEquip() {
     }
     if (mName) mName.innerText = item.name;
 
-    // 動態控制彈出視窗遮罩
+    // Dynamically control the popup overlays
     let mStar = document.getElementById('emb-m-star-badge');
     let mLv = document.getElementById('emb-m-lv-badge');
     if (mStar) { mStar.style.display = item.hasStar ? 'flex' : 'none'; mStar.innerHTML = `<span>${item.starText}</span>`; }
     if (mLv) { mLv.style.display = item.hasLv ? 'block' : 'none'; mLv.innerHTML = `<span>${item.lvText}</span>`; }
 }
 
-// 🌟 超越裝備切換邏輯
+// 🌟 Transcendence equipment switching logic
 function tr_changeEquip() {
     let select = document.getElementById('tr-equip-select');
     if (!select) return;
@@ -1585,25 +1585,25 @@ function tr_changeEquip() {
     tr_equip_idx = parseInt(select.value) || 0;
     let item = shared_equip_items[tr_equip_idx];
     
-    // 更新主畫面
+    // Update main screen
     let uiImg = document.getElementById('tr-ui-img-equip');
     let uiName = document.getElementById('tr-ui-equip-name');
     if (uiImg) uiImg.src = item.img;
     if (uiName) uiName.innerText = item.name;
 
-    // 動態控制主畫面遮罩
+    // Dynamically control the main-screen overlays
     let uiStar = document.getElementById('tr-ui-star-badge');
     let uiLv = document.getElementById('tr-ui-lv-badge');
     if (uiStar) { uiStar.style.display = item.hasStar ? 'flex' : 'none'; uiStar.innerHTML = `<span>${item.starText}</span>`; }
-    if (uiLv) { uiLv.style.display = item.hasLv ? 'block' : 'none'; uiLv.innerHTML = `<span>${item.lvText}</span>`; } // 初始文字，可能會被超越的 JS 覆寫
+    if (uiLv) { uiLv.style.display = item.hasLv ? 'block' : 'none'; uiLv.innerHTML = `<span>${item.lvText}</span>`; } // Initial text; may be overwritten by the Transcendence JS
 
-    // 更新彈出視窗
+    // Update popup window
     let mImg = document.getElementById('tr-m-img');
     let mName = document.getElementById('tr-m-equip-name');
     if (mImg) mImg.src = item.img;
     if (mName) mName.innerText = item.name;
 
-    // 動態控制彈出視窗遮罩
+    // Dynamically control the popup overlays
     let mStar = document.getElementById('tr-m-star-badge');
     let mLv = document.getElementById('tr-m-lv-badge');
     if (mStar) { mStar.style.display = item.hasStar ? 'flex' : 'none'; mStar.innerHTML = `<span>${item.starText}</span>`; }
@@ -1611,7 +1611,7 @@ function tr_changeEquip() {
 }
 
 /* ========================================== */
-/* 2. 六轉進度計算機引擎                       */
+/* 2. 6th Job Progress Calculator Engine       */
 /* ========================================== */
 const reqData = {
     skill: {
@@ -1633,20 +1633,20 @@ const reqData = {
 };
 
 const coreConfig = [
-    { id: 'sk1', label: '啟源技能', type: 'skill', mandatory: true, default: true, border: '#6A3CBB', bg: 'rgba(106, 60, 187, 0.08)' },
-    { id: 'sk2', label: '技能核心 2', type: 'skill', mandatory: false, default: false, border: '#6A3CBB', bg: 'rgba(106, 60, 187, 0.08)' },
-    { id: 'ma1', label: '精通核心 1', type: 'mastery', mandatory: false, default: true, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
-    { id: 'ma2', label: '精通核心 2', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
-    { id: 'ma3', label: '精通核心 3', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
-    { id: 'ma4', label: '精通核心 4', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
-    { id: 'en1', label: '強化核心 1', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
-    { id: 'en2', label: '強化核心 2', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
-    { id: 'en3', label: '強化核心 3', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
-    { id: 'en4', label: '強化核心 4', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
-    { id: 'co1', label: '共通核心 1', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
-    { id: 'co2', label: '共通核心 2', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
-    { id: 'co3', label: '共通核心 3', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
-    { id: 'co4', label: '共通核心 4', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' }
+    { id: 'sk1', label: 'Origin Skill', type: 'skill', mandatory: true, default: true, border: '#6A3CBB', bg: 'rgba(106, 60, 187, 0.08)' },
+    { id: 'sk2', label: 'Skill Core 2', type: 'skill', mandatory: false, default: false, border: '#6A3CBB', bg: 'rgba(106, 60, 187, 0.08)' },
+    { id: 'ma1', label: 'Mastery Core 1', type: 'mastery', mandatory: false, default: true, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
+    { id: 'ma2', label: 'Mastery Core 2', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
+    { id: 'ma3', label: 'Mastery Core 3', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
+    { id: 'ma4', label: 'Mastery Core 4', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
+    { id: 'en1', label: 'Enhancement Core 1', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
+    { id: 'en2', label: 'Enhancement Core 2', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
+    { id: 'en3', label: 'Enhancement Core 3', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
+    { id: 'en4', label: 'Enhancement Core 4', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
+    { id: 'co1', label: 'Common Core 1', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
+    { id: 'co2', label: 'Common Core 2', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
+    { id: 'co3', label: 'Common Core 3', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
+    { id: 'co4', label: 'Common Core 4', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' }
 ];
 
 function getCumul(arr, lv) {
@@ -1769,17 +1769,17 @@ function calcHexaProg() {
 
     document.getElementById('prog-bar-frag').style.width = fragPct.toFixed(1) + '%';
     document.getElementById('prog-bar-frag').innerText = fragPct.toFixed(1) + '%';
-    document.getElementById('prog-txt-frag').innerText = `${(investedSmall).toLocaleString()} / ${totalSmallNeeded.toLocaleString()} (短缺: ${shortfallFrag.toLocaleString()})`;
+    document.getElementById('prog-txt-frag').innerText = `${(investedSmall).toLocaleString()} / ${totalSmallNeeded.toLocaleString()} (Shortfall: ${shortfallFrag.toLocaleString()})`;
 
     document.getElementById('prog-bar-sol').style.width = solPct.toFixed(1) + '%';
     document.getElementById('prog-bar-sol').innerText = solPct.toFixed(1) + '%';
-    document.getElementById('prog-txt-sol').innerText = `${investedBig.toLocaleString()} / ${totalBigNeeded.toLocaleString()} (氣息短缺: ${shortfallEnergy.toLocaleString()})`;
+    document.getElementById('prog-txt-sol').innerText = `${investedBig.toLocaleString()} / ${totalBigNeeded.toLocaleString()} (Energy shortfall: ${shortfallEnergy.toLocaleString()})`;
 
     let timeBox = document.getElementById('prog-time-result');
 
     function formatTime(days, hours) {
-        if (days === Infinity) return "無限期 (請填寫獲取速度)";
-        if (days <= 0) return "✅ 庫存已可畢業";
+        if (days === Infinity) return "Indefinite (please fill in your acquisition rate)";
+        if (days <= 0) return "✅ Current stock is enough to finish";
 
         let gradDate = new Date();
         gradDate.setDate(gradDate.getDate() + Math.ceil(days));
@@ -1787,35 +1787,61 @@ function calcHexaProg() {
         let d = gradDate.getDate();
         let dateString = `${gradDate.getFullYear()}/${m.toString().padStart(2, '0')}/${d.toString().padStart(2, '0')}`;
 
-        return `約 ${Math.ceil(days)} 天 (共需掛機 ${Math.ceil(hours).toLocaleString()} 小時) - 預計 ${dateString}`;
+        return `About ${Math.ceil(days)} day(s) (requires ${Math.ceil(hours).toLocaleString()} hour(s) of grinding) - estimated ${dateString}`;
     }
 
     if (totalBigNeeded === 0 && totalSmallNeeded === 0) {
-        timeBox.innerHTML = `⚠️ 請先在上方勾選要養成的核心。`;
+        timeBox.innerHTML = `⚠️ Please check the cores you want to level up above first.`;
     } else {
         timeBox.innerHTML = `
-            <div style="font-weight: bold; margin-bottom: 10px; color: #444;">預估畢業時間</div>
+            <div style="font-weight: bold; margin-bottom: 10px; color: #444;">Estimated Completion Time</div>
             <div style="display:flex; flex-direction:column; gap:8px; font-size: 15px;">
-                <div><strong style="display:inline-flex; align-items:center;"><img src="assets/hexa/icon_靈魂艾爾達斯.png" style="width:16px; margin-right:4px;" onerror="this.style.display='none'"> 靈魂艾爾達斯：</strong> <span style="color:#8e44ad;">${formatTime(daysEnergy, grindHoursEnergy)}</span></div>
-                <div><strong style="display:inline-flex; align-items:center;"><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" style="width:16px; margin-right:4px;" onerror="this.style.display='none'"> 靈魂艾爾達斯碎片：</strong> <span style="color:#2980b9;">${formatTime(daysFrag, grindHoursFrag)}</span></div>
+                <div><strong style="display:inline-flex; align-items:center;"><img src="assets/hexa/icon_靈魂艾爾達斯.png" style="width:16px; margin-right:4px;" onerror="this.style.display='none'"> Sol Erda:</strong> <span style="color:#8e44ad;">${formatTime(daysEnergy, grindHoursEnergy)}</span></div>
+                <div><strong style="display:inline-flex; align-items:center;"><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" style="width:16px; margin-right:4px;" onerror="this.style.display='none'"> Sol Erda Fragments:</strong> <span style="color:#2980b9;">${formatTime(daysFrag, grindHoursFrag)}</span></div>
             </div>
         `;
     }
 }
 
 /* ========================================== */
-/* 3. 無視防禦計算機                           */
+/* 3. Ignore Defense Calculator                */
 /* ========================================== */
+// NOTE: each item's `id` keeps its original (Chinese) value via Unicode escapes,
+// because these ids become DOM element ids that are persisted to localStorage.
+// Changing them would break users' saved data. `label` is the English display name.
 const equipCategories = [
-    { title: "防具類", type: "armor", items: ["帽子", "手套", "套服", "護肩", "鞋子", "腰帶", "披風"] },
-    { title: "武器類", type: "weapon", items: ["副武", "三武"] },
-    { title: "飾品類", type: "acc", items: ["支配者墜飾", "苦痛的根源", "巨大的恐怖", "被詛咒的魔島書"] },
-    { title: "能力類", type: "ability", items: ["HEXA屬性"] },
-    // 👇 1. 將這裡加上數字，確保 ID 唯一
-    { title: "特殊", type: "special", items: ["活動", "預留1", "預留2", "預留3"] }
+    { title: "Armor", type: "armor", items: [
+        { id: "\u5e3d\u5b50", label: "Hat" },
+        { id: "\u624b\u5957", label: "Gloves" },
+        { id: "\u5957\u670d", label: "Overall" },
+        { id: "\u8b77\u80a9", label: "Shoulder" },
+        { id: "\u978b\u5b50", label: "Shoes" },
+        { id: "\u8170\u5e36", label: "Belt" },
+        { id: "\u62ab\u98a8", label: "Cape" }
+    ] },
+    { title: "Weapons", type: "weapon", items: [
+        { id: "\u526f\u6b66", label: "Secondary Weapon" },
+        { id: "\u4e09\u6b66", label: "Tertiary Weapon" }
+    ] },
+    { title: "Accessories", type: "acc", items: [
+        { id: "\u652f\u914d\u8005\u589c\u98fe", label: "Dominator Pendant" },
+        { id: "\u82e6\u75db\u7684\u6839\u6e90", label: "Source of Suffering" },
+        { id: "\u5de8\u5927\u7684\u6050\u6016", label: "Endless Terror" },
+        { id: "\u88ab\u8a5b\u5492\u7684\u9b54\u5cf6\u66f8", label: "Cursed Spellbook" }
+    ] },
+    { title: "Abilities", type: "ability", items: [
+        { id: "HEXA\u5c6c\u6027", label: "HEXA Stat" }
+    ] },
+    // 👇 1. Numbers are appended here to keep the IDs unique
+    { title: "Special", type: "special", items: [
+        { id: "\u6d3b\u52d5", label: "Event" },
+        { id: "\u9810\u75591", label: "Reserved" },
+        { id: "\u9810\u75592", label: "Reserved" },
+        { id: "\u9810\u75593", label: "Reserved" }
+    ] }
 ];
 
-const equipments = equipCategories.flatMap(cat => cat.items);
+const equipments = equipCategories.flatMap(cat => cat.items.map(item => item.id));
 
 function initIgnoreGrid() {
     const grid = document.getElementById('equip-grid');
@@ -1823,17 +1849,17 @@ function initIgnoreGrid() {
     grid.innerHTML = '';
 
     equipCategories.forEach(category => {
-        category.items.forEach(equip => {
+        category.items.forEach(item => {
             const card = document.createElement('div');
             card.className = `equip-card bg-${category.type}`;
 
-            // 👇 2. 關鍵：如果名字結尾有數字（如預留1），在畫面上把數字去掉，保持視覺乾淨
-            const displayTitle = equip.replace(/\d+$/, '');
+            // 👇 2. Key detail: the visible title comes from the English label, keeping the display clean
+            const displayTitle = item.label;
 
             card.innerHTML = `
                 <div class="card-title">${displayTitle}</div>
                 <div class="card-input-wrapper">
-                    <input type="text" inputmode="decimal" id="input-${equip}" oninput="calculateIgnore()" placeholder="">
+                    <input type="text" inputmode="decimal" id="input-${item.id}" oninput="calculateIgnore()" placeholder="">
                     <span class="card-percent">%</span>
                 </div>
             `;
@@ -1871,7 +1897,7 @@ function calculateIgnore() {
 
     let resultElem = document.getElementById('result-ignore');
     if (resultElem) {
-        resultElem.innerText = `總無視防禦：${totalIgnore.toFixed(2)}%`;
+        resultElem.innerText = `Total Ignore Defense: ${totalIgnore.toFixed(2)}%`;
     }
 }
 
@@ -1901,24 +1927,24 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ========================================== */
-/* 4. 極限屬性計算機                           */
+/* 4. Hyper Stat Calculator                    */
 /* ========================================== */
 const hyperStatSkills = [
-    { id: 'final-damage', name: '最終傷害' },
-    { id: 'max-damage', name: '最大傷害' },
-    { id: 'physical-damage', name: '物理傷害' },
-    { id: 'magic-damage', name: '魔法傷害' },
-    { id: 'critical-rate', name: '致命攻擊率' },
-    { id: 'critical-damage', name: '致命攻擊傷害' },
-    { id: 'boss-damage', name: 'BOSS攻擊力' },
-    { id: 'exp', name: '經驗值' },
-    { id: 'star-force', name: '星力' },
-    { id: 'party-exp', name: '組隊經驗' },
-    { id: 'knockback-resistance', name: '格擋' },
-    { id: 'fever-duration', name: 'Fever Buff時間' },
-    { id: 'buff-item-duration', name: 'Buff道具時間' },
-    { id: 'ignore-damage-rate', name: '無視傷害率' },
-    { id: 'additional-skill-damage', name: '攻擊時追加技能傷害' }
+    { id: 'final-damage', name: 'Final Damage' },
+    { id: 'max-damage', name: 'Max Damage' },
+    { id: 'physical-damage', name: 'Physical Damage' },
+    { id: 'magic-damage', name: 'Magic Damage' },
+    { id: 'critical-rate', name: 'Critical Rate' },
+    { id: 'critical-damage', name: 'Critical Damage' },
+    { id: 'boss-damage', name: 'Boss Damage' },
+    { id: 'exp', name: 'EXP' },
+    { id: 'star-force', name: 'Starforce' },
+    { id: 'party-exp', name: 'Party EXP' },
+    { id: 'knockback-resistance', name: 'Stance' },
+    { id: 'fever-duration', name: 'Fever Buff Duration' },
+    { id: 'buff-item-duration', name: 'Buff Item Duration' },
+    { id: 'ignore-damage-rate', name: 'Ignore Damage Rate' },
+    { id: 'additional-skill-damage', name: 'Additional Skill Damage on Attack' }
 ];
 
 const hyperStatLevelCosts = [
@@ -1969,7 +1995,7 @@ function loadHyperStatState() {
         const savedJson = localStorage.getItem(hyperStatStorageKey);
         savedState = savedJson ? JSON.parse(savedJson) : null;
     } catch (error) {
-        console.warn('無法讀取極限屬性計算機資料：', error);
+        console.warn('Unable to read Hyper Stat Calculator data:', error);
     }
 
     const nextState = createDefaultHyperStatState();
@@ -1998,7 +2024,7 @@ function saveHyperStatState() {
     try {
         localStorage.setItem(hyperStatStorageKey, JSON.stringify(hyperStatState));
     } catch (error) {
-        console.warn('無法儲存極限屬性計算機資料：', error);
+        console.warn('Unable to save Hyper Stat Calculator data:', error);
     }
 }
 
@@ -2013,11 +2039,11 @@ function getHyperProfileTotals(profile) {
 }
 
 function formatHyperNextCost(value) {
-    if (value >= 100000000) {
-        return `${Number((value / 100000000).toFixed(1))}億`;
+    if (value >= 1000000) {
+        return `${Number((value / 1000000).toFixed(1))}M`;
     }
     if (value >= 10000) {
-        return `${(value / 10000).toLocaleString('zh-TW')}萬`;
+        return `${(value / 1000).toLocaleString('zh-TW')}K`;
     }
     return value.toLocaleString('zh-TW');
 }
@@ -2038,20 +2064,20 @@ function renderHyperSkillGrid(profile) {
                         <button id="hyper-max-${profile}-${skill.id}"
                             class="hyper-max-button${level === 25 ? ' is-clear' : ''}" type="button"
                             onclick="toggleHyperSkillMax('${profile}', '${skill.id}')"
-                            aria-label="${skill.name}${level === 25 ? '歸零' : '設為最高等級'}">${level === 25 ? '歸零' : 'MAX'}</button>
+                            aria-label="${skill.name} ${level === 25 ? 'reset to 0' : 'set to max level'}">${level === 25 ? 'Reset' : 'MAX'}</button>
                     </div>
                 </div>
                 <div class="hyper-skill-stepper">
-                    <button type="button" aria-label="${skill.name}降低一級"
+                    <button type="button" aria-label="Decrease ${skill.name} by one level"
                         onclick="adjustHyperSkill('${profile}', '${skill.id}', -1)">−</button>
                     <div class="hyper-skill-level-input">
                         <span>Lv.</span>
                         <input id="hyper-level-${profile}-${skill.id}" type="number" inputmode="numeric"
-                            min="0" max="25" value="${level === 0 ? '' : level}" aria-label="${skill.name}等級"
+                            min="0" max="25" value="${level === 0 ? '' : level}" aria-label="${skill.name} level"
                             oninput="setHyperSkillLevel('${profile}', '${skill.id}', this.value)"
                             onchange="setHyperSkillLevel('${profile}', '${skill.id}', this.value, true)">
                     </div>
-                    <button type="button" aria-label="${skill.name}提高一級"
+                    <button type="button" aria-label="Increase ${skill.name} by one level"
                         onclick="adjustHyperSkill('${profile}', '${skill.id}', 1)">＋</button>
                 </div>
                 <div class="hyper-skill-cost">
@@ -2060,7 +2086,7 @@ function renderHyperSkillGrid(profile) {
                         <strong id="hyper-cost-${profile}-${skill.id}">${(hyperStatCumulativeCosts[level] || 0).toLocaleString('zh-TW')}</strong>
                     </span>
                     <small id="hyper-next-${profile}-${skill.id}">
-                        ${level < 25 ? `下一級 ${formatHyperNextCost(nextCost)}` : '已達最高等級'}
+                        ${level < 25 ? `Next level ${formatHyperNextCost(nextCost)}` : 'Max level reached'}
                     </small>
                 </div>
             </article>
@@ -2083,15 +2109,15 @@ function updateHyperSkillCard(profile, skillId, syncInput = false) {
     if (cost) cost.textContent = (hyperStatCumulativeCosts[level] || 0).toLocaleString('zh-TW');
     if (next) {
         next.textContent = level < 25
-            ? `下一級 ${formatHyperNextCost(hyperStatLevelCosts[level + 1])}`
-            : '已達最高等級';
+            ? `Next level ${formatHyperNextCost(hyperStatLevelCosts[level + 1])}`
+            : 'Max level reached';
     }
     if (card) card.classList.toggle('is-max', level === 25);
     if (maxButton) {
         const isMax = level === 25;
-        maxButton.textContent = isMax ? '歸零' : 'MAX';
+        maxButton.textContent = isMax ? 'Reset' : 'MAX';
         maxButton.classList.toggle('is-clear', isMax);
-        maxButton.setAttribute('aria-label', `${skill?.name || '技能'}${isMax ? '歸零' : '設為最高等級'}`);
+        maxButton.setAttribute('aria-label', `${skill?.name || 'Skill'} ${isMax ? 'reset to 0' : 'set to max level'}`);
     }
 }
 
@@ -2170,7 +2196,7 @@ function updateHyperStatSummary() {
     ['boss', 'farm'].forEach(profile => {
         const profileUsed = document.getElementById(`hyper-profile-used-${profile}`);
         if (profileUsed) {
-            profileUsed.textContent = `已用 ${getHyperProfileTotals(profile).points.toLocaleString('zh-TW')} 點`;
+            profileUsed.textContent = `Used ${getHyperProfileTotals(profile).points.toLocaleString('zh-TW')} points`;
         }
     });
 }
@@ -2200,7 +2226,7 @@ function initHyperStatCalculator() {
 }
 
 /* ========================================== */
-/* 5. 符文計算機                               */
+/* 5. Rune Calculator                          */
 /* ========================================== */
 const runeUpgradeRequirements = [
     15, 19, 24, 31, 40, 50, 62, 77, 96, 120,
@@ -2215,12 +2241,12 @@ const arcaneRuneCosts = [
 ];
 
 const arcaneRuneSymbols = [
-    { id: 'vanishing', name: '消逝的旅途', short: '旅', tone: 'violet', image: 'assets/runes/icon_消逝的旅途.png', costs: arcaneRuneCosts },
-    { id: 'chu-chu', name: '啾啾艾爾蘭', short: '啾', tone: 'aqua', image: 'assets/runes/icon_啾啾艾爾蘭.png', costs: arcaneRuneCosts },
-    { id: 'lachelein', name: '拉契爾恩', short: '契', tone: 'rose', image: 'assets/runes/icon_拉契爾恩.png', costs: arcaneRuneCosts },
-    { id: 'arcana', name: '阿爾卡娜', short: '卡', tone: 'indigo', image: 'assets/runes/icon_阿爾卡娜.png', costs: arcaneRuneCosts },
-    { id: 'morass', name: '魔菈斯', short: '菈', tone: 'amber', image: 'assets/runes/icon_魔菈斯.png', costs: arcaneRuneCosts },
-    { id: 'esfera', name: '艾斯佩拉', short: '艾', tone: 'blue', image: 'assets/runes/icon_艾斯佩拉.png', costs: arcaneRuneCosts }
+    { id: 'vanishing', name: 'Vanishing Journey', short: 'VJ', tone: 'violet', image: 'assets/runes/icon_消逝的旅途.png', costs: arcaneRuneCosts },
+    { id: 'chu-chu', name: 'Chu Chu Island', short: 'CC', tone: 'aqua', image: 'assets/runes/icon_啾啾艾爾蘭.png', costs: arcaneRuneCosts },
+    { id: 'lachelein', name: 'Lachelein', short: 'La', tone: 'rose', image: 'assets/runes/icon_拉契爾恩.png', costs: arcaneRuneCosts },
+    { id: 'arcana', name: 'Arcana', short: 'Ar', tone: 'indigo', image: 'assets/runes/icon_阿爾卡娜.png', costs: arcaneRuneCosts },
+    { id: 'morass', name: 'Morass', short: 'Mo', tone: 'amber', image: 'assets/runes/icon_魔菈斯.png', costs: arcaneRuneCosts },
+    { id: 'esfera', name: 'Esfera', short: 'Es', tone: 'blue', image: 'assets/runes/icon_艾斯佩拉.png', costs: arcaneRuneCosts }
 ];
 
 const authenticRuneRequirements = [13, 33, 53, 73, 93, 113, 133, 153, 173, 193];
@@ -2230,20 +2256,20 @@ const esetraAuthenticRuneCosts = [
 ];
 const cerniumAuthenticRuneCosts = [...esetraAuthenticRuneCosts];
 const authenticRuneSymbols = [
-    { id: 'esetra', region: '愛琳', name: '埃賽特拉', short: '埃', tone: 'aqua', image: 'assets/runes/icon_埃賽特拉.png', costs: esetraAuthenticRuneCosts },
-    { id: 'aer', region: '愛琳', name: '阿埃爾（아에르）', short: '阿', tone: 'rose', image: 'assets/runes/icon_阿埃爾.png', locked: true },
+    { id: 'esetra', region: 'Elin', name: 'Esetra', short: 'Es', tone: 'aqua', image: 'assets/runes/icon_埃賽特拉.png', costs: esetraAuthenticRuneCosts },
+    { id: 'aer', region: 'Elin', name: 'Aer (아에르)', short: 'Ae', tone: 'rose', image: 'assets/runes/icon_阿埃爾.png', locked: true },
     {
         id: 'cernium',
-        region: '格蘭蒂斯',
-        name: '賽爾尼溫',
-        short: '賽',
+        region: 'Grandis',
+        name: 'Cernium',
+        short: 'Ce',
         tone: 'indigo',
         image: 'assets/runes/icon_賽爾尼溫.png',
         costs: cerniumAuthenticRuneCosts,
         provisionalCosts: true
     },
-    { id: 'arcs', region: '格蘭蒂斯', name: '阿爾克斯', short: '克', tone: 'amber', image: 'assets/runes/icon_阿爾克斯.png', locked: true },
-    { id: 'odium', region: '格蘭蒂斯', name: '奧迪溫', short: '奧', tone: 'blue', image: 'assets/runes/icon_奧迪溫.png', locked: true }
+    { id: 'arcs', region: 'Grandis', name: 'Arcus', short: 'Ar', tone: 'amber', image: 'assets/runes/icon_阿爾克斯.png', locked: true },
+    { id: 'odium', region: 'Grandis', name: 'Odium', short: 'Od', tone: 'blue', image: 'assets/runes/icon_奧迪溫.png', locked: true }
 ];
 const runeStorageKey = 'gmsm-rune-calculator-state-v1';
 let runeStateReady = false;
@@ -2276,29 +2302,29 @@ function initRuneCalculator() {
 
             <div class="rune-card-inputs">
                 <label>
-                    <span>目前等級</span>
-                    <select id="rune-current-${symbol.id}" aria-label="${symbol.name}目前等級" onchange="handleRuneLevelChange('${symbol.id}')">
+                    <span>Current Level</span>
+                    <select id="rune-current-${symbol.id}" aria-label="${symbol.name} current level" onchange="handleRuneLevelChange('${symbol.id}')">
                         ${runeLevelOptions(1)}
                     </select>
                 </label>
                 <label>
-                    <span>已投入成長值</span>
+                    <span>Invested Growth</span>
                     <div class="rune-progress-input">
-                        <input id="rune-progress-${symbol.id}" type="text" inputmode="numeric" value="0" aria-label="${symbol.name}已投入成長值" oninput="updateRuneCard('${symbol.id}')">
-                        <small>個</small>
+                        <input id="rune-progress-${symbol.id}" type="text" inputmode="numeric" value="0" aria-label="${symbol.name} invested growth" oninput="updateRuneCard('${symbol.id}')">
+                        <small>pcs</small>
                     </div>
-                    <small class="rune-current-requirement" id="rune-next-requirement-${symbol.id}">升級需要 15</small>
+                    <small class="rune-current-requirement" id="rune-next-requirement-${symbol.id}">Upgrade requires 15</small>
                 </label>
                 <label>
-                    <span>目標等級</span>
-                    <select id="rune-target-${symbol.id}" aria-label="${symbol.name}目標等級" onchange="updateRuneCard('${symbol.id}')">
+                    <span>Target Level</span>
+                    <select id="rune-target-${symbol.id}" aria-label="${symbol.name} target level" onchange="updateRuneCard('${symbol.id}')">
                         ${runeLevelOptions(20)}
                     </select>
                 </label>
             </div>
 
             <div class="rune-card-results" aria-live="polite">
-                <div class="rune-card-result resource" aria-label="尚需符文">
+                <div class="rune-card-result resource" aria-label="Runes still needed">
                     <span class="rune-card-resource-line">
                         <span class="rune-card-resource-icon" aria-hidden="true">
                             <img src="${symbol.image}" alt="" onerror="this.style.display='none'">
@@ -2306,7 +2332,7 @@ function initRuneCalculator() {
                         <strong id="rune-needed-${symbol.id}">0</strong>
                     </span>
                 </div>
-                <div class="rune-card-result meso" aria-label="強化費用">
+                <div class="rune-card-result meso" aria-label="Enhancement cost">
                     <span class="rune-card-meso-line">
                         <span class="rune-card-coin-icon" aria-hidden="true">
                             <span class="rune-coin-fallback">₥</span>
@@ -2403,20 +2429,20 @@ function updateRuneCard(runeId, updateGrandTotal = true) {
     mesosElement.dataset.value = String(totalMesos);
     badgeElement.textContent = `Lv.${currentLevel}`;
     nextElement.textContent = currentLevel < 20
-        ? `目前升級需要 ${nextRequirement.toLocaleString('zh-TW')}`
-        : '目前已達最高等級';
+        ? `Current upgrade requires ${nextRequirement.toLocaleString('zh-TW')}`
+        : 'Already at max level';
 
     cardElement.classList.toggle('is-ready', neededSymbols === 0 && targetLevel > currentLevel);
     cardElement.classList.toggle('is-complete', targetLevel === currentLevel);
 
     if (targetLevel === currentLevel) {
-        statusElement.textContent = `目標同為 Lv.${currentLevel}，不需要額外資源。`;
+        statusElement.textContent = `Target is already Lv.${currentLevel}; no extra resources needed.`;
     } else if (neededSymbols === 0) {
         statusElement.textContent = excessProgress > 0
-            ? `已投入的成長值足夠升至 Lv.${targetLevel}，超過此目標 ${excessProgress.toLocaleString('zh-TW')} 個。`
-            : `已投入的成長值剛好足夠升至 Lv.${targetLevel}。`;
+            ? `Invested growth is enough to reach Lv.${targetLevel}, exceeding the target by ${excessProgress.toLocaleString('zh-TW')}.`
+            : `Invested growth is exactly enough to reach Lv.${targetLevel}.`;
     } else {
-        statusElement.textContent = `區間需求 ${rangeSymbols.toLocaleString('zh-TW')}，已投入 ${investedProgress.toLocaleString('zh-TW')}。`;
+        statusElement.textContent = `Range requirement ${rangeSymbols.toLocaleString('zh-TW')}, invested ${investedProgress.toLocaleString('zh-TW')}.`;
     }
 
     if (updateGrandTotal) updateRuneGrandTotal();
@@ -2467,7 +2493,7 @@ function renderAuthenticRuneCard(symbol) {
                     <div class="rune-card-title">
                         <h3>${symbol.name}</h3>
                     </div>
-                    <span class="authentic-locked-badge">尚未開放</span>
+                    <span class="authentic-locked-badge">Not yet available</span>
                 </div>
             </article>
         `;
@@ -2488,29 +2514,29 @@ function renderAuthenticRuneCard(symbol) {
 
             <div class="rune-card-inputs">
                 <label>
-                    <span>目前等級</span>
-                    <select id="authentic-current-${symbol.id}" aria-label="${symbol.name}目前等級" onchange="handleAuthenticLevelChange('${symbol.id}')">
+                    <span>Current Level</span>
+                    <select id="authentic-current-${symbol.id}" aria-label="${symbol.name} current level" onchange="handleAuthenticLevelChange('${symbol.id}')">
                         ${runeLevelOptions(1, 11)}
                     </select>
                 </label>
                 <label>
-                    <span>已投入成長值</span>
+                    <span>Invested Growth</span>
                     <div class="rune-progress-input">
-                        <input id="authentic-progress-${symbol.id}" type="text" inputmode="numeric" value="0" aria-label="${symbol.name}已投入成長值" oninput="updateAuthenticRuneCard('${symbol.id}')">
-                        <small>個</small>
+                        <input id="authentic-progress-${symbol.id}" type="text" inputmode="numeric" value="0" aria-label="${symbol.name} invested growth" oninput="updateAuthenticRuneCard('${symbol.id}')">
+                        <small>pcs</small>
                     </div>
-                    <small class="rune-current-requirement" id="authentic-next-requirement-${symbol.id}">目前升級需要 13</small>
+                    <small class="rune-current-requirement" id="authentic-next-requirement-${symbol.id}">Current upgrade requires 13</small>
                 </label>
                 <label>
-                    <span>目標等級</span>
-                    <select id="authentic-target-${symbol.id}" aria-label="${symbol.name}目標等級" onchange="updateAuthenticRuneCard('${symbol.id}')">
+                    <span>Target Level</span>
+                    <select id="authentic-target-${symbol.id}" aria-label="${symbol.name} target level" onchange="updateAuthenticRuneCard('${symbol.id}')">
                         ${runeLevelOptions(11, 11)}
                     </select>
                 </label>
             </div>
 
             <div class="rune-card-results" aria-live="polite">
-                <div class="rune-card-result resource" aria-label="尚需符文">
+                <div class="rune-card-result resource" aria-label="Runes still needed">
                     <span class="rune-card-resource-line">
                         <span class="rune-card-resource-icon" aria-hidden="true">
                             <img src="${symbol.image}" alt="" onerror="this.style.display='none'">
@@ -2518,7 +2544,7 @@ function renderAuthenticRuneCard(symbol) {
                         <strong id="authentic-needed-${symbol.id}">0</strong>
                     </span>
                 </div>
-                <div class="rune-card-result meso" aria-label="強化費用">
+                <div class="rune-card-result meso" aria-label="Enhancement cost">
                     <span class="rune-card-meso-line">
                         <span class="rune-card-coin-icon" aria-hidden="true">
                             <span class="rune-coin-fallback">₥</span>
@@ -2538,7 +2564,7 @@ function initAuthenticRuneCalculator() {
     const authenticGrandList = document.getElementById('authentic-grand-symbol-list');
     if (!authenticList || !authenticGrandList || authenticList.children.length) return;
 
-    const authenticRegions = ['愛琳', '格蘭蒂斯'];
+    const authenticRegions = ['Elin', 'Grandis'];
     authenticList.innerHTML = authenticRegions.map(region => {
         const regionSymbols = authenticRuneSymbols.filter(symbol => symbol.region === region);
         return `
@@ -2630,20 +2656,20 @@ function updateAuthenticRuneCard(runeId) {
     mesosElement.dataset.value = String(totalMesos);
     badgeElement.textContent = `Lv.${currentLevel}`;
     nextElement.textContent = currentLevel < 11
-        ? `目前升級需要 ${nextRequirement.toLocaleString('zh-TW')}`
-        : '目前已達最高等級';
+        ? `Current upgrade requires ${nextRequirement.toLocaleString('zh-TW')}`
+        : 'Already at max level';
 
     cardElement.classList.toggle('is-ready', neededSymbols === 0 && targetLevel > currentLevel);
     cardElement.classList.toggle('is-complete', targetLevel === currentLevel);
 
     if (targetLevel === currentLevel) {
-        statusElement.textContent = `目標同為 Lv.${currentLevel}，不需要額外資源。`;
+        statusElement.textContent = `Target is already Lv.${currentLevel}; no extra resources needed.`;
     } else if (neededSymbols === 0) {
         statusElement.textContent = excessProgress > 0
-            ? `已投入的成長值足夠升至 Lv.${targetLevel}，超過此目標 ${excessProgress.toLocaleString('zh-TW')} 個。`
-            : `已投入的成長值剛好足夠升至 Lv.${targetLevel}。`;
+            ? `Invested growth is enough to reach Lv.${targetLevel}, exceeding the target by ${excessProgress.toLocaleString('zh-TW')}.`
+            : `Invested growth is exactly enough to reach Lv.${targetLevel}.`;
     } else {
-        statusElement.textContent = `區間需求 ${rangeSymbols.toLocaleString('zh-TW')}，已投入 ${investedProgress.toLocaleString('zh-TW')}。`;
+        statusElement.textContent = `Range requirement ${rangeSymbols.toLocaleString('zh-TW')}, invested ${investedProgress.toLocaleString('zh-TW')}.`;
     }
 
     updateAuthenticGrandTotal();
@@ -2708,7 +2734,7 @@ function saveRuneCalculatorState() {
     try {
         localStorage.setItem(runeStorageKey, JSON.stringify(savedState));
     } catch (error) {
-        // 無痕模式或瀏覽器停用儲存時，維持計算功能但不阻擋操作。
+        // In private mode or when browser storage is disabled, keep the calculator working without blocking the user.
     }
 }
 
@@ -2781,7 +2807,7 @@ function switchRuneCategory(category) {
 }
 
 /* ========================================== */
-/* 5. 超越強化模擬器                           */
+/* 5. Transcendence Enhancement Simulator      */
 /* ========================================== */
 let tr_lv = 30;
 let tr_fails = 0;
@@ -2821,10 +2847,10 @@ function tr_toggleSound() {
     tr_isMuted = !tr_isMuted;
     const soundBtn = document.getElementById('btn-sound-toggle');
     if (tr_isMuted) {
-        soundBtn.innerText = "🔇 音效：關閉";
+        soundBtn.innerText = "🔇 Sound: Off";
         soundBtn.classList.add('muted');
     } else {
-        soundBtn.innerText = "🔊 音效：開啟";
+        soundBtn.innerText = "🔊 Sound: On";
         soundBtn.classList.remove('muted');
     }
     if (typeof gtag === 'function') {
@@ -2902,14 +2928,14 @@ function tr_updateUI() {
     document.getElementById('ui-lv-curr').innerText = tr_lv;
     document.getElementById('ui-lv-next').innerText = (tr_lv >= 70) ? "MAX" : tr_lv + 2;
 
-    // 🌟 修正 1：主畫面等級遮罩
+    // 🌟 Fix 1: main-screen level overlay
     let uiLvBadge = document.getElementById('tr-ui-lv-badge');
     if (uiLvBadge) {
         uiLvBadge.innerHTML = `<span>Lv.${tr_lv}</span>`;
     }
 
     let failTextDOM = document.getElementById('ui-fails');
-    failTextDOM.innerText = `失敗次數 ${tr_fails} / 7`;
+    failTextDOM.innerText = `Fail count ${tr_fails} / 7`;
     failTextDOM.style.color = (tr_fails >= 7) ? "#E42123" : "#888";
 
     let stoneImg = document.getElementById('ui-stone-img');
@@ -2926,11 +2952,11 @@ function tr_updateUI() {
         document.getElementById('ui-coin-box').style.display = 'flex';
 
         let totalRate = Math.min(100, baseRate + tr_bonus);
-        let stoneName = "超越石"; 
+        let stoneName = "Transcendence Stone"; 
         let imgSrc = "assets/transcend/Item_超越石.png";
 
-        if (tr_lv >= 40 && tr_lv < 50) { stoneName = "發光超越石"; imgSrc = "assets/transcend/Item_發光超越石.png"; }
-        if (tr_lv >= 50 && tr_lv <= 70) { stoneName = "混沌超越石"; imgSrc = "assets/transcend/Item_混沌超越石.png"; }
+        if (tr_lv >= 40 && tr_lv < 50) { stoneName = "Radiant Transcendence Stone"; imgSrc = "assets/transcend/Item_發光超越石.png"; }
+        if (tr_lv >= 50 && tr_lv <= 70) { stoneName = "Chaos Transcendence Stone"; imgSrc = "assets/transcend/Item_混沌超越石.png"; }
 
         stoneNameDOM.innerText = `${stoneName} ${baseRate}%`;
         stoneImg.src = imgSrc;
@@ -2940,7 +2966,7 @@ function tr_updateUI() {
         document.getElementById('ui-bonus-rate').innerText = `${tr_bonus.toFixed(0)}%`;
         document.getElementById('ui-add-rate').innerText = `+${bonusStep}%`;
 
-        btnMain.innerText = "超越";
+        btnMain.innerText = "Transcend";
         btnMain.disabled = (tr_lv >= 70 || tr_fails >= 7 || tr_isAnimating);
 
     } else {
@@ -2952,10 +2978,10 @@ function tr_updateUI() {
         let scrollRate = tr_getSelectedRate('scroll-rate', 'custom-scroll-rate');
         let imgSrc = (scrollRate < 70) ? "assets/transcend/Item_超越失敗扣除卷軸A.png" : "assets/transcend/Item_超越失敗扣除卷軸B.png";
 
-        stoneNameDOM.innerText = `超越失敗扣除卷軸 ${scrollRate}%`;
+        stoneNameDOM.innerText = `Transcendence Fail Deduction Scroll ${scrollRate}%`;
         stoneImg.src = imgSrc;
 
-        btnMain.innerText = "套用";
+        btnMain.innerText = "Apply";
         btnMain.disabled = (tr_fails <= 0 || tr_isAnimating);
     }
 
@@ -2994,7 +3020,7 @@ function tr_showModal(type, isSuccess, oldLv, newLv, oldBonus, newBonus, oldFail
         document.getElementById('m-enh-old-lv').innerText = oldLv;
         document.getElementById('m-enh-new-lv').innerText = newLv;
 
-        // 🌟 修正 2：超越成功彈出視窗的等級遮罩
+        // 🌟 Fix 2: level overlay on the transcendence-success popup
         let mLvBadge = document.getElementById('tr-m-lv-badge');
         if (mLvBadge) {
             mLvBadge.innerHTML = `<span>Lv.${newLv}</span>`;
@@ -3006,43 +3032,43 @@ function tr_showModal(type, isSuccess, oldLv, newLv, oldBonus, newBonus, oldFail
         let bonusSection = document.getElementById('m-enh-bonus-section');
 
         if (isSuccess) {
-            header.innerText = "超越成功";
-            failContainer.innerHTML = `失敗次數 <span id="m-enh-fail-count">${oldFails} / 7</span><span id="m-enh-fail-change" class="m-fail-change"></span>`;
+            header.innerText = "Transcendence Success";
+            failContainer.innerHTML = `Fail count <span id="m-enh-fail-count">${oldFails} / 7</span><span id="m-enh-fail-change" class="m-fail-change"></span>`;
             failContainer.style.color = "#777";
             failContainer.style.fontWeight = "normal";
-            statusTitle.innerText = "超越成功。";
+            statusTitle.innerText = "Transcendence succeeded.";
             bonusSection.style.display = 'block';
-            document.getElementById('m-enh-status-sub').innerText = "追加超越成功機率重置";
+            document.getElementById('m-enh-status-sub').innerText = "Bonus transcendence success rate reset";
             document.getElementById('m-enh-bonus-rate').innerText = "0%";
             document.getElementById('m-enh-bonus-rate').style.color = "#f3724c";
             document.getElementById('m-enh-bonus-hint').innerText = "";
         } else {
-            header.innerText = "超越失敗";
+            header.innerText = "Transcendence Failed";
             if (oldFails === 6 && newFails >= 7) {
-                failContainer.innerHTML = `已達最大超越次數。`;
+                failContainer.innerHTML = `Maximum transcendence attempts reached.`;
                 failContainer.style.color = "#E42123";
                 failContainer.style.fontWeight = "bold";
             } else {
-                failContainer.innerHTML = `失敗次數 <span id="m-enh-fail-count">${oldFails} / 7</span><span id="m-enh-fail-change" class="m-fail-change">(+1)</span>`;
+                failContainer.innerHTML = `Fail count <span id="m-enh-fail-count">${oldFails} / 7</span><span id="m-enh-fail-change" class="m-fail-change">(+1)</span>`;
                 failContainer.style.color = "#777";
                 failContainer.style.fontWeight = "normal";
             }
-            statusTitle.innerText = "超越失敗。";
+            statusTitle.innerText = "Transcendence failed.";
             if (newBonus === 0 || oldBonus === newBonus) {
                 bonusSection.style.display = 'none';
             } else {
                 bonusSection.style.display = 'block';
-                document.getElementById('m-enh-status-sub').innerText = "追加超越成功機率獲得";
-                document.getElementById('m-enh-bonus-rate').innerText = `獎勵機率 ${oldBonus.toFixed(0)}% > ${newBonus.toFixed(0)}%`;
+                document.getElementById('m-enh-status-sub').innerText = "Bonus transcendence success rate gained";
+                document.getElementById('m-enh-bonus-rate').innerText = `Bonus rate ${oldBonus.toFixed(0)}% > ${newBonus.toFixed(0)}%`;
                 document.getElementById('m-enh-bonus-rate').style.color = "#f3724c";
-                document.getElementById('m-enh-bonus-hint').innerText = "獎勵機率最高可累積至50%。";
+                document.getElementById('m-enh-bonus-hint').innerText = "Bonus rate can accumulate up to 50%.";
             }
         }
     } else {
         document.getElementById('modal-box-enhance').style.display = 'none';
         document.getElementById('modal-box-scroll').style.display = 'flex';
         
-        // 🌟 修正 3：卷軸彈出視窗的等級遮罩
+        // 🌟 Fix 3: level overlay on the scroll popup
         let mScrLvBadge = document.getElementById('tr-m-scr-lv-badge');
         if (mScrLvBadge) {
             mScrLvBadge.innerHTML = `<span>Lv.${oldLv}</span>`;
@@ -3052,12 +3078,12 @@ function tr_showModal(type, isSuccess, oldLv, newLv, oldBonus, newBonus, oldFail
         let resultBox = document.getElementById('m-scr-result-box');
 
         if (isSuccess) {
-            topText.innerText = "該裝備的超越失敗次數已扣除1。";
-            resultBox.innerText = "失敗次數扣除成功！";
+            topText.innerText = "This equipment's transcendence fail count has been reduced by 1.";
+            resultBox.innerText = "Fail count deduction succeeded!";
             resultBox.className = "m-scr-grey-box m-scr-text-orange";
         } else {
-            topText.innerText = "該裝備的超越失敗次數未扣除。";
-            resultBox.innerText = "失敗次數扣除失敗";
+            topText.innerText = "This equipment's transcendence fail count was not reduced.";
+            resultBox.innerText = "Fail count deduction failed";
             resultBox.className = "m-scr-grey-box m-scr-text-grey";
         }
     }
@@ -3154,7 +3180,7 @@ function tr_action_reset() {
 }
 
 /* ========================================== */
-/* 5. HEXA 屬性模擬器 (Visual Simulator)         */
+/* 5. HEXA Stat Simulator (Visual Simulator)     */
 /* ========================================== */
 function getHexaProb(level) {
     if (level <= 2) return 0.35;
@@ -3243,9 +3269,9 @@ function updateVisualUI() {
         probC = remProb / 2;
     }
 
-    document.getElementById('vprob-a').innerText = '強化機率：' + (vA < 10 ? formatProb(probA) : 'MAX');
-    document.getElementById('vprob-b').innerText = '強化機率：' + (vB < 10 ? formatProb(probB) : 'MAX');
-    document.getElementById('vprob-c').innerText = '強化機率：' + (vC < 10 ? formatProb(probC) : 'MAX');
+    document.getElementById('vprob-a').innerText = 'Enhance rate: ' + (vA < 10 ? formatProb(probA) : 'MAX');
+    document.getElementById('vprob-b').innerText = 'Enhance rate: ' + (vB < 10 ? formatProb(probB) : 'MAX');
+    document.getElementById('vprob-c').innerText = 'Enhance rate: ' + (vC < 10 ? formatProb(probC) : 'MAX');
 
     document.getElementById('v-clicks').innerText = vClicks;
 
@@ -3282,10 +3308,10 @@ function toggleMute() {
     isMuted = !isMuted;
     const muteBtn = document.getElementById('btn-mute-v');
     if (isMuted) {
-        muteBtn.innerText = '🔇 聲音：關';
+        muteBtn.innerText = '🔇 Sound: Off';
         muteBtn.classList.add('muted-active');
     } else {
-        muteBtn.innerText = '🔊 聲音：開';
+        muteBtn.innerText = '🔊 Sound: On';
         muteBtn.classList.remove('muted-active');
     }
     if (typeof gtag === 'function') {
@@ -3301,7 +3327,7 @@ function clickVisualEnhance() {
 
     if (!isMuted) {
         enhanceSound.currentTime = 0;
-        enhanceSound.play().catch(error => { console.log("音效撥放失敗：", error); });
+        enhanceSound.play().catch(error => { console.log("Sound playback failed:", error); });
     }
 
     let cost = getHexaCost(vA);
@@ -3331,7 +3357,7 @@ function clickVisualEnhance10x() {
 
     if (!isMuted) {
         enhanceSound.currentTime = 0;
-        enhanceSound.play().catch(error => { console.log("音效撥放失敗：", error); });
+        enhanceSound.play().catch(error => { console.log("Sound playback failed:", error); });
     }
 
     for (let i = 0; i < rolls; i++) {
@@ -3359,7 +3385,7 @@ function clickVisualEnhance10x() {
 
 function resetVisual() {
     if (vClicks < 10) {
-        alert("⚠️ 依據真實遊戲設定，必須點滿 10 次才能重置喔！");
+        alert("⚠️ Per the real in-game rules, you must enhance a full 10 times before you can reset!");
         return;
     }
     resetCountTracker++;
@@ -3381,7 +3407,7 @@ function resetFragments() {
 }
 
 /* ========================================== */
-/* 6. HEXA 懶人決策表                          */
+/* 6. HEXA Quick Decision Table                */
 /* ========================================== */
 let currentSort = { col: 'winRate', asc: false };
 
@@ -3462,12 +3488,12 @@ function renderTable(results) {
         <table class="lazy-table">
             <thead>
                 <tr>
-                    <th onclick="sortTable('a')" style="cursor:pointer; background-color:#003d99;">主屬性${currentSort.col === 'a' ? arrow : ''}</th>
-                    <th>較高附屬</th>
-                    <th>較低附屬</th>
-                    <th onclick="sortTable('occProb')" style="cursor:pointer; background-color:#003d99;">發生機率${currentSort.col === 'occProb' ? arrow : ''}</th>
-                    <th onclick="sortTable('winRate')" style="cursor:pointer; background-color:#003d99;">畢業機率${currentSort.col === 'winRate' ? arrow : ''}</th>
-                    <th>建議決策</th>
+                    <th onclick="sortTable('a')" style="cursor:pointer; background-color:#003d99;">Main Stat${currentSort.col === 'a' ? arrow : ''}</th>
+                    <th>Higher Sub</th>
+                    <th>Lower Sub</th>
+                    <th onclick="sortTable('occProb')" style="cursor:pointer; background-color:#003d99;">Occurrence Rate${currentSort.col === 'occProb' ? arrow : ''}</th>
+                    <th onclick="sortTable('winRate')" style="cursor:pointer; background-color:#003d99;">Completion Rate${currentSort.col === 'winRate' ? arrow : ''}</th>
+                    <th>Suggested Decision</th>
                 </tr>
             </thead>
             <tbody>
@@ -3476,13 +3502,13 @@ function renderTable(results) {
     results.forEach(r => {
         let tagHtml = "";
         if (r.winRate > 50) {
-            tagHtml = `<span class="tag tag-green">極佳<span class="desktop-space"> </span><br class="mobile-br">(保留)</span>`;
+            tagHtml = `<span class="tag tag-green">Excellent<span class="desktop-space"> </span><br class="mobile-br">(Keep)</span>`;
         } else if (r.winRate > 35) {
-            tagHtml = `<span class="tag tag-green">普通<span class="desktop-space"> </span><br class="mobile-br">(保留)</span>`;
+            tagHtml = `<span class="tag tag-green">Average<span class="desktop-space"> </span><br class="mobile-br">(Keep)</span>`;
         } else if (r.winRate > 15) {
-            tagHtml = `<span class="tag tag-yellow">偏弱<span class="desktop-space"> </span><br class="mobile-br">(建議重置)</span>`;
+            tagHtml = `<span class="tag tag-yellow">Weak<span class="desktop-space"> </span><br class="mobile-br">(Reset recommended)</span>`;
         } else {
-            tagHtml = `<span class="tag tag-red">無法達成<span class="desktop-space"> </span><br class="mobile-br">(立刻重置)</span>`;
+            tagHtml = `<span class="tag tag-red">Unreachable<span class="desktop-space"> </span><br class="mobile-br">(Reset immediately)</span>`;
         }
 
         html += `<tr>
@@ -3510,7 +3536,7 @@ function sortTable(col) {
 }
 
 /* ========================================== */
-/* 7. HEXA 重置決策邏輯 (Reset Decision Sim)  */
+/* 7. HEXA Reset Decision Logic (Reset Decision Sim) */
 /* ========================================== */
 function checkHexaReset() {
     let a = parseInt(document.getElementById('reset-a').value) || 0;
@@ -3523,7 +3549,7 @@ function checkHexaReset() {
 
     let useMillionReset = document.getElementById('sim-million-reset') ? document.getElementById('sim-million-reset').checked : false;
     
-    // 🌟 新增：讀取玩家選擇的是「或(OR)」還是「且(AND)」
+    // 🌟 New: read whether the player chose "OR" or "AND"
     let conditionRule = document.querySelector('input[name="reset-condition"]:checked');
     let isAndMode = conditionRule ? (conditionRule.value === 'and') : false;
 
@@ -3534,18 +3560,18 @@ function checkHexaReset() {
 
     if (a + b + c + rolls !== 20) {
         mainPanel.style.display = 'block'; detailPanel.style.display = 'none';
-        mainBox.innerHTML = `<div class="error-msg" style="text-align: center;"><div style="color: #FF3B30; font-weight: bold;">⚠️ 錯誤</div>目前等級總和 + 剩餘次數必須等於 20！</div>`;
+        mainBox.innerHTML = `<div class="error-msg" style="text-align: center;"><div style="color: #FF3B30; font-weight: bold;">⚠️ Error</div>Current level total + remaining attempts must equal 20!</div>`;
         detailBox.innerHTML = ""; return;
     }
 
     if (targetA === 0 && targetSub1 === 0 && targetSub2 === 0) {
         mainPanel.style.display = 'block'; detailPanel.style.display = 'none';
-        mainBox.innerHTML = `<div class="error-msg" style="text-align: center;"><div style="color: #FF3B30; font-weight: bold;">⚠️ 錯誤</div>請至少設定一項目標屬性！</div>`;
+        mainBox.innerHTML = `<div class="error-msg" style="text-align: center;"><div style="color: #FF3B30; font-weight: bold;">⚠️ Error</div>Please set at least one target stat!</div>`;
         detailBox.innerHTML = ""; return;
     }
     
     // ==========================================
-    // 🌟 雙模式動態防呆機制
+    // 🌟 Dual-mode dynamic sanity check
     // ==========================================
     let currMaxStart = Math.max(b, c);
     let currMinStart = Math.min(b, c);
@@ -3558,14 +3584,14 @@ function checkHexaReset() {
     let reqMsg = "";
 
     if (isAndMode) {
-        // AND 模式：所有缺口加起來如果大於剩餘次數，絕對不可能達成
+        // AND mode: if all gaps combined exceed the remaining attempts, it's absolutely impossible
         let totalReq = reqA + reqS1 + reqS2;
         if (totalReq > rolls) {
             impossible = true;
-            reqMsg = `您選擇「達成所有目標」，總共還需 <strong>${totalReq}</strong> 級，但只剩 <strong>${rolls}</strong> 次。`;
+            reqMsg = `You chose "reach all targets": a total of <strong>${totalReq}</strong> more level(s) is needed, but only <strong>${rolls}</strong> attempt(s) remain.`;
         }
     } else {
-        // OR 模式：最容易的一個目標如果都大於剩餘次數，才不可能達成
+        // OR mode: only impossible if even the easiest target exceeds the remaining attempts
         let arrReq = [];
         if (targetA > 0) arrReq.push(reqA);
         if (targetSub1 > 0) arrReq.push(reqS1);
@@ -3573,7 +3599,7 @@ function checkHexaReset() {
         let minReq = Math.min(...arrReq);
         if (minReq > rolls) {
             impossible = true;
-            reqMsg = `您選擇「達成任一目標」，最容易的目標還需 <strong>${minReq}</strong> 級，但只剩 <strong>${rolls}</strong> 次。`;
+            reqMsg = `You chose "reach any target": the easiest target still needs <strong>${minReq}</strong> more level(s), but only <strong>${rolls}</strong> attempt(s) remain.`;
         }
     }
 
@@ -3581,8 +3607,8 @@ function checkHexaReset() {
         mainPanel.style.display = 'block'; detailPanel.style.display = 'none';
         mainBox.innerHTML = `
             <div class="error-msg" style="text-align: center; line-height: 1.6;">
-                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ 數學上不可能達成</div>
-                <div style="display: inline-block; text-align: left;">${reqMsg}<br>物理上無法達成，建議立刻重置。</div>
+                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ Mathematically impossible</div>
+                <div style="display: inline-block; text-align: left;">${reqMsg}<br>This is physically impossible; resetting immediately is recommended.</div>
             </div>`;
         detailBox.innerHTML = "";
         return;
@@ -3596,7 +3622,7 @@ function checkHexaReset() {
     let countB = new Array(11).fill(0);
     let countC = new Array(11).fill(0);
 
-    // 🌟 1. 模擬「目前狀態」
+    // 🌟 1. Simulate the "current state"
     for (let i = 0; i < trials; i++) {
         let simA = a, simB = b, simC = c;
         for (let roll = 0; roll < rolls; roll++) {
@@ -3613,7 +3639,7 @@ function checkHexaReset() {
         
         let isSuccess = false;
         if (isAndMode) {
-            isSuccess = true; // 預設成功，只要有一個要求沒達成，就改為失敗
+            isSuccess = true; // Assume success; if any requirement is unmet, flip to failure
             if (targetA > 0 && !passA) isSuccess = false;
             if (targetSub1 > 0 && !passS1) isSuccess = false;
             if (targetSub2 > 0 && !passS2) isSuccess = false;
@@ -3626,7 +3652,7 @@ function checkHexaReset() {
         countA[simA]++; countB[simB]++; countC[simC]++;
     }
 
-    // 🌟 2. 模擬「全新核心 (0,0,0)」
+    // 🌟 2. Simulate a "brand-new core (0,0,0)"
     for (let i = 0; i < trials; i++) {
         let simA = 0, simB = 0, simC = 0;
         for (let roll = 0; roll < 20; roll++) {
@@ -3665,43 +3691,43 @@ function checkHexaReset() {
     let suggestion = "";
 
     if (winRate === 0) {
-        suggestion = "無法達成 (機率為 0%)，請立刻重置。";
+        suggestion = "Unreachable (0% chance) — reset immediately.";
     } else if (winRate >= baseWinRate * 3) {
-        suggestion = `歐洲人！(目前勝率 ${formatProb(winRate)} > 全新 ${formatProb(baseWinRate)}，衝！)`;
+        suggestion = `Incredibly lucky! (Current win rate ${formatProb(winRate)} > fresh core ${formatProb(baseWinRate)} — go for it!)`;
     } else if (winRate >= baseWinRate) {
-        suggestion = `狀態不錯！(目前勝率 ${formatProb(winRate)} > 全新 ${formatProb(baseWinRate)}，繼續)`;
+        suggestion = `Looking good! (Current win rate ${formatProb(winRate)} > fresh core ${formatProb(baseWinRate)} — keep going)`;
     } else if (winRate >= baseWinRate * 0.5) {
-        suggestion = `狀態偏弱 (目前勝率 ${formatProb(winRate)} < 全新 ${formatProb(baseWinRate)}，建議重置)`;
+        suggestion = `Somewhat weak (current win rate ${formatProb(winRate)} < fresh core ${formatProb(baseWinRate)} — reset recommended)`;
     } else {
-        suggestion = `狀態極差 (機率遠低於從頭來過，立刻重置)`;
+        suggestion = `Very poor (odds are far below starting over — reset immediately)`;
     }
 
     mainPanel.style.display = 'block';
     detailPanel.style.display = 'block';
 
-    let conditionText = isAndMode ? "(達成所有目標)" : "(達成任一目標)";
+    let conditionText = isAndMode ? "(reach all targets)" : "(reach any target)";
 
     mainBox.innerHTML = `
-        <div style="font-size: 18px; font-weight: 800; color: var(--text-main, #333); margin-bottom: 8px;">預估畢業勝率 <span style="font-size: 14px; font-weight: normal; color: #888;">${conditionText}</span>：${formatProb(winRate)}</div>
+        <div style="font-size: 18px; font-weight: 800; color: var(--text-main, #333); margin-bottom: 8px;">Estimated completion win rate <span style="font-size: 14px; font-weight: normal; color: #888;">${conditionText}</span>: ${formatProb(winRate)}</div>
         <div style="font-size: 15px; color: ${winRate >= baseWinRate ? '#34C759' : '#FF3B30'}; font-weight: 600;">${suggestion}</div>
     `;
 
-    let htmlA = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#007AFF; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">【主屬性 (A)】</div>`;
-    for (let i = Math.max(0, a); i <= 10; i++) { htmlA += `<div style="margin-bottom: 4px;">• ${i} 級：${((countA[i] / trials) * 100).toFixed(3)}%</div>`; }
+    let htmlA = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#007AFF; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">[Main Stat (A)]</div>`;
+    for (let i = Math.max(0, a); i <= 10; i++) { htmlA += `<div style="margin-bottom: 4px;">• Lv.${i}: ${((countA[i] / trials) * 100).toFixed(3)}%</div>`; }
     htmlA += `</div>`;
 
-    let htmlB = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#FF3B30; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">【附屬性 (B)】</div>`;
-    for (let i = Math.max(0, b); i <= 10; i++) { htmlB += `<div style="margin-bottom: 4px;">• ${i} 級：${((countB[i] / trials) * 100).toFixed(3)}%</div>`; }
+    let htmlB = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#FF3B30; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">[Sub Stat (B)]</div>`;
+    for (let i = Math.max(0, b); i <= 10; i++) { htmlB += `<div style="margin-bottom: 4px;">• Lv.${i}: ${((countB[i] / trials) * 100).toFixed(3)}%</div>`; }
     htmlB += `</div>`;
 
-    let htmlC = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#FF9500; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">【附屬性 (C)】</div>`;
-    for (let i = Math.max(0, c); i <= 10; i++) { htmlC += `<div style="margin-bottom: 4px;">• ${i} 級：${((countC[i] / trials) * 100).toFixed(3)}%</div>`; }
+    let htmlC = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#FF9500; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">[Sub Stat (C)]</div>`;
+    for (let i = Math.max(0, c); i <= 10; i++) { htmlC += `<div style="margin-bottom: 4px;">• Lv.${i}: ${((countC[i] / trials) * 100).toFixed(3)}%</div>`; }
     htmlC += `</div>`;
 
     detailBox.innerHTML = `
         <div style="width:100%; text-align: left; font-size: 14px; color: var(--text-main, #333);">
-            <strong style="display:block; margin-bottom: 6px; font-size: 15px;">點完後可能性的機率分佈：</strong>
-            <span style="font-size: 13px; color: var(--text-muted, #888); display: block; margin-bottom: 15px;">(全新核心達成機率約為 ${formatProb(baseWinRate)})</span>
+            <strong style="display:block; margin-bottom: 6px; font-size: 15px;">Probability distribution of possible outcomes after all attempts:</strong>
+            <span style="font-size: 13px; color: var(--text-muted, #888); display: block; margin-bottom: 15px;">(A fresh core reaches the target about ${formatProb(baseWinRate)} of the time)</span>
             <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 10px;">
                 ${htmlA}${htmlB}${htmlC}
             </div>
@@ -3710,7 +3736,7 @@ function checkHexaReset() {
 }
 
 /* ========================================== */
-/* 8. HEXA 目標屬性模擬邏輯 (Target Goal Sim) */
+/* 8. HEXA Target Stat Simulation Logic (Target Goal Sim) */
 /* ========================================== */
 function runHexaSimulation() {
     let valA = document.getElementById('sim-a').value;
@@ -3739,8 +3765,8 @@ function runHexaSimulation() {
         resBox.style.display = 'block';
         resBox.innerHTML = `
             <div class="error-msg" style="text-align: center; line-height: 1.6;">
-                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ 錯誤</div>
-                <div style="display: inline-block; text-align: left;">目前等級總和 (${sA + sB + sC}) + 剩餘次數 (${rolls}) 必須等於 20 喔！<br>請確認輸入的數字是否正確。</div>
+                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ Error</div>
+                <div style="display: inline-block; text-align: left;">Current level total (${sA + sB + sC}) + remaining attempts (${rolls}) must equal 20!<br>Please double-check the numbers you entered.</div>
             </div>`;
         return;
     }
@@ -3749,8 +3775,8 @@ function runHexaSimulation() {
         resBox.style.display = 'block';
         resBox.innerHTML = `
             <div class="error-msg" style="text-align: center; line-height: 1.6;">
-                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ 錯誤</div>
-                <div>請至少設定一項目標屬性等級 (>0) 才能進行模擬！</div>
+                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ Error</div>
+                <div>Please set at least one target stat level (>0) to run the simulation!</div>
             </div>`;
         return;
     }
@@ -3768,11 +3794,11 @@ function runHexaSimulation() {
         resBox.style.display = 'block';
         resBox.innerHTML = `
             <div class="error-msg" style="text-align: center; line-height: 1.6;">
-                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ 數學上不可能達成</div>
+                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ Mathematically impossible</div>
                 <div style="display: inline-block; text-align: left;">
-                    您設定的目標中，最容易的一個都還需要 <strong>${minReq}</strong> 級，<br>
-                    但目前只剩下 <strong>${rolls}</strong> 次點擊機會，這在物理上是不可能達成的！<br>
-                    請調低目標或重新確認起始狀態。
+                    Even the easiest of your targets still needs <strong>${minReq}</strong> more level(s),<br>
+                    but only <strong>${rolls}</strong> attempt(s) remain — this is physically impossible!<br>
+                    Please lower your targets or re-check the starting state.
                 </div>
             </div>`;
         return; 
@@ -3786,11 +3812,11 @@ function runHexaSimulation() {
     let cHitAny = 0;   
     let cHitAll = 0;   
 
-    // 原本：只計算成功的那顆核心花了多少碎片
+    // Original: only counts the fragments spent on the core that succeeded
     let totalFragFirst = 0; 
     let totalFragAll = 0;   
 
-    // 🌟 新增：計算所有失敗墊檔的總碎片 (真實累積期望花費)
+    // 🌟 New: counts the total fragments spent on all failed attempts (true cumulative expected cost)
     let globalFragFirst = 0;
     let globalFragAll = 0;
 
@@ -3875,22 +3901,22 @@ function runHexaSimulation() {
         if (finalPassS1) cHitSub1++;
         if (finalPassS2) cHitSub2++;
 
-        // 🌟 計算「任一目標就收手」策略的花費
+        // 🌟 Cost of the "stop at any target" strategy
         if (hitAny) {
             cHitAny++;
             if (hitFirstFrag === -1) hitFirstFrag = attFrag; 
             totalFragFirst += hitFirstFrag;
-            globalFragFirst += hitFirstFrag; // 成功的話，這宇宙花的是成功時的碎片
+            globalFragFirst += hitFirstFrag; // On success, this universe spends the fragments used at the moment of success
         } else {
-            globalFragFirst += attFrag; // 失敗的話，這宇宙陪葬的碎片全部加進去
+            globalFragFirst += attFrag; // On failure, all fragments burned in this universe are added in
         }
         
-        // 🌟 計算「追求所有目標」策略的花費
+        // 🌟 Cost of the "pursue all targets" strategy
         if (hitAll) {
             cHitAll++;
             totalFragAll += attFrag;
         }
-        globalFragAll += attFrag; // 無論成敗，追求全拿的策略就是砸到最後
+        globalFragAll += attFrag; // Win or lose, the all-in strategy spends everything to the very end
     }
 
     function formatProb(count) {
@@ -3900,11 +3926,11 @@ function runHexaSimulation() {
         return p.toFixed(2) + " %";
     }
 
-    let htmlOutput = `<div style="font-size: 18px; font-weight: 800; color: var(--text-main, #333); margin-bottom: 8px;">【 模擬 ${trials.toLocaleString()} 次結果 】</div>`;
+    let htmlOutput = `<div style="font-size: 18px; font-weight: 800; color: var(--text-main, #333); margin-bottom: 8px;">[ Results of ${trials.toLocaleString()} Simulations ]</div>`;
 
     if (useStopLoss) {
         htmlOutput += `<div style="color:var(--text-muted, #888); font-size: 13px; margin-bottom: 15px;">`;
-        htmlOutput += `(套用智慧停損：只有當「所有設定目標」都無望時，才會提早放棄以節省碎片)`;
+        htmlOutput += `(Smart stop-loss applied: gives up early to save fragments only when ALL configured targets are hopeless)`;
         htmlOutput += `</div>`;
     } else {
         htmlOutput += `<div style="margin-bottom: 15px;"></div>`;
@@ -3912,82 +3938,82 @@ function runHexaSimulation() {
 
     htmlOutput += `<div style="text-align: left; line-height: 1.8; color: var(--text-main, #333); font-size: 15px;">`;
 
-    if (hasA) htmlOutput += `• 達成 [主屬性 ${tA} 級] 的機率：<strong style="color:#007AFF; font-size: 16px;">${formatProb(cHitA)}</strong><br>`;
-    if (hasS1) htmlOutput += `• 達成 [較高附屬 ${tSub1} 級] 的機率：<strong style="color:#FF3B30; font-size: 16px;">${formatProb(cHitSub1)}</strong><br>`;
-    if (hasS2) htmlOutput += `• 達成 [較低附屬 ${tSub2} 級] 的機率：<strong style="color:#FF9500; font-size: 16px;">${formatProb(cHitSub2)}</strong><br>`;
+    if (hasA) htmlOutput += `• Chance of reaching [Main Stat Lv.${tA}]: <strong style="color:#007AFF; font-size: 16px;">${formatProb(cHitA)}</strong><br>`;
+    if (hasS1) htmlOutput += `• Chance of reaching [Higher Sub Lv.${tSub1}]: <strong style="color:#FF3B30; font-size: 16px;">${formatProb(cHitSub1)}</strong><br>`;
+    if (hasS2) htmlOutput += `• Chance of reaching [Lower Sub Lv.${tSub2}]: <strong style="color:#FF9500; font-size: 16px;">${formatProb(cHitSub2)}</strong><br>`;
 
     if (targetCount > 1) {
         htmlOutput += `<div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ccc;">`;
-        htmlOutput += `• 達成 <strong>【任一目標】</strong> 的機率：<strong style="color:#34C759; font-size: 16px;">${formatProb(cHitAny)}</strong><br>`;
-        htmlOutput += `• 同時達成 <strong>【所有目標】</strong> 的機率：<strong style="color:#AF52DE; font-size: 18px;">${formatProb(cHitAll)}</strong>`;
+        htmlOutput += `• Chance of reaching <strong>[Any Target]</strong>: <strong style="color:#34C759; font-size: 16px;">${formatProb(cHitAny)}</strong><br>`;
+        htmlOutput += `• Chance of reaching <strong>[All Targets]</strong> simultaneously: <strong style="color:#AF52DE; font-size: 18px;">${formatProb(cHitAll)}</strong>`;
         htmlOutput += `</div>`;
     }
     htmlOutput += `</div>`;
     htmlOutput += `<div style="width: 100%; height: 1px; background-color: var(--glass-border, #eee); margin: 20px 0;"></div>`;
 
-    // 🌟 輸出真實期望花費與單顆造價
+    // 🌟 Output the true expected cost and the per-core build cost
     if (cHitAny > 0) {
         let winCostFirst = Math.round(totalFragFirst / cHitAny);
         let trueCostFirst = Math.round(globalFragFirst / cHitAny);
         
-        // 這裡外層已經設定了 var(--text-main, #333)，裡面的文字只要不寫死顏色就會自動繼承！
+        // The outer wrapper already sets var(--text-main, #333); inner text inherits automatically as long as no color is hard-coded!
         htmlOutput += `<div style="color: var(--text-main, #333); font-size: 15px;">`;
         
         if (targetCount > 1) {
             let winCostAll = cHitAll > 0 ? Math.round(totalFragAll / cHitAll).toLocaleString() : "∞";
             let trueCostAll = cHitAll > 0 ? Math.round(globalFragAll / cHitAll).toLocaleString() : "∞";
             
-            htmlOutput += `<div style="margin-bottom:6px; font-weight:bold;">預估累積碎片需求 (包含重製的成本)：</div>`;
+            htmlOutput += `<div style="margin-bottom:6px; font-weight:bold;">Estimated cumulative fragment requirement (including reroll costs):</div>`;
             
-            // 💡 修正點 1：移除了寫死的 #555，小字改用 var(--text-muted, #888)
-            htmlOutput += `<div style="font-size: 14px; margin-bottom:12px;">▶ 若達成 <strong>任一目標</strong> 就收手，平均需準備 <strong style="font-size: 17px; color:#34C759;">${trueCostFirst.toLocaleString()}</strong> 個碎片<br><span style="font-size:12px; color:var(--text-muted, #888);">(其中那顆成功核心本身的造價約為 ${winCostFirst.toLocaleString()} 個)</span></div>`;
+            // 💡 Fix 1: removed the hard-coded #555; small text now uses var(--text-muted, #888)
+            htmlOutput += `<div style="font-size: 14px; margin-bottom:12px;">▶ If you stop at <strong>any target</strong>, prepare on average <strong style="font-size: 17px; color:#34C759;">${trueCostFirst.toLocaleString()}</strong> fragments<br><span style="font-size:12px; color:var(--text-muted, #888);">(the successful core itself costs about ${winCostFirst.toLocaleString()})</span></div>`;
             
             if (cHitAll > 0) {
-                // 💡 修正點 2
-                htmlOutput += `<div style="font-size: 14px;">▶ 若追求 <strong>所有目標</strong> 全拿，平均需準備 <strong style="font-size: 17px; color:#AF52DE;">${trueCostAll}</strong> 個碎片<br><span style="font-size:12px; color:var(--text-muted, #888);">(其中那顆成功核心本身成本約為 ${winCostAll} 個)</span></div>`;
+                // 💡 Fix 2
+                htmlOutput += `<div style="font-size: 14px;">▶ If you pursue <strong>all targets</strong>, prepare on average <strong style="font-size: 17px; color:#AF52DE;">${trueCostAll}</strong> fragments<br><span style="font-size:12px; color:var(--text-muted, #888);">(the successful core itself costs about ${winCostAll})</span></div>`;
             } else {
-                // 💡 修正點 3
-                htmlOutput += `<div style="font-size: 14px; color:var(--text-muted, #888);">▶ 追求所有目標的成功率趨近於 0，強烈不建議嘗試。</div>`;
+                // 💡 Fix 3
+                htmlOutput += `<div style="font-size: 14px; color:var(--text-muted, #888);">▶ The success rate of pursuing all targets is close to 0 — strongly not recommended.</div>`;
             }
         } else {
-             htmlOutput += `<div style="margin-bottom:6px; font-weight:bold;">預估累積碎片需求 (包含重製的成本)：</div>`;
-             // 💡 修正點 4
-             htmlOutput += `<div style="font-size: 14px;">平均需準備約 <strong style="font-size: 19px; color:#FF3B30;">${trueCostFirst.toLocaleString()}</strong> 個碎片才能達成目標<br><span style="font-size:13px; color:var(--text-muted, #888);">(其中那顆成功核心本身成本約為 ${winCostFirst.toLocaleString()} 個)</span></div>`;
+             htmlOutput += `<div style="margin-bottom:6px; font-weight:bold;">Estimated cumulative fragment requirement (including reroll costs):</div>`;
+             // 💡 Fix 4
+             htmlOutput += `<div style="font-size: 14px;">Prepare on average about <strong style="font-size: 19px; color:#FF3B30;">${trueCostFirst.toLocaleString()}</strong> fragments to reach the target<br><span style="font-size:13px; color:var(--text-muted, #888);">(the successful core itself costs about ${winCostFirst.toLocaleString()})</span></div>`;
         }
         htmlOutput += `</div>`;
     } else {
-        htmlOutput += `<div style="color: #FF3B30; font-size: 15px; font-weight: bold;">在目前的起點與剩餘次數下，達成目標的機率為 0%，建議降低標準或重新模擬。</div>`;
+        htmlOutput += `<div style="color: #FF3B30; font-size: 15px; font-weight: bold;">With the current starting point and remaining attempts, the chance of reaching the target is 0%. Consider lowering your standards or re-running the simulation.</div>`;
     }
 
     resBox.style.display = 'block';
     resBox.innerHTML = htmlOutput;
 }
 /* ========================================== */
-/* 9. 製作模擬器邏輯 (Craft Simulator)           */
+/* 9. Crafting Simulator Logic (Craft Simulator) */
 /* ========================================== */
 
-// 🌟 製作模擬器的資料庫也要補上 hasEmblem
+// 🌟 The crafting simulator database also needs hasEmblem added
 const cr_equip_db = [
     {
-        label: "天之星光權杖",
-        mythic: { name: "龍尾巴天之星光權杖", img: "assets/equipment/龍尾巴天之星光權杖.png", hasEmblem: true },
-        ancient: { name: "龍尾巴天之星光權杖", img: "assets/equipment/龍尾巴天之星光權杖.webp", hasEmblem: true },
-        chaos: { name: "混沌天之星光權杖", img: "assets/equipment/混沌天之星光權杖.webp", hasEmblem: true },
-        necro: { name: "死靈天之星光權杖", img: "assets/equipment/死靈天之星光權杖.webp", hasEmblem: true },
-        absolab: { name: "航海師天之星光權杖", img: "assets/equipment/航海師天之星光權杖.webp", hasEmblem: true },
-        arcane: { name: "神秘冥界幽靈天之星光權杖", img: "assets/equipment/神秘冥界幽靈天之星光權杖.webp", hasEmblem: true }
+        label: "Heavenly Starlight Scepter",
+        mythic: { name: "Dragon Tail Heavenly Starlight Scepter", img: "assets/equipment/龍尾巴天之星光權杖.png", hasEmblem: true },
+        ancient: { name: "Dragon Tail Heavenly Starlight Scepter", img: "assets/equipment/龍尾巴天之星光權杖.webp", hasEmblem: true },
+        chaos: { name: "Chaos Heavenly Starlight Scepter", img: "assets/equipment/混沌天之星光權杖.webp", hasEmblem: true },
+        necro: { name: "Necro Heavenly Starlight Scepter", img: "assets/equipment/死靈天之星光權杖.webp", hasEmblem: true },
+        absolab: { name: "AbsoLab Heavenly Starlight Scepter", img: "assets/equipment/航海師天之星光權杖.webp", hasEmblem: true },
+        arcane: { name: "Arcane Umbra Heavenly Starlight Scepter", img: "assets/equipment/神秘冥界幽靈天之星光權杖.webp", hasEmblem: true }
     }/*,
     {
-        label: "克拉",
-        mythic: { name: "獅子心形克拉", img: "assets/equipment/獅子心形克拉.png", hasEmblem: true },
-        ancient: { name: "獅子心形克拉", img: "assets/equipment/獅子心形克拉.webp", hasEmblem: true },
-        necro: { name: "死靈克拉", img: "assets/equipment/死靈克拉.webp", hasEmblem: true },
-        absolab: { name: "航海師克拉", img: "assets/equipment/航海師克拉.webp", hasEmblem: true },
-        arcane: { name: "神秘冥界幽靈克拉", img: "assets/equipment/神秘冥界幽靈克拉.webp", hasEmblem: true }
+        label: "Kalla",
+        mythic: { name: "Lionheart Kalla", img: "assets/equipment/獅子心形克拉.png", hasEmblem: true },
+        ancient: { name: "Lionheart Kalla", img: "assets/equipment/獅子心形克拉.webp", hasEmblem: true },
+        necro: { name: "Necro Kalla", img: "assets/equipment/死靈克拉.webp", hasEmblem: true },
+        absolab: { name: "AbsoLab Kalla", img: "assets/equipment/航海師克拉.webp", hasEmblem: true },
+        arcane: { name: "Arcane Umbra Kalla", img: "assets/equipment/神秘冥界幽靈克拉.webp", hasEmblem: true }
     }*/
 ];
 
-let cr_equip_idx = 0; // 預設為權杖
+let cr_equip_idx = 0; // Defaults to the scepter
 let cr_fails = 0;
 let cr_successes = 0;
 let cr_crystals_used = 0;
@@ -4023,82 +4049,82 @@ function cr_playCraftResultSound(isSuccess) {
     const sfx = isSuccess ? cr_sfx_success : cr_sfx_fail;
     sfx.play().catch(error => {
         if (error?.name !== 'AbortError' && error?.name !== 'NotAllowedError') {
-            console.warn('製作結果音效播放失敗：', error);
+            console.warn('Craft result sound playback failed:', error);
         }
     });
 }
 
-// 🌟 修改：將寫死的圖片與名稱移除，改為 fromKey 與 toKey 指向資料庫
+// 🌟 Change: hard-coded images and names removed; fromKey and toKey now point into the database
 const CRAFT_DATA = {
     mythic_inherit: {
         fromKey: 'mythic', toKey: 'ancient',
         baseRate: 30, additionalRate: 0,
-        fromText: "神話", toText: "古代", fromColor: "#E42123", toColor: "#1cd1ed",
-        desc: "<br>對選擇的裝備進行繼承製作。<br><br>可獲得和所選裝備相同類別的<span class='txt-sharp' style='color:#1cd1ed;'>古代裝備</span>。",
-        meso: "1,204", crystalName: "古代武器結晶", crystalImg: "assets/craft/Item_古代武器結晶.png", crystalReq: 1,
-        scrollName: "幸運的古代製作卷軸", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
+        fromText: "Mythic", toText: "Ancient", fromColor: "#E42123", toColor: "#1cd1ed",
+        desc: "<br>Perform Inheritance Crafting on the selected equipment.<br><br>You can obtain an <span class='txt-sharp' style='color:#1cd1ed;'>Ancient equipment</span> of the same category as the selected equipment.",
+        meso: "1,204", crystalName: "Ancient Weapon Crystal", crystalImg: "assets/craft/Item_古代武器結晶.png", crystalReq: 1,
+        scrollName: "Lucky Ancient Crafting Scroll", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
         confirmCustomHTML: `
-            要進行古代級道具<span style="color:#f3724c; font-weight:bold;">繼承製作</span>嗎？<br>
-            製作Lv.31以上的裝備成功時，裝備等級會重置，並且會顯示為能力下降。<br>
-            原有裝備的基本能力值會以相同比例維持。<br><br>
-            死靈轉換製作：製作<span style="color:#1cd1ed; font-weight:bold;">古代級</span>的死靈道具<br>
-            繼承製作：獲得相同類別的<span style="color:#1cd1ed; font-weight:bold;">古代</span>道具
+            Perform <span style="color:#f3724c; font-weight:bold;">Inheritance Crafting</span> of an Ancient-tier item?<br>
+            When crafting equipment of Lv.31 or above succeeds, the equipment level resets and stats may appear reduced.<br>
+            The original equipment's base stats are maintained at the same ratio.<br><br>
+            Necro Conversion Crafting: crafts an <span style="color:#1cd1ed; font-weight:bold;">Ancient-tier</span> Necro item<br>
+            Inheritance Crafting: obtains an <span style="color:#1cd1ed; font-weight:bold;">Ancient</span> item of the same category
         `,
-        confirmHighlight: "古代", confirmTier: "古代級", confirmTierColor: "#ed7245",
-        successFromText: "神話", successFromColor: "#E42123", successToText: "古代", successToColor: "#1cd1ed",
-        failFromText: "神話", failFromColor: "#E42123", failToText: "神話", failToColor: "#E42123"
+        confirmHighlight: "Ancient", confirmTier: "Ancient-tier", confirmTierColor: "#ed7245",
+        successFromText: "Mythic", successFromColor: "#E42123", successToText: "Ancient", successToColor: "#1cd1ed",
+        failFromText: "Mythic", failFromColor: "#E42123", failToText: "Mythic", failToColor: "#E42123"
     },
     mythic_necro: {
         fromKey: 'mythic', toKey: 'necro',
         baseRate: 4, additionalRate: 4,
-        fromText: "神話", toText: "古代", fromColor: "#E42123", toColor: "#1cd1ed",
-        desc: "對選擇的裝備進行死靈轉換製作。<br><br>製作成功時可獲得<span class='txt-sharp' style='color:#1cd1ed;'>古代</span>死靈道具。<br>把神話鍊成道具作為基本使用時，製作成功機率會提高。<br>",
-        meso: "1,204", crystalName: "古代武器結晶", crystalImg: "assets/craft/Item_古代武器結晶.png", crystalReq: 1,
-        scrollName: "幸運的古代製作卷軸", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
+        fromText: "Mythic", toText: "Ancient", fromColor: "#E42123", toColor: "#1cd1ed",
+        desc: "Perform Necro Conversion Crafting on the selected equipment.<br><br>On success you can obtain an <span class='txt-sharp' style='color:#1cd1ed;'>Ancient</span> Necro item.<br>Using a Mythic alchemized item as the base increases the crafting success rate.<br>",
+        meso: "1,204", crystalName: "Ancient Weapon Crystal", crystalImg: "assets/craft/Item_古代武器結晶.png", crystalReq: 1,
+        scrollName: "Lucky Ancient Crafting Scroll", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
         confirmCustomHTML: `
-            要進行古代級道具<span style="color:#f3724c; font-weight:bold;">死靈轉換製作</span>嗎？<br>
-            製作Lv.31以上的裝備成功時，裝備等級會重置，並且會顯示為能力下降。<br>
-            原有裝備的基本能力值會以相同比例維持。<br><br>
-            死靈轉換製作：製作<span style="color:#1cd1ed; font-weight:bold;">古代級</span>的死靈道具<br>
-            繼承製作：獲得相同類別的<span style="color:#1cd1ed; font-weight:bold;">古代</span>道具
+            Perform <span style="color:#f3724c; font-weight:bold;">Necro Conversion Crafting</span> of an Ancient-tier item?<br>
+            When crafting equipment of Lv.31 or above succeeds, the equipment level resets and stats may appear reduced.<br>
+            The original equipment's base stats are maintained at the same ratio.<br><br>
+            Necro Conversion Crafting: crafts an <span style="color:#1cd1ed; font-weight:bold;">Ancient-tier</span> Necro item<br>
+            Inheritance Crafting: obtains an <span style="color:#1cd1ed; font-weight:bold;">Ancient</span> item of the same category
         `,
-        confirmHighlight: "死靈", confirmTier: "死靈級", confirmTierColor: "#1cd1ed",
-        successFromText: "神話", successFromColor: "#E42123", successToText: "死靈", successToColor: "#1cd1ed",
-        failFromText: "神話", failFromColor: "#E42123", failToText: "神話", failToColor: "#E42123"
+        confirmHighlight: "Necro", confirmTier: "Necro-tier", confirmTierColor: "#1cd1ed",
+        successFromText: "Mythic", successFromColor: "#E42123", successToText: "Necro", successToColor: "#1cd1ed",
+        failFromText: "Mythic", failFromColor: "#E42123", failToText: "Mythic", failToColor: "#E42123"
     },
     absolab: {
         fromKey: 'necro', toKey: 'absolab',
         baseRate: 12, additionalRate: 0,
-        fromText: "死靈", toText: "航海師", fromColor: "#1cd1ed", toColor: "#CC9ED8",
-        desc: "以<span class='txt-sharp' style='color:#1cd1ed;'>在死靈裝備</span>製作<span class='txt-sharp' style='color:#CC9ED8;'>航海師裝備</span>。",
-        meso: "1,204", crystalName: "烙印武器結晶", crystalImg: "assets/craft/Item_烙印武器結晶.png", crystalReq: 1,
-        scrollName: "幸運的混沌製作卷軸(武器)", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
-        confirmHighlight: "航海師", confirmHighlightColor: "#ed7245", confirmTier: "混沌級", confirmTierColor: "#D02E9D",
-        successFromText: "古代", successFromColor: "#1cd1ed", successToText: "混沌", successToColor: "#CC9ED8",
-        failFromText: "古代", failFromColor: "#1cd1ed", failToText: "古代", failToColor: "#1cd1ed"
+        fromText: "Necro", toText: "AbsoLab", fromColor: "#1cd1ed", toColor: "#CC9ED8",
+        desc: "Craft <span class='txt-sharp' style='color:#CC9ED8;'>AbsoLab equipment</span> from <span class='txt-sharp' style='color:#1cd1ed;'>Necro equipment</span>.",
+        meso: "1,204", crystalName: "Branded Weapon Crystal", crystalImg: "assets/craft/Item_烙印武器結晶.png", crystalReq: 1,
+        scrollName: "Lucky Chaos Crafting Scroll (Weapon)", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
+        confirmHighlight: "AbsoLab", confirmHighlightColor: "#ed7245", confirmTier: "Chaos-tier", confirmTierColor: "#D02E9D",
+        successFromText: "Ancient", successFromColor: "#1cd1ed", successToText: "Chaos", successToColor: "#CC9ED8",
+        failFromText: "Ancient", failFromColor: "#1cd1ed", failToText: "Ancient", failToColor: "#1cd1ed"
     },
     chaos_absolab: {
         fromKey: 'chaos', toKey: 'absolab',
         baseRate: 7, additionalRate: 0,
         fromLevel: 40, fromStar: "30", resultStar: "29",
-        fromText: "混沌", toText: "航海師", fromColor: "#CC9ED8", toColor: "#CC9ED8",
-        desc: "以<span class='txt-sharp' style='color:#CC9ED8;'>在混沌裝備</span>製作<span class='txt-sharp' style='color:#CC9ED8;'>航海師裝備</span>。",
-        meso: "1,204", crystalName: "混沌武器結晶", crystalImg: "assets/craft/Item_混沌武器結晶.png", crystalReq: 1,
-        scrollName: "幸運的混沌製作卷軸(武器)", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
-        confirmHighlight: "航海師", confirmHighlightColor: "#ed7245", confirmTier: "混沌級", confirmTierColor: "#D02E9D",
-        successFromText: "混沌", successFromColor: "#CC9ED8", successToText: "混沌", successToColor: "#CC9ED8",
-        failFromText: "混沌", failFromColor: "#CC9ED8", failToText: "混沌", failToColor: "#CC9ED8"
+        fromText: "Chaos", toText: "AbsoLab", fromColor: "#CC9ED8", toColor: "#CC9ED8",
+        desc: "Craft <span class='txt-sharp' style='color:#CC9ED8;'>AbsoLab equipment</span> from <span class='txt-sharp' style='color:#CC9ED8;'>Chaos equipment</span>.",
+        meso: "1,204", crystalName: "Chaos Weapon Crystal", crystalImg: "assets/craft/Item_混沌武器結晶.png", crystalReq: 1,
+        scrollName: "Lucky Chaos Crafting Scroll (Weapon)", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
+        confirmHighlight: "AbsoLab", confirmHighlightColor: "#ed7245", confirmTier: "Chaos-tier", confirmTierColor: "#D02E9D",
+        successFromText: "Chaos", successFromColor: "#CC9ED8", successToText: "Chaos", successToColor: "#CC9ED8",
+        failFromText: "Chaos", failFromColor: "#CC9ED8", failToText: "Chaos", failToColor: "#CC9ED8"
     },
     arcane: {
         fromKey: 'absolab', toKey: 'arcane',
         baseRate: 10, additionalRate: 0,
-        fromText: "航海師", toText: "神秘冥界幽靈", fromColor: "#CC9ED8", toColor: "#CC9ED8",
-        desc: "<span class='txt-sharp' style='color:#CC9ED8;'>在航海師裝備</span>上製作<span class='txt-sharp' style='color:#CC9ED8;'>神秘冥界幽靈裝備</span>。",
-        meso: "1,204", crystalName: "夏德貝爾結晶(武器)", crystalImg: "assets/craft/Item_夏德貝爾結晶(武器).png", crystalReq: 1,
-        scrollName: "幸運的混沌製作卷軸(武器)", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
-        confirmHighlight: "神秘冥界幽靈", confirmHighlightColor: "#ed7245", confirmTier: "混沌級", confirmTierColor: "#D02E9D",
-        successFromText: "混沌", successFromColor: "#CC9ED8", successToText: "混沌", successToColor: "#CC9ED8",
-        failFromText: "混沌", failFromColor: "#CC9ED8", failToText: "混沌", failToColor: "#CC9ED8"
+        fromText: "AbsoLab", toText: "Arcane Umbra", fromColor: "#CC9ED8", toColor: "#CC9ED8",
+        desc: "Craft <span class='txt-sharp' style='color:#CC9ED8;'>Arcane Umbra equipment</span> from <span class='txt-sharp' style='color:#CC9ED8;'>AbsoLab equipment</span>.",
+        meso: "1,204", crystalName: "Shadebell Crystal (Weapon)", crystalImg: "assets/craft/Item_夏德貝爾結晶(武器).png", crystalReq: 1,
+        scrollName: "Lucky Chaos Crafting Scroll (Weapon)", scrollImg: "assets/common/Item_卷軸空格.png", scrollReq: 2,
+        confirmHighlight: "Arcane Umbra", confirmHighlightColor: "#ed7245", confirmTier: "Chaos-tier", confirmTierColor: "#D02E9D",
+        successFromText: "Chaos", successFromColor: "#CC9ED8", successToText: "Chaos", successToColor: "#CC9ED8",
+        failFromText: "Chaos", failFromColor: "#CC9ED8", failToText: "Chaos", failToColor: "#CC9ED8"
     }
 };
 
@@ -4167,16 +4193,16 @@ function cr_updateRateDetails(data, rateBreakdown) {
     const detail = document.getElementById('cr-rate-detail');
     if (!detail) return;
     const rateTitle = cr_stage === 'necro'
-        ? (cr_mythic_type === 'necro' ? '死靈轉換' : '繼承')
+        ? (cr_mythic_type === 'necro' ? 'Necro Conversion' : 'Inheritance')
         : data.toText;
 
     detail.innerHTML = `
-        <div class="cr-rate-detail-title">${rateTitle}製作成功機率</div>
-        <div class="cr-rate-detail-row is-total"><span>最終成功機率</span><strong>${rateBreakdown.totalRate}%</strong></div>
-        <div class="cr-rate-detail-row"><span>基本成功機率</span><strong>${rateBreakdown.baseRate}%</strong></div>
-        <div class="cr-rate-detail-row"><span>鍊成獎勵</span><strong>${rateBreakdown.alchemyRate}%</strong></div>
-        <div class="cr-rate-detail-row"><span>製作失敗獎勵</span><strong>${rateBreakdown.failureRewardRate}%</strong></div>
-        <div class="cr-rate-detail-row"><span>幸運製作卷軸</span><strong>${rateBreakdown.scrollRate}%</strong></div>
+        <div class="cr-rate-detail-title">${rateTitle} Crafting Success Rate</div>
+        <div class="cr-rate-detail-row is-total"><span>Final Success Rate</span><strong>${rateBreakdown.totalRate}%</strong></div>
+        <div class="cr-rate-detail-row"><span>Base Success Rate</span><strong>${rateBreakdown.baseRate}%</strong></div>
+        <div class="cr-rate-detail-row"><span>Alchemy Bonus</span><strong>${rateBreakdown.alchemyRate}%</strong></div>
+        <div class="cr-rate-detail-row"><span>Craft Failure Bonus</span><strong>${rateBreakdown.failureRewardRate}%</strong></div>
+        <div class="cr-rate-detail-row"><span>Lucky Crafting Scroll</span><strong>${rateBreakdown.scrollRate}%</strong></div>
     `;
 }
 
@@ -4209,7 +4235,7 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') cr_closeRateDetails();
 });
 
-// 網頁載入時自動初始化選單
+// Automatically initialize the dropdown on page load
 document.addEventListener('DOMContentLoaded', () => {
     let selectElem = document.getElementById('cr-equip-select');
     if (selectElem) {
@@ -4235,7 +4261,7 @@ function cr_changeEquip() {
 function cr_toggleSound() {
     cr_isMuted = !cr_isMuted;
     if (cr_isMuted) cr_stopCraftSounds();
-    document.getElementById('btn-sound-toggle-cr').innerText = cr_isMuted ? "🔇 音效：關閉" : "🔊 音效：開啟";
+    document.getElementById('btn-sound-toggle-cr').innerText = cr_isMuted ? "🔇 Sound: Off" : "🔊 Sound: On";
     document.getElementById('btn-sound-toggle-cr').className = cr_isMuted ? "btn-sound muted" : "btn-sound";
 }
 
@@ -4300,13 +4326,12 @@ function cr_forceStageChange() {
 
 function cr_getDynamicScrollImg(stage, firstRate, defaultImg) {
     if (!firstRate || firstRate === 0) return defaultImg;
-    let folder = 'assets/craft/';
     if (stage === 'necro') {
-        if (firstRate >= 1 && firstRate <= 6) return `${folder}Item_幸運的古代製作卷軸${firstRate}.png`;
-        if (firstRate === 10 || firstRate === 15) return `${folder}Item_幸運的古代製作卷軸5_10.png`;
+        if (firstRate >= 1 && firstRate <= 6) return `assets/craft/Item_幸運的古代製作卷軸${firstRate}.png`;
+        if (firstRate === 10 || firstRate === 15) return `assets/craft/Item_幸運的古代製作卷軸5_10.png`;
     } else {
-        if (firstRate === 3 || firstRate === 5 || firstRate === 7) return `${folder}Item_幸運的混沌製作卷軸(武器)3_5_7.png`;
-        if (firstRate === 10) return `${folder}Item_幸運的混沌製作卷軸_武器_10.png`;
+        if (firstRate === 3 || firstRate === 5 || firstRate === 7) return `assets/craft/Item_幸運的混沌製作卷軸(武器)3_5_7.png`;
+        if (firstRate === 10) return `assets/craft/Item_幸運的混沌製作卷軸_武器_10.png`;
     }
     return defaultImg;
 }
@@ -4319,7 +4344,7 @@ function cr_updateUI() {
     let rateBreakdown = cr_getRateBreakdown(data, scrollInfo, accumulatedFailures);
     let rateFormula = cr_formatRateFormula(rateBreakdown);
 
-    // 🌟 從資料庫抓取當前選擇武器的對應圖片與名稱
+    // 🌟 Pull the image and name of the currently selected weapon from the database
     let equipData = cr_equip_db[cr_equip_idx];
     let fromEquip = equipData[data.fromKey];
 
@@ -4334,7 +4359,7 @@ function cr_updateUI() {
     }
     if (equipNameElem) equipNameElem.innerHTML = fromEquip.name;
     
-    // 🌟 動態更新主畫面的遮罩標籤：起始畫面固定為星星 M、對應初始等級
+    // 🌟 Dynamically update the main-screen overlay badges: the starting screen always shows star M and the corresponding initial level
     let startLv = data.fromLevel ?? ((cr_stage === 'necro') ? 30 : (cr_stage === 'absolab' ? 40 : 60));
     let startStar = data.fromStar ?? "M";
     if (uiLvBadge) { uiLvBadge.style.display = 'block'; uiLvBadge.innerHTML = `<span>Lv.${startLv}</span>`; }
@@ -4369,10 +4394,10 @@ function cr_updateUI() {
                 <div style="background-color: #FFFFFF; border-bottom: 1px solid #e1e4e8; padding: 4px 0; display: flex; justify-content: center;">
                     <div style="display: flex; gap: 110px; width: 400px; padding-left: 0px;">
                         <label style="cursor: pointer; display: flex; align-items: center; user-select: none; font-size: 14px; font-weight: bold; color: #555;">
-                            <input type="checkbox" ${cr_mythic_type === 'inherit' ? 'checked' : ''} onchange="cr_changeMythicSub('inherit')" style="margin-right: 8px; width: 18px; height: 18px; accent-color: #3498db; cursor: pointer;"> 繼承
+                            <input type="checkbox" ${cr_mythic_type === 'inherit' ? 'checked' : ''} onchange="cr_changeMythicSub('inherit')" style="margin-right: 8px; width: 18px; height: 18px; accent-color: #3498db; cursor: pointer;"> Inheritance
                         </label>
                         <label style="cursor: pointer; display: flex; align-items: center; user-select: none; font-size: 14px; font-weight: bold; color: #555;">
-                            <input type="checkbox" ${cr_mythic_type === 'necro' ? 'checked' : ''} onchange="cr_changeMythicSub('necro')" style="margin-right: 8px; width: 18px; height: 18px; accent-color: #3498db; cursor: pointer;"> 死靈轉換
+                            <input type="checkbox" ${cr_mythic_type === 'necro' ? 'checked' : ''} onchange="cr_changeMythicSub('necro')" style="margin-right: 8px; width: 18px; height: 18px; accent-color: #3498db; cursor: pointer;"> Necro Conversion
                         </label>
                     </div>
                 </div>
@@ -4412,7 +4437,7 @@ function cr_updateUI() {
             scrollCol.style.opacity = '0.3';
             scrollName.style.color = '#555';
             scrollName.style.fontWeight = 'normal';
-            scrollName.innerHTML = `卷軸`;
+            scrollName.innerHTML = `Scroll`;
         }
     }
 
@@ -4420,7 +4445,7 @@ function cr_updateUI() {
     if (rateBox) {
         const rateInfoButtonHTML = `
             <button id="cr-rate-info-button" class="cr-rate-info-button" type="button"
-                aria-label="查看製作成功率詳情" aria-expanded="false"
+                aria-label="View crafting success rate details" aria-expanded="false"
                 onclick="cr_toggleRateDetails(event)">!</button>
         `;
         const rateInfoPopoverHTML = `<div id="cr-rate-detail" class="cr-rate-detail-popover" hidden></div>`;
@@ -4432,7 +4457,7 @@ function cr_updateUI() {
             rateBox.innerHTML = `
                 <div style="background-color: #F0F0F0; width: 100%; padding: 10px 0;">
                     <div class="txt-sharp cr-craft-rate-line" style="color: #f3724c; font-size: 15px;">
-                        死靈轉換製作成功機率 : ${rateFormula}
+                        Necro Conversion Crafting Success Rate : ${rateFormula}
                         ${rateInfoButtonHTML}
                     </div>
                 </div>
@@ -4442,7 +4467,7 @@ function cr_updateUI() {
             rateBox.innerHTML = `
                 <div style="background-color: #F0F0F0; width: 100%; padding: 10px 0 10px 0;">
                     <div class="txt-sharp cr-craft-rate-line" style="color: #f3724c; font-size: 15px;">
-                        繼承製作成功機率 : ${rateFormula}
+                        Inheritance Crafting Success Rate : ${rateFormula}
                         ${rateInfoButtonHTML}
                     </div>
                 </div>
@@ -4451,7 +4476,7 @@ function cr_updateUI() {
         } else {
             rateBox.innerHTML = `
                 <div class="txt-sharp cr-craft-rate-line" style="color: #f3724c; font-size: 15px; padding-bottom: 10px; margin-bottom: 0;"> 
-                    <span id="cr-stage-to-name-color">${data.toText}</span>製作成功率 : 
+                    <span id="cr-stage-to-name-color">${data.toText}</span> Crafting Success Rate : 
                     <span id="cr-total-rate" style="margin-left: 2px;">${rateFormula}</span>
                     ${rateInfoButtonHTML}
                 </div>
@@ -4507,10 +4532,10 @@ function cr_showConfirm() {
             } else {
                 let highlightColor = data.confirmHighlightColor || data.toColor;
                 confirmBody.innerHTML = `
-                    要製作<span style="color:${highlightColor}; font-weight:bold;">${data.confirmHighlight}</span>道具嗎？<br>
-                    裝備等級會重置，能力可能會顯示下降。<br>
-                    原有裝備持有的基本能力會以相同比例維持。<br><br>
-                    ${data.confirmHighlight} 製作：<span style="color:${data.confirmTierColor}; font-weight:bold;">${data.confirmTier}</span>的${data.confirmHighlight}製作
+                    Craft a <span style="color:${highlightColor}; font-weight:bold;">${data.confirmHighlight}</span> item?<br>
+                    The equipment level will reset and stats may appear reduced.<br>
+                    The original equipment's base stats are maintained at the same ratio.<br><br>
+                    ${data.confirmHighlight} Crafting: crafts a <span style="color:${data.confirmTierColor}; font-weight:bold;">${data.confirmTier}</span> ${data.confirmHighlight}
                 `;
             }
         }
@@ -4543,9 +4568,9 @@ function cr_setCraftingBackgroundEmpty(isEmpty) {
     const scrollName = document.getElementById('cr-scroll-name');
     const scrollColumn = document.getElementById('cr-scroll-col');
 
-    if (equipName) equipName.textContent = '基本';
-    if (crystalName) crystalName.textContent = '古代結晶';
-    if (scrollName) scrollName.textContent = '卷軸';
+    if (equipName) equipName.textContent = 'Base';
+    if (crystalName) crystalName.textContent = 'Ancient Crystal';
+    if (scrollName) scrollName.textContent = 'Scroll';
     if (scrollColumn) scrollColumn.style.opacity = '1';
 }
 
@@ -4590,7 +4615,7 @@ async function cr_executeCraft() {
             try {
                 playedOriginalEffect = await window.cr_playOriginalCraftEffect(effectKey, startSound);
             } catch (effectError) {
-                console.warn('遊戲原始製作特效載入失敗，改用 CSS 備援效果。', effectError);
+                console.warn('Failed to load the original in-game crafting effect; falling back to the CSS effect.', effectError);
             }
         }
 
@@ -4628,7 +4653,7 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
 
     let statsBox = document.getElementById('cr-m-stats-box');
     let mLvBadge = document.getElementById('cr-m-lv-badge');
-    let mStarBadge = document.getElementById('cr-m-star-badge'); // 🌟 加入星星抓取
+    let mStarBadge = document.getElementById('cr-m-star-badge'); // 🌟 Also grab the star badge
     let failCont = document.getElementById('cr-m-fail-text-container');
     let resultImgElem = document.getElementById('cr-m-equip-img');
 
@@ -4648,19 +4673,19 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
             stageToElem.innerText = data.successToText; stageToElem.style.color = data.successToColor;
         }
 
-        document.getElementById('cr-m-title').innerText = "製作成功";
+        document.getElementById('cr-m-title').innerText = "Craft Success";
         if (resultImgElem) { resultImgElem.style.display = ''; resultImgElem.src = toEquip.img; }
         document.getElementById('cr-m-equip-name').innerText = toEquip.name;
         
-        // 🌟 成功後等級強制重置為 Lv.1
+        // 🌟 After success, the level is force-reset to Lv.1
         if (mLvBadge) { mLvBadge.style.display = 'block'; mLvBadge.innerHTML = `<span>Lv.1</span>`; }
 
-        // 🌟 成功後星星依照不同階段扣除
+        // 🌟 After success, stars drop depending on the stage
         if (mStarBadge) {
             let newStar = data.resultStar ?? "M";
-            if (cr_stage === 'necro') newStar = "29";      // 神話 ➔ 古代/死靈 掉星為29
-            else if (cr_stage === 'absolab') newStar = "29"; // 死靈 ➔ 航海師 掉星為29
-            else if (cr_stage === 'arcane') newStar = "34";  // 航海師 ➔ 神秘 掉星為34
+            if (cr_stage === 'necro') newStar = "29";      // Mythic ➔ Ancient/Necro drops stars to 29
+            else if (cr_stage === 'absolab') newStar = "29"; // Necro ➔ AbsoLab drops stars to 29
+            else if (cr_stage === 'arcane') newStar = "34";  // AbsoLab ➔ Arcane drops stars to 34
             
             mStarBadge.style.display = 'flex'; 
             mStarBadge.innerHTML = `<span>${newStar}</span>`; 
@@ -4668,13 +4693,13 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
 
         if (failCont) {
             failCont.style.display = "block";
-            failCont.innerHTML = `累積製作 <span style="color:#e67e22; font-weight:bold;">${attempts_taken}</span> 次`;
+            failCont.innerHTML = `Total crafts: <span style="color:#e67e22; font-weight:bold;">${attempts_taken}</span>`;
         }
         if (statsBox) {
             statsBox.innerHTML = `
-                <div class="cr-stat-row"><span style="color:#333;">攻擊力</span><span style="color:#f3724c;">1,204 <span style="color:#58C701;">(▲1,204)</span></span></div>
-                <div class="cr-stat-row"><span style="color:#E42123;">最終傷害增加</span><span style="color:#E42123;">1,204</span></div>
-                <div class="cr-stat-row"><span style="color:#E42123;">最終傷害增加</span><span style="color:#E42123;">1,204</span></div>
+                <div class="cr-stat-row"><span style="color:#333;">Attack</span><span style="color:#f3724c;">1,204 <span style="color:#58C701;">(▲1,204)</span></span></div>
+                <div class="cr-stat-row"><span style="color:#E42123;">Final Damage Increase</span><span style="color:#E42123;">1,204</span></div>
+                <div class="cr-stat-row"><span style="color:#E42123;">Final Damage Increase</span><span style="color:#E42123;">1,204</span></div>
             `;
         }
     } else {
@@ -4683,17 +4708,17 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
             stageToElem.innerText = data.failToText; stageToElem.style.color = data.failToColor;
         }
 
-        document.getElementById('cr-m-title').innerText = "製作失敗";
+        document.getElementById('cr-m-title').innerText = "Craft Failed";
         if (resultImgElem) { resultImgElem.style.display = ''; resultImgElem.src = fromEquip.img; }
         document.getElementById('cr-m-equip-name').innerText = fromEquip.name;
 
-        // 🌟 失敗後等級維持原狀 (防呆判斷初始等級)
+        // 🌟 After failure, the level stays the same (sanity-check the initial level)
         if (mLvBadge) {
             let failLv = data.fromLevel ?? ((cr_stage === 'necro') ? 30 : (cr_stage === 'absolab' ? 40 : 60));
             mLvBadge.style.display = 'block'; mLvBadge.innerHTML = `<span>Lv.${failLv}</span>`;
         }
         
-        // 🌟 失敗後星星維持原本的 M
+        // 🌟 After failure, the star badge keeps the original M
         if (mStarBadge) { 
             mStarBadge.style.display = 'flex'; 
             mStarBadge.innerHTML = `<span>${data.fromStar ?? "M"}</span>`; 
@@ -4703,9 +4728,9 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
             const accumulatedFailures = cr_getAccumulatedFailures(activeKey);
             const failureRewardRate = cr_getFailureRewardRate(accumulatedFailures);
             failCont.style.display = "block";
-            failCont.innerHTML = `累積失敗 <span style="color:#e74c3c; font-weight:bold;">${accumulatedFailures}</span> 次 · 成功率 +${failureRewardRate}%`;
+            failCont.innerHTML = `Accumulated fails: <span style="color:#e74c3c; font-weight:bold;">${accumulatedFailures}</span> · Success rate +${failureRewardRate}%`;
         }
-        if (statsBox) { statsBox.innerHTML = `<div style="text-align:center; padding: 15px 0; color:#555; font-size:14px; font-weight:bold;">能力值沒有變化。</div>`; }
+        if (statsBox) { statsBox.innerHTML = `<div style="text-align:center; padding: 15px 0; color:#555; font-size:14px; font-weight:bold;">Stats did not change.</div>`; }
     }
 }
 
@@ -4726,7 +4751,7 @@ function cr_action_reset() {
 }
 
 /* ========================================== */
-/* 10. 威爾一階特訓模擬引擎 (終極淨化版)         */
+/* 10. Will Phase Training Simulation Engine (Ultimate Clean Edition) */
 /* ========================================== */
 const wCanvas = document.getElementById('willCanvas');
 const wCtx = wCanvas ? wCanvas.getContext('2d') : null;
@@ -4749,9 +4774,9 @@ const POS = { LL: 225, L2: 440, L1: 655, M: 870, R1: 1085, R2: 1300, RR: 1515 };
 function will_togglePause(forceState) {
     wGame.isPaused = forceState;
     if (wGame.isPaused) {
-        will_updateUI("⏸ 遊戲暫停", "#f1c40f", "點擊 ▶ 繼續");
+        will_updateUI("⏸ Game Paused", "#f1c40f", "Click ▶ to resume");
     } else {
-        will_updateUI("▶ 遊戲繼續", "#2ecc71", "準備...");
+        will_updateUI("▶ Game Resumed", "#2ecc71", "Get ready...");
     }
 }
 
@@ -4763,7 +4788,7 @@ function will_zoomStep(amount) {
 }
 
 // =========================================================================
-// 🖼️ 【修改素材區】
+// 🖼️ [Asset Customization Area]
 // =========================================================================
 const wAssets = {
     bgSmooth: new Image(), bgCrack: new Image(), boss: new Image(),
@@ -4793,11 +4818,11 @@ const wSprites = {
 };
 
 // =========================================================================
-// 🕷️ 終極 1:1 蜘蛛角陣型題庫設定
+// 🕷️ Ultimate 1:1 spider-leg formation question bank settings
 // =========================================================================
 const WILL_PATTERNS = [
     {
-        name: "困難混沌無地裂1 (中 ➔ 小左 ➔ 中)", crack: false, hint: "中 ➔ 小左 ➔ 中",
+        name: "Hard/Chaos, no crack 1 (Mid ➔ Slight Left ➔ Mid)", crack: false, hint: "Mid ➔ Slight Left ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.LL, POS.L2, POS.L1], top: [POS.R1, POS.R2, POS.RR] },
             { safe: POS.L1, bot: [POS.LL - 150, POS.M, POS.R1, POS.R2, POS.RR, POS.RR + 200], top: [POS.L2] },
@@ -4805,7 +4830,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "困難混沌無地裂2 (中 ➔ 小右 ➔ 大右 ➔ 中)", crack: false, hint: "中 ➔ 小右 ➔ 大右 ➔ 中",
+        name: "Hard/Chaos, no crack 2 (Mid ➔ Slight Right ➔ Far Right ➔ Mid)", crack: false, hint: "Mid ➔ Slight Right ➔ Far Right ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.L2, POS.R1, POS.L2, POS.RR], top: [POS.L1 - 50, POS.LL, POS.R2] },
             { safe: POS.R1, bot: [POS.L1, POS.R2], top: [POS.L2 - 50, POS.M - 50, POS.RR - 50] },
@@ -4813,7 +4838,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌無地裂3 (中 ➔ 大右 ➔ 小右 ➔ 中)", crack: false, hint: "中 ➔ 大右 ➔ 小右(中) ➔ 中",
+        name: "Chaos, no crack 3 (Mid ➔ Far Right ➔ Slight Right ➔ Mid)", crack: false, hint: "Mid ➔ Far Right ➔ Slight Right (Mid) ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.L2, POS.L1 + 130, POS.RR + 50], top: [POS.LL, POS.L1 - 80, ] },
             { safe: POS.R2, bot: [POS.LL, POS.L1 - 30, POS.RR - 30], top: [POS.L2 - 50, POS.M - 130, POS.M + 50] },
@@ -4821,7 +4846,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌無地裂4 (中 ➔ 大左 ➔ 不動 ➔ 中) ", crack: false, hint: "中 ➔ 大左 ➔ 不動 ➔ 中",
+        name: "Chaos, no crack 4 (Mid ➔ Far Left ➔ Stay ➔ Mid) ", crack: false, hint: "Mid ➔ Far Left ➔ Stay ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.LL - 70, POS.M - 80, POS.M + 100, POS.RR - 80, POS.RR + 80], top: [POS.L2 - 50, POS.R1 + 90], noDeduct: true },
             { safe: POS.L2, bot: [POS.RR - 50], top: [POS.LL - 100, POS.M - 100, POS.R1 - 120, POS.R2 - 150] },
@@ -4829,7 +4854,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌地裂1 (中 ➔ 大左 ➔ 更大左 ➔ 中)", crack: true, hint: "中 ➔ 大左 ➔ 更大左 ➔ 中",
+        name: "Chaos, crack 1 (Mid ➔ Far Left ➔ Farther Left ➔ Mid)", crack: true, hint: "Mid ➔ Far Left ➔ Farther Left ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.M, POS.R1 + 50, POS.R2 + 100], top: [POS.RR + 30] },
             { safe: POS.L2, bot: [POS.LL], top: [POS.L2 + 100] },
@@ -4837,7 +4862,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌地裂2-型態1 (中 ➔ 大右 ➔ 中)", crack: true, hint: "中 ➔ 大右 ➔ 中",
+        name: "Chaos, crack 2 - Form 1 (Mid ➔ Far Right ➔ Mid)", crack: true, hint: "Mid ➔ Far Right ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.M, POS.R1], top: [POS.LL - 150, POS.LL + 50] },
             { safe: POS.R2, bot: [POS.L2 - 80, POS.L2 + 120], top: [POS.R1 + 80, POS.R2 + 30] },
@@ -4845,7 +4870,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌地裂3-型態2 (中 ➔ 大右 ➔ 中)", crack: true, hint: "中 ➔ 大右 ➔ 中",
+        name: "Chaos, crack 3 - Form 2 (Mid ➔ Far Right ➔ Mid)", crack: true, hint: "Mid ➔ Far Right ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.LL - 100, POS.M], top: [POS.LL, POS.R1 - 80] },
             { safe: POS.R2, bot: [POS.L2 + 70, POS.R2 + 50], top: [POS.LL + 70, POS.R1 + 70] },
@@ -4853,7 +4878,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "困難混沌有地裂 (中 ➔ 大左 ➔ 中)", crack: true, hint: "中 ➔ 大左 ➔ 中",
+        name: "Hard/Chaos, with crack (Mid ➔ Far Left ➔ Mid)", crack: true, hint: "Mid ➔ Far Left ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.LL - 100, POS.M], top: [POS.LL, POS.R1 - 80] },
             { safe: POS.R2, bot: [POS.L2 + 70, POS.R2 + 50], top: [POS.LL + 70, POS.R1 + 70] },
@@ -4871,7 +4896,7 @@ let mTouchLeft = false;
 let mTouchRight = false;
 let isJoyDragging = false;
 
-// 🌟 遊戲核心狀態 (包含防作弊機制與抽籤袋)
+// 🌟 Core game state (includes anti-cheat mechanism and the draw bag)
 let wGame = {
     hits: 0,
     questionsAnswered: 0,
@@ -4888,17 +4913,17 @@ let wGame = {
     currentHp: 1204000,
     targetHp: 1204000,
     healTimer: 0,
-    patternBag: [], // 抽籤袋
-    hasUsedHintThisGame: false // 🌟 防作弊追蹤器
+    patternBag: [], // Draw bag
+    hasUsedHintThisGame: false // 🌟 Anti-cheat tracker
 };
 
-// 🌟 背景音樂管理
+// 🌟 Background music management
 let willBgm = new Audio('assets/audio/MirrorCage.mp3');
 willBgm.loop = true;
 willBgm.volume = 0.3;
 let isBgmPlaying = false;
 
-// 🌟 設定狀態
+// 🌟 Settings state
 let wSettings = {
     mode: 'chaos',
     endless: false,
@@ -4940,7 +4965,7 @@ function tickSprite(cfg, dt, loop = true) {
     }
 }
 
-// 🌟 更新設定面板
+// 🌟 Update the settings panel
 window.will_updateSettings = function() {
     let modeRadio = document.querySelector('input[name="will-mode"]:checked');
     let lengthRadio = document.querySelector('input[name="will-length"]:checked');
@@ -4962,7 +4987,7 @@ window.will_updateSettings = function() {
 
     if (hintCheck) wSettings.hint = hintCheck.checked;
 
-    // 🎵 處理背景音樂
+    // 🎵 Handle background music
     if (bgmCheck) {
         wSettings.bgm = bgmCheck.checked;
         if (!wSettings.bgm && isBgmPlaying) {
@@ -4981,7 +5006,7 @@ window.will_updateSettings = function() {
     }
 };
 
-// 🌟 點擊遊戲內暫停按鈕
+// 🌟 Click the in-game pause button
 window.will_togglePauseState = function() {
     if (wGame.phase === 'stopped') return;
     wGame.isPaused = !wGame.isPaused;
@@ -4990,24 +5015,24 @@ window.will_togglePauseState = function() {
     
     if (wGame.isPaused) {
         if (pauseBtn) pauseBtn.innerText = '►';
-        will_updateUI("⏸ 遊戲暫停", "#f1c40f", "點擊右上角 ► 繼續");
+        will_updateUI("⏸ Game Paused", "#f1c40f", "Click ► in the top-right to resume");
 
-        // 🌟 音樂連動：遊戲暫停時，暫停音樂 (不洗掉播放進度)
+        // 🌟 Music sync: pause the music when the game pauses (without resetting playback position)
         if (isBgmPlaying) {
             willBgm.pause();
         }
     } else {
         if (pauseBtn) pauseBtn.innerText = '❚❚';
-        will_updateUI("▶ 遊戲繼續", "#2ecc71", "準備...");
+        will_updateUI("▶ Game Resumed", "#2ecc71", "Get ready...");
 
-        // 🌟 音樂連動：遊戲繼續時，如果設定有開音樂，就「接續」播放
+        // 🌟 Music sync: when the game resumes, if music is enabled in settings, "continue" playback
         if (wSettings.bgm) {
             willBgm.play().then(() => { isBgmPlaying = true; }).catch(e => console.log(e));
         }
     }
 };
 
-// 🌟 點擊遊戲內燈泡切換提示 (結合防作弊)
+// 🌟 Click the in-game light bulb to toggle hints (with anti-cheat)
 window.will_toggleHintClick = function() {
     if (wGame.phase === 'stopped') return;
     let hintCheck = document.getElementById('will-hint-toggle');
@@ -5016,23 +5041,23 @@ window.will_toggleHintClick = function() {
     }
     will_updateSettings();
 
-    // 🛡️ 防作弊核心：只要這局被打開過，永遠標記作弊
+    // 🛡️ Anti-cheat core: once hints are opened in a round, it is permanently flagged
     if (wSettings.hint === true) {
         wGame.hasUsedHintThisGame = true;
     }
 };
 
-// 🌟 顯示開始畫面 (重置並停止音樂)
+// 🌟 Show the start screen (reset and stop the music)
 window.will_showStartScreen = function() {
     wGame.phase = 'stopped';
     willBgm.pause();
     isBgmPlaying = false;
 
-    // 🎯 呼叫總指揮：切換到 START 狀態
+    // 🎯 Call the central controller: switch to the START state
     will_updateUIState('START');
 };
 
-// 🌟 按下「開始」按鈕 (結合題數與防作弊初始化)
+// 🌟 Pressing the "Start" button (with question count and anti-cheat initialization)
 window.will_startGame = function() {
     will_updateSettings();
     let nameInput = document.getElementById('will-player-name').value.trim();
@@ -5071,7 +5096,7 @@ window.will_startGame = function() {
     wGame.healTimer = 0;
 
     const hitHud = document.getElementById('ms-hit-text');
-    if (hitHud) hitHud.innerText = `被擊中次數: 0`;
+    if (hitHud) hitHud.innerText = `Times hit: 0`;
     const hpBar = document.getElementById('ms-hp-bar');
     const hpText = document.getElementById('ms-hp-text');
     if (hpBar) hpBar.style.width = `100%`;
@@ -5090,14 +5115,14 @@ window.will_startGame = function() {
     const pauseBtn = document.getElementById('btn-will-pause');
     if (pauseBtn) pauseBtn.innerText = '❚❚';
 
-    // 🎯 呼叫總指揮：切換到 PLAYING 狀態 (取代了原本好幾行手動隱藏的代碼)
+    // 🎯 Call the central controller: switch to the PLAYING state (replaces several lines of manual hiding code)
     will_updateUIState('PLAYING');
 
-    will_updateUI("練習開始", "#2ecc71", "準備...");
+    will_updateUI("Practice Start", "#2ecc71", "Get ready...");
 
     willBgm.currentTime = 0;
     if (wSettings.bgm) {
-        willBgm.play().then(() => { isBgmPlaying = true; }).catch(e => console.log("需互動"));
+        willBgm.play().then(() => { isBgmPlaying = true; }).catch(e => console.log("Interaction required"));
     } else {
         isBgmPlaying = false;
     }
@@ -5105,60 +5130,60 @@ window.will_startGame = function() {
     wLastTime = performance.now();
 };
 
-// 🌟 顯示成績單 (純淨版：JS 僅負責邏輯，外觀交給 CSS Class)
+// 🌟 Show the score report (clean version: JS only handles logic; appearance is delegated to CSS classes)
 window.will_showResultScreen = function() {
     document.getElementById('res-name').innerText = wGame.playerName || "nickname1204";
 
-    let diffStr = "混沌";
-    if (wSettings.mode === 'hard') diffStr = "困難";
-    else if (wSettings.mode === 'random') diffStr = "動態隨機";
+    let diffStr = "Chaos";
+    if (wSettings.mode === 'hard') diffStr = "Hard";
+    else if (wSettings.mode === 'random') diffStr = "Dynamic Random";
 
     document.getElementById('res-diff').innerText = diffStr;
 
-    let modeStr = "全機制1次";
+    let modeStr = "All mechanics ×1";
     if (wSettings.isCustom) {
-        modeStr = `全機制${wSettings.customRounds}次`;
+        modeStr = `All mechanics ×${wSettings.customRounds}`;
     }
 
-    // 🛡️ JS 僅負責套用乾淨的 HTML 結構與 Class，不再寫死 Style
+    // 🛡️ JS only applies clean HTML structure and classes; no more hard-coded styles
     if (wSettings.endless) {
-        modeStr = `<span class="mode-title-wrapper">無限練習<span class="mode-subtitle note-gray">(完成 ${wGame.questionsAnswered} 題)</span></span>`;
+        modeStr = `<span class="mode-title-wrapper">Endless Practice<span class="mode-subtitle note-gray">(completed ${wGame.questionsAnswered} question(s))</span></span>`;
     } else if (wGame.questionsAnswered < wGame.totalQuestions) {
-        modeStr = `<span class="mode-title-wrapper">${modeStr}<span class="mode-subtitle note-red">(未完成)</span></span>`;
+        modeStr = `<span class="mode-title-wrapper">${modeStr}<span class="mode-subtitle note-red">(incomplete)</span></span>`;
     }
 
     document.getElementById('res-mode').innerHTML = modeStr;
-    document.getElementById('res-hint').innerText = wGame.hasUsedHintThisGame ? "已開啟" : "未開啟";
+    document.getElementById('res-hint').innerText = wGame.hasUsedHintThisGame ? "Used" : "Not used";
 
-    // 🌟 完美通關變色處理 (必須 0次 + 完整通關 才亮綠色)
+    // 🌟 Perfect-clear color handling (must be 0 hits AND a full clear to turn green)
     const hitValueElem = document.getElementById('res-hits');
     hitValueElem.innerText = wGame.hits;
 
     const hitWrapper = hitValueElem.parentElement;
     hitWrapper.removeAttribute('style');
 
-    // 🛡️ 新增嚴格判斷：0次 且 (是無限模式 或 答題數達到總題數) 才算真正完美
+    // 🛡️ New strict check: 0 hits AND (endless mode OR all questions answered) counts as truly perfect
     let isPerfectClear = (wGame.hits === 0) && (wSettings.endless || wGame.questionsAnswered >= wGame.totalQuestions);
 
     if (isPerfectClear) {
         hitWrapper.classList.remove('hit-danger');
         hitWrapper.classList.add('hit-success');
     } else {
-        // 有被擊中，或者「雖然 0 次但未完成」，一律給紅色！
+        // If hit at all, or "0 hits but incomplete", always show red!
         hitWrapper.classList.remove('hit-success');
         hitWrapper.classList.add('hit-danger');
     }
 
-    // 🎯 呼叫總指揮：切換到 RESULT 狀態
+    // 🎯 Call the central controller: switch to the RESULT state
     will_updateUIState('RESULT');
 };
 
-// 🌟 🏁 提早結算功能 (純結算，不強制增加擊中次數)
+// 🌟 🏁 Early finish feature (pure scoring; does not force-add hit counts)
 window.will_forceEndGame = function() {
     if (wGame.phase === 'stopped' || wGame.phase === 'victory') return;
 
     wGame.phase = 'victory';
-    will_updateUI("提早結算", "#f1c40f", "計算成績中...");
+    will_updateUI("Early Finish", "#f1c40f", "Calculating results...");
 
     setTimeout(() => {
         will_showResultScreen();
@@ -5177,7 +5202,7 @@ window.will_updateVolume = function() {
     }
 };
 
-// 🌟 遊戲初始化綁定
+// 🌟 Game initialization bindings
 function will_init() {
     if (!wCanvas) return;
     wCanvas.width = WORLD_W;
@@ -5204,19 +5229,19 @@ function will_init() {
     requestAnimationFrame(will_gameLoop);
 }
 
-// 🌟 智慧選題系統 (支援原有固定題庫與全新動態隨機模式)
+// 🌟 Smart pattern picker (supports the original fixed question bank and the new dynamic random mode)
 function will_pickNextPattern() {
     // =========================================================================
-    // 🌟 新增：如果玩家選取了全新的「動態隨機」模式
+    // 🌟 New: when the player selects the brand-new "Dynamic Random" mode
     // =========================================================================
     if (wSettings.mode === 'random') {
         const lanes = [POS.LL, POS.L2, POS.L1, POS.M, POS.R1, POS.R2, POS.RR];
-        const isCrack = Math.random() < 0.5; // 50% 機率有地裂，50% 無地裂
+        const isCrack = Math.random() < 0.5; // 50% chance of a ground crack, 50% chance of none
         let randomStrikes = [];
-        let lastSafeIdx = 3; // 第一波安全區從中央(M)開始算，防暴走
+        let lastSafeIdx = 3; // The first wave's safe zone starts from the center (M) to prevent wild swings
 
         for (let s = 0; s < 3; s++) {
-            // 演算法防呆：下一波的安全軌道，只能在上一波的左右一格內 (-1, 0, 1)
+            // Algorithm sanity check: the next wave's safe lane can only shift one slot left/right (-1, 0, 1)
             let shift = Math.floor(Math.random() * 3) - 1;
             let currentSafeIdx = lastSafeIdx + shift;
             if (currentSafeIdx < 0) currentSafeIdx = 0;
@@ -5228,14 +5253,14 @@ function will_pickNextPattern() {
             let topLegs = [];
 
             if (isCrack === false) {
-                // 【無地裂模式：閃躲腳】安全區絕不生腳，其餘軌道 40% 機率長蜘蛛腳
+                // [No-crack mode: dodge the legs] The safe zone never spawns legs; other lanes have a 40% chance to grow spider legs
                 for (let i = 0; i < lanes.length; i++) {
                     if (i === currentSafeIdx) continue;
                     if (Math.random() < 0.4) botLegs.push(lanes[i]);
                     if (Math.random() < 0.4) topLegs.push(lanes[i]);
                 }
             } else {
-                // 【有地裂模式：接住腳】安全區必生蜘蛛腳讓玩家踩，其餘軌道 15% 機率生出干擾干擾腳
+                // [Crack mode: catch the legs] The safe zone always spawns a spider leg for the player to step on; other lanes have a 15% chance to spawn decoy legs
                 let legType = Math.random();
                 if (legType < 0.4) {
                     botLegs.push(safeX);
@@ -5258,18 +5283,18 @@ function will_pickNextPattern() {
             randomStrikes.push({ safe: safeX, bot: botLegs, top: topLegs });
         }
 
-        // 🎯 核心防爆技巧：把現場臨時印製的隨機題目塞到第 8 號虛擬槽位，0~7 號原本題庫動都不會動！
+        // 🎯 Core safety trick: stash the freshly generated random pattern into virtual slot 8, so slots 0–7 of the original bank stay untouched!
         WILL_PATTERNS[8] = {
-            name: `動態隨機機制 (${isCrack ? "有地裂" : "無地裂"})`,
+            name: `Dynamic random mechanic (${isCrack ? "with crack" : "no crack"})`,
             crack: isCrack,
-            hint: isCrack ? "請找腳踩進去！" : "請避開所有腳！",
+            hint: isCrack ? "Find a leg and step on it!" : "Avoid all the legs!",
             strikes: randomStrikes
         };
-        return 8; // 叫遊戲引擎直接去讀取第 8 號槽位
+        return 8; // Tell the game engine to read slot 8 directly
     }
 
     // =========================================================================
-    // 🔒 原本的固定題庫邏輯，100% 完整保留，完全沒變動！
+    // 🔒 The original fixed question-bank logic, 100% preserved and untouched!
     // =========================================================================
     let allowedIndices = (wSettings.mode === 'hard') ? [0, 1, 7] : [0, 1, 2, 3, 4, 5, 6];
 
@@ -5363,29 +5388,29 @@ function will_updateUI(text, color, subtext = "") {
     }
 }
 
-// 🌟 智慧型提示文字動態翻譯機
+// 🌟 Smart dynamic hint-text translator
 function will_getHintText(currPattern) {
     if (!wSettings.hint) return " ";
-    // 如果是原本的固定模式，直接回傳原廠寫好的 hint 即可
-    if (wSettings.mode !== 'random') return `提示: ${currPattern.hint}`;
+    // For the original fixed modes, simply return the pre-written hint
+    if (wSettings.mode !== 'random') return `Hint: ${currPattern.hint}`;
 
-    // 如果是全新的動態隨機模式，自動將隨機座標 (870, 440) 翻譯成精美文字路徑！
+    // For the new dynamic random mode, automatically translate the random coordinates (870, 440) into a nice text path!
     let pathNames = currPattern.strikes.map(s => {
-        if (s.safe === POS.M) return "中";
-        if (s.safe === POS.L1) return "小左";
-        if (s.safe === POS.L2) return "大左";
-        if (s.safe === POS.LL) return "極左";
-        if (s.safe === POS.R1) return "小右";
-        if (s.safe === POS.R2) return "大右";
-        if (s.safe === POS.RR) return "極右";
-        return "未知";
+        if (s.safe === POS.M) return "Mid";
+        if (s.safe === POS.L1) return "Slight Left";
+        if (s.safe === POS.L2) return "Far Left";
+        if (s.safe === POS.LL) return "Farthest Left";
+        if (s.safe === POS.R1) return "Slight Right";
+        if (s.safe === POS.R2) return "Far Right";
+        if (s.safe === POS.RR) return "Farthest Right";
+        return "Unknown";
     }).join(" ➔ ");
 
-    return `提示 [${currPattern.crack ? "接腳" : "躲腳"}]: ${pathNames}`;
+    return `Hint [${currPattern.crack ? "catch legs" : "dodge legs"}]: ${pathNames}`;
 }
 
 // =========================================================================
-// 🎮 遊戲 UI 狀態中央控制器 (純淨防誤殺版)
+// 🎮 Central game UI state controller (clean, no-accidental-hiding edition)
 // =========================================================================
 function will_updateUIState(state) {
     const startOverlay = document.getElementById('will-start-overlay');
@@ -5449,7 +5474,7 @@ function will_nextQuestion() {
 
     if (!wSettings.endless && wGame.questionsAnswered >= wGame.totalQuestions) {
         wGame.phase = 'victory';
-        will_updateUI("練習完成", "#f1c40f", "計算成績中...");
+        will_updateUI("Practice Complete", "#f1c40f", "Calculating results...");
 
         setTimeout(() => {
             will_showResultScreen();
@@ -5490,7 +5515,7 @@ function will_update(dt) {
     tickSprite(wSprites.boss, dt);
 
     // ============================================
-    // 🌟 在這裡貼上這段：更新受擊特效 (播完就自動關閉)
+    // 🌟 Paste this block here: update the hit effect (auto-disables when the animation finishes)
     // ============================================
     if (wSprites.hitEffect.active) {
         wSprites.hitEffect.tick += dt;
@@ -5498,31 +5523,32 @@ function will_update(dt) {
             wSprites.hitEffect.tick = 0;
             wSprites.hitEffect.curr++;
             if (wSprites.hitEffect.curr >= wSprites.hitEffect.frames) {
-                wSprites.hitEffect.active = false; // 9幀播完，關閉特效
+                wSprites.hitEffect.active = false; // All 9 frames played; disable the effect
             }
         }
     }
 
     // ============================================
-    // 🌟 新增：Boss 自動追蹤玩家系統
+    // 🌟 New: boss auto-tracking system that follows the player
     // ============================================
     let distToPlayer = wPlayer.x - wBoss.x;
     let absDist = Math.abs(distToPlayer);
 
-    // 當距離超過我們設定的「保持距離」時，Boss 才會開始移動
+    // The boss only starts moving once the distance exceeds our configured "keep distance"
     if (absDist > CONFIG.boss.followDistance) {
-        let dir = distToPlayer > 0 ? 1 : -1; // 1 代表往右走，-1 代表往左走
+        let dir = distToPlayer > 0 ? 1 : -1; // 1 means move right, -1 means move left
+
         let moveDistance = CONFIG.boss.speed * (dt / 16.666);
 
-        // 防抖動處理：如果王已經快貼到保持距離了，就直接定位，避免前後瘋狂抽搐
+        // Anti-jitter handling: if the boss is nearly at the keep distance, snap into position to avoid twitching back and forth
         if (absDist - CONFIG.boss.followDistance < moveDistance) {
             wBoss.x = wPlayer.x - (dir * CONFIG.boss.followDistance);
         } else {
-            wBoss.x += dir * moveDistance; // Boss 移動
+            wBoss.x += dir * moveDistance; // Move the boss
         }
     }
 
-    // 讓王永遠盯著玩家的方向看
+    // Keep the boss always facing the player
     wBoss.facing = distToPlayer > 0 ? 'right' : 'left';
 
     if (wGame.flashRed > 0) wGame.flashRed -= dt;
@@ -5558,7 +5584,7 @@ function will_update(dt) {
 
             let qNumStr = wSettings.endless ? `${wGame.questionsAnswered + 1}` : `${wGame.questionsAnswered + 1}/${wGame.totalQuestions}`;
             let hintStr = will_getHintText(currPattern);
-            will_updateUI(`第 ${qNumStr} 題`, "white", hintStr);
+            will_updateUI(`Question ${qNumStr}`, "white", hintStr);
         }
 
         if (wGame.phase === 'warn' || wGame.phase === 'strike' || wGame.phase === 'idle') {
@@ -5588,18 +5614,18 @@ function will_update(dt) {
                 let isHit = currPattern.crack ? !inDangerZone : inDangerZone;
 
                 if (isHit) {
-                    // 🌟 觸發特效：每次被打中都從第 0 幀開始播
+                    // 🌟 Trigger the effect: every hit restarts playback from frame 0
                     wSprites.hitEffect.active = true;
                     wSprites.hitEffect.curr = 0;
                     wSprites.hitEffect.tick = 0;
 
                     wSprites.hitEffect.hitX = wPlayer.x;
-                    // 同時鎖定 Y 軸，這樣就算之後王飄高了，特效依然在原地爆炸
+                    // Also lock the Y axis, so even if the boss floats up later, the effect still explodes in place
                     wSprites.hitEffect.hitY = CONFIG.pos.floorY - 70;
 
                     if (currentStrike.noDeduct) {
                         wGame.flashRed = 500;
-                        will_updateUI("此被擊中次數不增加", "#f39c12", " ");
+                        will_updateUI("This hit does not add to the count", "#f39c12", " ");
                     } else {
                         wGame.hits++;
                         wGame.flashRed = 500;
@@ -5608,28 +5634,28 @@ function will_update(dt) {
                         wGame.healTimer = 600;
 
                         const hitHud = document.getElementById('ms-hit-text');
-                        if (hitHud) hitHud.innerText = `被擊中次數: ${wGame.hits}`;
+                        if (hitHud) hitHud.innerText = `Times hit: ${wGame.hits}`;
                     }
                 }
             }
             if (wGame.timer <= 0) {
                 wGame.phase = 'idle';
                 wGame.timer = CONFIG.time.idle;
-                // 🌟 這裡保持乾淨！不要在這裡洗掉文字，讓提示文字可以「活過」接下來的 300ms 
+                // 🌟 Keep this spot clean! Don't wipe the text here, so the hint can "survive" the upcoming 300ms 
             }
         }
         else if (wGame.phase === 'idle' && wGame.timer <= 0) {
             // ============================================
-            // 🌟 核心修正：搬到這裡！等 300ms 空窗期「結束」，下一波蜘蛛腳準備出來前才洗掉文字
+            // 🌟 Core fix: moved here! Only wipe the text after the 300ms gap "ends", right before the next wave of spider legs comes out
             // ============================================
             let currPattern = WILL_PATTERNS[wGame.currentPatternIdx];
             let qNumStr = wSettings.endless ? `${wGame.questionsAnswered + 1}` : `${wGame.questionsAnswered + 1}/${wGame.totalQuestions}`;
             let hintStr = will_getHintText(currPattern);
-            will_updateUI(`第 ${qNumStr} 題`, "white", hintStr);
+            will_updateUI(`Question ${qNumStr}`, "white", hintStr);
 
             wGame.strikeIndex++;
             if (wGame.strikeIndex >= currPattern.strikes.length) {
-                will_updateUI("✅ 本題結束！", "#2ecc71", " ");
+                will_updateUI("✅ Question complete!", "#2ecc71", " ");
                 wGame.phase = 'next_wait';
                 wGame.timer = 1000;
             } else {
@@ -5677,8 +5703,8 @@ function will_draw() {
         will_drawSprite(wCtx, wAssets.crack, wSprites.crack, CONFIG.pos.crackX, CONFIG.pos.crackY, CONFIG.scale.crack, false, 'center');
     }
 
-    // 🌟 將原本寫死的 WORLD_CENTER 改成 wBoss.x，並加上轉身機制
-    let isBossFlipped = (wBoss.facing === 'right'); // 假設你的王圖預設是面向左
+    // 🌟 Replaced the hard-coded WORLD_CENTER with wBoss.x and added a turn-around mechanic
+    let isBossFlipped = (wBoss.facing === 'right'); // Assumes your boss sprite faces left by default
     will_drawSprite(wCtx, wAssets.boss, wSprites.boss, wBoss.x, CONFIG.pos.bossY, CONFIG.scale.boss, isBossFlipped, 'bottom-center');
 
     if ((wGame.phase === 'warn' || wGame.phase === 'strike' || wGame.phase === 'idle') && wGame.strikeIndex < currPattern.strikes.length) {
@@ -5700,10 +5726,10 @@ function will_draw() {
     //}
 
     // ============================================
-    // 🌟 貼上這段：畫出受擊特效
+    // 🌟 Paste this block: draw the hit effect
     // ============================================
     if (wSprites.hitEffect.active) {
-        // 使用 'center' 對齊，並將 Y 軸設定在 floorY - 70 (大約是玩家身體中心點)
+        // Use 'center' alignment and set the Y axis to floorY - 70 (roughly the player's body center)
         will_drawSprite(wCtx, wAssets.hitEffect, wSprites.hitEffect, wSprites.hitEffect.hitX, wSprites.hitEffect.hitY, CONFIG.scale.hitEffect, false, 'center');
     }
 
@@ -5739,29 +5765,30 @@ function will_gameLoop(timestamp) {
 
 
 // ==========================================
-// 💍 飾品強化模擬器邏輯 (終極淨化 100% 邏輯版)
+// 💍 Accessory Enhancement Simulator logic (ultimate clean 100% logic edition)
 // ==========================================
 
-// 1. 建立飾品資料庫
+// 1. Build the accessory database
+// NOTE: `img` / `embImg` / `matImg` keep the original Chinese asset filenames — do not translate paths.
 const acc_items = [
-    { name: "請選擇飾品", mat: "", isPlaceholder: true }, 
-    { name: "支配者墜飾", mat: "扭曲的時間碎片" },
-    { name: "口紅控制器標誌", mat: "失去光芒的核心碎片" },
-    { name: "充滿魔力的眼罩", mat: "破滅的劍碎片" },
-    { name: "巨大的恐怖", mat: "巨大的恐怖" }, 
-    { name: "黑色光芒屠殺者：劍士", mat: "黑色光芒的殘骸" },
-    { name: "黑色光芒屠殺者：法師", mat: "黑色光芒的殘骸" },
-    { name: "黑色光芒屠殺者：弓箭手", mat: "黑色光芒的殘骸" },
-    { name: "黑色光芒屠殺者：盜賊", mat: "黑色光芒的殘骸" },
-    { name: "黑色光芒屠殺者：海盜", mat: "黑色光芒的殘骸" },
-    { name: "被詛咒的紅魔導書", mat: "破碎的鏡子碎片" },
-    { name: "被詛咒的藍魔導書", mat: "破碎的鏡子碎片" },
-    { name: "苦痛的根源", mat: "苦痛的根源" },
-    { name: "指揮官力量耳環", mat: "指揮官力量耳環" },
-    { name: "創世胸章", mat: "創世與破壞的氣息" } 
+    { name: "Select an accessory", mat: "", isPlaceholder: true }, 
+    { name: "Dominator Pendant", img: "assets/equipment/支配者墜飾.png", embImg: "assets/equipment/紋章支配者墜飾.png", mat: "Twisted Time Fragment", matImg: "assets/equipment/扭曲的時間碎片.png" },
+    { name: "Loose Control Machine Mark", img: "assets/equipment/口紅控制器標誌.png", embImg: "assets/equipment/紋章口紅控制器標誌.png", mat: "Dimmed Core Fragment", matImg: "assets/equipment/失去光芒的核心碎片.png" },
+    { name: "Magic Eyepatch", img: "assets/equipment/充滿魔力的眼罩.png", embImg: "assets/equipment/紋章充滿魔力的眼罩.png", mat: "Ruined Sword Fragment", matImg: "assets/equipment/破滅的劍碎片.png" },
+    { name: "Endless Terror", img: "assets/equipment/巨大的恐怖.png", embImg: "assets/equipment/紋章巨大的恐怖.png", mat: "Endless Terror", matImg: "assets/equipment/巨大的恐怖.png" }, 
+    { name: "Black Light Slayer: Warrior", img: "assets/equipment/黑色光芒屠殺者：劍士.png", embImg: "assets/equipment/紋章黑色光芒屠殺者：劍士.png", mat: "Black Light Remnant", matImg: "assets/equipment/黑色光芒的殘骸.png" },
+    { name: "Black Light Slayer: Magician", img: "assets/equipment/黑色光芒屠殺者：法師.png", embImg: "assets/equipment/紋章黑色光芒屠殺者：法師.png", mat: "Black Light Remnant", matImg: "assets/equipment/黑色光芒的殘骸.png" },
+    { name: "Black Light Slayer: Bowman", img: "assets/equipment/黑色光芒屠殺者：弓箭手.png", embImg: "assets/equipment/紋章黑色光芒屠殺者：弓箭手.png", mat: "Black Light Remnant", matImg: "assets/equipment/黑色光芒的殘骸.png" },
+    { name: "Black Light Slayer: Thief", img: "assets/equipment/黑色光芒屠殺者：盜賊.png", embImg: "assets/equipment/紋章黑色光芒屠殺者：盜賊.png", mat: "Black Light Remnant", matImg: "assets/equipment/黑色光芒的殘骸.png" },
+    { name: "Black Light Slayer: Pirate", img: "assets/equipment/黑色光芒屠殺者：海盜.png", embImg: "assets/equipment/紋章黑色光芒屠殺者：海盜.png", mat: "Black Light Remnant", matImg: "assets/equipment/黑色光芒的殘骸.png" },
+    { name: "Cursed Red Spellbook", img: "assets/equipment/被詛咒的紅魔導書.png", embImg: "assets/equipment/紋章被詛咒的紅魔導書.png", mat: "Broken Mirror Fragment", matImg: "assets/equipment/破碎的鏡子碎片.png" },
+    { name: "Cursed Blue Spellbook", img: "assets/equipment/被詛咒的藍魔導書.png", embImg: "assets/equipment/紋章被詛咒的藍魔導書.png", mat: "Broken Mirror Fragment", matImg: "assets/equipment/破碎的鏡子碎片.png" },
+    { name: "Source of Suffering", img: "assets/equipment/苦痛的根源.png", embImg: "assets/equipment/紋章苦痛的根源.png", mat: "Source of Suffering", matImg: "assets/equipment/苦痛的根源.png" },
+    { name: "Commanding Force Earring", img: "assets/equipment/指揮官力量耳環.png", embImg: "assets/equipment/紋章指揮官力量耳環.png", mat: "Commanding Force Earring", matImg: "assets/equipment/指揮官力量耳環.png" },
+    { name: "Genesis Badge", img: "assets/equipment/創世胸章.png", embImg: "assets/equipment/紋章創世胸章.png", mat: "Breath of Genesis and Destruction", matImg: "assets/equipment/創世與破壞的氣息.png" } 
 ];
 
-// 2. 預設機率表
+// 2. Default probability table
 const acc_default_probs = [
     [100, 0, 0, 0],   // +0 » +1 
     [60, 40, 0, 0],   // +1 » +2 
@@ -5775,20 +5802,20 @@ const acc_default_probs = [
     [3, 97, 0, 0]     // +9 » +10
 ];
 
-// 3. 紋章資料庫
+// 3. Emblem database
 const acc_emblems = [
-    "Lv.1 殘忍的紋章", 
-    "Lv.1 強力紋章", 
-    "Lv.1 神聖紋章", 
-    "Lv.1 征服紋章", 
-    "Lv.1 機靈紋章", 
-    "Lv.1 銳利紋章"
+    "Lv.1 Cruel Emblem", 
+    "Lv.1 Powerful Emblem", 
+    "Lv.1 Holy Emblem", 
+    "Lv.1 Conquest Emblem", 
+    "Lv.1 Clever Emblem", 
+    "Lv.1 Sharp Emblem"
 ];
 
 const acc_sfxSuccess = new Audio('assets/audio/Enchant.wav'); 
 const acc_sfxFail = new Audio('assets/audio/EnchantFail.mp3');
 
-// 狀態變數
+// State variables
 let acc_current_emblem = ""; 
 let acc_selected_idx = 0; 
 let acc_stars = 0;
@@ -5804,7 +5831,7 @@ function acc_toggleSound() {
     acc_isMuted = !acc_isMuted;
     let btn = document.getElementById('btn-sound-toggle-acc');
     if (btn) {
-        btn.innerText = acc_isMuted ? "🔇 音效：關閉" : "🔊 音效：開啟";
+        btn.innerText = acc_isMuted ? "🔇 Sound: Off" : "🔊 Sound: On";
         btn.className = acc_isMuted ? "btn-sound muted" : "btn-sound";
     }
     if (typeof gtag === 'function') {
@@ -5865,9 +5892,9 @@ function acc_customProbChange() {
     if (inS && inS.value !== "") {
         let val = parseFloat(inS.value);
         if (val > 100) {
-            inS.value = 100; // 超過 100 強制降回 100
+            inS.value = 100; // Values above 100 are forced back down to 100
         } else if (val < 0) {
-            inS.value = 0;   // 避免玩家輸入負數來搞破壞
+            inS.value = 0;   // Prevent players from entering negative numbers to break things
         }
     }
     acc_updateUI();
@@ -5881,8 +5908,8 @@ function acc_updateUI() {
     const lvTextElem = document.getElementById('acc-ui-lv-text'); 
 
     if (item.isPlaceholder) {
-        if (nameDisp) { nameDisp.innerText = "基本"; nameDisp.className = 'equip-name acc-equip-placeholder'; nameDisp.style.color = ''; }
-        if (matDisp) { matDisp.innerText = "材料"; matDisp.className = 'equip-name acc-equip-placeholder'; matDisp.style.color = ''; }
+        if (nameDisp) { nameDisp.innerText = "Base"; nameDisp.className = 'equip-name acc-equip-placeholder'; nameDisp.style.color = ''; }
+        if (matDisp) { matDisp.innerText = "Material"; matDisp.className = 'equip-name acc-equip-placeholder'; matDisp.style.color = ''; }
 
         document.getElementById('acc-ui-img-main').src = "";
         document.getElementById('acc-ui-img-mat').src = "";
@@ -5900,8 +5927,8 @@ function acc_updateUI() {
             statDetailElem.style.removeProperty('gap');
             statDetailElem.innerHTML = `
                 <div class="acc-placeholder-text">
-                    <div class="acc-placeholder-main">可使用兩個相同的飾品進行星力數值的強化。</div>
-                    <div class="acc-placeholder-sub">請在上方選單說明中確認詳細條件。</div>
+                    <div class="acc-placeholder-main">You can use two identical accessories to enhance their Starforce stats.</div>
+                    <div class="acc-placeholder-sub">Please check the detailed conditions in the menu description above.</div>
                 </div>`;
         }
 
@@ -5921,14 +5948,14 @@ function acc_updateUI() {
     
     let starOverlay = document.getElementById('acc-overlay-star');
     if (acc_stars >= 10) {
-        document.getElementById('acc-ui-img-main').src = `assets/equipment/紋章${item.name}.png`;
+        document.getElementById('acc-ui-img-main').src = item.embImg;
         if (starOverlay) { starOverlay.parentElement.style.display = 'flex'; starOverlay.innerText = 'M'; }
     } else {
-        document.getElementById('acc-ui-img-main').src = `assets/equipment/${item.name}.png`;
+        document.getElementById('acc-ui-img-main').src = item.img;
         if (starOverlay) { starOverlay.parentElement.style.display = 'flex'; starOverlay.innerText = acc_stars; }
     }
     
-    document.getElementById('acc-ui-img-mat').src = `assets/equipment/${item.mat}.png`;
+    document.getElementById('acc-ui-img-mat').src = item.matImg;
     document.getElementById('acc-ui-img-main').style.display = '';
     document.getElementById('acc-ui-img-mat').style.display = '';
 
@@ -5943,7 +5970,7 @@ function acc_updateUI() {
     let nextStarText = acc_stars >= 10 ? "MAX" : `+${acc_stars + 1}`;
     if (lvTextElem) lvTextElem.innerHTML = `+<span id="acc-star-curr">${acc_stars}</span> <span class="acc-lv-arrow">»</span> <span class="lv-next" style="color: #f3724c;"><span id="acc-star-next">${nextStarText}</span></span>`;
 
-    let isCmd = (item.name === "指揮官力量耳環" || item.name === "創世胸章"); 
+    let isCmd = (item.name === "Commanding Force Earring" || item.name === "Genesis Badge"); 
     let cumulative_normal = [0, 195000, 520000, 1170000, 2340000, 3900000, 5460000, 7020000, 8580000, 10140000, 11700000];
     let cumulative_cmd = [0, 292500, 780000, 1755000, 3510000, 5850000, 8190000, 10530000, 12870000, 15210000, 17550000];
     let inc_normal = [195000, 325000, 650000, 1170000, 1560000, 1560000, 1560000, 1560000, 1560000, 1560000];
@@ -5961,7 +5988,7 @@ function acc_updateUI() {
 
         let statHtml = `
             <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
-                <span class="acc-stat-title">最大傷害</span> 
+                <span class="acc-stat-title">Max Damage</span> 
                 <div class="acc-stat-values">
                     <span class="acc-stat-total">${total_curr.toLocaleString()}</span>
                     <span class="acc-stat-base">(${current_cumulative.toLocaleString()} + ${increase.toLocaleString()})</span>
@@ -6010,8 +6037,8 @@ function acc_updateUI() {
     if (statsContainer && !item.isPlaceholder) {
         let statsHtmlContent = `
             <div class="acc-stats-header">
-                <div>各星級消耗 <span class="acc-stats-hint">(隱藏未點擊)</span></div>
-                <div class="acc-stats-hint-ev">理論期望</div>
+                <div>Per-star usage <span class="acc-stats-hint">(hidden until attempted)</span></div>
+                <div class="acc-stats-hint-ev">Theoretical Expected</div>
             </div>
             <div class="acc-stats-body">
         `;
@@ -6027,15 +6054,15 @@ function acc_updateUI() {
                 statsHtmlContent += `
                 <div class="acc-stat-hist-row ${isCurrent}">
                     <div class="acc-hist-lv"><span class="lv-num">${i}</span><span class="arr">»</span><span class="lv-next-num">${i+1}</span></div>
-                    <div class="acc-hist-main">嘗試 <span class="val-try">${hist.attempts}</span> 次</div>
+                    <div class="acc-hist-main">Attempts: <span class="val-try">${hist.attempts}</span></div>
                     <div class="acc-hist-ev">${ev}</div>
                 </div>`;
             }
         }
         statsHtmlContent += `</div>
         <div class="acc-stats-footer">
-            <span>總嘗試：<span class="val-try">${acc_attempts}</span></span>
-            <span>失敗：<span class="val-fail">${acc_fails}</span></span>
+            <span>Total attempts: <span class="val-try">${acc_attempts}</span></span>
+            <span>Fails: <span class="val-fail">${acc_fails}</span></span>
         </div>`;
         
         statsContainer.innerHTML = statsHtmlContent;
@@ -6069,7 +6096,7 @@ function acc_executeEnhance() {
     if (!acc_isMuted) {
         let sfx = isSuccess ? acc_sfxSuccess : acc_sfxFail;
         sfx.currentTime = 0;
-        sfx.play().catch(e => console.log("音效未啟用", e));
+        sfx.play().catch(e => console.log("Sound not enabled", e));
     }
 
     let animOverlay = document.getElementById('acc-anim-overlay');
@@ -6116,16 +6143,16 @@ function acc_showResult(statusObj, oldStar, newStar) {
     let colorHex = "#4a5468"; 
     let titleStr = "";
 
-    if (statusObj.isSuccess) { titleStr = "強化成功"; colorHex = "#4a5468"; }
-    else if (statusObj.isMaintain) { titleStr = "等級維持"; colorHex = "#4a5468"; }
-    else if (statusObj.isDecrease) { titleStr = "強化下降"; colorHex = "#c0392b"; }
-    else if (statusObj.isReset) { titleStr = "裝備破壞"; colorHex = "#8e44ad"; }
+    if (statusObj.isSuccess) { titleStr = "Enhancement Success"; colorHex = "#4a5468"; }
+    else if (statusObj.isMaintain) { titleStr = "Level Maintained"; colorHex = "#4a5468"; }
+    else if (statusObj.isDecrease) { titleStr = "Enhancement Decreased"; colorHex = "#c0392b"; }
+    else if (statusObj.isReset) { titleStr = "Equipment Destroyed"; colorHex = "#8e44ad"; }
 
     titleElem.innerText = titleStr;
     titleElem.style.backgroundColor = colorHex;
 
     let item = acc_items[acc_selected_idx];
-    let isCmd = (item.name === "指揮官力量耳環" || item.name === "創世胸章"); 
+    let isCmd = (item.name === "Commanding Force Earring" || item.name === "Genesis Badge"); 
     let cumulative_normal = [0, 195000, 520000, 1170000, 2340000, 3900000, 5460000, 7020000, 8580000, 10140000, 11700000];
     let cumulative_cmd = [0, 292500, 780000, 1755000, 3510000, 5850000, 8190000, 10530000, 12870000, 15210000, 17550000];
     let inc_normal = [195000, 325000, 650000, 1170000, 1560000, 1560000, 1560000, 1560000, 1560000, 1560000];
@@ -6156,7 +6183,7 @@ function acc_showResult(statusObj, oldStar, newStar) {
             <div class="acc-stat-container acc-modal-stat">
                 <div class="acc-stat-wrapper" style="flex-direction: column; align-items: flex-start; gap: 0;">
                     <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
-                        <span class="acc-stat-title">最大傷害</span> 
+                        <span class="acc-stat-title">Max Damage</span> 
                         <div class="acc-stat-values">
                             <span class="acc-stat-total">${newTotal.toLocaleString()}</span>
                             <span class="acc-stat-base">(${oldCumulative.toLocaleString()} + ${increase.toLocaleString()})</span>
@@ -6173,7 +6200,7 @@ function acc_showResult(statusObj, oldStar, newStar) {
             <div class="acc-stat-container acc-modal-stat">
                 <div class="acc-stat-wrapper" style="flex-direction: column; align-items: flex-start; gap: 0;">
                     <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
-                        <span class="acc-stat-title">最大傷害</span> 
+                        <span class="acc-stat-title">Max Damage</span> 
                         <div class="acc-stat-values">
                             <span class="acc-stat-total">${currentCumulative.toLocaleString()}</span>
                             <span class="acc-stat-base">(${currentCumulative.toLocaleString()} + 0)</span>
@@ -6190,13 +6217,13 @@ function acc_showResult(statusObj, oldStar, newStar) {
     let mStarTag = document.getElementById('acc-m-star-tag');
 
     if (newStar >= 10) {
-        if (mImg) mImg.src = `assets/equipment/紋章${item.name}.png`;
+        if (mImg) mImg.src = item.embImg;
         if (mStarTag) {
             mStarTag.parentElement.style.display = 'flex';
             mStarTag.innerText = 'M';
         }
     } else {
-        if (mImg) mImg.src = `assets/equipment/${item.name}.png`;
+        if (mImg) mImg.src = item.img;
         if (mStarTag) {
             mStarTag.parentElement.style.display = 'flex';
             mStarTag.innerText = newStar;
@@ -6208,7 +6235,7 @@ function acc_showResult(statusObj, oldStar, newStar) {
     
     let attemptsElem = document.getElementById('acc-m-attempts-text');
     if (attemptsElem) {
-        attemptsElem.innerHTML = `累積強化 <span class="acc-m-attempts-num">${acc_current_level_attempts}</span> 次`;
+        attemptsElem.innerHTML = `Total attempts: <span class="acc-m-attempts-num">${acc_current_level_attempts}</span>`;
     }
 
     if (document.getElementById('acc-m-old-star')) document.getElementById('acc-m-old-star').innerText = oldStar;
@@ -6262,10 +6289,10 @@ function acc_reset() {
 }
 
 // ==========================================
-// 🛡️ 紋章強化模擬器邏輯 (Emblem Enhance)
+// 🛡️ Emblem Enhancement Simulator logic (Emblem Enhance)
 // ==========================================
 
-// 1. 屬性資料庫 (Lv 1 ~ 15)
+// 1. Stat database (Lv 1 ~ 15)
 const emb_stats_data = [
     { lv: 1, maxDmg: 0, critDmg: 5.0 },
     { lv: 2, maxDmg: 0, critDmg: 8.0 },
@@ -6284,28 +6311,34 @@ const emb_stats_data = [
     { lv: 15, maxDmg: 12000000, critDmg: 28.0 }
 ];
 
-// 2. 升級機率與材料資料庫 (升級 "前往" 該等級所需)
+// 2. Upgrade rate & material database (cost of upgrading "to" that level)
 const emb_rate_data = [
-    { baseRate: 80, maxMat: 2, matName: "紋章的痕跡" },       // 1->2
-    { baseRate: 60, maxMat: 2, matName: "紋章的痕跡" },       // 2->3
-    { baseRate: 30, maxMat: 4, matName: "紋章的痕跡" },       // 3->4
-    { baseRate: 20, maxMat: 5, matName: "紋章的痕跡" },       // 4->5
-    { baseRate: 20, maxMat: 5, matName: "紋章的痕跡" },       // 5->6
-    { baseRate: 15, maxMat: 5, matName: "紋章的痕跡" },       // 6->7
-    { baseRate: 100, maxMat: 1, matName: "混沌紋章的痕跡" },   // 7->8
-    { baseRate: 100, maxMat: 1, matName: "混沌紋章的痕跡" },   // 8->9
-    { baseRate: 50, maxMat: 2, matName: "混沌紋章的痕跡" },    // 9->10
-    { baseRate: 25, maxMat: 3, matName: "混沌紋章的痕跡" },    // 10->11
-    { baseRate: 20, maxMat: 3, matName: "混沌紋章的痕跡" },    // 11->12
-    { baseRate: 15, maxMat: 3, matName: "混沌紋章的痕跡" },    // 12->13
-    { baseRate: 10, maxMat: 4, matName: "混沌紋章的痕跡" },    // 13->14
-    { baseRate: 5, maxMat: 6, matName: "混沌紋章的痕跡" }      // 14->15
+    { baseRate: 80, maxMat: 2, matName: "Emblem Trace" },       // 1->2
+    { baseRate: 60, maxMat: 2, matName: "Emblem Trace" },       // 2->3
+    { baseRate: 30, maxMat: 4, matName: "Emblem Trace" },       // 3->4
+    { baseRate: 20, maxMat: 5, matName: "Emblem Trace" },       // 4->5
+    { baseRate: 20, maxMat: 5, matName: "Emblem Trace" },       // 5->6
+    { baseRate: 15, maxMat: 5, matName: "Emblem Trace" },       // 6->7
+    { baseRate: 100, maxMat: 1, matName: "Chaos Emblem Trace" },   // 7->8
+    { baseRate: 100, maxMat: 1, matName: "Chaos Emblem Trace" },   // 8->9
+    { baseRate: 50, maxMat: 2, matName: "Chaos Emblem Trace" },    // 9->10
+    { baseRate: 25, maxMat: 3, matName: "Chaos Emblem Trace" },    // 10->11
+    { baseRate: 20, maxMat: 3, matName: "Chaos Emblem Trace" },    // 11->12
+    { baseRate: 15, maxMat: 3, matName: "Chaos Emblem Trace" },    // 12->13
+    { baseRate: 10, maxMat: 4, matName: "Chaos Emblem Trace" },    // 13->14
+    { baseRate: 5, maxMat: 6, matName: "Chaos Emblem Trace" }      // 14->15
 ];
 
-const emb_sfxSuccess = new Audio('assets/audio/Enchant.wav'); 
-const emb_sfxFail = new Audio('assets/audio/Enchant.wav'); // TODO: 未來若有失敗音效可替換此檔名
+// Material display name → asset paths (asset filenames keep the original Chinese; do not translate them)
+const emb_mat_assets = {
+    "Emblem Trace": { item: "assets/emblem/Item_紋章的痕跡.png", icon: "assets/emblem/icon_紋章的痕跡.png" },
+    "Chaos Emblem Trace": { item: "assets/emblem/Item_混沌紋章的痕跡.png", icon: "assets/emblem/icon_混沌紋章的痕跡.png" }
+};
 
-// 狀態變數
+const emb_sfxSuccess = new Audio('assets/audio/Enchant.wav'); 
+const emb_sfxFail = new Audio('assets/audio/Enchant.wav'); // TODO: swap in a dedicated fail sound file if one becomes available
+
+// State variables
 let emb_lv = 1; 
 let emb_mat_count = 1;
 let emb_premium_mat_count = 0;
@@ -6331,7 +6364,7 @@ function emb_toggleSound() {
     emb_isMuted = !emb_isMuted;
     let btn = document.getElementById('btn-sound-toggle-emb');
     if (btn) {
-        btn.innerText = emb_isMuted ? "🔇 音效：關閉" : "🔊 音效：開啟";
+        btn.innerText = emb_isMuted ? "🔇 Sound: Off" : "🔊 Sound: On";
         btn.className = emb_isMuted ? "btn-sound muted" : "btn-sound";
     }
     if (typeof gtag === 'function') {
@@ -6345,11 +6378,11 @@ function emb_forceStateChange() {
     if (emb_isAnimating) return;
     
     let selectElem = document.getElementById('emb-lv-select');
-    if (!selectElem) return; // 加入防呆檢查
+    if (!selectElem) return; // Added sanity check
 
     emb_lv = parseInt(selectElem.value) || 1;
     
-    // 如果手動選擇的等級小於 15，確保選單裡沒有 Lv.15
+    // If the manually selected level is below 15, make sure Lv.15 is not in the dropdown
     if (emb_lv < 15) {
         let opt15 = selectElem.querySelector('option[value="15"]');
         if (opt15) opt15.remove();
@@ -6368,22 +6401,22 @@ function emb_getMaxPremiumMat(rateInfo = emb_rate_data[emb_lv - 1]) {
 }
 
 // ==========================================
-// 🔄 紋章模擬器：更新 UI 畫面 (最終純淨版)
+// 🔄 Emblem simulator: update the UI (final clean edition)
 // ==========================================
 function emb_updateUI() {
     let selectElem = document.getElementById('emb-lv-select');
     if (selectElem) {
-        // 動態解鎖 Lv.15 選項
+        // Dynamically unlock the Lv.15 option
         if (emb_lv === 15 && !selectElem.querySelector('option[value="15"]')) {
             selectElem.insertAdjacentHTML('beforeend', `<option value="15">Lv.15</option>`);
         }
-        selectElem.value = emb_lv; // 設定目前選中的值
+        selectElem.value = emb_lv; // Set the currently selected value
     }
     
     let currData = emb_stats_data[emb_lv - 1];
     let nextData = emb_lv < 15 ? emb_stats_data[emb_lv] : currData;
     
-    // 更新介面數值
+    // Update the on-screen values
     if (document.getElementById('emb-ui-curr-lv')) document.getElementById('emb-ui-curr-lv').innerText = emb_lv;
     
     let diamondLvElem = document.getElementById('emb-ui-diamond-lv');
@@ -6403,7 +6436,7 @@ function emb_updateUI() {
         let increase = nextData.maxDmg - currData.maxDmg;
         statHtml += `
             <div class="emb-stat-item">
-                <span class="emb-stat-label">最大傷害</span>
+                <span class="emb-stat-label">Max Damage</span>
                 <span class="emb-stat-val">
                     ${nextData.maxDmg.toLocaleString()}
                     ${emb_lv < 15 ? `(<span class="emb-val-highlight">▲${increase.toLocaleString()}</span>)` : ''}
@@ -6414,7 +6447,7 @@ function emb_updateUI() {
     let critInc = (nextData.critDmg - currData.critDmg).toFixed(1);
     statHtml += `
         <div class="emb-stat-item">
-            <span class="emb-stat-label">致命攻擊傷害</span>
+            <span class="emb-stat-label">Critical Damage</span>
             <span class="emb-stat-val">
                 ${nextData.critDmg.toFixed(1)}%
                 ${emb_lv < 15 ? `(<span class="emb-val-highlight">▲${critInc}%</span>)` : ''}
@@ -6455,8 +6488,8 @@ function emb_updateUI() {
         if (btnAction) btnAction.disabled = true;
     } else {
         let rateInfo = emb_rate_data[emb_lv - 1];
-        if (document.getElementById('emb-ui-img-mat')) document.getElementById('emb-ui-img-mat').src = `assets/emblem/Item_${rateInfo.matName}.png`;
-        if (maxMatBtn) maxMatBtn.hidden = rateInfo.matName === "混沌紋章的痕跡";
+        if (document.getElementById('emb-ui-img-mat')) document.getElementById('emb-ui-img-mat').src = emb_mat_assets[rateInfo.matName].item;
+        if (maxMatBtn) maxMatBtn.hidden = rateInfo.matName === "Chaos Emblem Trace";
         
         const premiumAvailable = emb_lv >= 7;
         const maxPremiumMat = premiumAvailable ? emb_getMaxPremiumMat(rateInfo) : 0;
@@ -6489,13 +6522,13 @@ function emb_updateUI() {
         if (btnAction) btnAction.disabled = (emb_mat_count + emb_premium_mat_count) === 0;
     }
 
-    // 📊 下方動態統計面板渲染
+    // 📊 Render the dynamic stats panel below
     let statsContainer = document.getElementById('emb-stats-container');
     if (statsContainer) {
         let statsHtmlContent = `
             <div class="acc-stats-header">
-                <div>各等級消耗 <span class="acc-stats-hint">(隱藏未點擊)</span></div>
-                <div class="acc-stats-hint-ev">當前期望</div>
+                <div>Per-level usage <span class="acc-stats-hint">(hidden until attempted)</span></div>
+                <div class="acc-stats-hint-ev">Current Expected</div>
             </div>
             <div class="acc-stats-body">
         `;
@@ -6514,8 +6547,8 @@ function emb_updateUI() {
                 let evAttempts = 100 / currentSuccessRate; 
                 let evMats = evAttempts * totalMatToUse;
                 
-                // 單行期望值，沒有 <br>
-                evText = `${evAttempts.toFixed(1)}次 <span style="font-size: 11px; color:#888;">(約${evMats.toFixed(1)}個)</span>`;
+                // Single-line expected value, no <br>
+                evText = `${evAttempts.toFixed(1)} tries <span style="font-size: 11px; color:#888;">(~${evMats.toFixed(1)} mats)</span>`;
             }
             
             if (hist.attempts > 0 || i === emb_lv) {
@@ -6526,7 +6559,7 @@ function emb_updateUI() {
                 if (standardMatsUsed > 0) {
                     materialParts.push(`
                         <span class="emb-hist-material-item" title="${rateInfo.matName}">
-                            <img src="assets/emblem/icon_${rateInfo.matName}.png" alt="${rateInfo.matName}" onerror="this.style.display='none'">
+                            <img src="${emb_mat_assets[rateInfo.matName].icon}" alt="${rateInfo.matName}" onerror="this.style.display='none'">
                             <strong>${standardMatsUsed}</strong>
                         </span>
                     `);
@@ -6534,8 +6567,8 @@ function emb_updateUI() {
 
                 if (hist.premiumMats > 0) {
                     materialParts.push(`
-                        <span class="emb-hist-material-item" title="優質混沌紋章的痕跡">
-                            <img src="assets/emblem/icon_優質混沌紋章的痕跡.png" alt="優質混沌紋章的痕跡" onerror="this.style.display='none'">
+                        <span class="emb-hist-material-item" title="Premium Chaos Emblem Trace">
+                            <img src="assets/emblem/icon_優質混沌紋章的痕跡.png" alt="Premium Chaos Emblem Trace" onerror="this.style.display='none'">
                             <strong>${hist.premiumMats}</strong>
                         </span>
                     `);
@@ -6543,9 +6576,9 @@ function emb_updateUI() {
 
                 const materialUsageHtml = materialParts.length > 0
                     ? materialParts.join('<span class="emb-hist-material-plus">+</span>')
-                    : '<span class="emb-hist-empty">尚未消耗</span>';
+                    : '<span class="emb-hist-empty">None used yet</span>';
                 
-                // 🌟 1. 將網格改為 1fr auto 1fr (左右平分，中間自適應)
+                // 🌟 1. Change the grid to 1fr auto 1fr (equal sides, auto-sized center)
                 statsHtmlContent += `
                 <div class="acc-stat-hist-row ${isCurrent}" style="grid-template-columns: 1fr auto 1fr; align-items: center;">
                     
@@ -6559,12 +6592,12 @@ function emb_updateUI() {
             }
         }
         
-        // 🌟 完全移除嘗試/成功/失敗，只保留置中的材料總結
+        // 🌟 Attempts/successes/fails removed entirely; keep only the centered material summary
         statsHtmlContent += `</div>
         <div class="emb-material-summary">
-            <div>一般痕跡：<span style="color: #f3724c; font-size: 16px;">${emb_mats_normal_used}</span></div>
-            <div>混沌痕跡：<span style="color: #8e44ad; font-size: 16px;">${emb_mats_chaos_used}</span></div>
-            <div>優質混沌：<span style="color: #d49a13; font-size: 16px;">${emb_mats_premium_used}</span></div>
+            <div>Normal Traces: <span style="color: #f3724c; font-size: 16px;">${emb_mats_normal_used}</span></div>
+            <div>Chaos Traces: <span style="color: #8e44ad; font-size: 16px;">${emb_mats_chaos_used}</span></div>
+            <div>Premium Chaos: <span style="color: #d49a13; font-size: 16px;">${emb_mats_premium_used}</span></div>
         </div>`;
         
         statsContainer.innerHTML = statsHtmlContent;
@@ -6628,7 +6661,7 @@ function emb_executeEnhance() {
     emb_stats_history[oldLv].lastMatCount = emb_mat_count;
     emb_stats_history[oldLv].lastPremiumCount = emb_premium_mat_count;
 
-    if (rateInfo.matName === "紋章的痕跡") {
+    if (rateInfo.matName === "Emblem Trace") {
         emb_mats_normal_used += emb_mat_count;
     } else {
         emb_mats_chaos_used += emb_mat_count;
@@ -6644,7 +6677,7 @@ function emb_executeEnhance() {
     if (!emb_isMuted) {
         let sfx = isSuccess ? emb_sfxSuccess : emb_sfxFail; 
         sfx.currentTime = 0;
-        sfx.play().catch(e => console.log("音效未啟用", e));
+        sfx.play().catch(e => console.log("Sound not enabled", e));
     }
 
     let animOverlay = document.getElementById('emb-anim-overlay');
@@ -6671,7 +6704,7 @@ function emb_showResult(isSuccess, oldLv, newLv) {
     let modal = document.getElementById('emb-result-modal');
     if (!modal) return;
 
-    if (document.getElementById('emb-m-title')) document.getElementById('emb-m-title').innerText = isSuccess ? "紋章強化成功" : "紋章強化失敗";
+    if (document.getElementById('emb-m-title')) document.getElementById('emb-m-title').innerText = isSuccess ? "Emblem Enhancement Success" : "Emblem Enhancement Failed";
     if (document.getElementById('emb-m-old-lv')) document.getElementById('emb-m-old-lv').innerText = oldLv;
     if (document.getElementById('emb-m-new-lv')) document.getElementById('emb-m-new-lv').innerText = newLv;
     
@@ -6692,7 +6725,7 @@ function emb_showResult(isSuccess, oldLv, newLv) {
         let increase = newData.maxDmg - oldData.maxDmg;
         statHtml += `
             <div class="emb-m-stat-item">
-                <span class="emb-m-stat-label ${isSuccess ? 'success' : ''}">最大傷害</span>
+                <span class="emb-m-stat-label ${isSuccess ? 'success' : ''}">Max Damage</span>
                 <span class="emb-m-stat-val ${isSuccess ? 'success-val' : 'fail-val'}">
                     ${isSuccess ? newData.maxDmg.toLocaleString() : oldData.maxDmg.toLocaleString()}
                     ${isSuccess ? `<span>(▲${increase.toLocaleString()})</span>` : ''}
@@ -6703,7 +6736,7 @@ function emb_showResult(isSuccess, oldLv, newLv) {
     let critInc = (newData.critDmg - oldData.critDmg).toFixed(1);
     statHtml += `
         <div class="emb-m-stat-item">
-            <span class="emb-m-stat-label">致命攻擊傷害</span>
+            <span class="emb-m-stat-label">Critical Damage</span>
             <span class="emb-m-stat-val ${isSuccess ? 'success-val' : 'fail-val'}">
                 ${isSuccess ? newData.critDmg.toFixed(1) : oldData.critDmg.toFixed(1)}%
                 ${isSuccess ? `<span>(▲${critInc}%)</span>` : ''}
@@ -6714,7 +6747,7 @@ function emb_showResult(isSuccess, oldLv, newLv) {
 
     let attemptsElem = document.getElementById('emb-m-attempts-text');
     if (attemptsElem) {
-        attemptsElem.innerHTML = `累積強化 <span class="acc-m-attempts-num">${emb_current_level_attempts}</span> 次`;
+        attemptsElem.innerHTML = `Total attempts: <span class="acc-m-attempts-num">${emb_current_level_attempts}</span>`;
     }
 
     let costBox = document.getElementById('emb-m-bottom-cost');
@@ -6746,7 +6779,7 @@ function emb_closeResult() {
 function emb_reset() {
     if (emb_isAnimating) return;
 
-    // 1. 重設 JavaScript 變數
+    // 1. Reset JavaScript variables
     emb_lv = 1;
     emb_mat_count = 1;
     emb_premium_mat_count = 0;
@@ -6758,7 +6791,7 @@ function emb_reset() {
     emb_mats_chaos_used = 0;
     emb_mats_premium_used = 0;
     
-    // 🌟 同步更新：確保清除狀態時，這個新欄位也回到預設值 1
+    // 🌟 Kept in sync: make sure this new field also returns to its default of 1 when clearing state
     emb_stats_history = Array.from({length: 15}, () => ({
         attempts: 0,
         fails: 0,
@@ -6770,13 +6803,13 @@ function emb_reset() {
     
     let selectElem = document.getElementById('emb-lv-select');
     if (selectElem) {
-        selectElem.value = "1"; // 強制選單歸零回 Lv.1
+        selectElem.value = "1"; // Force the dropdown back to Lv.1
         
-        // 確保 Lv.15 選項被移除
+        // Make sure the Lv.15 option is removed
         let opt15 = selectElem.querySelector('option[value="15"]');
         if (opt15) opt15.remove();
     }
     
-    // 3. 最後再呼叫更新畫面
+    // 3. Finally, refresh the UI
     emb_forceStateChange();
 }

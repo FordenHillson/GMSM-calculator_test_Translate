@@ -31,14 +31,15 @@
                 try {
                     if (typeof image.decode === "function") await image.decode();
                 } catch (decodeError) {
-                    // 部分舊版行動瀏覽器會拒絕已完成載入圖片的 decode()，
-                    // 此時 onload 已代表圖片可正常使用，不阻止特效播放。
+                    // Some older mobile browsers reject decode() on an already-loaded
+                    // image; onload already means the image is usable, so don't block
+                    // the effect playback.
                 }
                 resolve(image);
             };
             image.onerror = () => {
                 imageCache.delete(path);
-                reject(new Error(`製作特效圖集載入失敗：${path}`));
+                reject(new Error(`Failed to load craft effect atlas: ${path}`));
             };
             image.src = path;
         });
@@ -53,7 +54,7 @@
         return loadAtlas(path, priority)
             .then(() => true)
             .catch(error => {
-                console.warn(`製作特效預載失敗：${family}`, error);
+                console.warn(`Failed to preload craft effects: ${family}`, error);
                 return false;
             });
     }
