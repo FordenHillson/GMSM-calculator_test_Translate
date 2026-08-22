@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>楓之谷M 也許有用的工具</title>
-    <meta property="og:title" content="楓之谷M 也許有用的工具" />
-    <meta property="og:description" content="裡面有一點可能用不到但又用的到的東西" />
+    <title>MapleStory M Maybe-Useful Tools</title>
+    <meta property="og:title" content="MapleStory M Maybe-Useful Tools" />
+    <meta property="og:description" content="A few things you might not need, yet somehow will." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/" />
     <script>
@@ -14,7 +14,7 @@
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
         } catch (error) {
-            // 瀏覽器停用儲存時仍維持日間模式。
+            // Stay in light mode when the browser has storage disabled.
         }
     </script>
     <link rel="stylesheet" href="style.css">
@@ -32,18 +32,18 @@
 <div class="container">
 
     <div class="top-header-section">
-        <h1 class="main-site-title">楓之谷M 也許有用的工具</h1>
+        <h1 class="main-site-title">MapleStory M Maybe-Useful Tools</h1>
 
         <div class="top-nav-bar">
             <div class="nav-side left-side">
-                <button id="btn-home" onclick="switchTab('home')" class="nav-btn">主選單</button>
+                <button id="btn-home" onclick="switchTab('home')" class="nav-btn">Main Menu</button>
             </div>
 
-            <div id="sub-page-title" class="nav-title-glass">主選單</div>
+            <div id="sub-page-title" class="nav-title-glass">Main Menu</div>
 
             <div class="nav-side right-side">
                 <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()"
-                    aria-label="切換至夜間模式" aria-pressed="false">
+                    aria-label="Switch to Dark Mode" aria-pressed="false">
                     <span class="icon-sun">☀️</span>
                     <span class="icon-moon">🌙</span>
                 </button>
@@ -58,13 +58,13 @@
                     <img src="assets/menu/icon_公告.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">布告欄</span>
+                    <span class="app-title">Notice Board</span>
                 </span>
                 <span id="notice-unread-badge" class="app-status-badge app-status-badge-new app-status-badge-unread" hidden>NEW</span>
             </button>
 
             <div class="home-menu-category home-menu-category-simulator" role="heading" aria-level="2">
-                <span>模擬器</span>
+                <span>Simulators</span>
                 <small>6</small>
             </div>
 
@@ -73,7 +73,7 @@
                     <img src="assets/menu/icon_超越模擬器.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">超越模擬器</span>
+                    <span class="app-title">Transcendence Simulator</span>
                 </span>
             </button>
 
@@ -82,9 +82,9 @@
                     <img src="assets/menu/icon_製作模擬器.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">製作模擬器</span>
+                    <span class="app-title">Crafting Simulator</span>
                 </span>
-                <span id="menu-badge-craft" class="app-status-badge app-status-badge-update" hidden>新增製作階段</span>
+                <span id="menu-badge-craft" class="app-status-badge app-status-badge-update" hidden>New crafting stage</span>
             </button>
 
             <button type="button" class="app-card app-card-has-badge" onclick="switchTab('emb-enhance')">
@@ -92,7 +92,7 @@
                     <img src="assets/emblem/icon_紋章模擬.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">紋章模擬器</span>
+                    <span class="app-title">Emblem Simulator</span>
                 </span>
                 <span id="menu-badge-emb-enhance" class="app-status-badge app-status-badge-update" hidden>UPDATE</span>
             </button>
@@ -102,7 +102,7 @@
                     <img src="assets/menu/icon_飾品模擬.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">飾品強化模擬器</span>
+                    <span class="app-title">Accessory Enhancement Simulator</span>
                 </span>
             </button>
 
@@ -111,7 +111,7 @@
                     <img src="assets/menu/icon_星力模擬.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">星力強化模擬器</span>
+                    <span class="app-title">Starforce Enhancement Simulator</span>
                 </span>
             </button>
 
@@ -120,12 +120,12 @@
                     <img src="assets/menu/icon_威爾練習機.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">威爾二階練習機</span>
+                    <span class="app-title">Will Phase 2 Practice Tool</span>
                 </span>
             </button>
 
             <div class="home-menu-category home-menu-category-calculator" role="heading" aria-level="2">
-                <span>計算機</span>
+                <span>Calculators</span>
                 <small>5</small>
             </div>
 
@@ -135,7 +135,7 @@
                         onerror="this.style.display='none'">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">極限屬性計算機</span>
+                    <span class="app-title">Hyper Stat Calculator</span>
                 </span>
                 <span id="menu-badge-hyper-stat" class="app-status-badge app-status-badge-new" hidden>NEW</span>
             </button>
@@ -148,7 +148,7 @@
                     </span>
                 </span>
                 <span class="app-info">
-                    <span class="app-title">符文計算機</span>
+                    <span class="app-title">Rune Calculator</span>
                 </span>
                 <span id="menu-badge-rune" class="app-status-badge app-status-badge-new" hidden>NEW</span>
             </button>
@@ -158,7 +158,7 @@
                     <img src="assets/menu/icon_無視防禦計算機.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">無視防禦計算機</span>
+                    <span class="app-title">Ignore Defense Calculator</span>
                 </span>
             </button>
 
@@ -167,7 +167,7 @@
                     <img src="assets/hexa/icon_HEXA矩陣_紫.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">六轉進度計算機</span>
+                    <span class="app-title">6th Job Progress Calculator</span>
                 </span>
             </button>
 
@@ -176,13 +176,13 @@
                     <img src="assets/menu/icon_解放進度計算機.png" class="menu-custom-img" alt="" onerror="this.style.display='none'">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">創世解放計算機</span>
+                    <span class="app-title">Genesis Liberation Calculator</span>
                 </span>
                 <span id="menu-badge-liberation" class="app-status-badge app-status-badge-new" hidden>NEW</span>
             </button>
 
             <div class="home-menu-category home-menu-category-hexa" role="heading" aria-level="2">
-                <span>HEXA 相關</span>
+                <span>HEXA Tools</span>
                 <small>4</small>
             </div>
 
@@ -191,7 +191,7 @@
                     <img src="assets/menu/icon_HEXA屬性模擬器.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">HEXA 屬性模擬器</span>
+                    <span class="app-title">HEXA Stat Simulator</span>
                 </span>
             </button>
 
@@ -200,7 +200,7 @@
                     <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">HEXA 懶人重製表</span>
+                    <span class="app-title">HEXA Quick Decision Table</span>
                 </span>
             </button>
 
@@ -209,7 +209,7 @@
                     <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">HEXA 重置決策模擬</span>
+                    <span class="app-title">HEXA Reset Decision Simulator</span>
                 </span>
             </button>
 
@@ -218,7 +218,7 @@
                     <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info">
-                    <span class="app-title">HEXA 目標機率模擬</span>
+                    <span class="app-title">HEXA Target Probability Simulator</span>
                 </span>
             </button>
         </div>
@@ -229,14 +229,14 @@
                     <img src="assets/menu/icon_資料備份與還原.webp" alt="" onerror="this.style.display='none'">
                 </span>
                 <div>
-                    <h2 id="data-backup-title">資料備份與還原</h2>
-                    <p>備份已儲存的計算機輸入，換裝置或清除瀏覽器前都能保留。</p>
+                    <h2 id="data-backup-title">Data Backup & Restore</h2>
+                    <p>Back up your saved calculator inputs so they survive switching devices or clearing your browser.</p>
                 </div>
             </div>
             <div class="data-backup-actions">
-                <button class="data-backup-btn data-backup-export" type="button" onclick="exportSiteDataBackup()">匯出備份</button>
-                <button class="data-backup-btn data-backup-import" type="button" onclick="openSiteDataBackupImport()">匯入備份</button>
-                <button class="data-backup-btn data-backup-clear" type="button" onclick="clearSavedCalculatorData()">清除計算資料</button>
+                <button class="data-backup-btn data-backup-export" type="button" onclick="exportSiteDataBackup()">Export Backup</button>
+                <button class="data-backup-btn data-backup-import" type="button" onclick="openSiteDataBackupImport()">Import Backup</button>
+                <button class="data-backup-btn data-backup-clear" type="button" onclick="clearSavedCalculatorData()">Clear Calculator Data</button>
                 <input id="data-backup-file-input" type="file" accept=".json,application/json" hidden
                     onchange="importSiteDataBackup(this.files[0]); this.value = ''">
             </div>
@@ -247,9 +247,9 @@
             <div class="memo-content">
                 <img src="assets/site/image_Discord_ID.png" alt=" Discord Card" class="memo-apng">
                 <div class="memo-text-area">
-                    <div class="memo-title">Bug 告知</div>
-                    <p>如果有發現什麼 Bug 可以加我的 Discord </p>
-                    <p class="memo-simple-text">紙條：露娜-迷你安安 <br class="mobile-br">（留言 Discord 名稱我方便確認好友）</p>
+                    <div class="memo-title">Bug Reports</div>
+                    <p>If you find any bugs, feel free to add me on Discord </p>
+                    <p class="memo-simple-text">In-game note: Luna - MiniAnAn <br class="mobile-br">(Leave your Discord name so I can confirm the friend request)</p>
                 </div>
             </div>
         </div>
@@ -262,11 +262,11 @@
             </div>
             <div class="notice-hero-content">
                 <div class="notice-hero-meta">
-                    <span class="notice-status">最新更新</span>
+                    <span class="notice-status">Latest Update</span>
                     <time datetime="2026-08-16">2026.08.16</time>
                 </div>
-                <h2 id="notice-latest-title">創世解放計算機上線</h2>
-                <p>新增創世解放、創世鍊成與創世鍊成石三個獨立進度計算分頁。</p>
+                <h2 id="notice-latest-title">Genesis Liberation Calculator Released</h2>
+                <p>Added three separate progress-tracking tabs: Genesis Liberation, Genesis Alchemy, and Genesis Alchemy Stone.</p>
             </div>
         </section>
 
@@ -274,7 +274,7 @@
             <div class="notice-section-heading">
                 <div>
                     <span class="notice-section-eyebrow">CHANGELOG</span>
-                    <h2 id="notice-timeline-title">更新時間軸</h2>
+                    <h2 id="notice-timeline-title">Update Timeline</h2>
                 </div>
             </div>
 
@@ -284,11 +284,11 @@
                     <article class="notice-release">
                         <header>
                             <time datetime="2026-08-16">2026 / 08 / 16</time>
-                            <span class="notice-latest-badge">最新</span>
+                            <span class="notice-latest-badge">Latest</span>
                         </header>
                         <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">新增</span><span>創世解放、創世鍊成與創世鍊成石計算功能。</span></li>
-                            <li><span class="notice-tag notice-tag-data">提醒</span><span>數據來源尚未於遊戲內正式驗證，實際請以遊戲內顯示為主。</span></li>
+                            <li><span class="notice-tag notice-tag-new">New</span><span>Genesis Liberation, Genesis Alchemy, and Genesis Alchemy Stone calculators.</span></li>
+                            <li><span class="notice-tag notice-tag-data">Note</span><span>The data has not yet been verified in-game, so treat the in-game values as authoritative.</span></li>
                         </ul>
                     </article>
                 </li>
@@ -300,7 +300,7 @@
                             <time datetime="2026-08-09">2026 / 08 / 09</time>
                         </header>
                         <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">新增</span><span>混沌製作航海師。</span></li>
+                            <li><span class="notice-tag notice-tag-new">New</span><span>Chaos AbsoLab crafting.</span></li>
                         </ul>
                     </article>
                 </li>
@@ -312,7 +312,7 @@
                             <time datetime="2026-08-03">2026 / 08 / 03</time>
                         </header>
                         <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-update">更新</span><span>加入正式製作成功／失敗特效。</span></li>
+                            <li><span class="notice-tag notice-tag-update">Update</span><span>Added the official crafting success/failure effects.</span></li>
                         </ul>
                     </article>
                 </li>
@@ -324,11 +324,11 @@
                             <time datetime="2026-07-30">2026 / 07 / 30</time>
                         </header>
                         <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">新增</span><span>符文計算機、極限屬性計算機。</span></li>
-                            <li><span class="notice-tag notice-tag-update">更新</span><span>調整製作模擬器有跟沒有一樣的獎勵機率系統，紋章模擬器加入優質盤子混沌紋章。</span></li>
-                            <li><span class="notice-tag notice-tag-data">保存</span><span>計算機支援自動記錄，並加入資料匯出、匯入與清除功能。</span></li>
-                            <li><span class="notice-tag notice-tag-update">介面</span><span>主選單加入工具分類，手機版改為兩欄卡片；布告欄改為更新時間軸並加入未讀提示。</span></li>
-                            <li><span class="notice-tag notice-tag-new">改善</span><span>手機版新增返回頂部按鈕，修正夜間模式保存，並改善主選單的鍵盤操作。</span></li>
+                            <li><span class="notice-tag notice-tag-new">New</span><span>Rune Calculator and Hyper Stat Calculator.</span></li>
+                            <li><span class="notice-tag notice-tag-update">Update</span><span>Reworked the Crafting Simulator's barely-noticeable bonus rate system, and added the Premium Chaos Emblem to the Emblem Simulator.</span></li>
+                            <li><span class="notice-tag notice-tag-data">Save</span><span>Calculators now auto-save, with data export, import, and clear functions added.</span></li>
+                            <li><span class="notice-tag notice-tag-update">UI</span><span>Main menu now has tool categories with a two-column card layout on mobile; the Notice Board became an update timeline with unread indicators.</span></li>
+                            <li><span class="notice-tag notice-tag-new">Improve</span><span>Added a back-to-top button on mobile, fixed dark mode persistence, and improved keyboard navigation in the main menu.</span></li>
                         </ul>
                     </article>
                 </li>
@@ -338,7 +338,7 @@
                     <article class="notice-release">
                         <header><time datetime="2026-07-04">2026 / 07 / 04</time></header>
                         <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">新增</span><span>紋章、飾品與星力強化模擬器。</span></li>
+                            <li><span class="notice-tag notice-tag-new">New</span><span>Emblem, Accessory, and Starforce Enhancement Simulators.</span></li>
                         </ul>
                     </article>
                 </li>
@@ -348,7 +348,7 @@
                     <article class="notice-release">
                         <header><time datetime="2026-06-24">2026 / 06 / 24</time></header>
                         <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-update">介面</span><span>全 UI 重新設計，增加深色模式。</span></li>
+                            <li><span class="notice-tag notice-tag-update">UI</span><span>Full UI redesign with a new dark mode.</span></li>
                         </ul>
                     </article>
                 </li>
@@ -358,7 +358,7 @@
                     <article class="notice-release">
                         <header><time datetime="2026-06-21">2026 / 06 / 21</time></header>
                         <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">新增</span><span>威爾二階練習機。</span></li>
+                            <li><span class="notice-tag notice-tag-new">New</span><span>Will Phase 2 Practice Tool.</span></li>
                         </ul>
                     </article>
                 </li>
@@ -368,22 +368,22 @@
                     <article class="notice-release">
                         <header><time datetime="2026-06-06">2026 / 06 / 06</time></header>
                         <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">新增</span><span>製作模擬器，混沌扣除太貴了。</span></li>
-                            <li><span class="notice-tag notice-tag-update">改善</span><span>輸入改為直接使用數字鍵盤，無視計算機 UI 重新設計。</span></li>
+                            <li><span class="notice-tag notice-tag-new">New</span><span>Crafting Simulator — Chaos deduction scrolls are just too expensive.</span></li>
+                            <li><span class="notice-tag notice-tag-update">Improve</span><span>Inputs now use the numeric keypad directly; Ignore Defense Calculator UI redesigned.</span></li>
                         </ul>
                     </article>
                 </li>
             </ol>
 
             <details class="notice-older">
-                <summary>查看較早紀錄 <span aria-hidden="true"></span></summary>
+                <summary>View earlier history <span aria-hidden="true"></span></summary>
                 <ol class="notice-timeline notice-timeline-older">
                     <li class="notice-timeline-item">
                         <span class="notice-timeline-dot" aria-hidden="true"></span>
                         <article class="notice-release">
                             <header><time datetime="2026-05-31">2026 / 05 / 31</time></header>
                             <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">新增</span><span>來點實用的工具：六轉進度計算機。</span></li>
+                                <li><span class="notice-tag notice-tag-new">New</span><span>Something actually practical: the 6th Job Progress Calculator.</span></li>
                             </ul>
                         </article>
                     </li>
@@ -392,8 +392,8 @@
                         <article class="notice-release">
                             <header><time datetime="2026-05-30">2026 / 05 / 30</time></header>
                             <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">新增</span><span>機率最真實的超越模擬器製作完成。</span></li>
-                                <li><span class="notice-tag notice-tag-update">改善</span><span>加入「期望值與實際消耗」即時追蹤，修正獎勵機率計算（最低保底 5%）。</span></li>
+                                <li><span class="notice-tag notice-tag-new">New</span><span>The most true-to-life Transcendence Simulator is complete.</span></li>
+                                <li><span class="notice-tag notice-tag-update">Improve</span><span>Added live tracking of expected value vs. actual consumption, and fixed the bonus rate calculation (5% minimum floor).</span></li>
                             </ul>
                         </article>
                     </li>
@@ -402,7 +402,7 @@
                         <article class="notice-release">
                             <header><time datetime="2026-05-28">2026 / 05 / 28</time></header>
                             <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-update">改善</span><span>重置決策模擬由只能模擬核心 Lv.10，改為 Lv.10～19。</span></li>
+                                <li><span class="notice-tag notice-tag-update">Improve</span><span>Reset Decision Simulator now supports cores from Lv.10 to Lv.19 instead of only Lv.10.</span></li>
                             </ul>
                         </article>
                     </li>
@@ -411,7 +411,7 @@
                         <article class="notice-release">
                             <header><time datetime="2026-05-26">2026 / 05 / 26</time></header>
                             <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-update">改善</span><span>目標屬性模擬的策略模式，極端目標更精準。</span></li>
+                                <li><span class="notice-tag notice-tag-update">Improve</span><span>Strategy mode in the target stat simulation is now more accurate for extreme targets.</span></li>
                             </ul>
                         </article>
                     </li>
@@ -420,8 +420,8 @@
                         <article class="notice-release">
                             <header><time datetime="2026-05-25">2026 / 05 / 25</time></header>
                             <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-data">模擬</span><span>新增模擬一百萬次的選項，讓極端數據更精準。</span></li>
-                                <li><span class="notice-tag notice-tag-new">新增</span><span>HEXA 屬性模擬器加入強化 10 次與重置次數統計。</span></li>
+                                <li><span class="notice-tag notice-tag-data">Sim</span><span>Added a one-million-run simulation option for more accurate extreme-case data.</span></li>
+                                <li><span class="notice-tag notice-tag-new">New</span><span>HEXA Stat Simulator now includes a 10x enhance button and reset count tracking.</span></li>
                             </ul>
                         </article>
                     </li>
@@ -430,8 +430,8 @@
                         <article class="notice-release">
                             <header><time datetime="2026-05-24">2026 / 05 / 24</time></header>
                             <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">新增</span><span>HEXA 屬性模擬器誕生，順便優化了一點手機版 UX。</span></li>
-                                <li><span class="notice-tag notice-tag-update">改善</span><span>懶人決策表增加主屬性、發生機率與畢業機率排序。</span></li>
+                                <li><span class="notice-tag notice-tag-new">New</span><span>The HEXA Stat Simulator is born, with some mobile UX polish on the side.</span></li>
+                                <li><span class="notice-tag notice-tag-update">Improve</span><span>Quick Decision Table can now sort by main stat, occurrence rate, and completion rate.</span></li>
                             </ul>
                         </article>
                     </li>
@@ -440,7 +440,7 @@
                         <article class="notice-release">
                             <header><time datetime="2026-05-23">2026 / 05 / 23</time></header>
                             <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">新增</span><span>加入 HEXA 相關功能，少走一點 HEXA 屬性的冤枉路。</span></li>
+                                <li><span class="notice-tag notice-tag-new">New</span><span>Added HEXA tools to save you some wasted effort on HEXA stats.</span></li>
                             </ul>
                         </article>
                     </li>
@@ -449,7 +449,7 @@
                         <article class="notice-release">
                             <header><time datetime="2026-05-10">2026 / 05 / 10</time></header>
                             <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">新增</span><span>做了一個計算無視防禦的東西。</span></li>
+                                <li><span class="notice-tag notice-tag-new">New</span><span>Made a thing that calculates Ignore Defense.</span></li>
                             </ul>
                         </article>
                     </li>
@@ -463,45 +463,45 @@
                     <span class="notice-info-icon" aria-hidden="true">
                         <img src="assets/site/icon_絕對不負責聲明.png" alt="">
                     </span>
-                    <span><b>絕對不負責聲明</b></span>
+                    <span><b>Absolutely-Not-Responsible Disclaimer</b></span>
                     <span class="notice-detail-arrow" aria-hidden="true"></span>
                 </summary>
                 <div class="notice-info-body">
-                    <p>本工具專為《楓之谷M》(GMSM) 使用（未來可能會長出其他奇怪功能）。</p>
-                    <p>這裡面 <strong>99.9% 的程式碼都是 AI（如 Gemini / ChatGPT）寫出來的</strong>！我只是一個「出一張嘴」的非本科小白，主要負責通靈需求、提供公式，還有在旁邊喊加油。</p>
-                    <p>把這些東西一點一滴拼湊成網頁，對我來說挺有趣的。但如果哪天你發現程式碼寫得不夠優雅，或是算出來的機率害你非到懷疑人生……</p>
-                    <p><strong>👉 請深呼吸，放下鍵盤，並在心裡默念：「Pro遊戲」</strong></p>
-                    <p class="notice-info-wish">祝大家超越隨便超，製作隨便過！</p>
+                    <p>These tools are made specifically for MapleStory M (GMSM) (other weird features may sprout in the future).</p>
+                    <p><strong>99.9% of the code here was written by AI (Gemini / ChatGPT, etc.)</strong>! I'm just a non-CS newbie who "supervises with words" — my job is divining requirements, supplying formulas, and cheering from the sidelines.</p>
+                    <p>Piecing all this together into a website has been pretty fun for me. But if one day you find the code isn't elegant enough, or a calculated probability sends you into an existential crisis...</p>
+                    <p><strong>👉 Take a deep breath, put down the keyboard, and quietly chant: "Pro game."</strong></p>
+                    <p class="notice-info-wish">May all your Transcendence attempts land and all your crafts succeed!</p>
                 </div>
             </details>
 
             <details class="notice-info-card">
                 <summary>
                     <span class="notice-info-icon" aria-hidden="true">©</span>
-                    <span><b>版權聲明</b></span>
+                    <span><b>Copyright Notice</b></span>
                     <span class="notice-detail-arrow" aria-hidden="true"></span>
                 </summary>
                 <div class="notice-info-body">
-                    <p>本網站為玩家自製的非營利實用工具，僅供社群交流與學習使用。網站內所使用的所有遊戲圖像、圖示、名稱與相關素材，其著作權與商標權皆歸原遊戲公司（Nexon）所有。本站並無任何營利行為，若有侵權疑慮，請來信告知，將立即移除相關內容。</p>
+                    <p>This website is a non-profit, fan-made utility intended solely for community discussion and learning. All game images, icons, names, and related assets used on this site are the copyright and trademarks of the original game company (Nexon). This site generates no revenue. If you have any copyright concerns, please contact us and the relevant content will be removed immediately.</p>
                 </div>
             </details>
         </div>
     </div>
 
     <div id="tab-ignore" class="tab-content">
-        <div class="hint">雙排無視請先自行加總，<br class="mobile-br">HEXA屬性有Bug會有些一點誤差可自行驗證。<br class="mobile-br">（遊戲版本2026/06測試）</div>
+        <div class="hint">For double-line IED, add the values together first.<br class="mobile-br">HEXA stats have a bug causing slight discrepancies — verify yourself.<br class="mobile-br">(Tested on game version 2026/06)</div>
 
         <div class="ignore-layout-wrapper">
             <div class="left-panel panel ignore-left-panel">
-                <div class="section-title">自訂數值輸入區</div>
+                <div class="section-title">Custom Value Inputs</div>
                 <div class="grid-container" id="equip-grid" style="flex: 1; margin-top: 10px;"></div>
             </div>
 
             <div class="right-panel ignore-right-panel">
                 <div class="panel panel-absolab" style="margin: 0;">
-                    <div class="section-title">航海師套組 (單選)</div>
+                    <div class="section-title">AbsoLab Set (pick one)</div>
                     <div class="radio-grid absolab-group">
-                        <label class="radio-label"><input type="radio" name="absolab" value="0" checked onchange="calculateIgnore()"> 無</label>
+                        <label class="radio-label"><input type="radio" name="absolab" value="0" checked onchange="calculateIgnore()"> None</label>
                         <label class="radio-label"><input type="radio" name="absolab" value="3" onchange="calculateIgnore()"> 4set (3%)</label>
                         <label class="radio-label"><input type="radio" name="absolab" value="6" onchange="calculateIgnore()"> 6set (6%)</label>
                         <label class="radio-label"><input type="radio" name="absolab" value="10" onchange="calculateIgnore()"> 7set (10%)</label>
@@ -509,28 +509,28 @@
                 </div>
 
                 <div class="panel panel-arcane" style="margin: 0;">
-                    <div class="section-title">神秘冥界幽靈套組 (單選)</div>
+                    <div class="section-title">Arcane Umbra Set (pick one)</div>
                     <div class="radio-grid arcane-group">
-                        <label class="radio-label"><input type="radio" name="arcane" value="0" checked onchange="calculateIgnore()"> 無</label>
+                        <label class="radio-label"><input type="radio" name="arcane" value="0" checked onchange="calculateIgnore()"> None</label>
                         <label class="radio-label"><input type="radio" name="arcane" value="4" onchange="calculateIgnore()"> 1set (4%)</label>
                         <label class="radio-label"><input type="radio" name="arcane" value="8" onchange="calculateIgnore()"> 2set (8%)</label>
                         <label class="radio-label"><input type="radio" name="arcane" value="12" onchange="calculateIgnore()"> 4set (12%)</label>
                     </div>
                 </div>
 
-                <div class="result-box result-gradient" id="result-ignore">總無視防禦：0.00%</div>
+                <div class="result-box result-gradient" id="result-ignore">Total Ignore Defense: 0.00%</div>
 
-                <button onclick="clearIgnore()" class="btn-clear">清除重置</button>
+                <button onclick="clearIgnore()" class="btn-clear">Clear & Reset</button>
             </div>
         </div>
     </div>
 
     <div id="tab-hyper-stat" class="tab-content">
-        <div class="hint">（遊戲版本：2026/07/29）</div>
+        <div class="hint">(Game version: 2026/07/29)</div>
 
         <section class="hyper-overview panel">
             <div class="hyper-level-field">
-                <label for="hyper-character-level">角色等級</label>
+                <label for="hyper-character-level">Character Level</label>
                 <div class="hyper-level-input">
                     <span>Lv.</span>
                     <input id="hyper-character-level" type="number" inputmode="numeric" min="1" max="300" value=""
@@ -540,15 +540,15 @@
 
             <div class="hyper-overview-stats" aria-live="polite">
                 <div class="hyper-overview-item">
-                    <span>可用點數</span>
+                    <span>Available Points</span>
                     <strong id="hyper-total-points">0</strong>
                 </div>
                 <div class="hyper-overview-item">
-                    <span>已分配</span>
+                    <span>Allocated</span>
                     <strong id="hyper-used-points">0</strong>
                 </div>
                 <div class="hyper-overview-item" id="hyper-remaining-card">
-                    <span>剩餘點數</span>
+                    <span>Remaining Points</span>
                     <strong id="hyper-remaining-points">0</strong>
                 </div>
                 <div class="hyper-overview-item hyper-overview-mesos">
@@ -560,16 +560,16 @@
             </div>
         </section>
 
-        <div class="hyper-profile-tabs" role="tablist" aria-label="極限屬性配置">
+        <div class="hyper-profile-tabs" role="tablist" aria-label="Hyper Stat Profiles">
             <button id="hyper-profile-btn-boss" class="hyper-profile-tab active" type="button" role="tab"
                 aria-selected="true" onclick="switchHyperProfile('boss')">
-                <span>打王</span>
-                <small id="hyper-profile-used-boss">已用 0 點</small>
+                <span>Bossing</span>
+                <small id="hyper-profile-used-boss">0 pts used</small>
             </button>
             <button id="hyper-profile-btn-farm" class="hyper-profile-tab" type="button" role="tab"
                 aria-selected="false" onclick="switchHyperProfile('farm')">
-                <span>掛機</span>
-                <small id="hyper-profile-used-farm">已用 0 點</small>
+                <span>AFK Farming</span>
+                <small id="hyper-profile-used-farm">0 pts used</small>
             </button>
         </div>
 
@@ -584,30 +584,30 @@
         </section>
 
         <div class="hyper-bottom-actions">
-            <button class="btn-clear" type="button" onclick="resetHyperProfile()">重設目前配置</button>
+            <button class="btn-clear" type="button" onclick="resetHyperProfile()">Reset Current Profile</button>
         </div>
     </div>
 
     <div id="tab-rune" class="tab-content">
         <div class="hint rune-version-hint">
-            <span>（遊戲版本：2026/07/29）</span>
-            <span class="rune-version-notice">賽爾尼溫的楓幣強化費用尚待確認，目前暫用埃賽特拉資料試算。</span>
+            <span>(Game version: 2026/07/29)</span>
+            <span class="rune-version-notice">Cernium's Mesos enhancement costs are still unconfirmed; Esfera data is used as a placeholder for now.</span>
         </div>
 
-        <div class="rune-category-switch" role="tablist" aria-label="符文類型">
+        <div class="rune-category-switch" role="tablist" aria-label="Rune Type">
             <button id="rune-tab-arcane" class="rune-category-btn active" type="button" role="tab" aria-selected="true" onclick="switchRuneCategory('arcane')">
                 <span class="rune-category-glyph arcane-glyph" aria-hidden="true">
                     <span>✦</span>
                     <img src="assets/runes/icon_祕法符文.png" alt="" onerror="this.style.display='none'">
                 </span>
-                <span><b>祕法符文</b></span>
+                <span><b>Arcane Runes</b></span>
             </button>
             <button id="rune-tab-authentic" class="rune-category-btn" type="button" role="tab" aria-selected="false" onclick="switchRuneCategory('authentic')">
                 <span class="rune-category-glyph authentic-glyph" aria-hidden="true">
                     <span>◆</span>
                     <img src="assets/runes/icon_真實符文.png" alt="" onerror="this.style.display='none'">
                 </span>
-                <span><b>真實符文</b></span>
+                <span><b>Authentic Runes</b></span>
             </button>
         </div>
 
@@ -616,12 +616,12 @@
 
             <div class="rune-grand-total" aria-live="polite">
                 <div class="rune-grand-heading">
-                    <span>祕法符文需求</span>
-                    <small>依目前各卡片設定即時計算</small>
+                    <span>Arcane Rune Requirements</span>
+                    <small>Calculated live from each card's current settings</small>
                 </div>
                 <div class="rune-grand-results">
                     <div class="rune-grand-item rune-grand-symbols-panel">
-                        <span class="rune-grand-item-title">尚需符文</span>
+                        <span class="rune-grand-item-title">Runes Still Needed</span>
                         <div id="rune-grand-symbol-list" class="rune-grand-symbol-list"></div>
                     </div>
                     <div class="rune-grand-item">
@@ -637,7 +637,7 @@
             </div>
 
             <div class="rune-bottom-actions">
-                <button class="rune-reset-all btn-clear" type="button" onclick="resetAllRuneCards()">全部重設</button>
+                <button class="rune-reset-all btn-clear" type="button" onclick="resetAllRuneCards()">Reset All</button>
             </div>
         </section>
 
@@ -646,12 +646,12 @@
 
             <div class="rune-grand-total authentic-grand-total" aria-live="polite">
                 <div class="rune-grand-heading">
-                    <span>真實符文需求</span>
-                    <small>依目前各卡片設定即時計算</small>
+                    <span>Authentic Rune Requirements</span>
+                    <small>Calculated live from each card's current settings</small>
                 </div>
                 <div class="rune-grand-results">
                     <div class="rune-grand-item rune-grand-symbols-panel">
-                        <span class="rune-grand-item-title">尚需符文</span>
+                        <span class="rune-grand-item-title">Runes Still Needed</span>
                         <div id="authentic-grand-symbol-list" class="rune-grand-symbol-list"></div>
                     </div>
                     <div class="rune-grand-item">
@@ -667,7 +667,7 @@
             </div>
 
             <div class="rune-bottom-actions">
-                <button class="rune-reset-all btn-clear" type="button" onclick="resetAllAuthenticRuneCards()">全部重設</button>
+                <button class="rune-reset-all btn-clear" type="button" onclick="resetAllAuthenticRuneCards()">Reset All</button>
             </div>
         </section>
     </div>
@@ -675,18 +675,18 @@
     <div id="tab-transcend" class="tab-content">
         <div class="msm-forge-ui" id="game-ui-container">
             <div class="forge-header">
-                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+                Blacksmith <div class="forge-info-icon"><span>i</span></div>
             </div>
 
             <div class="forge-body">
                 <div class="forge-sidebar">
-                    <div class="menu-item">附加屬性變更</div>
-                    <div class="menu-item">傳承</div>
-                    <div class="menu-item active" id="menu-enhance" onclick="tr_switchMode('enhance')">超越</div>
-                    <div class="menu-item">紋章</div>
-                    <div class="menu-item">鍊成</div>
-                    <div class="menu-item">輪迴星火</div>
-                    <div class="menu-item" id="menu-scroll" onclick="tr_switchMode('scroll')">卷軸</div>
+                    <div class="menu-item">Bonus Stats Change</div>
+                    <div class="menu-item">Transfer</div>
+                    <div class="menu-item active" id="menu-enhance" onclick="tr_switchMode('enhance')">Transcend</div>
+                    <div class="menu-item">Emblem</div>
+                    <div class="menu-item">Refine</div>
+                    <div class="menu-item">Rebirth Flame</div>
+                    <div class="menu-item" id="menu-scroll" onclick="tr_switchMode('scroll')">Scroll</div>
                 </div>
 
                 <div class="forge-main">
@@ -696,22 +696,22 @@
 
                     <div class="sec-top">
                         <div class="item-col">
-                            <!-- 超越主畫面 -->
+                            <!-- Transcendence main screen -->
                             <div class="img-box" id="ui-equip-box" style="position: relative;">
                                 <img id="tr-ui-img-equip" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
                                 <div id="tr-ui-diamond-badge" class="emb-diamond-badge emb-bg-purple is-double"><span>15</span></div>
                                 <div id="tr-ui-star-badge" class="equip-badge-star"><span>M</span></div>
                                 <div id="tr-ui-lv-badge" class="equip-badge-lv"><span>Lv.30</span></div>
                             </div>
-                            <div class="equip-name" id="tr-ui-equip-name" title="神秘冥界幽靈天之星光權杖">神秘冥界幽靈天之星光權杖</div>
-                            <div class="fail-text" id="ui-fails">失敗次數 0 / 7</div>
+                            <div class="equip-name" id="tr-ui-equip-name" title="Arcane Umbra Celestial Starlight Scepter">Arcane Umbra Celestial Starlight Scepter</div>
+                            <div class="fail-text" id="ui-fails">Fails 0 / 7</div>
                         </div>
                         <div class="plus-sign" id="ui-plus-sign">+</div>
                         <div class="item-col">
                             <div class="img-box">
                                 <img id="ui-stone-img" src="assets/transcend/Item_超越石.png" alt="stone">
                             </div>
-                            <div class="equip-name" id="ui-stone-name" style="font-weight: normal; color: #555;">超越石 50%</div>
+                            <div class="equip-name" id="ui-stone-name" style="font-weight: normal; color: #555;">Transcendence Stone 50%</div>
                         </div>
                     </div>
 
@@ -723,26 +723,26 @@
 
                     <div class="sec-grey-mid" id="ui-sec-enhance-grey">
                         <div class="rate-box" id="ui-rate-wrapper">
-                            <div class="rate-title">最終成功率 <span class="rate-highlight" id="ui-total-rate">50%</span></div>
-                            <div class="rate-detail">(材料<span id="ui-base-rate">50%</span> +現在獎勵機率<span id="ui-bonus-rate" style="color:#f3724c;">0%</span>)</div>
+                            <div class="rate-title">Final Success Rate <span class="rate-highlight" id="ui-total-rate">50%</span></div>
+                            <div class="rate-detail">(Material <span id="ui-base-rate">50%</span> + current bonus rate <span id="ui-bonus-rate" style="color:#f3724c;">0%</span>)</div>
                         </div>
                         <div class="bonus-row" id="ui-bonus-row">
-                            <span>失敗時追加獎勵機率</span>
+                            <span>Bonus rate added on failure</span>
                             <span id="ui-add-rate" style="color: #888;">+10%</span>
                         </div>
                         <hr class="divider" id="ui-divider-line">
                         <div class="desc-text" id="ui-main-desc">
-                            獎勵機率是因超越失敗而增加的機率。<br>
-                            嘗試超越時，使用的超越石成功機率會高，可獲得更高的獎勵機率。<br>
-                            獎勵機率在已嘗試超越的裝備上可累積到50%，成功時會重置。
+                            The bonus rate is the extra chance gained from failed Transcendence attempts.<br>
+                            When attempting Transcendence, using a Transcendence Stone with a higher success rate grants a larger bonus rate.<br>
+                            The bonus rate can accumulate up to 50% on equipment that has attempted Transcendence, and resets on success.
                         </div>
                     </div>
 
                     <div class="sec-bottom" id="ui-sec-bottom">
                         <div class="coin-box" id="ui-coin-box">
-                            <img src="assets/common/icon_楓幣.png" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;"> 1,204
+                            <img src="assets/common/icon_楓幣.png" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;"> 1,204
                         </div>
-                        <button class="btn-action-tr" id="btn-main-action" onclick="tr_execute_action()">超越</button>
+                        <button class="btn-action-tr" id="btn-main-action" onclick="tr_execute_action()">Transcend</button>
                     </div>
                 </div>
             </div>
@@ -750,75 +750,75 @@
 
         <div class="settings-panel">
             <div class="settings-title">
-                <span>⚙️ 超越模擬器設定</span>
-                <button id="btn-sound-toggle" class="btn-sound" onclick="tr_toggleSound()">🔊 音效：開啟</button>
+                <span>⚙️ Transcendence Simulator Settings</span>
+                <button id="btn-sound-toggle" class="btn-sound" onclick="tr_toggleSound()">🔊 Sound: On</button>
             </div>
             <div class="setting-row">
-                <label>裝備選擇：</label>
+                <label>Equipment:</label>
                 <select id="tr-equip-select" onchange="tr_changeEquip()" style="width: 160px;"></select>
             </div>
             <div class="setting-row" style="font-weight: bold; color: #c0392b;">
-                <label><input type="radio" name="sim-mode" value="enhance" checked onchange="tr_updateUI()"> 超越模式</label>
-                <label style="margin-left: 20px;"><input type="radio" name="sim-mode" value="scroll" onchange="tr_updateUI()"> 超越扣除模式</label>
+                <label><input type="radio" name="sim-mode" value="enhance" checked onchange="tr_updateUI()"> Transcendence Mode</label>
+                <label style="margin-left: 20px;"><input type="radio" name="sim-mode" value="scroll" onchange="tr_updateUI()"> Transcendence Deduction Mode</label>
             </div>
             <div class="setting-row" style="margin-top: 15px;">
-                <label>裝備等級：</label>
+                <label>Equipment Level:</label>
                 <select id="input-equip-lv" onchange="tr_forceStateChange()">
                     <script>for (let i = 30; i <= 68; i += 2) document.write(`<option value="${i}">${i}</option>`);</script>
                 </select>
-                <label style="margin-left: 20px;">失敗次數：</label>
+                <label style="margin-left: 20px;">Fail Count:</label>
                 <select id="input-fail-count" onchange="tr_forceStateChange()">
                     <script>for (let i = 0; i <= 7; i++) document.write(`<option value="${i}">${i}</option>`);</script>
                 </select>
             </div>
             <div class="setting-row">
-                超越石機率：
+                Transcendence Stone Rate:
                 <label><input type="radio" name="stone-rate" value="80" onchange="tr_updateUI()"> 80%</label>
                 <label><input type="radio" name="stone-rate" value="50" checked onchange="tr_updateUI()"> 50%</label>
                 <label><input type="radio" name="stone-rate" value="30" onchange="tr_updateUI()"> 30%</label>
-                <label><input type="radio" name="stone-rate" value="custom" onchange="tr_updateUI()"> 自訂</label>
+                <label><input type="radio" name="stone-rate" value="custom" onchange="tr_updateUI()"> Custom</label>
                 <input type="text" inputmode="decimal" id="custom-stone-rate" value="50" min="1" max="100" style="width:50px;" data-group="stone-rate" oninput="tr_validateCustomRate(this)" onblur="tr_onBlurCustomRate(this)"> %
             </div>
             <div class="setting-row">
-                超越扣除卷軸機率：
+                Transcendence Deduction Scroll Rate:
                 <label><input type="radio" name="scroll-rate" value="27" checked onchange="tr_updateUI()"> 27%</label>
                 <label><input type="radio" name="scroll-rate" value="40" onchange="tr_updateUI()"> 40%</label>
                 <label><input type="radio" name="scroll-rate" value="70" onchange="tr_updateUI()"> 70%</label>
                 <label><input type="radio" name="scroll-rate" value="100" onchange="tr_updateUI()"> 100%</label>
-                <label><input type="radio" name="scroll-rate" value="custom" onchange="tr_updateUI()"> 自訂</label>
+                <label><input type="radio" name="scroll-rate" value="custom" onchange="tr_updateUI()"> Custom</label>
                 <input type="text" inputmode="decimal" id="custom-scroll-rate" value="30" min="1" max="100" style="width:50px;" data-group="scroll-rate" oninput="tr_validateCustomRate(this)" onblur="tr_onBlurCustomRate(this)"> %
             </div>
 
             <div class="stats-text">
-                <div style="font-weight:bold; color:var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">消耗統計與期望值分析</div>
+                <div style="font-weight:bold; color:var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">Consumption Stats & Expected Value Analysis</div>
                 <div style="display:flex; flex-wrap: wrap; gap: 15px; font-size: 13px;">
                     <div style="flex: 1; min-width: 140px;">
-                        <strong style="color:#d35400;">【超越石消耗】</strong><br>
-                        一般超越：<span id="stat-stone-normal">0</span> 顆<br>
-                        發光超越：<span id="stat-stone-radiant">0</span> 顆<br>
-                        混沌超越：<span id="stat-stone-chaos">0</span> 顆<br>
+                        <strong style="color:#d35400;">[Transcendence Stones Used]</strong><br>
+                        Normal Transcendence: <span id="stat-stone-normal">0</span><br>
+                        Radiant Transcendence: <span id="stat-stone-radiant">0</span><br>
+                        Chaos Transcendence: <span id="stat-stone-chaos">0</span><br>
                         <div style="margin-top:5px; padding-top:5px; border-top:1px dashed rgba(0,0,0,0.1);">
-                            實際總消耗：<strong id="stat-stones-total" style="color:#0071E3; font-size:14px;">0</strong> 顆<br>
-                            理論期望值：<strong id="stat-stones-ev" style="color:#86868B; font-size:14px;">0.00</strong> 顆
+                            Actual total used: <strong id="stat-stones-total" style="color:#0071E3; font-size:14px;">0</strong><br>
+                            Theoretical expected: <strong id="stat-stones-ev" style="color:#86868B; font-size:14px;">0.00</strong>
                         </div>
                     </div>
                     <div style="flex: 1; min-width: 140px;">
-                        <strong style="color:#0071E3;">【扣除卷軸消耗】</strong><br>
-                        失敗扣除卷：<span id="stat-scrolls-total">0</span> 張<br>
+                        <strong style="color:#0071E3;">[Deduction Scrolls Used]</strong><br>
+                        Fail deduction scrolls: <span id="stat-scrolls-total">0</span><br>
                         <div style="margin-top:5px; padding-top:5px; border-top:1px dashed rgba(0,0,0,0.1);">
-                            實際總消耗：<strong id="stat-scrolls-total-bottom" style="color:#0071E3; font-size:14px;">0</strong> 張<br>
-                            理論期望值：<strong id="stat-scrolls-ev" style="color:#86868B; font-size:14px;">0.00</strong> 張
+                            Actual total used: <strong id="stat-scrolls-total-bottom" style="color:#0071E3; font-size:14px;">0</strong><br>
+                            Theoretical expected: <strong id="stat-scrolls-ev" style="color:#86868B; font-size:14px;">0.00</strong>
                         </div>
                     </div>
                 </div>
             </div>
-            <button class="btn-reset-tr" onclick="tr_action_reset()"> 重新模擬 (清除所有狀態)</button>
+            <button class="btn-reset-tr" onclick="tr_action_reset()"> Restart Simulation (clear all state)</button>
         </div>
 
         <div class="modal-backdrop" id="result-modal">
             
             <div class="modal-box" id="modal-box-enhance" style="display: none;">
-                <div class="modal-header" id="m-enh-title">超越成功</div>
+                <div class="modal-header" id="m-enh-title">Transcendence Success</div>
                 <div class="m-enh-grey-top">
                     <div class="img-box" style="margin: 0 auto; width: 80px; height: 80px; margin-bottom: 8px; position: relative;">
                         <img id="tr-m-img" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
@@ -826,32 +826,32 @@
                         <div id="tr-m-star-badge" class="equip-badge-star" style="top: 0px; right: -3px; height: 24px;"><span>M</span></div>
                         <div id="tr-m-lv-badge" class="equip-badge-lv" style="bottom: 3px;right: 3px;display: block;"><span>Lv.30</span></div>
                     </div>
-                    <div class="m-item-name" id="tr-m-equip-name">神秘冥界幽靈天之星光權杖</div>
+                    <div class="m-item-name" id="tr-m-equip-name">Arcane Umbra Celestial Starlight Scepter</div>
                     <div class="m-fail-text" id="m-enh-fail-text-container">
-                        失敗次數 <span id="m-enh-fail-count">0 / 7</span><span id="m-enh-fail-change" class="m-fail-change"></span>
+                        Fails <span id="m-enh-fail-count">0 / 7</span><span id="m-enh-fail-change" class="m-fail-change"></span>
                     </div>
                     <div class="lv-text" style="margin-top: 3px; margin-bottom: 5px;">
                         MAX Lv.<span id="m-enh-old-lv">30</span> <span class="lv-arrow">»</span> <span class="lv-next">MAX Lv.<span id="m-enh-new-lv">32</span></span>
                     </div>
                 </div>
                 <div class="m-enh-white-mid">
-                    <div class="m-status-title" id="m-enh-status-title">超越成功。</div>
+                    <div class="m-status-title" id="m-enh-status-title">Transcendence succeeded.</div>
                     <div id="m-enh-bonus-section">
-                        <div class="m-status-sub" id="m-enh-status-sub">追加超越成功機率重置</div>
+                        <div class="m-status-sub" id="m-enh-status-sub">Bonus Transcendence success rate reset</div>
                         <div class="m-bonus-rate" id="m-enh-bonus-rate">0%</div>
                         <div class="m-bonus-hint" id="m-enh-bonus-hint"></div>
                     </div>
                 </div>
                 <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="tr_closeModal()">確認</button>
+                    <button class="m-btn" onclick="tr_closeModal()">OK</button>
                 </div>
             </div>
 
             <div class="modal-box" id="modal-box-scroll" style="display: none;">
-                <div class="modal-header">道具使用結果</div>
+                <div class="modal-header">Item Use Result</div>
                 <div class="m-scr-white-body">
                     <div id="m-scr-top-text" style="font-size: 14px; font-weight: bold; color: #555; margin-bottom: 15px;"></div>
-                    <!-- 超越彈出視窗 (卷軸) -->
+                    <!-- Transcendence popup (scroll) -->
                     <div class="img-box" style="margin: 0 auto; width: 80px; height: 80px; margin-bottom: 8px; position: relative;">
                         <img id="tr-m-scr-img" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
                         <div id="tr-m-scr-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
@@ -859,7 +859,7 @@
                         <div id="tr-m-scr-lv-badge" class="equip-badge-lv" style="bottom: 2px; right: 2px;"><span>Lv.30</span></div>
                     </div>
                     <div class="m-scr-grey-box" id="m-scr-result-box"></div>
-                    <button class="m-btn" onclick="tr_closeModal()" style="margin-top: 15px;">確認</button>
+                    <button class="m-btn" onclick="tr_closeModal()" style="margin-top: 15px;">OK</button>
                 </div>
             </div>
 
@@ -873,52 +873,52 @@
             </div>
 
             <div class="forge-header">
-                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+                Blacksmith <div class="forge-info-icon"><span>i</span></div>
             </div>
 
             <div class="forge-body">
                 <div class="forge-sidebar">
-                    <div class="menu-item">超越</div>
-                    <div class="menu-item">紋章強化</div>
-                    <div class="menu-item">鍊成</div>
-                    <div class="menu-item">輪迴星火</div>
-                    <div class="menu-item">煉金術</div>
-                    <div class="menu-item">飾品強化</div>
-                    <div class="menu-item active">製作</div>
+                    <div class="menu-item">Transcend</div>
+                    <div class="menu-item">Emblem Enhance</div>
+                    <div class="menu-item">Refine</div>
+                    <div class="menu-item">Rebirth Flame</div>
+                    <div class="menu-item">Alchemy</div>
+                    <div class="menu-item">Accessory Enhance</div>
+                    <div class="menu-item active">Craft</div>
                 </div>
 
                 <div class="forge-main">
                     <div class="sec-top">
                         <div class="item-col">
-                            <!-- 製作主畫面 -->
+                            <!-- Crafting main screen -->
                             <div class="img-box" style="position: relative;">
                                 <img id="cr-equip-from-img" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
                                 <div id="cr-ui-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
                                 <div id="cr-ui-star-badge" class="equip-badge-star"><span>M</span></div>
                                 <div id="cr-ui-lv-badge" class="equip-badge-lv"><span>Lv.60</span></div>
                             </div>
-                            <div class="equip-name" id="cr-equip-from-name">航海師手杖</div>
+                            <div class="equip-name" id="cr-equip-from-name">AbsoLab Wand</div>
                         </div>
                         <div class="plus-sign">+</div>
                         <div class="item-col">
                             <div class="img-box">
                                 <img id="cr-crystal-img" src="assets/transcend/Item_超越石.png" alt="crystal">
                             </div>
-                            <div class="equip-name" id="cr-crystal-name" style="font-weight: normal; color: #555;">夏德貝爾結晶(武器)<br>1/1</div>
+                            <div class="equip-name" id="cr-crystal-name" style="font-weight: normal; color: #555;">Chaos Verbell Crystal (Weapon)<br>1/1</div>
                         </div>
                         <div class="item-col" id="cr-scroll-col" style="opacity: 0.3; transition: 0.3s;">
                             <div class="img-box" style="background-color: #f1f2f6;">
                                 <img id="cr-scroll-img" src="" alt="scroll">
                             </div>
-                            <div class="equip-name" id="cr-scroll-name" style="font-weight: normal; color: #555; font-size: 11px;">卷軸</div>
+                            <div class="equip-name" id="cr-scroll-name" style="font-weight: normal; color: #555; font-size: 11px;">Scroll</div>
                         </div>
                     </div>
 
                     <div style="background-color: #f4f5f7; padding: 4px 0; text-align: center; border-top: 1px solid #e1e4e8; border-bottom: 1px solid #f0f0f0; position: relative;">
                         <div class="txt-sharp" style="font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 40px;">
-                            <span id="cr-stage-from-text" style="color:#CC9ED8;">航海師</span> 
+                            <span id="cr-stage-from-text" style="color:#CC9ED8;">AbsoLab</span> 
                             <span style="color:#eb6b40; font-size: 20px; transform: translateY(-1px);">»</span> 
-                            <span id="cr-stage-to-text" style="color:#CC9ED8;">神秘冥界幽靈</span>
+                            <span id="cr-stage-to-text" style="color:#CC9ED8;">Arcane Umbra</span>
                         </div>
                         <div style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; background: #344253; color: #fff; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold;">?</div>
                     </div>
@@ -930,34 +930,34 @@
                     <div class="sec-grey-mid" style="padding-top: 12px; padding-bottom: 12px; flex: 1; background-color: #F0F0F0;">
                         <div id="cr-chaos-tier-list" class="cr-chaos-tier-list">
                             <div class="cr-chaos-tier-caption">
-                                可製作混沌級裝備。<br>詳細資訊請參考說明。
+                                Chaos-tier equipment can be crafted.<br>See the info panel for details.
                             </div>
                             <div class="cr-chaos-route-list">
                                 <div class="cr-chaos-route">
                                     <span class="cr-chaos-route-source">
-                                        <span class="cr-tier-ancient">古代</span><span class="cr-tier-or">或</span><span class="cr-tier-ancient">女皇古代</span>
+                                        <span class="cr-tier-ancient">Ancient</span><span class="cr-tier-or">or</span><span class="cr-tier-ancient">Empress Ancient</span>
                                     </span>
                                     <span class="cr-chaos-route-arrow">»</span>
-                                    <span class="cr-chaos-route-target cr-tier-chaos">混沌</span>
+                                    <span class="cr-chaos-route-target cr-tier-chaos">Chaos</span>
                                 </div>
                                 <div class="cr-chaos-route">
                                     <span class="cr-chaos-route-source">
-                                        <span class="cr-tier-ancient">死靈</span><span class="cr-tier-or">或</span><span class="cr-tier-chaos">混沌</span>
+                                        <span class="cr-tier-ancient">Necro</span><span class="cr-tier-or">or</span><span class="cr-tier-chaos">Chaos</span>
                                     </span>
                                     <span class="cr-chaos-route-arrow">»</span>
-                                    <span class="cr-chaos-route-target cr-tier-chaos">混沌航海師</span>
+                                    <span class="cr-chaos-route-target cr-tier-chaos">Chaos AbsoLab</span>
                                 </div>
                                 <div class="cr-chaos-route">
-                                    <span class="cr-chaos-route-source cr-tier-chaos">混沌航海師</span>
+                                    <span class="cr-chaos-route-source cr-tier-chaos">Chaos AbsoLab</span>
                                     <span class="cr-chaos-route-arrow">»</span>
-                                    <span class="cr-chaos-route-target cr-tier-chaos">混沌神秘冥界幽靈</span>
+                                    <span class="cr-chaos-route-target cr-tier-chaos">Chaos Arcane Umbra</span>
                                 </div>
                             </div>
                         </div>
 
                         <div class="rate-box" style="margin-bottom: 0; margin-top: 0px;">
                             <div class="txt-sharp" style="color: #ED7245; font-size: 15px;">
-                                <span id="cr-stage-to-name-color">神秘冥界幽靈</span>製作成功率 : 
+                                <span id="cr-stage-to-name-color">Arcane Umbra</span> Craft Success Rate : 
                                 <span id="cr-total-rate" style="margin-left: 2px;">10 %</span>
                             </div>
                         </div>
@@ -965,10 +965,10 @@
 
                     <div class="sec-bottom">
                         <div class="coin-box" id="cr-coin-box">
-                            <img src="assets/common/icon_楓幣.png" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;"> 
+                            <img src="assets/common/icon_楓幣.png" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;"> 
                             <span id="cr-meso-cost">1,024</span>
                         </div>
-                        <button class="btn-action-tr" id="btn-craft-action" onclick="cr_showConfirm()">製作</button>
+                        <button class="btn-action-tr" id="btn-craft-action" onclick="cr_showConfirm()">Craft</button>
                     </div>
                 </div>
             </div>
@@ -976,35 +976,35 @@
 
         <div class="settings-panel">
             <div class="settings-title">
-                <span>⚙️ 製作模擬器設定</span>
-                <button id="btn-sound-toggle-cr" class="btn-sound" onclick="cr_toggleSound()">🔊 音效：開啟</button>
+                <span>⚙️ Crafting Simulator Settings</span>
+                <button id="btn-sound-toggle-cr" class="btn-sound" onclick="cr_toggleSound()">🔊 Sound: On</button>
             </div>
             
             <div class="setting-row">
-                <label>裝備選擇：</label>
+                <label>Equipment:</label>
                 <select id="cr-equip-select" onchange="cr_changeEquip()"></select>
             </div>
 
             <div class="setting-row cr-stage-setting-row" style="font-weight: bold; color: var(--text-main); border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">
-                <span class="cr-setting-heading">選擇製作階段</span>
+                <span class="cr-setting-heading">Crafting Stage</span>
                 <div class="cr-stage-options">
-                    <label><input type="radio" name="cr-stage" value="necro" onchange="cr_forceStageChange()"> 神話－古代</label>
-                    <label><input type="radio" name="cr-stage" value="absolab" onchange="cr_forceStageChange()"> 死靈－航海師</label>
-                    <label><input type="radio" name="cr-stage" value="chaos_absolab" onchange="cr_forceStageChange()"> 混沌－航海師</label>
-                    <label><input type="radio" name="cr-stage" value="arcane" checked onchange="cr_forceStageChange()"> 航海師－神秘</label>
+                    <label><input type="radio" name="cr-stage" value="necro" onchange="cr_forceStageChange()"> Mythic → Ancient</label>
+                    <label><input type="radio" name="cr-stage" value="absolab" onchange="cr_forceStageChange()"> Necro → AbsoLab</label>
+                    <label><input type="radio" name="cr-stage" value="chaos_absolab" onchange="cr_forceStageChange()"> Chaos → AbsoLab</label>
+                    <label><input type="radio" name="cr-stage" value="arcane" checked onchange="cr_forceStageChange()"> AbsoLab → Arcane</label>
                 </div>
             </div>
 
             <div class="setting-row cr-scroll-setting-row" id="cr-scroll-necro-div" style="margin-top: 15px; display: none;">
-                <span class="cr-setting-heading">幸運的製作卷軸</span>
+                <span class="cr-setting-heading">Lucky Crafting Scroll</span>
                 <div class="cr-scroll-selects">
                     <select id="cr-scroll-n1" onchange="cr_updateUI()">
-                        <option value="0">不使用</option>
+                        <option value="0">None</option>
                         <option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="4">4%</option>
                         <option value="5">5%</option><option value="6">6%</option><option value="10">10%</option><option value="15">15%</option>
                     </select>
                     <select id="cr-scroll-n2" onchange="cr_updateUI()">
-                        <option value="0">不使用</option>
+                        <option value="0">None</option>
                         <option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="4">4%</option>
                         <option value="5">5%</option><option value="6">6%</option><option value="10">10%</option><option value="15">15%</option>
                     </select>
@@ -1012,59 +1012,59 @@
             </div>
 
             <div class="setting-row cr-scroll-setting-row" id="cr-scroll-chaos-div" style="margin-top: 15px;">
-                <span class="cr-setting-heading">幸運的混沌製作卷軸</span>
+                <span class="cr-setting-heading">Lucky Chaos Crafting Scroll</span>
                 <div class="cr-scroll-selects">
                     <select id="cr-scroll-c1" onchange="cr_updateUI()">
-                        <option value="0">不使用</option>
+                        <option value="0">None</option>
                         <option value="3">3%</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option>
                     </select>
                     <select id="cr-scroll-c2" onchange="cr_updateUI()">
-                        <option value="0">不使用</option>
+                        <option value="0">None</option>
                         <option value="3">3%</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option>
                     </select>
                 </div>
             </div>
 
             <div class="stats-text">
-                <div style="font-weight:bold; color:var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">消耗統計與期望值分析</div>
+                <div style="font-weight:bold; color:var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">Consumption Stats & Expected Value Analysis</div>
                 <div style="display:flex; flex-wrap: wrap; gap: 15px; font-size: 13px;">
                     <div style="flex: 1; min-width: 140px;">
-                        <strong style="color:#d35400;">【結晶消耗】</strong><br>
-                        成功次數：<span id="cr-stat-success" style="color: #27ae60; font-weight: bold;">0</span> 次<br>
-                        總失敗次數：<span id="cr-stat-fails" style="color: #c0392b; font-weight: bold;">0</span> 次<br>
-                        目前累積失敗：<span id="cr-stat-pity-fails" style="color: #c0392b; font-weight: bold;">0</span> 次<br>
-                        失敗獎勵：<span id="cr-stat-fail-bonus" style="color: #27ae60; font-weight: bold;">0</span>%<br>
-                        消耗結晶：<span id="cr-stat-crystals">0</span> 顆<br>
-                        消耗卷軸：<span id="cr-stat-scrolls">0</span> 張<br>
+                        <strong style="color:#d35400;">[Crystals Used]</strong><br>
+                        Successes: <span id="cr-stat-success" style="color: #27ae60; font-weight: bold;">0</span><br>
+                        Total fails: <span id="cr-stat-fails" style="color: #c0392b; font-weight: bold;">0</span><br>
+                        Current fail streak: <span id="cr-stat-pity-fails" style="color: #c0392b; font-weight: bold;">0</span><br>
+                        Fail bonus: <span id="cr-stat-fail-bonus" style="color: #27ae60; font-weight: bold;">0</span>%<br>
+                        Crystals used: <span id="cr-stat-crystals">0</span><br>
+                        Scrolls used: <span id="cr-stat-scrolls">0</span><br>
                     </div>
                     <div style="flex: 1; min-width: 140px;">
-                        <div style="margin-bottom: 5px;"><strong style="color:#2980b9;">【成功期望值 (EV)】</strong></div>
+                        <div style="margin-bottom: 5px;"><strong style="color:#2980b9;">[Success Expected Value (EV)]</strong></div>
                         <div style="margin-top:auto; padding-top:5px; border-top:1px dashed #ccc;">
-                            實際總消耗：<strong id="cr-stat-total-used" style="color:#c0392b; font-size:14px;">0</strong> 顆<br>
-                            固定機率期望：<strong id="cr-ev-fixed-attempts" style="color:#2980b9; font-size:14px;">0.00</strong> 顆<br>
-                            含失敗獎勵期望：<strong id="cr-ev-attempts" style="color:#2980b9; font-size:14px;">0.00</strong> 顆
+                            Actual total used: <strong id="cr-stat-total-used" style="color:#c0392b; font-size:14px;">0</strong><br>
+                            Fixed-rate expected: <strong id="cr-ev-fixed-attempts" style="color:#2980b9; font-size:14px;">0.00</strong><br>
+                            Expected w/ fail bonus: <strong id="cr-ev-attempts" style="color:#2980b9; font-size:14px;">0.00</strong>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <button class="btn-reset-tr" onclick="cr_action_reset()"> 重新模擬 (清除所有狀態)</button>
+            <button class="btn-reset-tr" onclick="cr_action_reset()"> Restart Simulation (clear all state)</button>
         </div>
 
         <div class="modal-backdrop" id="cr-confirm-modal">
             <div class="cr-confirm-box">
-                <div class="cr-confirm-header">確認說明</div>
+                <div class="cr-confirm-header">Confirmation</div>
                 <div class="cr-confirm-body"></div>
                 <div class="cr-confirm-footer">
-                    <button class="cr-btn-cancel" onclick="cr_cancelConfirm()">取消</button>
-                    <button class="cr-btn-confirm" onclick="cr_executeCraft()">製作</button>
+                    <button class="cr-btn-cancel" onclick="cr_cancelConfirm()">Cancel</button>
+                    <button class="cr-btn-confirm" onclick="cr_executeCraft()">Craft</button>
                 </div>
             </div>
         </div>
 
         <div class="modal-backdrop" id="cr-result-modal">
             <div class="modal-box" id="cr-modal-box" style="max-width: 340px;">
-                <div class="modal-header" id="cr-m-title">製作成功</div>
+                <div class="modal-header" id="cr-m-title">Craft Success</div>
                 <div class="m-enh-grey-top">
                     <div class="img-box" style="margin: 0 auto; background-color: #fff; width: 80px; height: 80px; position: relative; margin-bottom: 8px;">
                         <img id="cr-m-equip-img" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
@@ -1072,15 +1072,15 @@
                         <div id="cr-m-star-badge" class="equip-badge-star" style="top: -1px; right: -4px; height: 24px;"><span>M</span></div>
                         <div id="cr-m-lv-badge" class="equip-badge-lv" bottom: 3px;right: 3px;padding: 1px 7px !important;display: block;"><span>Lv.1</span></div>
                     </div>
-                    <div class="m-item-name" id="cr-m-equip-name" style="font-size: 15px; margin-top: 15px;">神秘冥界幽靈手杖</div>
+                    <div class="m-item-name" id="cr-m-equip-name" style="font-size: 15px; margin-top: 15px;">Arcane Umbra Wand</div>
                     <div class="m-fail-text" id="cr-m-fail-text-container" style="display: none; margin-top: 5px;"></div>
                     <div class="lv-text" style="margin-top: 12px; margin-bottom: 10px; font-size: 20px;">
-                        <span id="cr-m-stage-from-color" style="color:#b280c4;">混沌</span> <span class="lv-arrow">»</span> <span id="cr-m-stage-to-color" style="color:#b280c4;">混沌</span>
+                        <span id="cr-m-stage-from-color" style="color:#b280c4;">Chaos</span> <span class="lv-arrow">»</span> <span id="cr-m-stage-to-color" style="color:#b280c4;">Chaos</span>
                     </div>
                 </div>
                 <div class="cr-result-stats" id="cr-m-stats-box"></div>
                 <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="cr_closeResult()">確認</button>
+                    <button class="m-btn" onclick="cr_closeResult()">OK</button>
                 </div>
             </div>
         </div>
@@ -1088,91 +1088,91 @@
 
     <div id="tab-hexa-prog" class="tab-content">
         <div class="panel">
-            <div class="section-title" style="margin-bottom: 5px;">第一步：設定目前核心等級</div>
-            <div style="font-size: 12px; color: #7f8c8d; margin-bottom: 15px;">💡 提示：共通核心尚未開放，暫時採用韓服（Kmsm）需求。</div>
+            <div class="section-title" style="margin-bottom: 5px;">Step 1: Set Current Core Levels</div>
+            <div style="font-size: 12px; color: #7f8c8d; margin-bottom: 15px;">💡 Tip: Common cores are not released yet; Korean server (KMSM) requirements are used for now.</div>
             <div id="prog-cores-container"></div>
         </div>
 
         <div class="panel">
-            <div class="section-title">第二步：背包剩餘庫存 (選填，直接抵扣需求)</div>
+            <div class="section-title">Step 2: Remaining Inventory (optional, deducted from requirements)</div>
             <div class="inv-grid">
                 <div class="inv-item">
-                    <label><img src="assets/hexa/icon_靈魂艾爾達斯.png" class="res-icon" onerror="this.style.display='none'"> 靈魂艾爾達斯</label>
+                    <label><img src="assets/hexa/icon_靈魂艾爾達斯.png" class="res-icon" onerror="this.style.display='none'"> Sol Erda</label>
                     <input type="text" inputmode="decimal" id="inv-big" min="0" value="">
                 </div>
                 <div class="inv-item">
-                    <label><img src="assets/hexa/icon_濃郁靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> 濃郁氣息 (1=500)</label>
+                    <label><img src="assets/hexa/icon_濃郁靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> Concentrated Energy (1=500)</label>
                     <input type="text" inputmode="decimal" id="inv-conc" min="0" value="">
                 </div>
                 <div class="inv-item">
-                    <label><img src="assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> 氣息 (1=200)</label>
+                    <label><img src="assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> Energy (1=200)</label>
                     <input type="text" inputmode="decimal" id="inv-nrg" min="0" value="">
                 </div>
                 <div class="inv-item">
-                    <label><img src="assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> 微弱氣息 (1=10)</label>
+                    <label><img src="assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> Faint Energy (1=10)</label>
                     <input type="text" inputmode="decimal" id="inv-weak" min="0" value="">
                 </div>
                 <div class="inv-item">
-                    <label><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" onerror="this.style.display='none'"> 碎片</label>
+                    <label><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" onerror="this.style.display='none'"> Fragments</label>
                     <input type="text" inputmode="decimal" id="inv-frag" min="0" value="">
                 </div>
             </div>
         </div>
 
         <div class="panel">
-            <div class="section-title">第三步：資源獲取速度 (用於推算畢業時間)</div>
-            <div style="font-weight:bold; color:var(--text-main); margin-bottom: 10px;">每日掛機獲取</div>
+            <div class="section-title">Step 3: Resource Gain Rate (used to estimate completion time)</div>
+            <div style="font-weight:bold; color:var(--text-main); margin-bottom: 10px;">Daily AFK Farming Gains</div>
             <div class="inv-grid" style="margin-bottom: 15px;">
                 <div class="inv-item">
-                    <label style="color:#0071E3;"><img src="assets/hexa/icon_自動戰鬥卷.png" class="res-icon" onerror="this.style.display='none'"> 每日平均掛機時數</label>
+                    <label style="color:#0071E3;"><img src="assets/hexa/icon_自動戰鬥卷.png" class="res-icon" onerror="this.style.display='none'"> Avg. AFK Hours per Day</label>
                     <input type="text" inputmode="decimal" id="farm-hours" min="0" max="24" value="">
                 </div>
-                <div class="inv-item"><label><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" onerror="this.style.display='none'"> 碎片 / 小時</label><input type="text" inputmode="decimal" id="farm-frag-hr" min="0" value=""></div>
-                <div class="inv-item"><label><img src="assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> 氣息 / 小時</label><input type="text" inputmode="decimal" id="farm-nrg-hr" min="0" value=""></div>
-                <div class="inv-item"><label><img src="assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> 微弱氣息 / 小時</label><input type="text" inputmode="decimal" id="farm-weak-hr" min="0" value=""></div>
+                <div class="inv-item"><label><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" onerror="this.style.display='none'"> Fragments / hr</label><input type="text" inputmode="decimal" id="farm-frag-hr" min="0" value=""></div>
+                <div class="inv-item"><label><img src="assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> Energy / hr</label><input type="text" inputmode="decimal" id="farm-nrg-hr" min="0" value=""></div>
+                <div class="inv-item"><label><img src="assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> Faint Energy / hr</label><input type="text" inputmode="decimal" id="farm-weak-hr" min="0" value=""></div>
             </div>
 
-            <div style="font-weight:bold; color:#FF9500; margin-top: 20px; margin-bottom: 10px;">每週固定獲取（王團/海洛斯）</div>
+            <div style="font-weight:bold; color:#FF9500; margin-top: 20px; margin-bottom: 10px;">Fixed Weekly Gains (boss raids / Heroes)</div>
             <div class="inv-grid">
-                <div class="inv-item"><label><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" onerror="this.style.display='none'"> 碎片</label><input type="text" inputmode="decimal" id="farm-frag-wk" min="0" value=""></div>
-                <div class="inv-item"><label><img src="assets/hexa/icon_濃郁靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> 濃郁氣息</label><input type="text" inputmode="decimal" id="farm-conc-wk" min="0" value=""></div>
-                <div class="inv-item"><label><img src="assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> 氣息</label><input type="text" inputmode="decimal" id="farm-nrg-wk" min="0" value=""></div>
-                <div class="inv-item"><label><img src="assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> 微弱氣息</label><input type="text" inputmode="decimal" id="farm-weak-wk" min="0" value=""></div>
+                <div class="inv-item"><label><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" onerror="this.style.display='none'"> Fragments</label><input type="text" inputmode="decimal" id="farm-frag-wk" min="0" value=""></div>
+                <div class="inv-item"><label><img src="assets/hexa/icon_濃郁靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> Concentrated Energy</label><input type="text" inputmode="decimal" id="farm-conc-wk" min="0" value=""></div>
+                <div class="inv-item"><label><img src="assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> Energy</label><input type="text" inputmode="decimal" id="farm-nrg-wk" min="0" value=""></div>
+                <div class="inv-item"><label><img src="assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" onerror="this.style.display='none'"> Faint Energy</label><input type="text" inputmode="decimal" id="farm-weak-wk" min="0" value=""></div>
             </div>
         </div>
 
-        <button class="action-btn" onclick="calcHexaProg()">計算六轉畢業進度</button>
+        <button class="action-btn" onclick="calcHexaProg()">Calculate 6th Job Completion Progress</button>
 
         <div id="result-hexa-prog" style="display:none; width: 100%;">
             <div class="prog-bar-wrap">
                 <div class="prog-header">
-                    <div style="display: flex; align-items: center;"><img src="assets/hexa/icon_靈魂艾爾達斯.png" class="res-icon" onerror="this.style.display='none'"> 靈魂艾爾達斯 進度</div>
-                    <div id="prog-txt-sol">0 / 0 (剩餘 0)</div>
+                    <div style="display: flex; align-items: center;"><img src="assets/hexa/icon_靈魂艾爾達斯.png" class="res-icon" onerror="this.style.display='none'"> Sol Erda Progress</div>
+                    <div id="prog-txt-sol">0 / 0 (0 remaining)</div>
                 </div>
                 <div class="prog-bar-bg"><div class="prog-bar-fill prog-fill-sol" id="prog-bar-sol" style="width: 0%;">0%</div></div>
 
                 <div class="prog-header" style="margin-top: 15px;">
-                    <div style="display: flex; align-items: center;"><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" onerror="this.style.display='none'"> 靈魂艾爾達斯碎片 進度</div>
-                    <div id="prog-txt-frag">0 / 0 (剩餘 0)</div>
+                    <div style="display: flex; align-items: center;"><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" onerror="this.style.display='none'"> Sol Erda Fragment Progress</div>
+                    <div id="prog-txt-frag">0 / 0 (0 remaining)</div>
                 </div>
                 <div class="prog-bar-bg"><div class="prog-bar-fill prog-fill-frag" id="prog-bar-frag" style="width: 0%;">0%</div></div>
-                <div style="font-size: 12px; color: #888; text-align: right; margin-top: 5px;">*計算靈魂艾爾達斯時已自動將庫存的所有氣息換算為最高單位。</div>
+                <div style="font-size: 12px; color: #888; text-align: right; margin-top: 5px;">*When calculating Sol Erda, all Energy in your inventory is automatically converted to the highest unit.</div>
             </div>
             <div class="time-box" id="prog-time-result"></div>
         </div>
     </div>
 
     <div id="tab-liberation" class="tab-content">
-        <div class="liberation-version">（遊戲版本：2026/07）</div>
-        <div class="liberation-data-notice">數據來源尚未於遊戲內正式驗證，實際請以遊戲內顯示為主。</div>
+        <div class="liberation-version">(Game version: 2026/07)</div>
+        <div class="liberation-data-notice">The data has not yet been verified in-game; treat in-game values as authoritative.</div>
 
-        <nav class="genesis-subtabs" role="tablist" aria-label="創世系統分頁">
+        <nav class="genesis-subtabs" role="tablist" aria-label="Genesis system tabs">
             <button type="button" class="genesis-subtab is-active" role="tab" aria-selected="true"
-                aria-controls="genesis-panel-liberation" onclick="switchGenesisPanel('liberation', this)">創世解放</button>
+                aria-controls="genesis-panel-liberation" onclick="switchGenesisPanel('liberation', this)">Genesis Liberation</button>
             <button type="button" class="genesis-subtab" role="tab" aria-selected="false"
-                aria-controls="genesis-panel-alchemy" onclick="switchGenesisPanel('alchemy', this)">創世鍊成</button>
+                aria-controls="genesis-panel-alchemy" onclick="switchGenesisPanel('alchemy', this)">Genesis Alchemy</button>
             <button type="button" class="genesis-subtab" role="tab" aria-selected="false"
-                aria-controls="genesis-panel-stone" onclick="switchGenesisPanel('stone', this)">創世鍊成石</button>
+                aria-controls="genesis-panel-stone" onclick="switchGenesisPanel('stone', this)">Genesis Alchemy Stone</button>
         </nav>
 
         <div id="genesis-panel-liberation" class="genesis-panel is-active" role="tabpanel">
@@ -1180,26 +1180,26 @@
         <div class="liberation-journey-panel">
             <section class="liberation-hero" aria-labelledby="liberation-title">
                 <div class="liberation-current-stage-visual" id="liberation-progress-ring">
-                    <img id="liberation-current-stage-image" src="" alt="目前解放階段" hidden
+                    <img id="liberation-current-stage-image" src="" alt="Current liberation stage" hidden
                         onerror="this.hidden=true; this.nextElementSibling.hidden=false">
                     <span id="liberation-current-stage-placeholder" class="liberation-current-stage-placeholder">II</span>
                     <strong id="liberation-progress-percent">0%</strong>
                 </div>
                 <div class="liberation-forecast">
-                    <span class="liberation-kicker">預計解放完成日</span>
-                    <strong id="liberation-forecast-date">請先設定進度</strong>
+                    <span class="liberation-kicker">Estimated Liberation Date</span>
+                    <strong id="liberation-forecast-date">Set your progress first</strong>
                     <div class="liberation-forecast-stats">
-                        <span>剩餘 <b id="liberation-remaining-days">—</b> 天</span>
-                        <span>尚缺 <b id="liberation-remaining-traces">13,500</b> 痕跡</span>
+                        <span><b id="liberation-remaining-days">—</b> days left</span>
+                        <span><b id="liberation-remaining-traces">13,500</b> traces needed</span>
                     </div>
                 </div>
                 <div class="liberation-total-summary">
-                    <span>本階段黑暗的痕跡</span>
+                    <span>Dark Traces this stage</span>
                     <strong id="liberation-current-traces">0 <small>/ 13,500</small></strong>
-                    <span id="liberation-current-stage">尚未開始解放</span>
+                    <span id="liberation-current-stage">Liberation not started</span>
                 </div>
                 <div class="liberation-overall-progress" aria-hidden="true">
-                    <span>整體解放進度</span>
+                    <span>Overall liberation progress</span>
                     <div><i></i></div>
                     <b id="liberation-progress-label">0%</b>
                 </div>
@@ -1208,20 +1208,20 @@
             <section class="liberation-stage-section">
                 <div class="liberation-section-heading">
                     <div>
-                        <h2 id="liberation-title">解放階段</h2>
-                        <p>點選目前所在階段，再填入該階段持有的黑暗的痕跡。</p>
+                        <h2 id="liberation-title">Liberation Stages</h2>
+                        <p>Select your current stage, then enter the Dark Traces you hold for that stage.</p>
                     </div>
                 </div>
-                <select id="liberation-stage-index" hidden aria-label="目前解放階段">
+                <select id="liberation-stage-index" hidden aria-label="Current liberation stage">
                     <option value=""></option>
-                    <option value="0">階段 II</option>
-                    <option value="1">階段 III</option>
-                    <option value="2">階段 V</option>
-                    <option value="3">階段 VI</option>
-                    <option value="4">階段 VIII</option>
-                    <option value="5">階段 IX</option>
-                    <option value="6">階段 X</option>
-                    <option value="7">階段 XI</option>
+                    <option value="0">Stage II</option>
+                    <option value="1">Stage III</option>
+                    <option value="2">Stage V</option>
+                    <option value="3">Stage VI</option>
+                    <option value="4">Stage VIII</option>
+                    <option value="5">Stage IX</option>
+                    <option value="6">Stage X</option>
+                    <option value="7">Stage XI</option>
                 </select>
                 <div id="liberation-stage-list" class="liberation-stage-list"></div>
             </section>
@@ -1231,55 +1231,55 @@
             <section class="liberation-panel liberation-status-panel">
                 <div class="liberation-section-heading">
                     <div>
-                        <h2>目前狀態設定</h2>
-                        <p>填入目前進度與本期是否已完成。</p>
+                        <h2>Current Status Settings</h2>
+                        <p>Enter your current progress and whether this period is already cleared.</p>
                     </div>
                 </div>
 
                 <div class="genesis-unified-controls">
                     <fieldset class="genesis-unified-field-group genesis-unified-field-group--three">
-                        <legend>進度資料</legend>
+                        <legend>Progress Data</legend>
                         <div>
                             <label class="genesis-unified-field">
-                                <span>角色名稱</span>
-                                <input id="liberation-character-name" type="text" placeholder="選填">
+                                <span>Character Name</span>
+                                <input id="liberation-character-name" type="text" placeholder="Optional">
                             </label>
                             <label class="genesis-unified-field">
-                                <span>目前持有黑暗的痕跡</span>
+                                <span>Dark Traces Held</span>
                                 <input id="liberation-traces-input" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
                             </label>
                             <label class="genesis-unified-field">
-                                <span>參考日期</span>
+                                <span>Reference Date</span>
                                 <input id="liberation-reference-date" type="date">
                             </label>
                         </div>
                     </fieldset>
                     <fieldset class="genesis-stone-status-group">
-                        <legend>完成狀態</legend>
+                        <legend>Clear Status</legend>
                         <div>
                             <label class="genesis-stone-status-option">
                                 <input id="liberation-weekly-cleared" type="checkbox">
-                                <span><b>本週週王</b><small>已完成</small></span>
+                                <span><b>This Week's Bosses</b><small>Cleared</small></span>
                             </label>
                             <label class="genesis-stone-status-option">
                                 <input id="liberation-monthly-cleared" type="checkbox">
-                                <span><b>本月黑魔法師</b><small>已完成</small></span>
+                                <span><b>This Month's Black Mage</b><small>Cleared</small></span>
                             </label>
                         </div>
                     </fieldset>
-                    <button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="liberationReset()">重設解放進度</button>
+                    <button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="liberationReset()">Reset Liberation Progress</button>
                 </div>
             </section>
 
             <section class="liberation-panel liberation-boss-panel">
                 <div class="liberation-section-heading">
                     <div>
-                        <h2>每週／每月痕跡</h2>
-                        <p>票券依實際持有張數設定，不會自動重複計入。</p>
+                        <h2>Weekly / Monthly Traces</h2>
+                        <p>Set tickets to the number you actually hold; they are not counted repeatedly.</p>
                     </div>
-                    <label class="liberation-custom-toggle"><input id="liberation-custom-traces" type="checkbox"><span>自訂</span></label>
+                    <label class="liberation-custom-toggle"><input id="liberation-custom-traces" type="checkbox"><span>Custom</span></label>
                 </div>
-                <div class="liberation-boss-legend">選擇可完成的難度；每使用 1 張票券，可額外獲得 1 次相同痕跡。</div>
+                <div class="liberation-boss-legend">Select the difficulty you can clear; each ticket used grants 1 extra copy of the same traces.</div>
                 <div id="liberation-boss-list" class="liberation-boss-list"></div>
             </section>
         </div>
@@ -1289,77 +1289,77 @@
             <section class="genesis-alchemy-hero">
                 <div class="genesis-alchemy-heading">
                     <span>GENESIS ALCHEMY</span>
-                    <h2>創世鍊成需求</h2>
-                    <p>成功率皆為 100%；Lv.1 使用創世鍊成石，Lv.2～20 每階消耗 1,000 黑暗的殘像。</p>
+                    <h2>Genesis Alchemy Requirements</h2>
+                    <p>All success rates are 100%; Lv.1 uses a Genesis Alchemy Stone, Lv.2–20 cost 1,000 Traces of Darkness per level.</p>
                 </div>
                 <div class="genesis-alchemy-primary">
-                    <span>預計完成日期</span>
-                    <strong id="genesis-alchemy-forecast-date">請設定可完成王</strong>
-                    <small>剩餘 <b id="genesis-alchemy-remaining-days">—</b> 天</small>
+                    <span>Estimated Completion Date</span>
+                    <strong id="genesis-alchemy-forecast-date">Set clearable bosses first</strong>
+                    <small><b id="genesis-alchemy-remaining-days">—</b> days left</small>
                 </div>
                 <div class="genesis-alchemy-summary-grid">
-                    <div class="genesis-alchemy-summary-material"><img src="assets/liberation/material/黑暗的殘像.png" alt="黑暗的殘像"><div><span>尚缺黑暗的殘像</span><strong id="genesis-alchemy-needed-afterimages">0</strong><small>個</small></div></div>
-                    <div><span>所需楓幣</span><strong id="genesis-alchemy-needed-mesos">0</strong><small>楓幣</small></div>
-                    <div class="genesis-alchemy-summary-material"><img src="assets/liberation/material/創世鍊成石.png" alt="創世鍊成石"><div><span>創世鍊成石</span><strong id="genesis-alchemy-needed-stones">0</strong><small>個</small></div></div>
-                    <div class="genesis-alchemy-attack-summary"><span>鍊成攻擊力 · 已累積</span><strong id="genesis-alchemy-current-attack">0</strong><small id="genesis-alchemy-attack-gain">預計再增加 0</small></div>
+                    <div class="genesis-alchemy-summary-material"><img src="assets/liberation/material/黑暗的殘像.png" alt="Trace of Darkness"><div><span>Traces of Darkness needed</span><strong id="genesis-alchemy-needed-afterimages">0</strong><small></small></div></div>
+                    <div><span>Mesos required</span><strong id="genesis-alchemy-needed-mesos">0</strong><small>Mesos</small></div>
+                    <div class="genesis-alchemy-summary-material"><img src="assets/liberation/material/創世鍊成石.png" alt="Genesis Alchemy Stone"><div><span>Genesis Alchemy Stones</span><strong id="genesis-alchemy-needed-stones">0</strong><small></small></div></div>
+                    <div class="genesis-alchemy-attack-summary"><span>Alchemy Attack · Accumulated</span><strong id="genesis-alchemy-current-attack">0</strong><small id="genesis-alchemy-attack-gain">Expected gain: 0</small></div>
                 </div>
             </section>
 
             <section class="liberation-panel genesis-alchemy-settings">
                 <div class="liberation-section-heading">
                     <div>
-                        <h2>鍊成設定</h2>
-                        <p>輸入目前武器進度與持有材料。</p>
+                        <h2>Alchemy Settings</h2>
+                        <p>Enter your current weapon progress and materials held.</p>
                     </div>
-                    <span class="genesis-alchemy-rate">成功率 100%</span>
+                    <span class="genesis-alchemy-rate">Success Rate 100%</span>
                 </div>
                 <div class="genesis-unified-controls">
                     <fieldset class="genesis-unified-field-group genesis-unified-field-group--four">
-                        <legend>進度資料</legend>
+                        <legend>Progress Data</legend>
                         <div>
                             <label class="genesis-unified-field">
-                                <span>目前鍊成階段</span>
+                                <span>Current Alchemy Level</span>
                                 <select id="genesis-alchemy-current-level"></select>
                             </label>
                             <label class="genesis-unified-field">
-                                <span>目前持有黑暗的殘像</span>
+                                <span>Traces of Darkness Held</span>
                                 <input id="genesis-alchemy-current-afterimages" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
                             </label>
                             <label class="genesis-unified-field">
-                                <span>目標鍊成階段</span>
+                                <span>Target Alchemy Level</span>
                                 <select id="genesis-alchemy-target-level"></select>
                             </label>
                             <label class="genesis-unified-field">
-                                <span>參考日期</span>
+                                <span>Reference Date</span>
                                 <input id="genesis-alchemy-reference-date" type="date">
                             </label>
                         </div>
                     </fieldset>
                     <fieldset class="genesis-stone-status-group">
-                        <legend>完成狀態</legend>
+                        <legend>Clear Status</legend>
                         <div>
                             <label class="genesis-stone-status-option">
                                 <input id="genesis-alchemy-weekly-cleared" type="checkbox">
-                                <span><b>本週週王</b><small>已完成</small></span>
+                                <span><b>This Week's Bosses</b><small>Cleared</small></span>
                             </label>
                             <label class="genesis-stone-status-option">
                                 <input id="genesis-alchemy-monthly-cleared" type="checkbox">
-                                <span><b>本月黑魔法師</b><small>已完成</small></span>
+                                <span><b>This Month's Black Mage</b><small>Cleared</small></span>
                             </label>
                         </div>
                     </fieldset>
-                    <button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="genesisAlchemyReset()">重設鍊成進度</button>
+                    <button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="genesisAlchemyReset()">Reset Alchemy Progress</button>
                 </div>
-                <div id="genesis-alchemy-level-grid" class="genesis-alchemy-level-grid" aria-label="鍊成階段一覽"></div>
+                <div id="genesis-alchemy-level-grid" class="genesis-alchemy-level-grid" aria-label="Alchemy level overview"></div>
             </section>
 
             <section class="liberation-panel genesis-alchemy-boss-panel">
                 <div class="liberation-section-heading">
                     <div>
-                        <h2>每週／每月黑暗的殘像</h2>
-                        <p>預設選擇最高收益難度；票券依持有張數額外計入一次相同獎勵。</p>
+                        <h2>Weekly / Monthly Traces of Darkness</h2>
+                        <p>The highest-yield difficulty is selected by default; each ticket held counts the same reward one extra time.</p>
                     </div>
-                    <label class="liberation-custom-toggle"><input id="genesis-alchemy-custom-traces" type="checkbox"><span>自訂</span></label>
+                    <label class="liberation-custom-toggle"><input id="genesis-alchemy-custom-traces" type="checkbox"><span>Custom</span></label>
                 </div>
                 <div id="genesis-alchemy-boss-list" class="liberation-boss-list"></div>
             </section>
@@ -1367,13 +1367,13 @@
             <section class="liberation-panel genesis-alchemy-table-panel">
                 <div class="liberation-section-heading">
                     <div>
-                        <h2>鍊成階段資料</h2>
-                        <p>各階成功率皆為 100%，目前與目標階段會依上方設定同步標示。</p>
+                        <h2>Alchemy Level Data</h2>
+                        <p>Every level has a 100% success rate; the current and target levels are highlighted based on the settings above.</p>
                     </div>
-                    <span class="genesis-alchemy-table-rate">成功率 100%</span>
+                    <span class="genesis-alchemy-table-rate">Success Rate 100%</span>
                 </div>
                 <div class="genesis-alchemy-table-header" aria-hidden="true">
-                    <span>鍊成階段</span><span>需求材料</span><span>楓幣</span><span>累積攻擊力</span><span>本階增加</span>
+                    <span>Level</span><span>Materials</span><span>Mesos</span><span>Total Attack</span><span>Gain This Level</span>
                 </div>
                 <div id="genesis-alchemy-table-rows" class="genesis-alchemy-table-rows"></div>
             </section>
@@ -1384,30 +1384,30 @@
                 <div class="genesis-stone-heading">
                     <div>
                         <span>GENESIS ALCHEMY STONE</span>
-                        <h2>創世鍊成石兌換</h2>
-                        <p>每累積 20,000 個黑暗的殘像，即可兌換 1 顆創世鍊成石。</p>
+                        <h2>Genesis Alchemy Stone Exchange</h2>
+                        <p>Every 20,000 Traces of Darkness can be exchanged for 1 Genesis Alchemy Stone.</p>
                     </div>
-                    <div class="genesis-stone-rule"><strong>20,000</strong><span>殘像／顆</span></div>
+                    <div class="genesis-stone-rule"><strong>20,000</strong><span>traces / stone</span></div>
                 </div>
 
                 <div class="genesis-stone-exchange">
                     <label class="genesis-stone-material-card" for="genesis-stone-held-afterimages">
-                        <img src="assets/liberation/material/黑暗的殘像.png" alt="黑暗的殘像">
-                        <span>目前持有黑暗的殘像</span>
+                        <img src="assets/liberation/material/黑暗的殘像.png" alt="Trace of Darkness">
+                        <span>Traces of Darkness Held</span>
                         <input id="genesis-stone-held-afterimages" type="text" inputmode="numeric"
-                            placeholder="請輸入持有數量" autocomplete="off">
+                            placeholder="Enter amount held" autocomplete="off">
                     </label>
                     <div class="genesis-stone-exchange-arrow" aria-hidden="true"><span>20,000</span><b>→</b></div>
                     <div class="genesis-stone-result-card">
-                        <img src="assets/liberation/material/創世鍊成石.png" alt="創世鍊成石">
-                        <span>可兌換創世鍊成石</span>
-                        <strong><b id="genesis-stone-redeemable">0</b> 顆</strong>
+                        <img src="assets/liberation/material/創世鍊成石.png" alt="Genesis Alchemy Stone">
+                        <span>Genesis Alchemy Stones Redeemable</span>
+                        <strong><b id="genesis-stone-redeemable">0</b></strong>
                     </div>
                 </div>
 
                 <div class="genesis-stone-progress-block">
                     <div class="genesis-stone-progress-copy">
-                        <span>下一顆兌換進度</span>
+                        <span>Progress to next stone</span>
                         <strong><b id="genesis-stone-progress-current">0</b> / 20,000</strong>
                     </div>
                     <div class="genesis-stone-progress-track" aria-hidden="true"><i id="genesis-stone-progress-bar"></i></div>
@@ -1416,51 +1416,51 @@
 
                 <div class="genesis-stone-summary">
                     <div class="genesis-stone-forecast">
-                        <span>下一顆預計可兌換日</span>
-                        <strong id="genesis-stone-forecast-date">請設定可完成王</strong>
-                        <small>剩餘 <b id="genesis-stone-remaining-days">—</b> 天</small>
+                        <span>Next stone available on</span>
+                        <strong id="genesis-stone-forecast-date">Set clearable bosses first</strong>
+                        <small><b id="genesis-stone-remaining-days">—</b> days left</small>
                     </div>
-                    <div><span>兌換後剩餘</span><strong id="genesis-stone-remainder">0</strong><small>黑暗的殘像</small></div>
-                    <div><span>距下一顆尚缺</span><strong id="genesis-stone-needed">20,000</strong><small>黑暗的殘像</small></div>
+                    <div><span>Left after exchange</span><strong id="genesis-stone-remainder">0</strong><small>Traces of Darkness</small></div>
+                    <div><span>Needed for next stone</span><strong id="genesis-stone-needed">20,000</strong><small>Traces of Darkness</small></div>
                 </div>
             </section>
 
             <section class="liberation-panel genesis-stone-settings">
                 <div class="liberation-section-heading">
                     <div>
-                        <h2>計算設定</h2>
-                        <p>依參考日期與已完成狀態，推算下一顆鍊成石可兌換時間。</p>
+                        <h2>Calculation Settings</h2>
+                        <p>Estimates when the next Alchemy Stone can be exchanged based on the reference date and clear status.</p>
                     </div>
                 </div>
                 <div class="genesis-stone-controls">
                     <label class="genesis-stone-date-field">
-                        <span>參考日期</span>
+                        <span>Reference Date</span>
                         <input id="genesis-stone-reference-date" type="date">
                     </label>
                     <fieldset class="genesis-stone-status-group">
-                        <legend>完成狀態</legend>
+                        <legend>Clear Status</legend>
                         <div>
                             <label class="genesis-stone-status-option">
                                 <input id="genesis-stone-weekly-cleared" type="checkbox">
-                                <span><b>本週週王</b><small>已完成</small></span>
+                                <span><b>This Week's Bosses</b><small>Cleared</small></span>
                             </label>
                             <label class="genesis-stone-status-option">
                                 <input id="genesis-stone-monthly-cleared" type="checkbox">
-                                <span><b>本月黑魔法師</b><small>已完成</small></span>
+                                <span><b>This Month's Black Mage</b><small>Cleared</small></span>
                             </label>
                         </div>
                     </fieldset>
-                    <button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="genesisStoneReset()">重設兌換資料</button>
+                    <button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="genesisStoneReset()">Reset Exchange Data</button>
                 </div>
             </section>
 
             <section class="liberation-panel genesis-alchemy-boss-panel genesis-stone-boss-panel">
                 <div class="liberation-section-heading">
                     <div>
-                        <h2>每週／每月黑暗的殘像</h2>
-                        <p>預設選擇最高收益難度；票券依持有張數額外計入一次相同獎勵。</p>
+                        <h2>Weekly / Monthly Traces of Darkness</h2>
+                        <p>The highest-yield difficulty is selected by default; each ticket held counts the same reward one extra time.</p>
                     </div>
-                    <label class="liberation-custom-toggle"><input id="genesis-stone-custom-traces" type="checkbox"><span>自訂</span></label>
+                    <label class="liberation-custom-toggle"><input id="genesis-stone-custom-traces" type="checkbox"><span>Custom</span></label>
                 </div>
                 <div id="genesis-stone-boss-list" class="liberation-boss-list"></div>
             </section>
@@ -1471,54 +1471,54 @@
         <div class="visual-container">
             <div class="visual-header-top">
                 <div class="v-fragment-text">
-                    <img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="frag-icon" alt="碎片"> 
-                    累積使用靈魂艾爾達碎片：<span id="v-fragments">0</span>
+                    <img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="frag-icon" alt="Fragment"> 
+                    Total Sol Erda Fragments used: <span id="v-fragments">0</span>
                 </div>
                 <div class="v-top-controls">
-                    <button class="v-btn-top" id="btn-mute-v" onclick="toggleMute()">🔊 聲音：開</button>
-                    <button class="v-btn-top" onclick="resetFragments()">清空碎片</button>
+                    <button class="v-btn-top" id="btn-mute-v" onclick="toggleMute()">🔊 Sound: On</button>
+                    <button class="v-btn-top" onclick="resetFragments()">Clear Fragments</button>
                 </div>
             </div>
 
-            <div class="v-core-title">屬性核心I (<span id="v-clicks">0</span>/20)</div>
+            <div class="v-core-title">HEXA Stat Core I (<span id="v-clicks">0</span>/20)</div>
 
             <div class="visual-box">
-                <img src="assets/hexa/icon_HEXA矩陣_紫.png" class="hexa-img" alt="主屬性">
+                <img src="assets/hexa/icon_HEXA矩陣_紫.png" class="hexa-img" alt="Main Stat">
                 <div class="v-content">
                     <div class="v-header-row">
                         <div>
-                            <div class="v-title-main">主要屬性</div>
-                            <div class="v-stat-name">最大傷害增加</div>
+                            <div class="v-title-main">Main Stat</div>
+                            <div class="v-stat-name">Max Damage Increase</div>
                         </div>
-                        <div class="v-prob" id="vprob-a">強化機率：35%</div>
+                        <div class="v-prob" id="vprob-a">Enhance Rate: 35%</div>
                     </div>
                     <div class="v-bar" id="vbar-a"></div>
                 </div>
             </div>
 
             <div class="visual-box">
-                <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="hexa-img" alt="附屬性">
+                <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="hexa-img" alt="Additional Stat">
                 <div class="v-content">
                     <div class="v-header-row">
                         <div>
-                            <div class="v-title-sub">附加屬性</div>
-                            <div class="v-stat-name">無視防禦率(%)增加</div>
+                            <div class="v-title-sub">Additional Stat</div>
+                            <div class="v-stat-name">Ignore Defense Rate (%) Increase</div>
                         </div>
-                        <div class="v-prob" id="vprob-b">強化機率：32.5%</div>
+                        <div class="v-prob" id="vprob-b">Enhance Rate: 32.5%</div>
                     </div>
                     <div class="v-bar" id="vbar-b"></div>
                 </div>
             </div>
 
             <div class="visual-box">
-                <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="hexa-img" alt="附屬性">
+                <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="hexa-img" alt="Additional Stat">
                 <div class="v-content">
                     <div class="v-header-row">
                         <div>
-                            <div class="v-title-sub">附加屬性</div>
-                            <div class="v-stat-name">最終傷害(%)增加</div>
+                            <div class="v-title-sub">Additional Stat</div>
+                            <div class="v-stat-name">Final Damage (%) Increase</div>
                         </div>
-                        <div class="v-prob" id="vprob-c">強化機率：32.5%</div>
+                        <div class="v-prob" id="vprob-c">Enhance Rate: 32.5%</div>
                     </div>
                     <div class="v-bar" id="vbar-c"></div>
                 </div>
@@ -1526,70 +1526,70 @@
 
             <div class="visual-controls">
                 <div class="v-control-group">
-                    <button class="v-btn-reset" id="btn-reset-v" onclick="resetVisual()" disabled style="opacity: 0.5; cursor: not-allowed;">重置</button>
-                    <span class="v-reset-tracker">重製次數：<span id="v-reset-count" style="font-weight:bold; color:#FF9500; font-size:16px;">0</span></span>
+                    <button class="v-btn-reset" id="btn-reset-v" onclick="resetVisual()" disabled style="opacity: 0.5; cursor: not-allowed;">Reset</button>
+                    <span class="v-reset-tracker">Resets: <span id="v-reset-count" style="font-weight:bold; color:#FF9500; font-size:16px;">0</span></span>
                 </div>
                 <div class="v-control-group">
-                    <button class="v-btn-10x" id="btn-enhance-10x" onclick="clickVisualEnhance10x()">強化10次</button>
-                    <button class="v-btn" id="btn-enhance-1" onclick="clickVisualEnhance()">強化</button>
+                    <button class="v-btn-10x" id="btn-enhance-10x" onclick="clickVisualEnhance10x()">Enhance x10</button>
+                    <button class="v-btn" id="btn-enhance-1" onclick="clickVisualEnhance()">Enhance</button>
                 </div>
             </div>
         </div>
     </div>
 
     <div id="tab-hexa-lazy" class="tab-content">
-        <div class="hint">目標【主屬性 8 或 任一附屬 10】。點完前 10 次後，<br class="mobile-br">請直接對照下方表格，判斷是否該繼續點，<br class="mobile-br">主屬9以上決策請使用HEXA重製決策模擬。</div>
+        <div class="hint">Target: [Main Stat 8 or any Additional Stat 10]. After the first 10 rolls,<br class="mobile-br">check the table below to decide whether to keep going.<br class="mobile-br">For Main Stat 9+ decisions, use the HEXA Reset Decision Simulator.</div>
         <div class="panel">
             <div id="lazy-table-wrapper" class="lazy-table-container">
-                <div class="loader" id="lazy-loader">正在由系統為您生成十萬次深度運算決策表，請稍候...</div>
+                <div class="loader" id="lazy-loader">Generating the decision table from 100,000 deep-simulation runs, please wait...</div>
             </div>
             <div style="font-size: 12px; color: #7f8c8d; text-align: center; margin-top: 10px;">
-                💡 表格已隱藏極端罕見 (發生率 < 0.05%) 及無法達成主屬性8和附屬性10的組合，保持版面乾淨。
+                💡 The table hides extremely rare combinations (occurrence rate &lt; 0.05%) and ones that cannot reach Main Stat 8 or Additional Stat 10, to keep things tidy.
             </div>
         </div>
     </div>
 
     <div id="tab-hexa-reset" class="tab-content">
-        <div class="hint">請輸入目前的核心等級狀態、剩餘強化次數與畢業目標，<br class="mobile-br">系統將即時推算剩餘勝率與全新核心進行決策 PK。</div>
+        <div class="hint">Enter your current core levels, remaining enhance attempts, and completion target.<br class="mobile-br">The system will instantly compare your remaining win rate against a fresh core in a decision showdown.</div>
         <div class="panel">
-            <div class="section-title">目前核心狀態</div>
+            <div class="section-title">Current Core Status</div>
             <div class="hexa-inputs">
-                <div><label>主屬性 (A)</label><input type="text" inputmode="decimal" id="reset-a" min="0" max="10" value=""></div>
-                <div><label>附屬性 (B)</label><input type="text" inputmode="decimal" id="reset-b" min="0" max="10" value=""></div>
-                <div><label>附屬性 (C)</label><input type="text" inputmode="decimal" id="reset-c" min="0" max="10" value=""></div>
-                <div><label>剩餘次數</label><input type="text" inputmode="decimal" id="reset-rolls" min="1" max="20" value="10"></div>
+                <div><label>Main Stat (A)</label><input type="text" inputmode="decimal" id="reset-a" min="0" max="10" value=""></div>
+                <div><label>Add. Stat (B)</label><input type="text" inputmode="decimal" id="reset-b" min="0" max="10" value=""></div>
+                <div><label>Add. Stat (C)</label><input type="text" inputmode="decimal" id="reset-c" min="0" max="10" value=""></div>
+                <div><label>Rolls Left</label><input type="text" inputmode="decimal" id="reset-rolls" min="1" max="20" value="10"></div>
             </div>
             
             <div class="target-divider"></div>
-            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">畢業目標 (輸入 0 代表不要求該屬性)</div>
+            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">Completion Target (enter 0 to skip that stat)</div>
             <div class="hexa-inputs">
-                <div><label>目標主屬 &gt;=</label><input type="text" inputmode="decimal" id="reset-target-a" min="0" max="10" value=""></div>
-                <div><label>目標附屬 &gt;=</label><input type="text" inputmode="decimal" id="reset-target-sub" min="0" max="10" value=""></div>
-                <div><label>目標附屬 &gt;=</label><input type="text" inputmode="decimal" id="reset-target-sub2" min="0" max="10" value=""></div>
+                <div><label>Target Main &gt;=</label><input type="text" inputmode="decimal" id="reset-target-a" min="0" max="10" value=""></div>
+                <div><label>Target Add. &gt;=</label><input type="text" inputmode="decimal" id="reset-target-sub" min="0" max="10" value=""></div>
+                <div><label>Target Add. &gt;=</label><input type="text" inputmode="decimal" id="reset-target-sub2" min="0" max="10" value=""></div>
             </div>
 
             <div style="margin-top: 15px; margin-bottom: 5px; font-size: 14px; font-weight: bold; ">
-                 畢業條件判定：
+                 Completion condition:
                 <label style="margin-left: 0px; cursor: pointer;">
-                <input type="radio" name="reset-condition" value="or" checked> 達成任一目標
+                <input type="radio" name="reset-condition" value="or" checked> Reach any target
                 </label>
                 <label style="margin-left: 5px; cursor: pointer;">
-                <input type="radio" name="reset-condition" value="and"> 達成所有目標
+                <input type="radio" name="reset-condition" value="and"> Reach all targets
                 </label>
             </div>
 
             <div style="display:flex; flex-direction: column; gap: 8px;  margin-bottom: 15px;">
-                <label class="checkbox-label" style="color: #e67e22; justify-content: flex-start;" title="將運算次數從 3 萬提升至 100 萬次，適合極端目標">
-                    <input type="checkbox" id="sim-million-reset"> ⚠️ 啟用極限運算 (100萬次模擬，按下後可能卡頓 1~3 秒)
+                <label class="checkbox-label" style="color: #e67e22; justify-content: flex-start;" title="Raises the run count from 30,000 to 1,000,000 — ideal for extreme targets">
+                    <input type="checkbox" id="sim-million-reset"> ⚠️ Enable extreme computation (1,000,000 runs; may freeze for 1–3 seconds)
                 </label>
                 <div style="font-size: 12px; color: #7f8c8d; text-align: left; padding-left: 28px;">
-                    💡 提示：若你的目標為「主屬性 9 或 10」，強烈建議勾選極限運算以取得更精準的數據。
+                    💡 Tip: If your target is Main Stat 9 or 10, enabling extreme computation is strongly recommended for more accurate data.
                 </div>
             </div>
 
             <div class="btn-group">
-                <button class="action-btn" onclick="checkHexaReset()">分析重置決策</button>
-                <button class="action-btn clear-btn" onclick="clearReset()">清除</button>
+                <button class="action-btn" onclick="checkHexaReset()">Analyze Reset Decision</button>
+                <button class="action-btn clear-btn" onclick="clearReset()">Clear</button>
             </div>
         </div>
         
@@ -1602,49 +1602,49 @@
     </div>
 
     <div id="tab-hexa-sim" class="tab-content">
-        <div class="hint">自訂你的起點與畢業目標，系統將進行深度模擬，<br class="mobile-br">計算達成機率與需要的碎片預估。</div>
+        <div class="hint">Set your starting point and completion target, and the system will run a deep simulation<br class="mobile-br">to calculate the success probability and estimated fragments needed.</div>
         <div class="panel">
-            <div class="section-title">設定模擬條件</div>
+            <div class="section-title">Simulation Settings</div>
             
-            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">目前狀態</div>
+            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">Current Status</div>
             <div class="hexa-inputs">
-                <div><label>主屬 (A)</label><input type="text" inputmode="decimal" id="sim-a" min="0" max="10" value=""></div>
-                <div><label>附屬 (B)</label><input type="text" inputmode="decimal" id="sim-b" min="0" max="10" value=""></div>
-                <div><label>附屬 (C)</label><input type="text" inputmode="decimal" id="sim-c" min="0" max="10" value=""></div>
-                <div><label>剩餘次數</label><input type="text" inputmode="decimal" id="sim-rolls" min="1" max="20" value=""></div>
+                <div><label>Main (A)</label><input type="text" inputmode="decimal" id="sim-a" min="0" max="10" value=""></div>
+                <div><label>Add. (B)</label><input type="text" inputmode="decimal" id="sim-b" min="0" max="10" value=""></div>
+                <div><label>Add. (C)</label><input type="text" inputmode="decimal" id="sim-c" min="0" max="10" value=""></div>
+                <div><label>Rolls Left</label><input type="text" inputmode="decimal" id="sim-rolls" min="1" max="20" value=""></div>
             </div>
 
             <div class="target-divider"></div>
             
-            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">畢業目標 (輸入 0 代表不要求該屬性)</div>
+            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">Completion Target (enter 0 to skip that stat)</div>
             <div class="hexa-inputs">
-                <div><label>目標主屬 &gt;=</label><input type="text" inputmode="decimal" id="target-a" min="0" max="10" value=""></div>
-                <div><label>目標附屬 &gt;=</label><input type="text" inputmode="decimal" id="target-sub" min="0" max="10" value=""></div>
-                <div><label>目標附屬 &gt;=</label><input type="text" inputmode="decimal" id="reset-target-sub2" min="0" max="10" value=""></div>
+                <div><label>Target Main &gt;=</label><input type="text" inputmode="decimal" id="target-a" min="0" max="10" value=""></div>
+                <div><label>Target Add. &gt;=</label><input type="text" inputmode="decimal" id="target-sub" min="0" max="10" value=""></div>
+                <div><label>Target Add. &gt;=</label><input type="text" inputmode="decimal" id="reset-target-sub2" min="0" max="10" value=""></div>
             </div>
 
             <div style="display:flex; flex-direction: column; gap: 8px; margin-top: 15px; margin-bottom: 15px;">
-                <label class="checkbox-label" style="justify-content: flex-start; color:#3498db;" title="若剩下的次數絕對無法達成目標，就會提早判定失敗以省下後續碎片">
-                    <input type="checkbox" id="sim-stoploss" checked>啟用策略模式 (含停損與重置決策)
+                <label class="checkbox-label" style="justify-content: flex-start; color:#3498db;" title="If the remaining rolls make the target absolutely impossible, the run fails early to save fragments">
+                    <input type="checkbox" id="sim-stoploss" checked>Enable strategy mode (with stop-loss and reset decisions)
                 </label>
                 <div style="font-size: 12px; color: #7f8c8d; text-align: left; padding-left: 28px; line-height: 1.6;">
-                    💡 <strong>提早停損</strong>：當剩餘次數「絕對不可能」達成目標時，提早放棄以省下碎片。<br>
-                    💡 <strong>重置決策</strong>：僅針對難度最高的單一目標 [主9] 與 [主10] 生效。<br>
-                      🎯 拚主 10：前 10 次若主屬性未達 5 級，果斷重置。<br>    
-                      🎯 拚主 9：前 10 次若主屬性未達 4 級，果斷重置。
+                    💡 <strong>Early stop-loss</strong>: When the remaining rolls make the target absolutely impossible, give up early to save fragments.<br>
+                    💡 <strong>Reset decision</strong>: Only applies to the two hardest single targets, [Main 9] and [Main 10].<br>
+                      🎯 Going for Main 10: reset decisively if Main Stat is below 5 after the first 10 rolls.<br>    
+                      🎯 Going for Main 9: reset decisively if Main Stat is below 4 after the first 10 rolls.
                 </div>
 
                 <label class="checkbox-label" style="color: #e67e22; justify-content: flex-start; margin-top: 10px;">
-                    <input type="checkbox" id="sim-million"> ⚠️ 啟用極限運算 (100萬次模擬，計算可能需1~2秒)
+                    <input type="checkbox" id="sim-million"> ⚠️ Enable extreme computation (1,000,000 runs; may take 1–2 seconds)
                 </label>
                 <div style="font-size: 12px; color: #7f8c8d; text-align: left; padding-left: 28px;">
-                    💡 提示：若你的目標為「主屬性 9 或 10」，強烈建議勾選極限運算以取得更精準的期望值。
+                    💡 Tip: If your target is Main Stat 9 or 10, enabling extreme computation is strongly recommended for a more accurate expected value.
                 </div>
             </div>
 
             <div class="btn-group">
-                <button class="action-btn" onclick="runHexaSimulation()">啟動目標模擬</button>
-                <button class="action-btn clear-btn" onclick="clearSim()">清除</button>
+                <button class="action-btn" onclick="runHexaSimulation()">Run Target Simulation</button>
+                <button class="action-btn clear-btn" onclick="clearSim()">Clear</button>
             </div>
         </div>
         
@@ -1652,7 +1652,7 @@
     </div>
 
     <div id="tab-will" class="tab-content">
-        <div class="hint">使用手機時，建議橫向開啟全螢幕,<br class="mobile-br">IOS系統稍微上滑隱藏網址列後再點擊全螢幕。</div>
+        <div class="hint">On mobile, landscape fullscreen is recommended.<br class="mobile-br">On iOS, swipe up slightly to hide the address bar before tapping fullscreen.</div>
         <div id="will-game-wrapper" class="will-strict-boundary">
             <div id="will-inner-container">
                 
@@ -1677,16 +1677,16 @@
                     </div>
                     <div class="ms-stat-row ms-dark-pill">
                         <div class="ms-icon ms-icon-map"></div>
-                        <span class="ms-stat-text">深邃的鏡子</span>
+                        <span class="ms-stat-text">Deep Mirror</span>
                     </div>
                     <div class="ms-stat-row ms-dark-pill ms-hit-pill">
                         <div class="ms-icon ms-icon-hit"></div>
-                        <span class="ms-stat-text will-hit-red" id="ms-hit-text">被擊中次數: 0</span>
+                        <span class="ms-stat-text will-hit-red" id="ms-hit-text">Times hit: 0</span>
                     </div>
                 </div>
                     
                 <div id="will-status-container">
-                    <div id="will-status">準備...</div>
+                    <div id="will-status">Ready...</div>
                     <div id="will-timer"> </div>
                 </div>
 
@@ -1694,23 +1694,23 @@
                     <div id="joystick-stick"></div>
                 </div>  
 
-                <button id="will-restart-btn" class="glass-btn-restart" onclick="will_showStartScreen()">返回設定</button>
+                <button id="will-restart-btn" class="glass-btn-restart" onclick="will_showStartScreen()">Back to Settings</button>
 
                 <div id="will-start-overlay" class="will-overlay">
                     <div class="start-card will-start-card">
-                        <div class="will-game-title">威爾小遊戲練習機</div>
+                        <div class="will-game-title">Will Minigame Practice Tool</div>
                         
                         <div class="will-rule-box">
-                            <span class="will-rule-green">【背景無裂痕】:</span>
-                            <span>請<span class="will-rule-highlight green-line">閃避</span>蜘蛛腳</span>
+                            <span class="will-rule-green">[No cracks in background]:</span>
+                            <span><span class="will-rule-highlight green-line">Dodge</span> the spider legs</span>
                             
-                            <span class="will-rule-red">【背景有裂痕】:</span>
-                            <span>請<span class="will-rule-highlight red-line">接下</span>蜘蛛腳</span>
+                            <span class="will-rule-red">[Cracks in background]:</span>
+                            <span><span class="will-rule-highlight red-line">Catch</span> the spider legs</span>
                         </div>
                         
                         <div class="will-input-group">
-                            <input type="text" id="will-player-name" class="glass-input start-custom-input" placeholder="名稱 (可留空)" autocomplete="off">
-                            <button class="glass-btn-start start-custom-btn" onclick="will_startGame()">開始</button>
+                            <input type="text" id="will-player-name" class="glass-input start-custom-input" placeholder="Name (optional)" autocomplete="off">
+                            <button class="glass-btn-start start-custom-btn" onclick="will_startGame()">Start</button>
                         </div>
                     </div>
                 </div>
@@ -1718,51 +1718,51 @@
                 <div id="will-result-overlay" class="will-overlay" style="display: none;">
                     <div class="result-card">
                         <div class="result-stat">
-                            <span class="stat-label">玩家名稱</span>
+                            <span class="stat-label">Player Name</span>
                             <span id="res-name" class="stat-value"></span>
                         </div>
                         <div class="result-stat">
-                            <span class="stat-label">威爾難度</span>
-                            <span id="res-diff" class="stat-value">混沌</span>
+                            <span class="stat-label">Will Difficulty</span>
+                            <span id="res-diff" class="stat-value">Chaos</span>
                         </div>
                         <div class="result-stat">
-                            <span class="stat-label">遊戲模式</span>
-                            <span id="res-mode" class="stat-value">全機制1次</span>
+                            <span class="stat-label">Game Mode</span>
+                            <span id="res-mode" class="stat-value">All mechanics x1</span>
                         </div>
                         <div class="result-stat">
-                            <span class="stat-label">機制提示</span>
-                            <span id="res-hint" class="stat-value">未開啟</span>
+                            <span class="stat-label">Mechanic Hints</span>
+                            <span id="res-hint" class="stat-value">Off</span>
                         </div>
                         
                         <div class="result-stat result-total">
-                            <span class="stat-label will-res-title">總共被擊中</span>
+                            <span class="stat-label will-res-title">Total Hits Taken</span>
                             <span class="stat-value will-res-hit-val">
-                                <span id="res-hits" class="will-res-hit-num">0</span><span class="will-ml-4">次</span>
+                                <span id="res-hits" class="will-res-hit-num">0</span><span class="will-ml-4"></span>
                             </span>
                         </div>
                         
                         <div class="will-res-btn-group">
-                            <button class="glass-btn-start btn-res-secondary" onclick="will_showStartScreen()">返回設定</button>
-                            <button class="glass-btn-start btn-res-primary" onclick="will_playAgain()">再來一次</button>
+                            <button class="glass-btn-start btn-res-secondary" onclick="will_showStartScreen()">Back to Settings</button>
+                            <button class="glass-btn-start btn-res-primary" onclick="will_playAgain()">Play Again</button>
                         </div>
                     </div>
                 </div>
 
                 <div id="glass-controls-top" class="glass-panel will-z-1000">
-                    <button id="btn-will-pause" class="glass-btn" onclick="will_togglePauseState()" title="暫停/繼續">⏸&#xFE0E;</button>
-                    <button id="btn-will-restart" class="glass-btn will-font-20" onclick="will_showStartScreen()" title="結束重來">↻&#xFE0E;</button>
-                    <button id="btn-will-end" class="glass-btn" onclick="will_forceEndGame()" title="提早結算">⏭&#xFE0E;</button>
-                    <button class="glass-btn" onclick="toggleWillFullscreen()" title="全螢幕/離開">⛶</button>
+                    <button id="btn-will-pause" class="glass-btn" onclick="will_togglePauseState()" title="Pause/Resume">⏸&#xFE0E;</button>
+                    <button id="btn-will-restart" class="glass-btn will-font-20" onclick="will_showStartScreen()" title="End & Restart">↻&#xFE0E;</button>
+                    <button id="btn-will-end" class="glass-btn" onclick="will_forceEndGame()" title="Finish Early">⏭&#xFE0E;</button>
+                    <button class="glass-btn" onclick="toggleWillFullscreen()" title="Fullscreen/Exit">⛶</button>
                 </div>
 
                 <div id="glass-controls-mid" class="glass-panel will-z-1000">
-                    <button id="btn-will-hint" class="glass-btn hint-bulb-btn" onclick="will_toggleHintClick()" title="機制提示">💡&#xFE0E;</button>
+                    <button id="btn-will-hint" class="glass-btn hint-bulb-btn" onclick="will_toggleHintClick()" title="Mechanic Hints">💡&#xFE0E;</button>
                 </div>
 
                 <div id="glass-controls-bottom" class="glass-panel will-z-1000">
-                    <button class="glass-btn" onclick="will_zoomStep(-0.1)" title="縮小">-</button>
+                    <button class="glass-btn" onclick="will_zoomStep(-0.1)" title="Zoom Out">-</button>
                     <div id="zoom-glass-val" class="zoom-text">1.3x</div>
-                    <button class="glass-btn" onclick="will_zoomStep(0.1)" title="放大">+</button>
+                    <button class="glass-btn" onclick="will_zoomStep(0.1)" title="Zoom In">+</button>
                 </div>
                 
             </div> 
@@ -1770,39 +1770,39 @@
 
         <div class="will-settings-wrapper">
             <div class="settings-panel">
-                <div class="settings-title">⚙️ 威爾練習機設定</div>
+                <div class="settings-title">⚙️ Will Practice Tool Settings</div>
                 
                 <div class="setting-row">
-                    <span class="setting-label">威爾難度：</span>
-                    <label class="setting-opt"><input type="radio" name="will-mode" value="chaos" checked onchange="will_updateSettings()">混沌</label>
-                    <label class="setting-opt"><input type="radio" name="will-mode" value="hard" onchange="will_updateSettings()">困難</label>
-                    <label class="setting-opt"><input type="radio" name="will-mode" value="random" onchange="will_updateSettings()">動態隨機</label>
+                    <span class="setting-label">Will Difficulty:</span>
+                    <label class="setting-opt"><input type="radio" name="will-mode" value="chaos" checked onchange="will_updateSettings()">Chaos</label>
+                    <label class="setting-opt"><input type="radio" name="will-mode" value="hard" onchange="will_updateSettings()">Hard</label>
+                    <label class="setting-opt"><input type="radio" name="will-mode" value="random" onchange="will_updateSettings()">Dynamic Random</label>
                 </div>
 
                 <div class="setting-row">
-                    <span class="setting-label">遊戲模式：</span>
-                    <label class="setting-opt"><input type="radio" name="will-length" value="normal" checked onchange="will_updateSettings()">全機制1次</label>
+                    <span class="setting-label">Game Mode:</span>
+                    <label class="setting-opt"><input type="radio" name="will-length" value="normal" checked onchange="will_updateSettings()">All mechanics x1</label>
                     <label class="setting-opt">
-                        <input type="radio" name="will-length" value="custom" id="radio-custom-length" onchange="will_updateSettings()">全機制
+                        <input type="radio" name="will-length" value="custom" id="radio-custom-length" onchange="will_updateSettings()">All mechanics x
                         <input type="text" id="will-custom-rounds" value="" inputmode="numeric" pattern="[0-9]*" 
                                onfocus="document.getElementById('radio-custom-length').checked = true; will_updateSettings()" 
                                oninput="will_updateSettings()" 
-                               class="custom-num-input">次
+                               class="custom-num-input">
                     </label>
-                    <label class="setting-opt"><input type="radio" name="will-length" value="endless" onchange="will_updateSettings()">無限練習</label>
+                    <label class="setting-opt"><input type="radio" name="will-length" value="endless" onchange="will_updateSettings()">Endless Practice</label>
                 </div>
 
                 <div class="setting-row">
-                    <label class="setting-opt">機制提示
+                    <label class="setting-opt">Mechanic Hints
                         <input type="checkbox" id="will-hint-toggle" onchange="will_updateSettings()" class="will-checkbox">
                     </label>
                     
                     <div class="will-vol-group-wrapper">
-                        <label class="setting-opt">背景音樂
+                        <label class="setting-opt">Background Music
                             <input type="checkbox" id="will-bgm-toggle" checked onchange="will_updateSettings()" class="will-checkbox">
                         </label>
                         <div class="vol-group">
-                            <span class="will-vol-label">音量</span>
+                            <span class="will-vol-label">Volume</span>
                             <input type="range" id="will-bgm-volume" min="0" max="1" step="0.01" value="0.3" oninput="will_updateVolume()" class="will-vol-slider">
                         </div>
                     </div>
@@ -1810,15 +1810,15 @@
             </div>
 
             <div class="settings-panel instructions-panel">
-                <h3 class="settings-title will-inst-title">📖 說明書</h3>
+                <h3 class="settings-title will-inst-title">📖 Manual</h3>
 
                 <div class="inst-section inst-section-compact">
-                    <div class="inst-subtitle inst-subtitle-compact">威爾難度</div>
+                    <div class="inst-subtitle inst-subtitle-compact">Will Difficulty</div>
                     <ul class="inst-list inst-list-compact">
-                        <li><b>混沌：</b>完整 7 種題庫。</li>
-                        <li><b>困難：</b>完整 3 種題庫。</li>
-                        <li><b>動態隨機：</b>每次的蜘蛛腳都是由演算法當場生成，依造遊戲原始機制體驗。<br>
-                        <span class="will-inst-hint">（💡 備註：此模式為演算法即時運算，以體驗隨機樂趣為主。若偶遇極端陣型或非預期的小 Bug，敬請見諒！）</span></li>
+                        <li><b>Chaos:</b> full pool of 7 patterns.</li>
+                        <li><b>Hard:</b> full pool of 3 patterns.</li>
+                        <li><b>Dynamic Random:</b> every set of spider legs is generated on the fly by an algorithm, following the game's original mechanics.<br>
+                        <span class="will-inst-hint">(💡 Note: this mode is computed in real time and is meant for random fun. If you run into an extreme formation or an unexpected small bug, please bear with it!)</span></li>
                     </ul>
                 </div>
 
@@ -1828,25 +1828,25 @@
                             <div class="inst-mock-glass-panel">
                                 <div class="glass-btn mock-btn">⏸&#xFE0E;</div>
                             </div>
-                            <div class="inst-btn-text"><b>暫停</b> / <b>繼續</b></div>
+                            <div class="inst-btn-text"><b>Pause</b> / <b>Resume</b></div>
                         </div>
                         <div class="inst-btn-item">
                             <div class="inst-mock-glass-panel">
                                 <div class="glass-btn mock-btn">↻&#xFE0E;</div>
                             </div>
-                            <div class="inst-btn-text"><b>結束重來</b></div>
+                            <div class="inst-btn-text"><b>End & Restart</b></div>
                         </div>
                         <div class="inst-btn-item">
                             <div class="inst-mock-glass-panel">
                                 <div class="glass-btn mock-btn">⏭&#xFE0E;</div>
                             </div>
-                            <div class="inst-btn-text"><b>提早結算</b></div>
+                            <div class="inst-btn-text"><b>Finish Early</b></div>
                         </div>
                         <div class="inst-btn-item">
                             <div class="inst-mock-glass-panel">
                                 <div class="glass-btn mock-btn">⛶</div>
                             </div>
-                            <div class="inst-btn-text"><b>全螢幕</b> / <b>離開</b></div>
+                            <div class="inst-btn-text"><b>Fullscreen</b> / <b>Exit</b></div>
                         </div>
                         
                         <div class="inst-btn-item span-special">
@@ -1855,13 +1855,13 @@
                                 <div class="glass-btn mock-btn inst-zoom-text">1.3x</div>
                                 <div class="glass-btn mock-btn">+</div>
                             </div>
-                            <div class="inst-btn-text"><b>視角縮放</b></div>
+                            <div class="inst-btn-text"><b>Camera Zoom</b></div>
                         </div>
                         <div class="inst-btn-item span-special">
                             <div class="inst-mock-glass-panel">
                                 <div class="glass-btn mock-btn hint-bulb-btn">💡</div>
                             </div>
-                            <div class="inst-btn-text" style="line-height: 1.3;"><b>機制提示</b><br><span>開啟後顯示走法 <span class="mobile-break-hint">（💡 備註：結算會顯示）</span></span></div>
+                            <div class="inst-btn-text" style="line-height: 1.3;"><b>Mechanic Hints</b><br><span>Shows the correct path when on <span class="mobile-break-hint">(💡 Note: shown in the results)</span></span></div>
                         </div>
                     </div>
                 </div>
@@ -1871,13 +1871,13 @@
 
     <div id="tab-star" class="tab-content">
         <div class="sarcasm-banner">
-            <div class="sarcasm-title">⚠️ 開發者筆記</div>
+            <div class="sarcasm-title">⚠️ Developer's Note</div>
             <div class="sarcasm-content">
-                星力模擬器遇到了無法突破的技術瓶頸。<br>
-                原因在於：<br class="mobile-br">我們根本不知道星力強化的<span class="highlight-red">真實機率</span>。<br><br>
-                所以我放棄了。<br>
-                畢竟任何正常的隨機亂數，<br class="mobile-br">都無法完美還原那種<span class="highlight-red">充滿惡意</span>……<br>
-                啊不是，是充滿<span class="highlight-gold">「驚喜」</span>的遊戲體驗。
+                The Starforce Simulator hit an insurmountable technical bottleneck.<br>
+                The reason:<br class="mobile-br">we simply don't know the <span class="highlight-red">true rates</span> of Starforce enhancement.<br><br>
+                So I gave up.<br>
+                After all, no ordinary random number generator<br class="mobile-br">could ever perfectly reproduce that <span class="highlight-red">malice-filled</span>...<br>
+                I mean, that <span class="highlight-gold">"surprise-filled"</span> game experience.
             </div>
         
             <img src="assets/starforce/image_星力UI.png" class="sarcasm-img" alt="starui">
@@ -1888,18 +1888,18 @@
         <div class="msm-forge-ui" id="acc-game-ui-container">
 
             <div class="forge-header">
-                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+                Blacksmith <div class="forge-info-icon"><span>i</span></div>
             </div>
 
             <div class="forge-body">
                 <div class="forge-sidebar">
-                    <div class="menu-item">超越</div>
-                    <div class="menu-item">紋章強化</div>
-                    <div class="menu-item">鍊成</div>
-                    <div class="menu-item">輪迴星火</div>
-                    <div class="menu-item">煉金術</div>
-                    <div class="menu-item active">飾品強化</div>
-                    <div class="menu-item">製作</div>
+                    <div class="menu-item">Transcend</div>
+                    <div class="menu-item">Emblem Enhance</div>
+                    <div class="menu-item">Refine</div>
+                    <div class="menu-item">Rebirth Flame</div>
+                    <div class="menu-item">Alchemy</div>
+                    <div class="menu-item active">Accessory Enhance</div>
+                    <div class="menu-item">Craft</div>
                 </div>
 
                 <div class="forge-main">
@@ -1916,14 +1916,14 @@
                                     <span id="acc-overlay-star">0</span>
                                 </div>
                             </div>
-                            <div class="equip-name acc-equip-placeholder" id="acc-equip-name-display">基本</div>
+                            <div class="equip-name acc-equip-placeholder" id="acc-equip-name-display">Basic</div>
                         </div>
 
                         <div class="item-col">
                             <div class="img-box">
                                 <img id="acc-ui-img-mat" src="" alt="material" onerror="this.style.display='none'">
                             </div>
-                            <div class="equip-name acc-equip-placeholder" id="acc-mat-name-display">材料</div>
+                            <div class="equip-name acc-equip-placeholder" id="acc-mat-name-display">Material</div>
                         </div>
                     </div>
 
@@ -1939,8 +1939,8 @@
                         <div class="acc-stat-container">
                             <div id="acc-stat-detail" class="acc-stat-wrapper">
                                 <div class="acc-placeholder-text">
-                                    <div class="acc-placeholder-main">可使用兩個相同的飾品進行星力數值的強化。</div>
-                                    <div class="acc-placeholder-sub">請在上方選單說明中確認詳細條件。</div>
+                                    <div class="acc-placeholder-main">You can use two identical accessories to enhance Starforce stats.</div>
+                                    <div class="acc-placeholder-sub">Check the info in the menu above for detailed conditions.</div>
                                 </div>
                             </div>
                         </div>
@@ -1950,19 +1950,19 @@
                         <div class="acc-prob-container">
                             <div class="acc-prob-wrapper">
                                 <div class="acc-prob-row">
-                                    <span class="acc-prob-label-s">成功</span>
+                                    <span class="acc-prob-label-s">Success</span>
                                     <span id="acc-ui-prob-s" class="val-success">0.00%</span>
                                 </div>
                                 <div class="acc-prob-row">
-                                    <span class="acc-prob-label">維持</span>
+                                    <span class="acc-prob-label">Maintain</span>
                                     <span id="acc-ui-prob-m" class="val-neutral">0.00%</span>
                                 </div>
                                 <div class="acc-prob-row">
-                                    <span class="acc-prob-label">下降</span>
+                                    <span class="acc-prob-label">Drop</span>
                                     <span id="acc-ui-prob-d" class="val-neutral">0.00%</span>
                                 </div>
                                 <div class="acc-prob-row">
-                                    <span class="acc-prob-label">重置</span>
+                                    <span class="acc-prob-label">Reset</span>
                                     <span id="acc-ui-prob-r" class="val-neutral">0.00%</span>
                                 </div>
                             </div>
@@ -1971,10 +1971,10 @@
 
                     <div class="sec-bottom">
                         <div class="coin-box">
-                            <img src="assets/common/icon_楓幣.png" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'"> 
+                            <img src="assets/common/icon_楓幣.png" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'"> 
                             <span>1,204</span>
                         </div>
-                        <button class="btn-action-tr" id="btn-acc-action" onclick="acc_executeEnhance()">強化</button>
+                        <button class="btn-action-tr" id="btn-acc-action" onclick="acc_executeEnhance()">Enhance</button>
                     </div>
                 </div>
             </div>
@@ -1982,38 +1982,38 @@
         
         <div class="settings-panel">
             <div class="settings-title">
-                <span>⚙️ 飾品強化模擬器設定</span>
-                <button id="btn-sound-toggle-acc" class="btn-sound" onclick="acc_toggleSound()">🔊 音效：開啟</button>
+                <span>⚙️ Accessory Enhancement Simulator Settings</span>
+                <button id="btn-sound-toggle-acc" class="btn-sound" onclick="acc_toggleSound()">🔊 Sound: On</button>
             </div>
             
             <div class="setting-row">
-                <label>飾品選擇：</label>
+                <label>Accessory:</label>
                 <select id="acc-item-select" onchange="acc_forceStateChange()" style="flex: 1; max-width: 250px;"></select>
             </div>
             
             <div class="setting-row">
-                <label>目前星力：</label>
+                <label>Current Starforce:</label>
                 <select id="acc-star-select" onchange="acc_forceStateChange()" style="width: 80px;">
                     <script>for(let i=0; i<=9; i++) document.write(`<option value="${i}">+ ${i}</option>`);</script>
                 </select>
             </div>
             
             <div class="setting-row">
-                <label>自訂機率(%)：</label>
+                <label>Custom Rate (%):</label>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-                    <label><input type="text" inputmode="decimal" id="acc-in-s" style="width: 50px;" oninput="acc_customProbChange()"> <span style="color:#f3724c; font-weight:bold;">成功</span></label>
-                    <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">(失敗時自動維持星力)</span>
+                    <label><input type="text" inputmode="decimal" id="acc-in-s" style="width: 50px;" oninput="acc_customProbChange()"> <span style="color:#f3724c; font-weight:bold;">Success</span></label>
+                    <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">(Starforce is kept automatically on failure)</span>
                 </div>
             </div>
 
             <div class="stats-text" id="acc-stats-container"></div>
 
-            <button class="btn-reset-tr" onclick="acc_reset()">重新模擬 (清除所有狀態)</button>
+            <button class="btn-reset-tr" onclick="acc_reset()">Restart Simulation (clear all state)</button>
         </div>
 
         <div class="modal-backdrop" id="acc-result-modal">
             <div class="modal-box acc-modal-box" id="modal-box-acc">
-                <div class="modal-header" id="acc-m-title">強化成功</div>
+                <div class="modal-header" id="acc-m-title">Enhancement Success</div>
                 
                 <div class="m-enh-grey-top">
                     <div class="img-box" style="margin: 0 auto; background-color: #fff; position: relative; overflow: visible;">
@@ -2022,8 +2022,8 @@
                             <span id="acc-m-star-tag">1</span>
                         </div>
                     </div>
-                    <div class="m-item-name" id="acc-m-equip-name">黑意志皮帶</div>
-                    <div class="m-fail-text acc-m-attempts" id="acc-m-attempts-text">累積強化 <span class="acc-m-attempts-num">0</span> 次</div>
+                    <div class="m-item-name" id="acc-m-equip-name">Black Will Belt</div>
+                    <div class="m-fail-text acc-m-attempts" id="acc-m-attempts-text">Total attempts: <span class="acc-m-attempts-num">0</span></div>
                     <div class="lv-text" style="margin-top: 10px; margin-bottom: 10px; font-size: 20px;">
                         <span style="color: #7f8c8d;">+<span id="acc-m-old-star">0</span></span> 
                         <span class="lv-arrow">»</span> 
@@ -2034,7 +2034,7 @@
                 <div class="m-enh-white-mid" id="acc-m-white-mid"></div>
 
                 <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="acc_closeResult()">確認</button>
+                    <button class="m-btn" onclick="acc_closeResult()">OK</button>
                 </div>
             </div>
         </div>
@@ -2044,18 +2044,18 @@
         <div class="msm-forge-ui" id="emb-game-ui-container">
 
             <div class="forge-header">
-                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+                Blacksmith <div class="forge-info-icon"><span>i</span></div>
             </div>
 
             <div class="forge-body">
                 <div class="forge-sidebar">
-                    <div class="menu-item">合成</div>
-                    <div class="menu-item">星力強化</div>
-                    <div class="menu-item">變更屬性</div>
-                    <div class="menu-item">附加屬性變更</div>
-                    <div class="menu-item">傳承</div>
-                    <div class="menu-item">超越</div>
-                    <div class="menu-item active">紋章</div>
+                    <div class="menu-item">Fuse</div>
+                    <div class="menu-item">Starforce Enhance</div>
+                    <div class="menu-item">Change Stats</div>
+                    <div class="menu-item">Bonus Stats Change</div>
+                    <div class="menu-item">Transfer</div>
+                    <div class="menu-item">Transcend</div>
+                    <div class="menu-item active">Emblem</div>
                 </div>
 
                 <div class="forge-main">
@@ -2065,8 +2065,8 @@
                     </div>
 
                     <div class="emb-tabs">
-                        <div class="emb-tab active">強化</div>
-                        <div class="emb-tab inactive">分解</div>
+                        <div class="emb-tab active">Enhance</div>
+                        <div class="emb-tab inactive">Disassemble</div>
                     </div>
 
                     <div class="emb-top-section">
@@ -2079,11 +2079,11 @@
                                 <div id="emb-ui-star-badge" class="equip-badge-star"><span>M</span></div>
                                 <div id="emb-ui-lv-badge" class="equip-badge-lv"><span>Lv.70</span></div>
                             </div>
-                            <div class="emb-equip-name" id="emb-ui-equip-name">航海師十字鎚</div>
+                            <div class="emb-equip-name" id="emb-ui-equip-name">AbsoLab Cross Hammer</div>
                         </div>
 
                         <div class="emb-stat-col">
-                            <div class="emb-emblem-name">殘忍的紋章</div>
+                            <div class="emb-emblem-name">Cruel Emblem</div>
                             <div class="emb-lv-row">
                                 <span class="emb-lv-text">Lv.<span id="emb-ui-curr-lv">5</span></span>
                                 <span class="emb-lv-arrow">»</span>
@@ -2098,7 +2098,7 @@
 
                     <div class="emb-mid-section">
                         <div class="emb-mid-hint">
-                            強化時，追加使用楓幣和材料後，<br>可增加成功機率。
+                            When enhancing, spending extra Mesos and materials<br>increases the success rate.
                         </div>
 
                         <div class="emb-mat-area">
@@ -2107,11 +2107,11 @@
                             </div>
                             <div class="emb-rate-col">
                                 <div class="emb-rate-row">
-                                    <span class="emb-rate-label">成功機率</span>
+                                    <span class="emb-rate-label">Success Rate</span>
                                     <span class="emb-rate-val-s" id="emb-ui-prob-s">20%</span>
                                 </div>
                                 <div class="emb-rate-row">
-                                    <span class="emb-rate-label">維持率</span>
+                                    <span class="emb-rate-label">Maintain Rate</span>
                                     <span class="emb-rate-val-m" id="emb-ui-prob-m">80%</span>
                                 </div>
                             </div>
@@ -2121,23 +2121,23 @@
                             <button class="emb-ctrl-btn emb-ctrl-btn-minus" onclick="emb_changeMat(-1)">−</button>
                             <div class="emb-ctrl-display"><span id="emb-ui-mat-curr">1</span> / <span id="emb-ui-mat-max">5</span></div>
                             <button class="emb-ctrl-btn emb-ctrl-btn-plus" onclick="emb_changeMat(1)">+</button>
-                            <button class="emb-ctrl-btn emb-ctrl-max" id="emb-ui-mat-max-btn" onclick="emb_setMaxMat()">最大</button>
+                            <button class="emb-ctrl-btn emb-ctrl-max" id="emb-ui-mat-max-btn" onclick="emb_setMaxMat()">Max</button>
                         </div>
                     </div>
 
                     <div class="sec-bottom" style="background-color: #FCFCFC;">
                         <div class="coin-box">
-                            <img src="assets/common/icon_楓幣.png" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'"> 
+                            <img src="assets/common/icon_楓幣.png" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'"> 
                             <span>1,204</span>
                         </div>
-                        <button class="btn-action-tr" id="btn-emb-action" onclick="emb_executeEnhance()">紋章強化</button>
+                        <button class="btn-action-tr" id="btn-emb-action" onclick="emb_executeEnhance()">Emblem Enhance</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="emb-premium-external-panel is-disabled" id="emb-ui-premium-row" aria-disabled="true">
-            <div class="emb-premium-label" role="img" aria-label="優質混沌紋章的痕跡" title="優質混沌紋章的痕跡">
+            <div class="emb-premium-label" role="img" aria-label="Premium Chaos Emblem Trace" title="Premium Chaos Emblem Trace">
                 <img src="assets/emblem/Item_優質混沌紋章的痕跡.png" alt="" onerror="this.style.display='none'">
             </div>
             <div class="emb-controller-wrap emb-premium-controller" id="emb-ui-premium-controller">
@@ -2146,23 +2146,23 @@
                     <span id="emb-ui-premium-curr">0</span>
                 </div>
                 <button class="emb-ctrl-btn emb-ctrl-btn-plus" onclick="emb_changePremiumMat(1)" disabled>+</button>
-                <button class="emb-ctrl-btn emb-ctrl-max" onclick="emb_setMaxPremiumMat()" disabled>最大</button>
+                <button class="emb-ctrl-btn emb-ctrl-max" onclick="emb_setMaxPremiumMat()" disabled>Max</button>
             </div>
         </div>
 
         <div class="settings-panel">
             <div class="settings-title">
-                <span>⚙️ 紋章模擬器設定</span>
-                <button id="btn-sound-toggle-emb" class="btn-sound" onclick="emb_toggleSound()">🔊 音效：開啟</button>
+                <span>⚙️ Emblem Simulator Settings</span>
+                <button id="btn-sound-toggle-emb" class="btn-sound" onclick="emb_toggleSound()">🔊 Sound: On</button>
             </div>
 
             <div class="setting-row">
-                <label>裝備選擇：</label>
+                <label>Equipment:</label>
                 <select id="emb-equip-select" onchange="emb_changeEquip()" style="width: 160px;"></select>
             </div>
             
             <div class="setting-row">
-                <label>目前紋章等級：</label>
+                <label>Current Emblem Level:</label>
                 <select id="emb-lv-select" onchange="emb_forceStateChange()" style="width: 80px;">
                     <option value="1">Lv.1</option>
                     <option value="2">Lv.2</option>
@@ -2182,12 +2182,12 @@
             </div>
 
             <div class="stats-text" id="emb-stats-container"></div>
-            <button class="btn-reset-tr" onclick="emb_reset()">重新模擬 (清除所有狀態)</button>
+            <button class="btn-reset-tr" onclick="emb_reset()">Restart Simulation (clear all state)</button>
         </div>
 
         <div class="modal-backdrop" id="emb-result-modal">
             <div class="modal-box acc-modal-box">
-                <div class="modal-header" id="emb-m-title">紋章強化成功</div>
+                <div class="modal-header" id="emb-m-title">Emblem Enhancement Success</div>
                 
                 <div class="m-enh-grey-top">
                     <div class="emb-img-box">
@@ -2199,13 +2199,13 @@
                         <div id="emb-m-lv-badge" class="equip-badge-lv"><span>Lv.70</span></div>
                     </div>
                     
-                    <div class="m-item-name" id="emb-m-equip-name">航海師十字鎚</div>
-                    <div class="m-fail-text acc-m-attempts" id="emb-m-attempts-text">累積強化 <span class="acc-m-attempts-num">0</span> 次</div>
+                    <div class="m-item-name" id="emb-m-equip-name">AbsoLab Cross Hammer</div>
+                    <div class="m-fail-text acc-m-attempts" id="emb-m-attempts-text">Total attempts: <span class="acc-m-attempts-num">0</span></div>
                     
                     <div class="emb-m-lv-row">
-                        <span class="emb-m-lv-old">Lv.<span id="emb-m-old-lv">5</span> 紋章</span>
+                        <span class="emb-m-lv-old">Lv.<span id="emb-m-old-lv">5</span> Emblem</span>
                         <span class="emb-m-lv-arr">>></span>
-                        <span class="emb-m-lv-new" id="emb-m-new-lv-color">Lv.<span id="emb-m-new-lv">6</span> 紋章</span>
+                        <span class="emb-m-lv-new" id="emb-m-new-lv-color">Lv.<span id="emb-m-new-lv">6</span> Emblem</span>
                     </div>
                 </div>
 
@@ -2215,14 +2215,14 @@
                 </div>
 
                 <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="emb_closeResult()">確認</button>
+                    <button class="m-btn" onclick="emb_closeResult()">OK</button>
                 </div>
             </div>
         </div>
     </div>
 
 <button id="mobile-back-to-top" class="mobile-back-to-top" type="button"
-    aria-label="返回頁面頂部" title="返回頂部" onclick="scrollToPageTop()">
+    aria-label="Back to top of page" title="Back to Top" onclick="scrollToPageTop()">
     <span aria-hidden="true">↑</span>
 </button>
 
