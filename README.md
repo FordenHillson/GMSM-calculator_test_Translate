@@ -2,7 +2,11 @@
 Tools for MapleStory M (GMSM).
 More things may be added in the future.<br><br>
 
+Original Version
 https://remus1224.github.io/GMSM-calculator/<br><br>
+
+EN Version
+https://fordenhillson.github.io/GMSM-calculator_test_Translate/<br><br>
 
 2026/06/24: Redesigned the entire site UI and added Dark Mode<br>
 2026/06/21: Added the Will Practice Tool<br>
