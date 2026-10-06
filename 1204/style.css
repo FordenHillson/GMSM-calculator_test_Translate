@@ -275,7 +275,7 @@ textarea {
     body { padding-left: 8px; padding-right: 8px; }
 }
 
-/* 1204 產生器：輸出樣式選擇 */
+/* 1204 Generator: output style selection */
 .field-block {
     margin-bottom: 18px;
 }
@@ -310,7 +310,7 @@ textarea {
 }
 
 
-/* 1204 產生器：自訂文字模式 */
+/* 1204 Generator: custom text mode */
 .custom-mode-row {
     display: flex;
     align-items: center;

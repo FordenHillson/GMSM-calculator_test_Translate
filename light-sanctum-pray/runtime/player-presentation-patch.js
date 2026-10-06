@@ -98,7 +98,7 @@
     const titleText = String(
         fixture.textByHierarchyPath?.[TITLE_PATH]
         || scene.localizationByLabelPathId?.[String(titleLabel.pathIdText || titleLabel.pathId || '')]?.text
-        || '光之聖所'
+        || 'Light Sanctum'
     );
 
     const fields = titleLabel.fields || {};

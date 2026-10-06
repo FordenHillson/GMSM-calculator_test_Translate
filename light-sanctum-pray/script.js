@@ -30,10 +30,10 @@
         else document.documentElement.removeAttribute('data-theme');
         if (themeToggle) {
             themeToggle.setAttribute('aria-pressed', String(isDark));
-            themeToggle.setAttribute('aria-label', isDark ? '切換至日間模式' : '切換至夜間模式');
-            themeToggle.title = isDark ? '切換至日間模式' : '切換至夜間模式';
+            themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+            themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
         }
-        if (shouldSave) try { localStorage.setItem('msm-theme', isDark ? 'dark' : 'light'); } catch (error) { console.warn('無法儲存主題設定：', error); }
+        if (shouldSave) try { localStorage.setItem('msm-theme', isDark ? 'dark' : 'light'); } catch (error) { console.warn('Unable to save theme setting:', error); }
     }
     function toggleTheme() { applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true); }
     function isNativeFullscreen() { return document.fullscreenElement === stageHost || document.webkitFullscreenElement === stageHost; }
@@ -49,7 +49,7 @@
         if (active) window.scrollTo(0,0); else window.requestAnimationFrame(()=>window.scrollTo(0,fakeFullscreenReturnY));
         updateFullscreenLabel(); requestAnimationFrame(reflowStage); window.setTimeout(reflowStage,80); window.setTimeout(reflowStage,250);
     }
-    function updateFullscreenLabel() { if (!fullscreenToggle) return; const active=isFullscreen(); fullscreenToggle.textContent=active?'離開全螢幕':'全螢幕'; fullscreenToggle.setAttribute('aria-label',active?'離開全螢幕':'全螢幕顯示模擬器'); }
+    function updateFullscreenLabel() { if (!fullscreenToggle) return; const active=isFullscreen(); fullscreenToggle.textContent=active?'Exit Fullscreen':'Fullscreen'; fullscreenToggle.setAttribute('aria-label',active?'Exit Fullscreen':'Show simulator fullscreen'); }
     async function toggleFullscreen() {
         if (!stageHost) return;
         try {
@@ -57,7 +57,7 @@
             if (isIOSLike() || (!stageHost.requestFullscreen && !stageHost.webkitRequestFullscreen)) { setFakeFullscreen(true); return; }
             if(stageHost.requestFullscreen) await stageHost.requestFullscreen(); else if(stageHost.webkitRequestFullscreen) stageHost.webkitRequestFullscreen();
             try { if(screen.orientation&&typeof screen.orientation.lock==='function') await screen.orientation.lock('landscape'); } catch(error) {}
-        } catch(error) { console.warn('原生全螢幕失敗，改用頁面全螢幕：',error); setFakeFullscreen(true); }
+        } catch(error) { console.warn('Native fullscreen failed, falling back to page fullscreen:',error); setFakeFullscreen(true); }
         finally { updateFullscreenLabel(); requestAnimationFrame(reflowStage); }
     }
     function viewportSize(){const vv=window.visualViewport;return{width:Math.max(1,vv?vv.width:window.innerWidth),height:Math.max(1,vv?vv.height:window.innerHeight)}}
@@ -92,7 +92,7 @@
     function handleRuntimeMessage(event){if(!simulatorFrame||event.source!==simulatorFrame.contentWindow)return;const data=event.data||{};if(data.channel!==BRIDGE_CHANNEL)return;if(data.type==='toggle-fullscreen-from-runtime'){toggleFullscreen();return}if(data.type==='ready'){bridgeReady=true;stopHandshake();setControlsEnabled(true);postToRuntime({type:'get-state'});return}if(data.type==='state'){const crystalUsed=finiteNumber(data.cumulativeCrystalUsed,0);if(lastSeenCrystalConsumption===null){lastSeenCrystalConsumption=crystalUsed}else{if(crystalUsed>lastSeenCrystalConsumption)window.GMSMAnalytics?.use('simulate');lastSeenCrystalConsumption=crystalUsed}applyRuntimeState(data);applyingLevel=false;return}if(data.type==='ack'&&data.ok===false){applyingLevel=false;setControlsEnabled(true);postToRuntime({type:'get-state'})}}
     function applyCurrentLevel(){if(!currentLevelSelect||!bridgeReady||applyingLevel)return;applyingLevel=true;const level=Math.max(1,Math.min(15,Number(currentLevelSelect.value)||1));setConsumptionValue(statCrystalUsed,0);setConsumptionValue(statMesoUsed,0);postToRuntime({type:'set-level',level});window.setTimeout(()=>{if(!applyingLevel)return;applyingLevel=false;postToRuntime({type:'get-state'})},1000)}
     function clearSimulatorRecords(){if(!bridgeReady)return;postToRuntime({type:'reset'})}
-    let savedTheme='light';try{savedTheme=localStorage.getItem('msm-theme')==='dark'?'dark':'light'}catch(error){console.warn('無法讀取主題設定：',error)}
+    let savedTheme='light';try{savedTheme=localStorage.getItem('msm-theme')==='dark'?'dark':'light'}catch(error){console.warn('Unable to read theme setting:',error)}
     if(themeToggle)themeToggle.addEventListener('click',toggleTheme);if(fullscreenToggle)fullscreenToggle.addEventListener('click',toggleFullscreen);if(currentLevelSelect)currentLevelSelect.addEventListener('change',applyCurrentLevel);if(resetSimulatorButton)resetSimulatorButton.addEventListener('click',clearSimulatorRecords);
     window.addEventListener('message',handleRuntimeMessage);
     if(simulatorFrame&&stageHost){simulatorFrame.addEventListener('load',()=>{stageHost.classList.add('is-loaded');reflowStage();startHandshake()});startHandshake()}

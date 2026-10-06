@@ -26,7 +26,7 @@
   function setTheme(theme) {
     theme === "dark" ? root.setAttribute("data-theme", "dark") : root.removeAttribute("data-theme");
     const dark = theme === "dark";
-    themeToggle.setAttribute("aria-label", dark ? "切換至日間模式" : "切換至夜間模式");
+    themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     themeToggle.setAttribute("aria-pressed", String(dark));
   }
 
@@ -76,8 +76,8 @@
   function setNav(pageTitle = "") {
     const detail = Boolean(pageTitle);
     const fromMenu = detail && currentPageId() === "pet-food" && new URL(location.href).searchParams.get("from") === "menu";
-    navTitle.textContent = detail ? pageTitle : "也許有用的資訊";
-    document.getElementById("nav-back-label").textContent = detail && !fromMenu ? "資訊首頁" : "主選單";
+    navTitle.textContent = detail ? pageTitle : "Maybe-Useful Info";
+    document.getElementById("nav-back-label").textContent = detail && !fromMenu ? "Info Home" : "Main Menu";
     const current = navTitle.parentElement;
     detail ? current.setAttribute("aria-current", "page") : current.removeAttribute("aria-current");
     navBack.onclick = detail && !fromMenu ? () => setRoute("") : () => { location.href = mainSiteUrl(); };
@@ -132,11 +132,11 @@
       const unlock = [];
 
       if (index === 0) {
-        unlock.push(`${level.slotCount}個欄位`);
-        unlock.push(`${level.presetCount}組預設`);
+        unlock.push(`${level.slotCount} slot(s)`);
+        unlock.push(`${level.presetCount} preset(s)`);
       } else {
-        if (Number(level.slotCount) > Number(prev.slotCount)) unlock.push(`第${level.slotCount}個欄位`);
-        if (Number(level.presetCount) > Number(prev.presetCount)) unlock.push(`第${level.presetCount}組預設`);
+        if (Number(level.slotCount) > Number(prev.slotCount)) unlock.push(`Slot ${level.slotCount}`);
+        if (Number(level.presetCount) > Number(prev.presetCount)) unlock.push(`Preset ${level.presetCount}`);
       }
 
       return {
@@ -155,13 +155,13 @@
     root.classList.remove("is-info-home", "is-genesis-info-page", "is-light-sanctum-page", "is-hexa-page", "is-constellation-page", "is-hieros-page", "is-pet-food-page", "is-secondary-weapon-page", "is-starforce-requirements-page");
     root.classList.add("is-info-home");
     setNav("");
-    document.title = "也許有用的資訊｜楓之谷M 也許有用的工具";
+    document.title = "Maybe-Useful Info | MapleStory M Maybe-Useful Tools";
     const rows = catalog.items.map(item => {
       const ready = item.status === "ready";
       return `<button class="info-row site-entry site-menu-entry" type="button" data-page="${esc(item.id)}" ${ready ? "" : "disabled"}><span class="site-entry-icon${item.iconStyle === "transparent" ? " site-entry-icon-transparent" : ""}" aria-hidden="true"><img src="${esc(item.icon)}" alt="" loading="lazy" decoding="async"></span><span class="site-entry-copy"><span class="site-entry-title">${esc(item.title)}</span></span></button>`;
     }).join("");
 
-    app.innerHTML = `<section class="glass-panel hero-compact"><div class="info-home-heading"><span class="site-entry-icon info-home-icon" aria-hidden="true"><img src="${esc(catalog.icon)}" alt="" decoding="async"></span><div class="info-home-heading-copy"><div class="eyebrow">MapleStory M · Data Library</div><h2>${esc(catalog.title)}</h2></div></div></section><section class="info-list site-menu-grid" aria-label="資訊分類">${rows}</section>`;
+    app.innerHTML = `<section class="glass-panel hero-compact"><div class="info-home-heading"><span class="site-entry-icon info-home-icon" aria-hidden="true"><img src="${esc(catalog.icon)}" alt="" decoding="async"></span><div class="info-home-heading-copy"><div class="eyebrow">MapleStory M · Data Library</div><h2>${esc(catalog.title)}</h2></div></div></section><section class="info-list site-menu-grid" aria-label="Info categories">${rows}</section>`;
     syncPageStyles();
     app.querySelectorAll("[data-page]:not(:disabled)").forEach(b => b.addEventListener("click", () => setRoute(b.dataset.page)));
   }
@@ -176,15 +176,15 @@
 
   function showLoadError(label, retry) {
     app.setAttribute("aria-busy", "false");
-    app.innerHTML = `<div class="glass-panel error-box"><p>${esc(label)}載入失敗，請確認連線後重試。</p><button class="action-btn retry-btn" type="button" data-retry="${retry}">重新載入</button></div>`;
+    app.innerHTML = `<div class="glass-panel error-box"><p>${esc(label)} failed to load. Check your connection and try again.</p><button class="action-btn retry-btn" type="button" data-retry="${retry}">Reload</button></div>`;
     syncPageStyles();
   }
 
   async function renderLightSanctum(item, revision, controller) {
     root.classList.add("is-light-sanctum-page");
     setNav(item.title);
-    document.title = `${item.title}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${item.title} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
 
@@ -192,24 +192,24 @@
       const data = await fetchJson(item.data, controller.signal);
       if (revision !== routeRevision || controller.signal.aborted) return;
       const rows = derivedRows(Array.isArray(data.levels) ? data.levels : []);
-      if (!rows.length) throw new Error("找不到等級資料");
+      if (!rows.length) throw new Error("Level data not found");
 
-      app.innerHTML = `<section class="hero-compact liquid-surface-card glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Light Sanctum</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">儲存圖片</button></div></div></section><section class="data-section glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><div class="site-table-hover site-table-rules" role="table" aria-label="光之聖所祈禱經驗表"><div class="data-header" role="row"><div role="columnheader">等級</div><div role="columnheader"><span class="header-phrase">升等所需</span><span class="header-phrase">經驗</span></div><div role="columnheader">累積經驗</div><div role="columnheader">聖痕結晶</div><div role="columnheader">解鎖內容</div></div>${renderDataRows(rows)}</div></div></section><section class="note-panel site-note-compact-mobile liquid-surface-card glass-surface">${glassLayers()}<div class="liquid-surface-content note-surface-content"><p class="note-only"><span class="note-detail site-note-detail">${esc(window.GMSMToolShell.dataNote(data.verificationNotice, data.gameVersion))}</span></p></div></section>`;
+      app.innerHTML = `<section class="hero-compact liquid-surface-card glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Light Sanctum</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">Save Image</button></div></div></section><section class="data-section glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><div class="site-table-hover site-table-rules" role="table" aria-label="Light Sanctum Prayer EXP Table"><div class="data-header" role="row"><div role="columnheader">Level</div><div role="columnheader"><span class="header-phrase">Required</span><span class="header-phrase">EXP</span></div><div role="columnheader">Total EXP</div><div role="columnheader">Stigma Crystal</div><div role="columnheader">Unlocks</div></div>${renderDataRows(rows)}</div></div></section><section class="note-panel site-note-compact-mobile liquid-surface-card glass-surface">${glassLayers()}<div class="liquid-surface-content note-surface-content"><p class="note-only"><span class="note-detail site-note-detail">${esc(window.GMSMToolShell.dataNote(data.verificationNotice, data.gameVersion))}</span></p></div></section>`;
       app.querySelector(".note-panel").classList.add("site-tool-version");
       syncPageStyles();
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("資料載入失敗", e);
-      showLoadError("資料", "page");
+      console.error("Failed to load data", e);
+      showLoadError("Data", "page");
     }
   }
 
   async function renderConstellation(item, revision, controller) {
     root.classList.add("is-constellation-page");
     setNav(item.title);
-    document.title = `${item.title}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${item.title} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
     try {
@@ -224,7 +224,7 @@
             (step.basis === "unlock" ? step.from !== 0 || step.to !== 1 :
               step.basis === "level" ? step.to !== step.from + 1 :
                 step.basis !== "per-level" || step.from === 0))) {
-        throw new Error("星座核心需求資料不完整");
+        throw new Error("Constellation core requirement data is incomplete");
       }
       let cumulative = 0;
       const rows = steps.map((step, index) => {
@@ -232,23 +232,23 @@
         const transition = step.basis === "level" && step.to % 10 === 0;
         // Include opening Lv.1, then every upgrade through the row's target level.
         cumulative += step.cost * (step.to - step.from);
-        return `<tr class="constellation-row${range ? " constellation-range site-table-rule-fill-row" : ""}${transition ? " constellation-transition" : ""}"><th id="constellation-step-${index}" scope="row" headers="constellation-levels"><span class="constellation-upgrade-group"><span class="constellation-start">${step.from === 0 ? "開啟" : `Lv.${step.from}`}</span><span class="constellation-arrow" aria-hidden="true">${range ? "～" : "→"}</span><span class="constellation-target">Lv.${step.to}</span></span></th><td class="constellation-cost" headers="constellation-step-${index} constellation-material constellation-current"><span class="constellation-cost-value">${fmt(step.cost)}</span></td><td class="constellation-cumulative" headers="constellation-step-${index} constellation-material constellation-cumulative">${fmt(cumulative)}</td></tr>`;
+        return `<tr class="constellation-row${range ? " constellation-range site-table-rule-fill-row" : ""}${transition ? " constellation-transition" : ""}"><th id="constellation-step-${index}" scope="row" headers="constellation-levels"><span class="constellation-upgrade-group"><span class="constellation-start">${step.from === 0 ? "Unlock" : `Lv.${step.from}`}</span><span class="constellation-arrow" aria-hidden="true">${range ? "～" : "→"}</span><span class="constellation-target">Lv.${step.to}</span></span></th><td class="constellation-cost" headers="constellation-step-${index} constellation-material constellation-current"><span class="constellation-cost-value">${fmt(step.cost)}</span></td><td class="constellation-cumulative" headers="constellation-step-${index} constellation-material constellation-cumulative">${fmt(cumulative)}</td></tr>`;
       }).join("");
-      app.innerHTML = `<section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Constellation Core</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">儲存圖片</button></div></div></section><section class="data-section glass-surface"><div class="liquid-surface-content site-table-frame-content"><table class="constellation-table site-table-hover site-table-rules" aria-label="${esc(data.title)}" aria-describedby="constellation-table-note"><colgroup><col class="constellation-upgrade-column"></colgroup><colgroup span="2"></colgroup><thead><tr class="constellation-material-row"><th id="constellation-levels" scope="col" rowspan="2">升級區間</th><th id="constellation-material" scope="colgroup" colspan="2">${esc(data.material)}</th></tr><tr class="constellation-demand-row"><th id="constellation-current" class="site-table-rule-join-start" scope="col" headers="constellation-material">單級</th><th id="constellation-cumulative" scope="col" headers="constellation-material" aria-label="累計至目標等級，包含開啟需求">累計</th></tr></thead><tbody>${rows}</tbody></table></div></section><section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content note-surface-content"><p id="constellation-table-note" class="note-only">${esc(window.GMSMToolShell.dataNote(data.notice, data.gameVersion))}</p></div></section>`;
+      app.innerHTML = `<section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Constellation Core</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">Save Image</button></div></div></section><section class="data-section glass-surface"><div class="liquid-surface-content site-table-frame-content"><table class="constellation-table site-table-hover site-table-rules" aria-label="${esc(data.title)}" aria-describedby="constellation-table-note"><colgroup><col class="constellation-upgrade-column"></colgroup><colgroup span="2"></colgroup><thead><tr class="constellation-material-row"><th id="constellation-levels" scope="col" rowspan="2">Level Range</th><th id="constellation-material" scope="colgroup" colspan="2">${esc(data.material)}</th></tr><tr class="constellation-demand-row"><th id="constellation-current" class="site-table-rule-join-start" scope="col" headers="constellation-material">Per Level</th><th id="constellation-cumulative" scope="col" headers="constellation-material" aria-label="Cumulative up to the target level, including unlock cost">Total</th></tr></thead><tbody>${rows}</tbody></table></div></section><section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content note-surface-content"><p id="constellation-table-note" class="note-only">${esc(window.GMSMToolShell.dataNote(data.notice, data.gameVersion))}</p></div></section>`;
       syncPageStyles();
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("星座核心需求載入失敗", e);
-      showLoadError("星座核心需求", "page");
+      console.error("Failed to load constellation core requirements", e);
+      showLoadError("Constellation core requirements", "page");
     }
   }
 
   async function renderHieros(item, revision, controller) {
     root.classList.add("is-hieros-page");
     setNav(item.title);
-    document.title = `${item.title}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${item.title} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
     try {
@@ -258,7 +258,7 @@
       const levels = data.levels;
       if (!Array.isArray(levels) || levels.length !== 500 || levels.some((level, index) =>
         level.floor !== index + 1 || fields.some(field => !Number.isSafeInteger(level[field]) || level[field] < 0))) {
-        throw new Error("海洛斯樓層資料不完整");
+        throw new Error("Hieros floor data is incomplete");
       }
       // Each ability has its own change points; merge independently without estimates.
       const bands = Object.fromEntries(fields.map(field => {
@@ -273,20 +273,20 @@
       const params = new URL(location.href).searchParams;
       const initialFloor = Number(params.get("floor"));
       let selectedFloor = Number.isInteger(initialFloor) && initialFloor >= 1 && initialFloor <= 500 ? initialFloor : 1;
-      app.innerHTML = `<section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Hieros's Seal</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.title)}" data-export-filename="${esc(data.title)}_1-500層">儲存圖片</button></div></div></section>
-        <section class="data-section hieros-lookup glass-surface">${glassLayers()}<div class="liquid-surface-content hieros-lookup-content"><div class="hieros-lookup-heading"><h3>第<span id="hieros-current-floor"></span>層</h3><form id="hieros-lookup-form" class="simulator-settings-surface" data-export-exclude><label class="site-value-control" for="hieros-floor-input"><span class="hieros-floor-label">樓層</span><input id="hieros-floor-input" class="site-field" type="number" min="1" max="500" step="1" required inputmode="numeric" value="${selectedFloor}"></label><button class="action-btn site-important-action" type="submit">查詢</button></form></div><dl class="hieros-stats" aria-live="polite" aria-atomic="true">${fields.map((field, index) => { const label = ["裝備星力", "神秘之力", "真實之力"][index]; return `<div class="hieros-stat-card site-summary-card" data-ability="${field}"><dt title="${label}"><span class="hieros-ability-icon" aria-hidden="true"><img src="assets/hieros-force-icons.png" alt="" width="77" height="26"></span><span class="site-sr-only">${label}</span></dt><dd id="hieros-${field}"></dd></div>`; }).join("")}</dl><div class="hieros-hint site-summary-card"><p id="hieros-next-change"></p></div></div></section>
-        <div class="hieros-tables-layout"><section class="data-section hieros-data hieros-star glass-surface">${glassLayers()}<div class="liquid-surface-content"><div class="hieros-table-toolbar"><h3><span class="hieros-section-letter" aria-hidden="true">A</span>建議裝備星力</h3><p id="hieros-star-scroll-hint" class="hieros-scroll-hint" data-export-exclude>左右滑動，每次查看兩張星力表。</p></div><div class="hieros-scroll hieros-star-scroll site-table-paged-scroll" role="region" tabindex="0" aria-label="A區星力表，手機每次左右滑動查看兩張完整表格"><div id="hieros-star-tables" class="hieros-ability-grid site-table-pages"></div></div></div></section>
-        <div class="hieros-secondary-region"><p class="hieros-scroll-hint" data-export-exclude>左右滑動，每次查看完整的神秘或真實之力表。</p><div class="hieros-scroll hieros-secondary-scroll site-table-paged-scroll" role="region" tabindex="0" aria-label="B、C區神秘與真實之力表，手機每次左右滑動查看一組完整資料"><div class="hieros-secondary-grid site-table-pages"><section class="data-section hieros-data hieros-arcane glass-surface site-table-page">${glassLayers()}<div class="liquid-surface-content"><div class="hieros-table-toolbar"><h3><span class="hieros-section-letter" aria-hidden="true">B</span>建議神秘之力</h3></div><div id="hieros-arcane-table" class="hieros-ability-grid"></div></div></section><section class="data-section hieros-data hieros-authentic glass-surface site-table-page">${glassLayers()}<div class="liquid-surface-content"><div class="hieros-table-toolbar"><h3><span class="hieros-section-letter" aria-hidden="true">C</span>建議真實之力</h3></div><div id="hieros-authentic-table" class="hieros-ability-grid"></div></div></section></div></div>
+      app.innerHTML = `<section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Hieros's Seal</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.title)}" data-export-filename="${esc(data.title)}_1-500F">Save Image</button></div></div></section>
+        <section class="data-section hieros-lookup glass-surface">${glassLayers()}<div class="liquid-surface-content hieros-lookup-content"><div class="hieros-lookup-heading"><h3>Floor <span id="hieros-current-floor"></span></h3><form id="hieros-lookup-form" class="simulator-settings-surface" data-export-exclude><label class="site-value-control" for="hieros-floor-input"><span class="hieros-floor-label">Floor</span><input id="hieros-floor-input" class="site-field" type="number" min="1" max="500" step="1" required inputmode="numeric" value="${selectedFloor}"></label><button class="action-btn site-important-action" type="submit">Look up</button></form></div><dl class="hieros-stats" aria-live="polite" aria-atomic="true">${fields.map((field, index) => { const label = ["Equipment Star Force", "Arcane Power", "Authentic Power"][index]; return `<div class="hieros-stat-card site-summary-card" data-ability="${field}"><dt title="${label}"><span class="hieros-ability-icon" aria-hidden="true"><img src="assets/hieros-force-icons.png" alt="" width="77" height="26"></span><span class="site-sr-only">${label}</span></dt><dd id="hieros-${field}"></dd></div>`; }).join("")}</dl><div class="hieros-hint site-summary-card"><p id="hieros-next-change"></p></div></div></section>
+        <div class="hieros-tables-layout"><section class="data-section hieros-data hieros-star glass-surface">${glassLayers()}<div class="liquid-surface-content"><div class="hieros-table-toolbar"><h3><span class="hieros-section-letter" aria-hidden="true">A</span>Recommended Equipment Star Force</h3><p id="hieros-star-scroll-hint" class="hieros-scroll-hint" data-export-exclude>Swipe sideways to view two Star Force tables at a time.</p></div><div class="hieros-scroll hieros-star-scroll site-table-paged-scroll" role="region" tabindex="0" aria-label="Section A Star Force tables; on mobile swipe to view two full tables at a time"><div id="hieros-star-tables" class="hieros-ability-grid site-table-pages"></div></div></div></section>
+        <div class="hieros-secondary-region"><p class="hieros-scroll-hint" data-export-exclude>Swipe sideways to view a full Arcane or Authentic Power table.</p><div class="hieros-scroll hieros-secondary-scroll site-table-paged-scroll" role="region" tabindex="0" aria-label="Sections B and C Arcane and Authentic Power tables; on mobile swipe to view one full set at a time"><div class="hieros-secondary-grid site-table-pages"><section class="data-section hieros-data hieros-arcane glass-surface site-table-page">${glassLayers()}<div class="liquid-surface-content"><div class="hieros-table-toolbar"><h3><span class="hieros-section-letter" aria-hidden="true">B</span>Recommended Arcane Power</h3></div><div id="hieros-arcane-table" class="hieros-ability-grid"></div></div></section><section class="data-section hieros-data hieros-authentic glass-surface site-table-page">${glassLayers()}<div class="liquid-surface-content"><div class="hieros-table-toolbar"><h3><span class="hieros-section-letter" aria-hidden="true">C</span>Recommended Authentic Power</h3></div><div id="hieros-authentic-table" class="hieros-ability-grid"></div></div></section></div></div>
         <section class="note-panel site-tool-version site-note-left site-note-compact-mobile hieros-source-note glass-surface">${glassLayers()}<div class="liquid-surface-content"><p id="hieros-table-note"><span class="note-detail">${esc(window.GMSMToolShell.dataNote(data.notice, data.gameVersion))}</span></p></div></section></div></div>`;
       const input = app.querySelector("#hieros-floor-input");
-      const labels = { starForce: "星力", arcaneForce: "神秘之力", authenticForce: "真實之力" };
+      const labels = { starForce: "Star Force", arcaneForce: "Arcane Power", authenticForce: "Authentic Power" };
       const floorLabel = band => band.from === band.to ? String(band.from) : `${band.from}～${band.to}`;
       function abilityTable(field, segments) {
         const rows = segments.map(band => {
           const active = selectedFloor >= band.from && selectedFloor <= band.to;
           return `<tr class="hieros-row${active ? " is-selected" : ""}" data-from="${band.from}" data-to="${band.to}"><th scope="row"${active ? ' aria-current="true"' : ""}>${floorLabel(band)}</th><td class="hieros-force-value">${fmt(band.value)}</td></tr>`;
         }).join("");
-        return `<div class="hieros-table-frame glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><table class="hieros-table site-table-hover site-table-rules" data-ability="${field}" aria-label="建議${labels[field]}，第${segments[0].from}至${segments.at(-1).to}層" aria-describedby="hieros-table-note"><caption>第${segments[0].from}～${segments.at(-1).to}層</caption><colgroup><col class="hieros-floor-column"><col></colgroup><thead><tr><th scope="col">樓層區間</th><th scope="col">${labels[field]}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        return `<div class="hieros-table-frame glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><table class="hieros-table site-table-hover site-table-rules" data-ability="${field}" aria-label="Recommended ${labels[field]}, floors ${segments[0].from} to ${segments.at(-1).to}" aria-describedby="hieros-table-note"><caption>Floors ${segments[0].from}–${segments.at(-1).to}</caption><colgroup><col class="hieros-floor-column"><col></colgroup><thead><tr><th scope="col">Floors</th><th scope="col">${labels[field]}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
       }
       function abilityColumns(field, segments, count, target) {
         const baseRows = Math.floor(segments.length / count);
@@ -301,7 +301,7 @@
         if (field === "starForce") {
           const pages = [];
           for (let index = 0; index < columns.length; index += 2) {
-            pages.push(`<div class="hieros-star-page site-table-page site-table-page-grid" role="group" aria-label="星力區間第${index + 1}至${Math.min(index + 2, columns.length)}張表">${columns.slice(index, index + 2).join("")}</div>`);
+            pages.push(`<div class="hieros-star-page site-table-page site-table-page-grid" role="group" aria-label="Star Force tables ${index + 1} to ${Math.min(index + 2, columns.length)}">${columns.slice(index, index + 2).join("")}</div>`);
           }
           target.innerHTML = pages.join("");
         } else {
@@ -317,8 +317,8 @@
         app.querySelector("#hieros-current-floor").textContent = selectedFloor;
         fields.forEach(field => { app.querySelector(`#hieros-${field}`).textContent = fmt(level[field]); });
         app.querySelector("#hieros-next-change").innerHTML = nextChange <= 500
-          ? `<span>下一次能力變動</span><strong>第${fmt(nextChange)}層</strong>`
-          : "1～500層內沒有後續能力變動。";
+          ? `<span>Next stat change</span><strong>Floor ${fmt(nextChange)}</strong>`
+          : "No further stat changes within floors 1–500.";
         abilityColumns("starForce", bands.starForce, Math.ceil(bands.starForce.length / 25), app.querySelector("#hieros-star-tables"));
         abilityColumns("arcaneForce", bands.arcaneForce, 1, app.querySelector("#hieros-arcane-table"));
         abilityColumns("authenticForce", bands.authenticForce, 1, app.querySelector("#hieros-authentic-table"));
@@ -339,20 +339,20 @@
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("海洛斯資料載入失敗", e);
-      showLoadError("海洛斯資料", "page");
+      console.error("Failed to load Hieros data", e);
+      showLoadError("Hieros data", "page");
     }
   }
 
   const hexaMaterials = [
-    { id: "sol", label: "氣息" },
-    { id: "fragments", label: "碎片" }
+    { id: "sol", label: "Energy" },
+    { id: "fragments", label: "Fragment" }
   ];
 
   const hexaModes = [
-    { id: "current", label: "單級" },
-    { id: "cumulative", label: "累積" },
-    { id: "combined", label: "綜合" }
+    { id: "current", label: "Per Level" },
+    { id: "cumulative", label: "Cumulative" },
+    { id: "combined", label: "Combined" }
   ];
   const hexaModeKey = "msm-game-info-hexa-mode";
   const hexaColumns = mode => mode === "combined" ? ["current", "cumulative"] : [mode];
@@ -395,7 +395,7 @@
           return `<td class="hexa-${column}${divider}${edge}" data-core="${esc(type.id)}" data-resource="${resource}" headers="hexa-lv-${level} hexa-${type.id} ${group}${columnHeader}"><span class="hexa-cost-value">${fmt(value)}</span></td>`;
         }).join("")).join("");
         return `<td class="hexa-gap site-table-hover-gap" aria-hidden="true" role="presentation"></td>` + (type.id === "skill" && level === 1
-          ? `<td colspan="${columns.length * 2}" class="hexa-unlocked site-table-rule-start site-table-rule-end" data-core="skill" headers="hexa-lv-1 hexa-skill">轉職時開放</td>`
+          ? `<td colspan="${columns.length * 2}" class="hexa-unlocked site-table-rule-start site-table-rule-end" data-core="skill" headers="hexa-lv-1 hexa-skill">Unlocked at job advancement</td>`
           : costs);
       }).join("");
       return `<tr class="hexa-level-row ${level % 10 === 0 ? "is-milestone" : ""}"><th id="hexa-lv-${level}" scope="row" class="data-level site-table-rule-start site-table-rule-end">Lv.${level}</th>${cells}</tr>`;
@@ -429,7 +429,7 @@
         return `<td class="hexa-total hexa-${column}${divider}${edge}" data-core="${type.id}" data-resource="${material.id}" headers="hexa-total-label hexa-${type.id} ${group}"><span class="hexa-cost-value">${fmt(total)}</span></td>`;
       }).join("");
     }).join("")).join("");
-    return `<div class="hexa-body-surfaces" aria-hidden="true">${bodySurfaces}</div>${titles}<table class="hexa-table site-table-hover site-table-hover-segmented site-table-rules site-table-framed" aria-label="六轉核心需求表，${label}" aria-describedby="hexa-table-note"><colgroup><col class="hexa-level-column"></colgroup>${types.map(() => `<colgroup><col class="hexa-gap-column"></colgroup><colgroup span="${span}"></colgroup>`).join("")}<thead><tr class="hexa-family-row"><th scope="col"><span class="hexa-family-label">等級</span></th>${headers}</tr><tr class="hexa-material-row site-table-rule-fill-row"><th scope="col" rowspan="${combined ? 2 : 1}" class="hexa-level-heading site-table-rule-block"><div class="hexa-level-label">等級</div></th>${materialHeaders}</tr>${combined ? `<tr class="hexa-demand-row site-table-rule-fill-row">${demandHeaders}</tr>` : ""}</thead><tbody>${hexaRows(types, mode)}</tbody>${combined ? "" : `<tfoot><tr class="site-table-rule-fill-row"><th id="hexa-total-label" scope="row" class="site-table-rule-start site-table-rule-end">合計</th>${totals}</tr></tfoot>`}</table>`;
+    return `<div class="hexa-body-surfaces" aria-hidden="true">${bodySurfaces}</div>${titles}<table class="hexa-table site-table-hover site-table-hover-segmented site-table-rules site-table-framed" aria-label="6th Job core requirements table, ${label}" aria-describedby="hexa-table-note"><colgroup><col class="hexa-level-column"></colgroup>${types.map(() => `<colgroup><col class="hexa-gap-column"></colgroup><colgroup span="${span}"></colgroup>`).join("")}<thead><tr class="hexa-family-row"><th scope="col"><span class="hexa-family-label">Level</span></th>${headers}</tr><tr class="hexa-material-row site-table-rule-fill-row"><th scope="col" rowspan="${combined ? 2 : 1}" class="hexa-level-heading site-table-rule-block"><div class="hexa-level-label">Level</div></th>${materialHeaders}</tr>${combined ? `<tr class="hexa-demand-row site-table-rule-fill-row">${demandHeaders}</tr>` : ""}</thead><tbody>${hexaRows(types, mode)}</tbody>${combined ? "" : `<tfoot><tr class="site-table-rule-fill-row"><th id="hexa-total-label" scope="row" class="site-table-rule-start site-table-rule-end">Total</th>${totals}</tr></tfoot>`}</table>`;
   }
 
   function hexaMobileTable(types, mode) {
@@ -438,7 +438,7 @@
     const modeLabel = hexaModes.find(option => option.id === mode).label;
     const frame = table => `<div class="hexa-body-card glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content">${table}</div></div>`;
     const levelRows = Array.from({ length: 30 }, (_, index) => `<tr class="hexa-level-row ${(index + 1) % 10 === 0 ? "is-milestone" : ""}"><th scope="row" class="data-level">Lv.${index + 1}</th></tr>`).join("");
-    const levels = `<div class="hexa-mobile-levels"><span aria-hidden="true"></span>${frame(`<table class="hexa-mobile-table hexa-mobile-level-table site-data-table site-table-rules site-table-framed" aria-label="固定等級欄"><thead><tr><th scope="col">等級</th></tr></thead><tbody>${levelRows}</tbody>${combined ? "" : '<tfoot><tr class="site-table-rule-fill-row"><th scope="row">合計</th></tr></tfoot>'}</table>`)}</div>`;
+    const levels = `<div class="hexa-mobile-levels"><span aria-hidden="true"></span>${frame(`<table class="hexa-mobile-table hexa-mobile-level-table site-data-table site-table-rules site-table-framed" aria-label="Fixed level column"><thead><tr><th scope="col">Level</th></tr></thead><tbody>${levelRows}</tbody>${combined ? "" : '<tfoot><tr class="site-table-rule-fill-row"><th scope="row">Total</th></tr></tfoot>'}</table>`)}</div>`;
     const core = type => {
       const prefix = `hexa-mobile-${type.id}`;
       const totals = { sol: 0, fragments: 0 };
@@ -448,26 +448,26 @@
         const level = index + 1;
         hexaMaterials.forEach(material => { totals[material.id] += type[material.id][level]; });
         const cells = type.id === "skill" && level === 1
-          ? `<td class="hexa-mobile-unlocked" colspan="${columns.length * 2}" aria-label="Lv.1 轉職時開放">轉職時開放</td>`
+          ? `<td class="hexa-mobile-unlocked" colspan="${columns.length * 2}" aria-label="Lv.1 Unlocked at job advancement">Unlocked at job advancement</td>`
           : hexaMaterials.map(material => columns.map(column => {
               const value = column === "current" ? type[material.id][level] : totals[material.id];
               const label = hexaModes.find(option => option.id === column).label;
-              return `<td class="hexa-${column}" headers="${prefix}-${material.id}${combined ? ` ${prefix}-${material.id}-${column}` : ""}" aria-label="Lv.${level} ${esc(material.label)}${label} ${fmt(value)}">${fmt(value)}</td>`;
+              return `<td class="hexa-${column}" headers="${prefix}-${material.id}${combined ? ` ${prefix}-${material.id}-${column}` : ""}" aria-label="Lv.${level} ${esc(material.label)} ${label} ${fmt(value)}">${fmt(value)}</td>`;
             }).join("")).join("");
         return `<tr class="hexa-level-row" aria-label="Lv.${level}">${cells}</tr>`;
       }).join("");
-      const totalRow = combined ? "" : `<tfoot><tr class="site-table-rule-fill-row">${hexaMaterials.map(material => `<td headers="${prefix}-${material.id}" aria-label="${esc(material.label)}合計 ${fmt(totals[material.id])}">${fmt(totals[material.id])}</td>`).join("")}</tr></tfoot>`;
+      const totalRow = combined ? "" : `<tfoot><tr class="site-table-rule-fill-row">${hexaMaterials.map(material => `<td headers="${prefix}-${material.id}" aria-label="${esc(material.label)} total ${fmt(totals[material.id])}">${fmt(totals[material.id])}</td>`).join("")}</tr></tfoot>`;
       return `<div class="hexa-mobile-core"><div class="hexa-title-card glass-surface">${glassLayers()}<div class="liquid-surface-content">${esc(type.title)}</div></div>${frame(`<table class="hexa-mobile-table site-data-table site-table-hover site-table-rules site-table-framed" aria-label="${esc(type.title)}，${modeLabel}" aria-describedby="hexa-table-note"><thead><tr class="hexa-material-row site-table-rule-fill-row">${materialHeaders}</tr>${combined ? `<tr class="hexa-demand-row site-table-rule-fill-row">${demandHeaders}</tr>` : ""}</thead><tbody>${rows}</tbody>${totalRow}</table>`)}</div>`;
     };
     const pairs = [types.slice(0, 2), types.slice(2, 4)].map(pair => `<div class="site-table-page site-table-page-grid" role="group" aria-label="${pair.map(type => esc(type.title)).join("、")}">${pair.map(core).join("")}</div>`).join("");
-    return `${levels}<div class="hexa-mobile-scroll site-table-scroll site-table-paged-scroll" tabindex="0" role="region" aria-label="核心需求，每次左右滑動查看兩個核心"><div class="site-table-pages">${pairs}</div></div>`;
+    return `${levels}<div class="hexa-mobile-scroll site-table-scroll site-table-paged-scroll" tabindex="0" role="region" aria-label="Core requirements; swipe sideways to view two cores at a time"><div class="site-table-pages">${pairs}</div></div>`;
   }
 
   async function renderHexa(item, revision, controller) {
     root.classList.add("is-hexa-page");
     setNav(item.title);
-    document.title = `${item.title}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${item.title} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
     try {
@@ -478,13 +478,13 @@
           ids.some(id => !data.types.some(type => type.id === id &&
             [type.sol, type.fragments].every(values => Array.isArray(values) && values.length === 31 &&
               values[0] === 0 && values.every(value => Number.isSafeInteger(value) && value >= 0))))) {
-        throw new Error("核心需求資料不完整");
+        throw new Error("Core requirement data is incomplete");
       }
       const types = ids.map(id => data.types.find(type => type.id === id));
       const mode = savedHexaMode();
       root.dataset.hexaMode = mode;
       const controls = hexaModes.map(option => `<button id="hexa-mode-${option.id}" type="button" role="tab" class="hexa-mode-button site-interaction-exempt ${option.id === mode ? "is-active" : ""}" data-hexa-mode="${option.id}" aria-selected="${option.id === mode}" tabindex="${option.id === mode ? 0 : -1}" aria-controls="hexa-matrix hexa-mobile-matrix">${option.label}</button>`).join("");
-      app.innerHTML = `<div class="hexa-view-toolbar" data-export-exclude><div class="hexa-mode-control" role="tablist" aria-label="檢視模式"><span class="hexa-mode-indicator site-summary-card" aria-hidden="true"></span>${controls}</div><p class="hexa-scroll-hint"><span class="hexa-desktop-hint">表格可左右滑動，查看四種核心需求。</span><span class="hexa-mobile-hint">等級固定，每次左右滑動查看兩個核心。</span></p></div><div class="hexa-info-content site-tool-flow"><section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · HEXA Matrix</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.title)}">儲存圖片</button></div></div></section><section class="data-section requirements-panel"><div class="hexa-scroll hexa-desktop-scroll" tabindex="0" aria-label="六轉核心需求表，可左右捲動"><div id="hexa-matrix" class="hexa-matrix" data-mode="${mode}" role="tabpanel" aria-labelledby="hexa-mode-${mode}">${hexaTable(types, mode)}</div></div><div id="hexa-mobile-matrix" class="hexa-mobile-matrix site-table-paged-layout" data-mode="${mode}" role="tabpanel" aria-labelledby="hexa-mode-${mode}" data-export-exclude>${hexaMobileTable(types, mode)}</div></section><section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content note-surface-content"><p id="hexa-table-note" class="note-only">共通核心尚未開放，暫時採用韓服（KMSM）需求。<br class="site-note-mobile-break"><span class="site-note-version-inline">${esc(window.GMSMToolShell.dataNote("", data.source.gameVersion))}</span></p></div></section></div>`;
+      app.innerHTML = `<div class="hexa-view-toolbar" data-export-exclude><div class="hexa-mode-control" role="tablist" aria-label="View mode"><span class="hexa-mode-indicator site-summary-card" aria-hidden="true"></span>${controls}</div><p class="hexa-scroll-hint"><span class="hexa-desktop-hint">Scroll the table sideways to view all four core types.</span><span class="hexa-mobile-hint">Levels stay fixed; swipe to view two cores at a time.</span></p></div><div class="hexa-info-content site-tool-flow"><section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · HEXA Matrix</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.title)}">Save Image</button></div></div></section><section class="data-section requirements-panel"><div class="hexa-scroll hexa-desktop-scroll" tabindex="0" aria-label="6th Job core requirements table, scrollable sideways"><div id="hexa-matrix" class="hexa-matrix" data-mode="${mode}" role="tabpanel" aria-labelledby="hexa-mode-${mode}">${hexaTable(types, mode)}</div></div><div id="hexa-mobile-matrix" class="hexa-mobile-matrix site-table-paged-layout" data-mode="${mode}" role="tabpanel" aria-labelledby="hexa-mode-${mode}" data-export-exclude>${hexaMobileTable(types, mode)}</div></section><section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content note-surface-content"><p id="hexa-table-note" class="note-only">Common cores are not released yet; KMSM requirements are used for now.<br class="site-note-mobile-break"><span class="site-note-version-inline">${esc(window.GMSMToolShell.dataNote("", data.source.gameVersion))}</span></p></div></section></div>`;
       function mountMobilePairs(pairIndex = 0) {
         const mobileScroll = app.querySelector(".hexa-mobile-scroll");
         mobileScroll.scrollLeft = pairIndex * Math.max(0, mobileScroll.scrollWidth - mobileScroll.clientWidth);
@@ -534,16 +534,16 @@
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("核心需求載入失敗", e);
-      showLoadError("核心需求", "page");
+      console.error("Failed to load core requirements", e);
+      showLoadError("Core requirements", "page");
     }
   }
 
   async function renderGenesis(item, revision, controller) {
     root.classList.add("is-genesis-info-page");
     setNav(item.title);
-    document.title = `${item.title}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${item.title} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
     try {
@@ -553,110 +553,110 @@
       if (!Array.isArray(stages) || !stages.length || stages.some(s => !Number.isSafeInteger(s.traces) || s.traces < 0) ||
           stages.reduce((sum, s) => sum + s.traces, 0) !== data.totalTraces ||
           ![alchemy.maxLevel, alchemy.afterimagesPerLevel, alchemy.mesosPerLevel, alchemy.firstLevelStones, alchemy.firstLevelAttack, alchemy.attackPerLevel, stone.afterimagesPerStone].every(n => Number.isSafeInteger(n) && n > 0)) {
-        throw new Error("創世需求資料不完整");
+        throw new Error("Genesis requirement data is incomplete");
       }
       const material = (src, name, amount) => `<span class="genesis-info-material"><img src="${esc(src)}" alt=""><span>${esc(name)}<b>× ${fmt(amount)}</b></span></span>`;
-      const mesos = amount => amount % 100000000 === 0 ? `${fmt(amount / 100000000)}億` : fmt(amount);
+      const mesos = amount => amount % 1000000 === 0 ? `${fmt(amount / 1000000)}M` : fmt(amount);
       const totalCard = (src, name, amount, display = fmt(amount)) => `<div class="genesis-info-total-card site-summary-card"><dt>${esc(name)}</dt><dd aria-label="${esc(name)} ${fmt(amount)}"><img src="${esc(src)}" alt=""><span>${esc(display)}</span></dd></div>`;
       let cumulative = 0;
       const rows = stages.map(stage => {
         cumulative += stage.traces;
         const quest = esc(stage.name);
-        return `<tr class="genesis-info-row"><th scope="row" title="${esc(stage.name)}" aria-label="${esc(stage.phase)}，${esc(stage.name)}"><span class="genesis-info-stage"><span class="genesis-info-phase">${esc(stage.phase)}</span><span class="genesis-info-quest">${quest}</span></span></th><td>${fmt(stage.traces)}</td><td>${fmt(cumulative)}</td></tr>`;
+        return `<tr class="genesis-info-row"><th scope="row" title="${esc(stage.name)}" aria-label="${esc(stage.phase)}, ${esc(stage.name)}"><span class="genesis-info-stage"><span class="genesis-info-phase">${esc(stage.phase)}</span><span class="genesis-info-quest">${quest}</span></span></th><td>${fmt(stage.traces)}</td><td>${fmt(cumulative)}</td></tr>`;
       }).join("");
       const totalAfterimages = (alchemy.maxLevel - 1) * alchemy.afterimagesPerLevel;
       const totalMesos = alchemy.maxLevel * alchemy.mesosPerLevel;
       const totalAttack = alchemy.firstLevelAttack + (alchemy.maxLevel - 1) * alchemy.attackPerLevel;
-      app.innerHTML = `<section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Genesis</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.title)}">儲存圖片</button></div></div></section>
+      app.innerHTML = `<section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Genesis</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.title)}">Save Image</button></div></div></section>
         <div class="genesis-info-grid">
-          <section class="data-section genesis-info-liberation"><div class="genesis-info-card-content site-table-frame-content"><header class="genesis-info-card-heading"><div><h3>各階段解放需求</h3><p>黑暗的痕跡</p></div></header><table class="genesis-info-table site-table-hover site-table-rules" aria-label="各階段解放需求"><colgroup><col style="width:52%"><col><col></colgroup><thead><tr><th scope="col">解放階段</th><th scope="col">本階需求</th><th scope="col">累積需求</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="site-table-rule-fill-row"><th scope="row">全部解放</th><td></td><td>${fmt(data.totalTraces)}</td></tr></tfoot></table></div></section>
-          <section class="data-section genesis-info-alchemy"><div class="genesis-info-card-content site-table-frame-content"><header class="genesis-info-card-heading"><div><h3>創世再鍊成需求</h3><p>Lv.1～Lv.${alchemy.maxLevel}</p></div></header><table class="genesis-info-table genesis-info-alchemy-table site-table-hover site-table-rules" aria-label="創世再鍊成需求"><thead><tr><th scope="col">等級</th><th scope="col">材料</th><th scope="col">楓幣</th><th scope="col">攻擊力<br>增加</th></tr></thead><tbody><tr class="genesis-info-row"><th scope="row">Lv.1</th><td>${material(assets.stone, "創世鍊成石", alchemy.firstLevelStones)}</td><td title="${fmt(alchemy.mesosPerLevel)} 楓幣">${mesos(alchemy.mesosPerLevel)}</td><td class="genesis-info-attack">+${fmt(alchemy.firstLevelAttack)}</td></tr><tr class="genesis-info-row"><th scope="row">Lv.2～${alchemy.maxLevel}<small>每級需求</small></th><td>${material(assets.afterimage, "黑暗的殘像", alchemy.afterimagesPerLevel)}</td><td title="${fmt(alchemy.mesosPerLevel)} 楓幣">${mesos(alchemy.mesosPerLevel)}</td><td class="genesis-info-attack">+${fmt(alchemy.attackPerLevel)}</td></tr></tbody></table><div class="genesis-info-total"><h4>完成 Lv.${alchemy.maxLevel} 合計</h4><dl>${totalCard(assets.stone, "創世鍊成石", alchemy.firstLevelStones, `${fmt(alchemy.firstLevelStones)}顆`)}${totalCard(assets.afterimage, "黑暗的殘像", totalAfterimages)}${totalCard(assets.mesos, "楓幣", totalMesos, mesos(totalMesos))}</dl><div class="genesis-info-attack-total site-summary-card"><span>Lv.${alchemy.maxLevel} 累積攻擊力</span><strong id="genesis-info-total-attack">+${fmt(totalAttack)}</strong></div></div></div></section>
-          <section class="data-section genesis-info-stone"><div class="genesis-info-card-content site-table-frame-content"><header class="genesis-info-card-heading"><div><h3>創世鍊成石需求</h3><p>每顆兌換需求</p></div></header><div class="genesis-info-exchange">${material(assets.afterimage, "黑暗的殘像", stone.afterimagesPerStone)}<span class="genesis-info-exchange-arrow" aria-label="兌換為">→</span>${material(assets.stone, "創世鍊成石", 1)}</div></div></section>
+          <section class="data-section genesis-info-liberation"><div class="genesis-info-card-content site-table-frame-content"><header class="genesis-info-card-heading"><div><h3>Liberation Requirements by Stage</h3><p>Traces of Darkness</p></div></header><table class="genesis-info-table site-table-hover site-table-rules" aria-label="Liberation Requirements by Stage"><colgroup><col style="width:52%"><col><col></colgroup><thead><tr><th scope="col">Stage</th><th scope="col">This Stage</th><th scope="col">Cumulative</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="site-table-rule-fill-row"><th scope="row">Full Liberation</th><td></td><td>${fmt(data.totalTraces)}</td></tr></tfoot></table></div></section>
+          <section class="data-section genesis-info-alchemy"><div class="genesis-info-card-content site-table-frame-content"><header class="genesis-info-card-heading"><div><h3>Genesis Re-Alchemy Requirements</h3><p>Lv.1～Lv.${alchemy.maxLevel}</p></div></header><table class="genesis-info-table genesis-info-alchemy-table site-table-hover site-table-rules" aria-label="Genesis Re-Alchemy Requirements"><thead><tr><th scope="col">Level</th><th scope="col">Material</th><th scope="col">Mesos</th><th scope="col">ATT<br>Gain</th></tr></thead><tbody><tr class="genesis-info-row"><th scope="row">Lv.1</th><td>${material(assets.stone, "Genesis Alchemy Stone", alchemy.firstLevelStones)}</td><td title="${fmt(alchemy.mesosPerLevel)} Mesos">${mesos(alchemy.mesosPerLevel)}</td><td class="genesis-info-attack">+${fmt(alchemy.firstLevelAttack)}</td></tr><tr class="genesis-info-row"><th scope="row">Lv.2～${alchemy.maxLevel}<small>per level</small></th><td>${material(assets.afterimage, "Afterimage of Darkness", alchemy.afterimagesPerLevel)}</td><td title="${fmt(alchemy.mesosPerLevel)} Mesos">${mesos(alchemy.mesosPerLevel)}</td><td class="genesis-info-attack">+${fmt(alchemy.attackPerLevel)}</td></tr></tbody></table><div class="genesis-info-total"><h4>Total to complete Lv.${alchemy.maxLevel}</h4><dl>${totalCard(assets.stone, "Genesis Alchemy Stone", alchemy.firstLevelStones, `${fmt(alchemy.firstLevelStones)}`)}${totalCard(assets.afterimage, "Afterimage of Darkness", totalAfterimages)}${totalCard(assets.mesos, "Mesos", totalMesos, mesos(totalMesos))}</dl><div class="genesis-info-attack-total site-summary-card"><span>Lv.${alchemy.maxLevel} total ATT</span><strong id="genesis-info-total-attack">+${fmt(totalAttack)}</strong></div></div></div></section>
+          <section class="data-section genesis-info-stone"><div class="genesis-info-card-content site-table-frame-content"><header class="genesis-info-card-heading"><div><h3>Genesis Alchemy Stone Requirements</h3><p>Exchange cost per stone</p></div></header><div class="genesis-info-exchange">${material(assets.afterimage, "Afterimage of Darkness", stone.afterimagesPerStone)}<span class="genesis-info-exchange-arrow" aria-label="exchanges for">→</span>${material(assets.stone, "Genesis Alchemy Stone", 1)}</div></div></section>
         </div><section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>${esc(window.GMSMToolShell.dataNote(data.notice, data.source.gameVersion))}</p></div></section>`;
       syncPageStyles();
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("創世需求載入失敗", e);
-      showLoadError("創世需求", "page");
+      console.error("Failed to load Genesis requirements", e);
+      showLoadError("Genesis requirements", "page");
     }
   }
 
   async function renderPetFood(item, revision, controller) {
     const initialView = new URL(location.href).searchParams.get("view") === "calculator" ? "calculator" : "table";
-    const initialTitle = initialView === "calculator" ? "寵物食品計算機" : item.title;
+    const initialTitle = initialView === "calculator" ? "Pet Food Calculator" : item.title;
     root.classList.add("is-pet-food-page");
     root.dataset.petFoodView = initialView;
     setNav(initialTitle);
-    document.title = `${initialTitle}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${initialTitle} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
     try {
       const data = await fetchJson(item.data, controller.signal);
       if (revision !== routeRevision || controller.signal.aborted) return;
       if (!Array.isArray(data.levels) || !data.levels.length ||
-          !Number.isSafeInteger(data.food?.experience) || data.food.experience <= 0) throw new Error("找不到寵物等級資料");
+          !Number.isSafeInteger(data.food?.experience) || data.food.experience <= 0) throw new Error("Pet level data not found");
       const packSizes = data.food.packSizes;
-      if (!Array.isArray(packSizes) || packSizes.length !== 2 || packSizes.some(size => !Number.isSafeInteger(size) || size <= 0)) throw new Error("寵物食品組合包資料不完整");
-      const packageCards = packSizes.map(size => `<div class="pet-food-summary-card pet-food-package-card glass-surface">${glassLayers()}<div class="liquid-surface-content"><h3>${fmt(size)} 個兌換券</h3><div class="pet-food-price-field" data-export-exclude><label for="pet-food-pack-${size}-price">每包參考價格</label><input id="pet-food-pack-${size}-price" class="site-field site-glass-field" type="text" inputmode="decimal" maxlength="18" placeholder="請輸入" autocomplete="off" aria-describedby="pet-food-price-note pet-food-pack-${size}-cost"></div><div class="site-stat-content site-stat-value"><img src="${esc(data.food.icon)}" alt=""><span id="pet-food-pack-${size}-count">0 包</span></div><p id="pet-food-pack-${size}-surplus">兌換 0 個，剩餘 0 個</p><p id="pet-food-pack-${size}-cost">尚未輸入價格</p></div></div>`).join("");
-      const priceLimitCards = packSizes.map(size => `<div class="pet-food-summary-card glass-surface">${glassLayers()}<div class="liquid-surface-content"><h3>${fmt(size)} 個兌換券</h3><div id="pet-food-pack-${size}-limit" class="site-stat-value">—</div><p>以下可考慮購買</p></div></div>`).join("");
+      if (!Array.isArray(packSizes) || packSizes.length !== 2 || packSizes.some(size => !Number.isSafeInteger(size) || size <= 0)) throw new Error("Pet food bundle data is incomplete");
+      const packageCards = packSizes.map(size => `<div class="pet-food-summary-card pet-food-package-card glass-surface">${glassLayers()}<div class="liquid-surface-content"><h3>${fmt(size)} Vouchers</h3><div class="pet-food-price-field" data-export-exclude><label for="pet-food-pack-${size}-price">Reference price per pack</label><input id="pet-food-pack-${size}-price" class="site-field site-glass-field" type="text" inputmode="decimal" maxlength="18" placeholder="Enter" autocomplete="off" aria-describedby="pet-food-price-note pet-food-pack-${size}-cost"></div><div class="site-stat-content site-stat-value"><img src="${esc(data.food.icon)}" alt=""><span id="pet-food-pack-${size}-count">0 packs</span></div><p id="pet-food-pack-${size}-surplus">Get 0, 0 left over</p><p id="pet-food-pack-${size}-cost">No price entered</p></div></div>`).join("");
+      const priceLimitCards = packSizes.map(size => `<div class="pet-food-summary-card glass-surface">${glassLayers()}<div class="liquid-surface-content"><h3>${fmt(size)} Vouchers</h3><div id="pet-food-pack-${size}-limit" class="site-stat-value">—</div><p>or less is worth buying</p></div></div>`).join("");
       const firstLevel = data.levels[0].fromLevel;
       const lastLevel = data.levels.at(-1).toLevel;
       if (!Number.isSafeInteger(firstLevel) || data.levels.some((level, index) =>
         level.fromLevel !== firstLevel + index || level.toLevel !== level.fromLevel + 1 ||
-        !Number.isSafeInteger(level.experience) || level.experience < 0)) throw new Error("寵物等級資料不完整");
+        !Number.isSafeInteger(level.experience) || level.experience < 0)) throw new Error("Pet level data is incomplete");
       const levelOptions = selected => Array.from({ length: lastLevel - firstLevel + 1 }, (_, index) => {
         const level = firstLevel + index;
         return `<option value="${level}"${level === selected ? " selected" : ""}>Lv.${level}</option>`;
       }).join("");
       const petFields = Array.from({ length: 3 }, (_, index) => {
         const id = index + 1;
-        return `<div class="pet-food-pet-row" data-pet="${id}"><label class="site-toggle-control pet-food-pet-toggle" for="pet-food-pet-${id}-enabled"><input id="pet-food-pet-${id}-enabled" type="checkbox"${index === 0 ? " checked" : ""} aria-label="將寵物 ${id} 加入計算"><span>寵物 ${id}</span></label><div class="pet-food-level-fields"><div><label class="site-sr-only" for="pet-food-pet-${id}-start">寵物 ${id} 起始等級</label><select id="pet-food-pet-${id}-start">${levelOptions(firstLevel)}</select></div><span class="pet-food-level-arrow" aria-hidden="true">→</span><div><label class="site-sr-only" for="pet-food-pet-${id}-target">寵物 ${id} 目標等級</label><select id="pet-food-pet-${id}-target">${levelOptions(lastLevel)}</select></div></div><p class="pet-food-pet-demand" id="pet-food-pet-${id}-demand"></p></div>`;
+        return `<div class="pet-food-pet-row" data-pet="${id}"><label class="site-toggle-control pet-food-pet-toggle" for="pet-food-pet-${id}-enabled"><input id="pet-food-pet-${id}-enabled" type="checkbox"${index === 0 ? " checked" : ""} aria-label="Include pet ${id}"><span>Pet ${id}</span></label><div class="pet-food-level-fields"><div><label class="site-sr-only" for="pet-food-pet-${id}-start">Pet ${id} start level</label><select id="pet-food-pet-${id}-start">${levelOptions(firstLevel)}</select></div><span class="pet-food-level-arrow" aria-hidden="true">→</span><div><label class="site-sr-only" for="pet-food-pet-${id}-target">Pet ${id} target level</label><select id="pet-food-pet-${id}-target">${levelOptions(lastLevel)}</select></div></div><p class="pet-food-pet-demand" id="pet-food-pet-${id}-demand"></p></div>`;
       }).join("");
       const splitAt = Math.ceil(data.levels.length / 2);
       const segments = [data.levels.slice(0, splitAt), data.levels.slice(splitAt)].filter(levels => levels.length);
       const tables = segments.map((levels, index) => {
         const segmentLabel = `Lv.${levels[0].fromLevel}～${levels[levels.length - 1].toLevel}`;
         const rows = levels.map(level => `<tr class="pet-food-row${[30, 40, 50].includes(level.toLevel) ? " pet-food-milestone site-table-rule-fill-row" : ""}"><th scope="row">Lv.${fmt(level.fromLevel)} → ${fmt(level.toLevel)}</th><td>${fmt(level.experience)}</td><td>${fmt(level.cumulativeExperience)}</td><td>${fmt(level.foodEquivalent)}</td><td>${fmt(level.cumulativeFoodEquivalent)}</td></tr>`).join("");
-        const totalRow = index === segments.length - 1 ? `<tfoot><tr class="site-table-rule-fill-row"><th scope="row">合計</th><td colspan="2">${fmt(data.totalExperience)}</td><td colspan="2">${fmt(data.totalFoodEquivalent)}</td></tr></tfoot>` : "";
+        const totalRow = index === segments.length - 1 ? `<tfoot><tr class="site-table-rule-fill-row"><th scope="row">Total</th><td colspan="2">${fmt(data.totalExperience)}</td><td colspan="2">${fmt(data.totalFoodEquivalent)}</td></tr></tfoot>` : "";
         return `<div class="pet-food-segment site-table-page">
-          <table class="pet-food-table site-data-table site-table-hover site-table-rules site-table-framed"><caption class="site-sr-only">${esc(segmentLabel)} 經驗與食品需求；累積數量由 Lv.1 起計算至該列目標等級。</caption><colgroup><col class="pet-food-level-column"><col class="pet-food-exp-current-column"><col class="pet-food-exp-total-column"><col class="pet-food-food-current-column"><col class="pet-food-food-total-column"></colgroup>
-            <thead><tr><th scope="col" rowspan="2">升級區間</th><th scope="colgroup" colspan="2">經驗</th><th scope="colgroup" colspan="2">食品數量（個）</th></tr><tr><th scope="col">本級</th><th scope="col">累積</th><th scope="col">本級</th><th scope="col">累積</th></tr></thead>
+          <table class="pet-food-table site-data-table site-table-hover site-table-rules site-table-framed"><caption class="site-sr-only">${esc(segmentLabel)} EXP and food requirements; cumulative values count from Lv.1 to each row's target level.</caption><colgroup><col class="pet-food-level-column"><col class="pet-food-exp-current-column"><col class="pet-food-exp-total-column"><col class="pet-food-food-current-column"><col class="pet-food-food-total-column"></colgroup>
+            <thead><tr><th scope="col" rowspan="2">Level Range</th><th scope="colgroup" colspan="2">EXP</th><th scope="colgroup" colspan="2">Food (pcs)</th></tr><tr><th scope="col">This Level</th><th scope="col">Cumulative</th><th scope="col">This Level</th><th scope="col">Cumulative</th></tr></thead>
             <tbody>${rows}</tbody>${totalRow}
           </table></div>`;
       }).join("");
-      app.innerHTML = `<div class="pet-food-view-switch site-view-switch" role="tablist" aria-label="寵物食品功能" data-export-exclude>
-          <button id="pet-food-tab-table" class="site-view-tab site-interaction-exempt is-active" type="button" role="tab" aria-selected="true" aria-controls="pet-food-panel-table">需求表</button>
-          <button id="pet-food-tab-calculator" class="site-view-tab site-interaction-exempt" type="button" role="tab" aria-selected="false" aria-controls="pet-food-panel-calculator" tabindex="-1">計算機</button>
+      app.innerHTML = `<div class="pet-food-view-switch site-view-switch" role="tablist" aria-label="Pet food features" data-export-exclude>
+          <button id="pet-food-tab-table" class="site-view-tab site-interaction-exempt is-active" type="button" role="tab" aria-selected="true" aria-controls="pet-food-panel-table">Requirement Table</button>
+          <button id="pet-food-tab-calculator" class="site-view-tab site-interaction-exempt" type="button" role="tab" aria-selected="false" aria-controls="pet-food-panel-calculator" tabindex="-1">Calculator</button>
         </div>
-        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Pet Food</div><h2 id="pet-food-page-title">${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">儲存圖片</button></div></div></section>
+        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Pet Food</div><h2 id="pet-food-page-title">${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">Save Image</button></div></div></section>
         <div id="pet-food-panel-table" class="pet-food-view-panel site-tool-flow" role="tabpanel" aria-labelledby="pet-food-tab-table">
-          <section class="pet-food-summary site-stat-grid" aria-label="Lv.1 至 Lv.50 總需求">
-            <div class="pet-food-summary-card glass-surface">${glassLayers()}<div class="liquid-surface-content site-stat-content"><h3>總需求經驗</h3><div class="site-stat-value">${fmt(data.totalExperience)}</div></div></div>
-            <div class="pet-food-summary-card glass-surface">${glassLayers()}<div class="liquid-surface-content site-stat-content site-stat-value" aria-label="食品總需求；每個${esc(data.food.name)}提供 ${fmt(data.food.experience)} 經驗"><img src="${esc(data.food.icon)}" alt="${esc(data.food.name)}"><span>${fmt(data.totalFoodEquivalent)} 個</span></div></div>
+          <section class="pet-food-summary site-stat-grid" aria-label="Total requirements Lv.1 to Lv.50">
+            <div class="pet-food-summary-card glass-surface">${glassLayers()}<div class="liquid-surface-content site-stat-content"><h3>Total EXP Required</h3><div class="site-stat-value">${fmt(data.totalExperience)}</div></div></div>
+            <div class="pet-food-summary-card glass-surface">${glassLayers()}<div class="liquid-surface-content site-stat-content site-stat-value" aria-label="Total food required; each ${esc(data.food.name)} gives ${fmt(data.food.experience)} EXP"><img src="${esc(data.food.icon)}" alt="${esc(data.food.name)}"><span>${fmt(data.totalFoodEquivalent)} pcs</span></div></div>
           </section>
           <section class="data-section glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content">
-            <p class="site-scroll-hint" data-scroll-at="wide" data-export-exclude>左右滑動查看完整欄位</p>
-            <div class="site-table-scroll pet-food-scroll site-table-paged-scroll" tabindex="0" role="region" aria-label="寵物食品需求表，每次左右滑動查看完整一段">
+            <p class="site-scroll-hint" data-scroll-at="wide" data-export-exclude>Swipe sideways to see all columns</p>
+            <div class="site-table-scroll pet-food-scroll site-table-paged-scroll" tabindex="0" role="region" aria-label="Pet food requirement table; swipe to view one full section at a time">
               <div class="pet-food-pages site-table-pages">${tables}</div>
             </div>
           </div></section>
         </div>
         <div id="pet-food-panel-calculator" class="pet-food-view-panel site-tool-flow" role="tabpanel" aria-labelledby="pet-food-tab-calculator" hidden data-export-exclude>
           <section class="data-section glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content">
-            <h3 class="pet-food-settings-title" data-export-exclude>寵物與庫存設定</h3>
+            <h3 class="pet-food-settings-title" data-export-exclude>Pets & Inventory</h3>
             <div class="pet-food-settings-layout">
               <form id="pet-food-calculator-form" class="pet-food-calculator-form" data-export-exclude>
-                <div class="pet-food-pet-header" aria-hidden="true"><span>加入計算</span><div class="pet-food-level-header"><span>起始等級</span><span></span><span>目標等級</span></div><span>食品需求</span></div>
+                <div class="pet-food-pet-header" aria-hidden="true"><span>Include</span><div class="pet-food-level-header"><span>Start Level</span><span></span><span>Target Level</span></div><span>Food Needed</span></div>
                 <div class="pet-food-pet-list">${petFields}</div>
               </form>
               <div class="pet-food-inventory-panel">
-                <div class="pet-food-stock-field" data-export-exclude><label for="pet-food-owned-food">已持有食品</label><input id="pet-food-owned-food" form="pet-food-calculator-form" class="site-field site-glass-field" type="text" inputmode="numeric" maxlength="20" value="0" placeholder="0" autocomplete="off" aria-describedby="pet-food-stock-error"><span>個</span></div>
-                <p id="pet-food-stock-error" class="pet-food-stock-error" role="alert" hidden data-export-exclude>請輸入 0 或正整數。</p>
+                <div class="pet-food-stock-field" data-export-exclude><label for="pet-food-owned-food">Food Owned</label><input id="pet-food-owned-food" form="pet-food-calculator-form" class="site-field site-glass-field" type="text" inputmode="numeric" maxlength="20" value="0" placeholder="0" autocomplete="off" aria-describedby="pet-food-stock-error"><span>pcs</span></div>
+                <p id="pet-food-stock-error" class="pet-food-stock-error" role="alert" hidden data-export-exclude>Enter 0 or a positive integer.</p>
                 <div class="pet-food-settings-summary" role="status" aria-live="polite" aria-atomic="true">
-                  <header class="pet-food-panel-heading"><h3 id="pet-food-calculator-range">合計需求（1 隻寵物）</h3><p id="pet-food-stock-balance" class="pet-food-stock-balance"></p></header>
-                  <section id="pet-food-calculator-summary" class="pet-food-summary-card glass-surface" aria-label="食品需求與庫存">${glassLayers()}<div class="liquid-surface-content site-stat-content site-stat-value"><img src="${esc(data.food.icon)}" alt="${esc(data.food.name)}"><h3>缺少</h3><span id="pet-food-calculator-food">${fmt(data.totalFoodEquivalent)} 個</span></div></section>
+                  <header class="pet-food-panel-heading"><h3 id="pet-food-calculator-range">Total Needed (1 pet)</h3><p id="pet-food-stock-balance" class="pet-food-stock-balance"></p></header>
+                  <section id="pet-food-calculator-summary" class="pet-food-summary-card glass-surface" aria-label="Food requirement and inventory">${glassLayers()}<div class="liquid-surface-content site-stat-content site-stat-value"><img src="${esc(data.food.icon)}" alt="${esc(data.food.name)}"><h3>Missing</h3><span id="pet-food-calculator-food">${fmt(data.totalFoodEquivalent)} pcs</span></div></section>
                   <p id="pet-food-selected-ranges" class="pet-food-selected-ranges"></p>
                 </div>
               </div>
@@ -664,12 +664,12 @@
           </div></section>
           <div id="pet-food-calculator-result" class="pet-food-calculator-result site-tool-flow" role="status" aria-live="polite" aria-atomic="true">
             <section class="data-section pet-food-package-options glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content">
-              <header class="pet-food-panel-heading"><h3>組合包需求與價格</h3><p id="pet-food-price-note" class="pet-food-price-note">價格使用相同單位；包數為單買需求，總價僅供參考。</p></header><section class="pet-food-summary site-stat-grid" aria-label="各種組合包單獨購買時的需求包數、剩餘食品與參考總價">${packageCards}</section>
+              <header class="pet-food-panel-heading"><h3>Bundles & Prices</h3><p id="pet-food-price-note" class="pet-food-price-note">Use the same unit for prices; pack counts assume buying only that bundle, and totals are for reference only.</p></header><section class="pet-food-summary site-stat-grid" aria-label="Packs needed, leftover food and reference total when buying each bundle alone">${packageCards}</section>
             </div></section>
-            <section class="data-section pet-food-price-reference glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><h3>購買價格參考</h3><p id="pet-food-reference-status">請輸入兩種組合包的參考價格。</p><section id="pet-food-price-limits" class="pet-food-summary site-stat-grid" aria-label="各種組合包的單包購買價格上限" hidden>${priceLimitCards}</section><p id="pet-food-reference-detail"></p></div></section>
+            <section class="data-section pet-food-price-reference glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><h3>Price Reference</h3><p id="pet-food-reference-status">Enter reference prices for both bundles.</p><section id="pet-food-price-limits" class="pet-food-summary site-stat-grid" aria-label="Maximum worthwhile price per pack for each bundle" hidden>${priceLimitCards}</section><p id="pet-food-reference-detail"></p></div></section>
           </div>
         </div>
-        <section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>遊戲版本 ${esc(data.gameVersion)}</p></div></section>`;
+        <section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>Game version ${esc(data.gameVersion)}</p></div></section>`;
       app.querySelectorAll(".pet-food-level-fields select").forEach(field => window.GMSMGlass.decorateSelect(field, { fitContent: true })?.classList.add("site-select-centered"));
       syncPageStyles();
       // Measure the displayed strings once per font load. Both segments use the same column widths.
@@ -690,11 +690,11 @@
           };
           const shell = app.closest(".shell");
           const columns = [
-            ["level", data.levels.map(level => `Lv.${fmt(level.fromLevel)} → ${fmt(level.toLevel)}`), "升級區間"],
-            ["exp-current", data.levels.map(level => fmt(level.experience)), "本級"],
-            ["exp-total", data.levels.map(level => fmt(level.cumulativeExperience)), "累積"],
-            ["food-current", data.levels.map(level => fmt(level.foodEquivalent)), "本級"],
-            ["food-total", data.levels.map(level => fmt(level.cumulativeFoodEquivalent)), "累積"]
+            ["level", data.levels.map(level => `Lv.${fmt(level.fromLevel)} → ${fmt(level.toLevel)}`), "Level Range"],
+            ["exp-current", data.levels.map(level => fmt(level.experience)), "This Level"],
+            ["exp-total", data.levels.map(level => fmt(level.cumulativeExperience)), "Cumulative"],
+            ["food-current", data.levels.map(level => fmt(level.foodEquivalent)), "This Level"],
+            ["food-total", data.levels.map(level => fmt(level.cumulativeFoodEquivalent)), "Cumulative"]
           ];
           const widths = columns.map(([name, values, heading]) => {
             const width = Math.max(...values.map(measure)) + room;
@@ -722,9 +722,9 @@
       const viewNav = app.querySelector(".pet-food-view-switch");
       let activeView = "table";
       const updateExportTitle = () => {
-        const title = activeView === "table" ? data.title : "寵物食品計算機";
+        const title = activeView === "table" ? data.title : "Pet Food Calculator";
         exportButton.dataset.exportTitle = title;
-        exportButton.dataset.exportFilename = activeView === "table" ? `${title}_Lv${firstLevel}-${lastLevel}` : `${title}_${selectedPets.length}隻寵物`;
+        exportButton.dataset.exportFilename = activeView === "table" ? `${title}_Lv${firstLevel}-${lastLevel}` : `${title}_${selectedPets.length}pets`;
       };
       const priceInputs = new Map(packSizes.map(size => [size, app.querySelector(`#pet-food-pack-${size}-price`)]));
       // Compare unit costs as integer ratios; round purchase limits down to hundredths.
@@ -747,9 +747,9 @@
           const cost = app.querySelector(`#pet-food-pack-${size}-cost`);
           if (price.state === "valid") cost.dataset.petFoodUnitPrice = formatPrice(price.cents);
           else delete cost.dataset.petFoodUnitPrice;
-          cost.textContent = food === null ? "請先修正庫存數量" : price.state === "valid"
-            ? `單買參考總價 ${formatPrice(BigInt(Math.ceil(food / size)) * price.cents)}`
-            : price.state === "empty" ? "尚未輸入價格" : "請輸入非負價格，最多兩位小數。";
+          cost.textContent = food === null ? "Fix the inventory amount first" : price.state === "valid"
+            ? `Reference total ${formatPrice(BigInt(Math.ceil(food / size)) * price.cents)}`
+            : price.state === "empty" ? "No price entered" : "Enter a non-negative price with up to two decimals.";
           return price;
         });
         const status = app.querySelector("#pet-food-reference-status");
@@ -759,16 +759,16 @@
         detail.textContent = "";
         for (const size of packSizes) app.querySelector(`#pet-food-pack-${size}-limit`).textContent = "—";
         if (food === null) {
-          status.textContent = "請先修正已持有食品數量。";
+          status.textContent = "Fix the owned food amount first.";
           return;
         }
         if (food === 0) {
-          status.textContent = !selectedPets.length ? "請先勾選要計算的寵物。" : inventory.required > 0 ? "庫存足夠，不需購買組合包。" : "不需購買組合包。";
-          if (selectedPets.length) detail.textContent = `使用 ${fmt(inventory.required)} 個後，庫存剩餘 ${fmt(inventory.owned - inventory.required)} 個。`;
+          status.textContent = !selectedPets.length ? "Select the pets to calculate first." : inventory.required > 0 ? "Your inventory is enough; no bundles needed." : "No bundles needed.";
+          if (selectedPets.length) detail.textContent = `After using ${fmt(inventory.required)}, ${fmt(inventory.owned - inventory.required)} remain in inventory.`;
           return;
         }
         if (prices.some(price => price.state !== "valid")) {
-          status.textContent = prices.some(price => price.state === "invalid") ? "請修正價格後再比較。" : "請輸入兩種組合包的參考價格。";
+          status.textContent = prices.some(price => price.state === "invalid") ? "Fix the prices before comparing." : "Enter reference prices for both bundles.";
           return;
         }
         // Cross multiplication keeps the comparison exact, without rounding the unit price.
@@ -782,9 +782,9 @@
           app.querySelector(`#pet-food-pack-${size}-limit`).textContent = formatPrice(limit);
         }
         status.textContent = firstCost === secondCost
-          ? "兩種組合包的每個食品成本相同，以此價格換算購買上限。"
-          : `以 ${fmt(packSizes[baseIndex])} 個兌換券較低的每個食品成本，換算購買上限。`;
-        detail.textContent = "其他賣家的單包價格不超過上述金額，即符合參考成本；請依實際庫存分批購買。";
+          ? "Both bundles have the same cost per food; purchase limits are based on that price."
+          : `Purchase limits are based on the lower per-food cost of the ${fmt(packSizes[baseIndex])}-voucher bundle.`;
+        detail.textContent = "Any seller's pack price at or below these amounts matches the reference cost; buy in batches based on your actual inventory.";
         limits.hidden = false;
       };
       const updateCalculation = () => {
@@ -800,8 +800,8 @@
           const to = Number(pet.target.value);
           const experience = data.levels.reduce((sum, level) => sum + (level.fromLevel >= from && level.toLevel <= to ? level.experience : 0), 0);
           const food = Math.ceil(experience / data.food.experience);
-          pet.demand.textContent = included ? `${fmt(food)} 個` : "未計入";
-          pet.demand.title = included ? `寵物 ${pet.id}：Lv.${from} → Lv.${to}` : "未加入計算";
+          pet.demand.textContent = included ? `${fmt(food)} pcs` : "Excluded";
+          pet.demand.title = included ? `Pet ${pet.id}: Lv.${from} → Lv.${to}` : "Not included";
           if (included) selectedPets.push({ id: pet.id, from, to, food });
         }
         // Round each pet independently: leftover experience cannot be transferred between pets.
@@ -816,14 +816,14 @@
         for (const size of packSizes) {
           const packs = missing === null ? null : Math.ceil(missing / size);
           const totalFood = packs === null ? null : packs * size;
-          app.querySelector(`#pet-food-pack-${size}-count`).textContent = `${fmt(packs)} 包`;
-          app.querySelector(`#pet-food-pack-${size}-surplus`).textContent = missing === null ? "請先修正庫存數量" : `兌換 ${fmt(totalFood)} 個，剩餘 ${fmt(Math.max(0, inventory.owned + totalFood - inventory.required))} 個`;
+          app.querySelector(`#pet-food-pack-${size}-count`).textContent = `${fmt(packs)} packs`;
+          app.querySelector(`#pet-food-pack-${size}-surplus`).textContent = missing === null ? "Fix the inventory amount first" : `Get ${fmt(totalFood)}, ${fmt(Math.max(0, inventory.owned + totalFood - inventory.required))} left over`;
         }
-        app.querySelector("#pet-food-calculator-range").textContent = `合計需求（${selectedPets.length} 隻寵物）`;
-        app.querySelector("#pet-food-selected-ranges").textContent = selectedPets.map(pet => `寵物 ${pet.id}：Lv.${pet.from} → Lv.${pet.to}`).join("；");
-        app.querySelector("#pet-food-calculator-food").textContent = `${fmt(missing)} 個`;
-        app.querySelector("#pet-food-stock-balance").textContent = validStock ? `總需求 ${fmt(food)} 個 · 已持有 ${fmt(owned)} 個` : `總需求 ${fmt(food)} 個 · 庫存數量待修正`;
-        app.querySelector("#pet-food-calculator-summary").setAttribute("aria-label", `已選 ${selectedPets.length} 隻寵物，食品總需求 ${fmt(food)} 個，${validStock ? `已持有 ${fmt(owned)} 個，缺少 ${fmt(missing)} 個` : "庫存數量待修正"}`);
+        app.querySelector("#pet-food-calculator-range").textContent = `Total Needed (${selectedPets.length} pets)`;
+        app.querySelector("#pet-food-selected-ranges").textContent = selectedPets.map(pet => `Pet ${pet.id}: Lv.${pet.from} → Lv.${pet.to}`).join("; ");
+        app.querySelector("#pet-food-calculator-food").textContent = `${fmt(missing)} pcs`;
+        app.querySelector("#pet-food-stock-balance").textContent = validStock ? `Total ${fmt(food)} · Owned ${fmt(owned)}` : `Total ${fmt(food)} · Inventory amount needs fixing`;
+        app.querySelector("#pet-food-calculator-summary").setAttribute("aria-label", `${selectedPets.length} pets selected, ${fmt(food)} food needed in total, ${validStock ? `${fmt(owned)} owned, ${fmt(missing)} missing` : "inventory amount needs fixing"}`);
         updateExportTitle();
         updatePriceComparison(missing);
       };
@@ -850,10 +850,10 @@
           activeView === "calculator" ? url.searchParams.set("view", "calculator") : url.searchParams.delete("view");
           history.replaceState({}, "", url);
         }
-        const title = activeView === "table" ? data.title : "寵物食品計算機";
+        const title = activeView === "table" ? data.title : "Pet Food Calculator";
         app.querySelector("#pet-food-page-title").textContent = title;
         setNav(title);
-        document.title = `${title}｜也許有用的資訊`;
+        document.title = `${title} | Maybe-Useful Info`;
         updateExportTitle();
         if (activeView === "table") fitColumns();
         petFoodViewSwitch?.refresh();
@@ -872,16 +872,16 @@
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("寵物食品資料載入失敗", e);
-      showLoadError("寵物食品資料", "page");
+      console.error("Failed to load pet food data", e);
+      showLoadError("Pet food data", "page");
     }
   }
 
   async function renderSecondaryWeapon(item, revision, controller) {
     root.classList.add("is-secondary-weapon-page");
     setNav(item.title);
-    document.title = `${item.title}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${item.title} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
     try {
@@ -897,19 +897,19 @@
               !Number.isFinite(row.successRatePercent) || row.successRatePercent <= 0 || row.successRatePercent > 100 ||
               abilityKeys.some(key => !Number.isFinite(row[key]) || row[key] < 0 ||
                 !Number.isFinite(row.increase?.[key]) || row.increase[key] < 0)))) {
-        throw new Error("輔助武器鍊成需求資料不完整");
+        throw new Error("Secondary weapon refinement data is incomplete");
       }
       const image = (src, className = "") => src ? `<img class="${esc(className)}" src="${esc(src)}" alt="" decoding="async">` : "";
       const gradeText = grade => `<span class="secondary-weapon-grade" data-grade="${esc(grade.id)}">${esc(grade.name)}</span>`;
-      const range = row => `${row.level === 1 ? "首次轉換" : `Lv.${row.fromLevel}`} → Lv.${row.level}`;
+      const range = row => `${row.level === 1 ? "First conversion" : `Lv.${row.fromLevel}`} → Lv.${row.level}`;
       const columns = [
-        { key: "physicalAttack", label: "物理攻擊力" },
-        { key: "magicAttack", label: "魔法攻擊力" },
-        { key: "bossAttackPercent", label: "BOSS 攻擊力", percent: true },
-        { key: "finalDamagePercent", label: "最終傷害", percent: true },
-        { key: "successRatePercent", label: "成功率", percent: true },
+        { key: "physicalAttack", label: "Physical ATT" },
+        { key: "magicAttack", label: "Magic ATT" },
+        { key: "bossAttackPercent", label: "Boss Damage", percent: true },
+        { key: "finalDamagePercent", label: "Final Damage", percent: true },
+        { key: "successRatePercent", label: "Success Rate", percent: true },
         { key: "materialCount", label: data.material.name, icon: data.material.icon },
-        { key: "mesos", label: "楓幣", icon: data.mesosIcon }
+        { key: "mesos", label: "Mesos", icon: data.mesosIcon }
       ];
       const cell = (row, column) => {
         const value = row[column.key] === 0 ? "" : fmt(row[column.key]);
@@ -938,9 +938,9 @@
       const header = column => `<th scope="col" aria-label="${esc(column.label)}" title="${esc(column.label)}"><span class="secondary-weapon-material-label">${column.icon ? image(column.icon) : esc(column.label)}</span></th>`;
       const rowClass = row => `secondary-weapon-row${row.level === 1 || row.level === 10 ? " site-table-rule-fill-row" : ""}`;
       const mobileTable = grade => {
-        const fixed = `<table class="secondary-weapon-mobile-table site-data-table site-table-rules site-table-framed" aria-label="固定鍊成區間"><thead><tr><th scope="col">鍊成區間</th></tr></thead><tbody>${grade.levels.map(row => `<tr class="${rowClass(row)}"><th scope="row" aria-label="${range(row)}">${row.level === 1 ? "首次 → Lv.1" : range(row)}</th></tr>`).join("")}</tbody></table>`;
+        const fixed = `<table class="secondary-weapon-mobile-table site-data-table site-table-rules site-table-framed" aria-label="Fixed refinement range column"><thead><tr><th scope="col">Refinement</th></tr></thead><tbody>${grade.levels.map(row => `<tr class="${rowClass(row)}"><th scope="row" aria-label="${range(row)}">${row.level === 1 ? "First → Lv.1" : range(row)}</th></tr>`).join("")}</tbody></table>`;
         const rows = group => grade.levels.map(row => `<tr class="${rowClass(row)}" aria-label="${range(row)}">${group.map(column => `<td aria-label="Lv.${row.level} ${esc(column.label)} ${fmt(row[column.key])}${column.percent ? "%" : ""}">${cell(row, column)}</td>`).join("")}</tr>`).join("");
-        return `${fixed}<div class="secondary-weapon-whole-scroll site-table-scroll site-table-paged-scroll" tabindex="0" role="region" aria-label="輔助武器能力與需求，左右滑動查看完整欄位"><div class="site-table-pages"></div></div><div class="secondary-weapon-column-probe" aria-hidden="true" inert><table class="secondary-weapon-mobile-table site-data-table site-table-intrinsic"><thead><tr>${columns.map(header).join("")}</tr></thead><tbody>${rows(columns)}</tbody></table></div>`;
+        return `${fixed}<div class="secondary-weapon-whole-scroll site-table-scroll site-table-paged-scroll" tabindex="0" role="region" aria-label="Secondary weapon stats and costs; swipe to see all columns"><div class="site-table-pages"></div></div><div class="secondary-weapon-column-probe" aria-hidden="true" inert><table class="secondary-weapon-mobile-table site-data-table site-table-intrinsic"><thead><tr>${columns.map(header).join("")}</tr></thead><tbody>${rows(columns)}</tbody></table></div>`;
       };
       const mountMobilePages = grade => {
         const host = app.querySelector("#secondary-weapon-mobile");
@@ -973,7 +973,7 @@
             const remainder = spare % indices.length;
             const colgroup = `<colgroup>${indices.map((index, position) => `<col style="width:${widths[index] + share + (position < remainder ? 1 : 0)}px">`).join("")}</colgroup>`;
             const rows = grade.levels.map(row => `<tr class="${rowClass(row)}" aria-label="${range(row)}">${group.map(column => `<td aria-label="Lv.${row.level} ${esc(column.label)} ${fmt(row[column.key])}${column.percent ? "%" : ""}">${cell(row, column)}</td>`).join("")}</tr>`).join("");
-            return `<div class="site-table-page" data-first-column="${indices[0]}" role="group" aria-label="${esc(group.map(column => column.label).join("、"))}"><table class="secondary-weapon-mobile-table site-data-table site-table-hover site-table-rules site-table-framed" style="width:100%" aria-label="${esc(grade.name)}輔助武器${esc(group.map(column => column.label).join("、"))}" aria-describedby="secondary-weapon-note">${colgroup}<thead><tr>${group.map(header).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
+            return `<div class="site-table-page" data-first-column="${indices[0]}" role="group" aria-label="${esc(group.map(column => column.label).join(", "))}"><table class="secondary-weapon-mobile-table site-data-table site-table-hover site-table-rules site-table-framed" style="width:100%" aria-label="${esc(grade.name)} Secondary Weapon ${esc(group.map(column => column.label).join(", "))}" aria-describedby="secondary-weapon-note">${colgroup}<thead><tr>${group.map(header).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
           }).join("");
           alignNumbers();
           previousStep = pages.children[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(pages).columnGap) || 0);
@@ -996,17 +996,17 @@
           document.fonts?.removeEventListener("loadingdone", schedule);
         };
       };
-      app.innerHTML = `<div id="secondary-weapon-grade-switch" class="site-view-switch" role="tablist" aria-label="輔助武器品級" data-export-exclude>
+      app.innerHTML = `<div id="secondary-weapon-grade-switch" class="site-view-switch" role="tablist" aria-label="Secondary weapon grade" data-export-exclude>
           ${data.grades.map((grade, index) => `<button id="secondary-weapon-tab-${esc(grade.id)}" class="site-view-tab" type="button" role="tab" aria-selected="${index === 0}" aria-controls="secondary-weapon-panel" data-grade="${esc(grade.id)}">${gradeText(grade)}</button>`).join("")}
         </div>
-        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Secondary Weapon</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">儲存圖片</button></div></div></section>
+        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Secondary Weapon</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">Save Image</button></div></div></section>
         <section id="secondary-weapon-panel" class="data-section glass-surface" role="tabpanel" aria-labelledby="secondary-weapon-tab-${esc(data.grades[0].id)}" tabindex="0">${glassLayers()}<div class="liquid-surface-content site-table-frame-content secondary-weapon-content site-tool-flow">
-          <header class="secondary-weapon-heading"><div><h3 id="secondary-weapon-grade-title"></h3><p>能力為鍊成附加的累積值，不含武器本身能力。</p></div></header>
-          <p class="secondary-weapon-cost-note">Lv.1 為首次轉換；Lv.2～10 為逐級鍊成。材料與楓幣均為單次消耗。</p>
-          <p class="site-scroll-hint" data-scroll-at="wide" data-export-exclude><span class="secondary-weapon-desktop-hint">表格可左右滑動，查看完整能力與需求。</span><span class="secondary-weapon-mobile-hint">鍊成區間固定，左右滑動查看完整欄位。</span></p>
-          <div class="secondary-weapon-desktop-scroll site-table-scroll" tabindex="0" aria-label="輔助武器鍊成能力與單次需求，可左右捲動">
+          <header class="secondary-weapon-heading"><div><h3 id="secondary-weapon-grade-title"></h3><p>Stats are cumulative refinement bonuses and exclude the weapon's base stats.</p></div></header>
+          <p class="secondary-weapon-cost-note">Lv.1 is the first conversion; Lv.2–10 are refined one level at a time. Materials and Mesos are per attempt.</p>
+          <p class="site-scroll-hint" data-scroll-at="wide" data-export-exclude><span class="secondary-weapon-desktop-hint">Scroll the table sideways to see all stats and costs.</span><span class="secondary-weapon-mobile-hint">Refinement range stays fixed; swipe to see all columns.</span></p>
+          <div class="secondary-weapon-desktop-scroll site-table-scroll" tabindex="0" aria-label="Secondary weapon refinement stats and per-attempt costs, scrollable sideways">
             <table class="secondary-weapon-table site-data-table site-table-intrinsic site-table-hover site-table-rules" aria-describedby="secondary-weapon-note">
-              <thead><tr><th scope="col">鍊成區間</th>${columns.map(header).join("")}</tr></thead><tbody id="secondary-weapon-rows"></tbody>
+              <thead><tr><th scope="col">Refinement</th>${columns.map(header).join("")}</tr></thead><tbody id="secondary-weapon-rows"></tbody>
             </table>
           </div>
           <div id="secondary-weapon-mobile" class="secondary-weapon-mobile-layout site-table-fixed-layout" data-export-exclude></div>
@@ -1022,8 +1022,8 @@
           tab.tabIndex = selected ? 0 : -1;
         });
         app.querySelector("#secondary-weapon-panel").setAttribute("aria-labelledby", `secondary-weapon-tab-${grade.id}`);
-        app.querySelector("#secondary-weapon-grade-title").innerHTML = `${gradeText(grade)}輔助武器 · Lv.1～10`;
-        app.querySelector(".secondary-weapon-table").setAttribute("aria-label", `${grade.name}輔助武器鍊成能力與單次需求`);
+        app.querySelector("#secondary-weapon-grade-title").innerHTML = `${gradeText(grade)} Secondary Weapon · Lv.1–10`;
+        app.querySelector(".secondary-weapon-table").setAttribute("aria-label", `${grade.name} Secondary Weapon refinement stats and per-attempt costs`);
         app.querySelector("#secondary-weapon-rows").innerHTML = grade.levels.map(row => `<tr class="${rowClass(row)}"><th scope="row">${range(row)}</th>${columns.map(column => `<td>${cell(row, column)}</td>`).join("")}</tr>`).join("");
         cleanupSecondaryWeaponMobile();
         app.querySelector("#secondary-weapon-mobile").innerHTML = mobileTable(grade);
@@ -1046,8 +1046,8 @@
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("輔助武器鍊成資料載入失敗", e);
-      showLoadError("輔助武器鍊成資料", "page");
+      console.error("Failed to load secondary weapon refinement data", e);
+      showLoadError("Secondary weapon refinement data", "page");
     }
   }
 
@@ -1055,8 +1055,8 @@
   async function renderRuneRequirements(item, revision, controller) {
     root.classList.add("is-rune-requirements-page");
     setNav(item.title);
-    document.title = `${item.title}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${item.title} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     app.setAttribute("aria-busy", "true");
     try {
       const data = await fetchJson(item.data, controller.signal);
@@ -1067,13 +1067,13 @@
         const highestLevel = runeType.rows.at(-1)?.to;
         const totalRunes = runeType.rows.reduce((sum, row) => sum + row.runes, 0);
         const totalMesos = runeType.rows.reduce((sum, row) => sum + row.mesos, 0);
-        return `<section id="rune-requirements-panel-${type}" class="data-section glass-surface rune-requirement-panel" role="tabpanel" aria-labelledby="rune-requirements-tab-${type}" tabindex="0" ${type === selectedType ? "" : "hidden"}>${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><header class="rune-requirement-heading"><h3 id="rune-requirements-heading-${type}" class="site-section-title">${esc(runeType.title)}</h3><div class="rune-requirement-symbols site-stat-content" role="group" aria-label="${esc(runeType.title)}地區符文">${runeType.symbols.map(symbol => `<img src="${esc(symbol.icon)}" alt="${esc(symbol.name)}" title="${esc(symbol.name)}" width="28" height="28">`).join("")}</div></header><table class="rune-requirement-table site-data-table site-table-hover site-table-rules site-table-framed" aria-label="${esc(runeType.title)}需求表"><colgroup><col class="rune-requirement-range-column"><col class="rune-requirement-quantity-column"><col class="rune-requirement-cost-column"></colgroup><thead><tr><th scope="col">升級區間</th><th scope="col">符文數量（個）</th><th scope="col">升等費用（楓幣）</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="site-table-rule-fill-row"><th scope="row" aria-label="Lv.1 至 Lv.${fmt(highestLevel)}，單顆符文升級合計">合計（單顆）</th><td><span class="site-table-number rune-requirement-number">${fmt(totalRunes)}</span></td><td><span class="site-table-number rune-requirement-number">${fmt(totalMesos)}</span></td></tr></tfoot></table></div></section>`;
+        return `<section id="rune-requirements-panel-${type}" class="data-section glass-surface rune-requirement-panel" role="tabpanel" aria-labelledby="rune-requirements-tab-${type}" tabindex="0" ${type === selectedType ? "" : "hidden"}>${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><header class="rune-requirement-heading"><h3 id="rune-requirements-heading-${type}" class="site-section-title">${esc(runeType.title)}</h3><div class="rune-requirement-symbols site-stat-content" role="group" aria-label="${esc(runeType.title)} regions">${runeType.symbols.map(symbol => `<img src="${esc(symbol.icon)}" alt="${esc(symbol.name)}" title="${esc(symbol.name)}" width="28" height="28">`).join("")}</div></header><table class="rune-requirement-table site-data-table site-table-hover site-table-rules site-table-framed" aria-label="${esc(runeType.title)} requirement table"><colgroup><col class="rune-requirement-range-column"><col class="rune-requirement-quantity-column"><col class="rune-requirement-cost-column"></colgroup><thead><tr><th scope="col">Level Range</th><th scope="col">Runes (pcs)</th><th scope="col">Upgrade Cost (Mesos)</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="site-table-rule-fill-row"><th scope="row" aria-label="Lv.1 to Lv.${fmt(highestLevel)}, total for one rune">Total (per rune)</th><td><span class="site-table-number rune-requirement-number">${fmt(totalRunes)}</span></td><td><span class="site-table-number rune-requirement-number">${fmt(totalMesos)}</span></td></tr></tfoot></table></div></section>`;
       };
       let selectedType = new URL(location.href).searchParams.get("type") === "authentic" ? "authentic" : "arcane";
-      app.innerHTML = `<nav id="rune-requirements-switch" class="site-view-switch" role="tablist" aria-label="符文種類" data-export-exclude><button id="rune-requirements-tab-arcane" class="site-view-tab" type="button" role="tab" aria-selected="${selectedType === "arcane"}" aria-controls="rune-requirements-panel-arcane" data-rune-type="arcane">祕法符文</button><button id="rune-requirements-tab-authentic" class="site-view-tab" type="button" role="tab" aria-selected="${selectedType === "authentic"}" aria-controls="rune-requirements-panel-authentic" data-rune-type="authentic">真實符文</button></nav>
-        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Rune Requirements</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.types[selectedType].title)}需求表">儲存圖片</button></div></div></section>
+      app.innerHTML = `<nav id="rune-requirements-switch" class="site-view-switch" role="tablist" aria-label="Rune type" data-export-exclude><button id="rune-requirements-tab-arcane" class="site-view-tab" type="button" role="tab" aria-selected="${selectedType === "arcane"}" aria-controls="rune-requirements-panel-arcane" data-rune-type="arcane">Arcane Runes</button><button id="rune-requirements-tab-authentic" class="site-view-tab" type="button" role="tab" aria-selected="${selectedType === "authentic"}" aria-controls="rune-requirements-panel-authentic" data-rune-type="authentic">Authentic Runes</button></nav>
+        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Rune Requirements</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.types[selectedType].title)}Requirement Table">Save Image</button></div></div></section>
         ${renderTable("arcane")}${renderTable("authentic")}
-        <section class="note-panel site-tool-version site-note-left glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>遊戲版本 ${esc(data.gameVersion)}</p></div></section>`;
+        <section class="note-panel site-tool-version site-note-left glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>Game version ${esc(data.gameVersion)}</p></div></section>`;
       syncPageStyles();
       const nav = app.querySelector("#rune-requirements-switch");
       const selectType = type => {
@@ -1083,7 +1083,7 @@
           app.querySelector(`#rune-requirements-tab-${candidate}`).setAttribute("aria-selected", String(selected));
           app.querySelector(`#rune-requirements-panel-${candidate}`).hidden = !selected;
         }
-        app.querySelector("#save-table-image").dataset.exportTitle = `${data.types[selectedType].title}需求表`;
+        app.querySelector("#save-table-image").dataset.exportTitle = `${data.types[selectedType].title} Requirement Table`;
         const url = new URL(location.href);
         if (url.searchParams.get("type") !== selectedType) {
           url.searchParams.set("type", selectedType);
@@ -1099,16 +1099,16 @@
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("符文需求資料載入失敗", e);
-      showLoadError("符文需求資料", "page");
+      console.error("Failed to load rune requirement data", e);
+      showLoadError("Rune requirement data", "page");
     }
   }
 
   async function renderStarforceRequirements(item, revision, controller) {
     root.classList.add("is-starforce-requirements-page");
     setNav(item.title);
-    document.title = `${item.title}｜也許有用的資訊`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${item.title} | Maybe-Useful Info`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     app.setAttribute("aria-busy", "true");
     try {
       const data = await fetchJson(item.data, controller.signal);
@@ -1122,14 +1122,14 @@
         const costCell = cost == null ? "—" : `<span class="site-table-number">${fmt(cost)}</span>`;
         return `<tr class="starforce-requirement-row${milestone}"${row.toStar > profile.displayMaxTarget ? " hidden" : ""}><th scope="row">${fmt(row.fromStar)} → ${fmt(row.toStar)}</th><td>${rateCell(row.success)}</td><td>${rateCell(row.maintain)}</td><td>${rateCell(row.decrease)}</td><td>${rateCell(row.destroy)}</td><td>${costCell}</td></tr>`;
       }).join("");
-      const tabLabel = profile => profile.id === "standard" ? "一般裝備" : profile.id === "root-abyss-cap-weapon" ? '<span class="starforce-cost-family">露塔必思</span> <span class="starforce-cost-parts">帽子／武器</span>' : '<span class="starforce-cost-family">露塔必思</span> <span class="starforce-cost-parts">上衣／褲子</span>';
+      const tabLabel = profile => profile.id === "standard" ? "Standard Equipment" : profile.id === "root-abyss-cap-weapon" ? '<span class="starforce-cost-family">Root Abyss</span> <span class="starforce-cost-parts">Hat / Weapon</span>' : '<span class="starforce-cost-family">Root Abyss</span> <span class="starforce-cost-parts">Top / Bottom</span>';
       const tabs = data.costProfiles.map(profile => `<button id="starforce-cost-tab-${esc(profile.id)}" class="site-view-tab" type="button" role="tab" aria-selected="${profile.id === selectedProfileId}" aria-controls="starforce-requirement-panel" data-starforce-cost="${esc(profile.id)}">${tabLabel(profile)}</button>`).join("");
       const selectedProfile = data.costProfiles.find(profile => profile.id === selectedProfileId);
-      app.innerHTML = `<nav id="starforce-cost-switch" class="site-view-switch" role="tablist" aria-label="星力費用類型" data-export-exclude>${tabs}</nav>
-        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Starforce</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.title)}｜${esc(selectedProfile.title)}">儲存圖片</button></div></div></section>
-        <section id="starforce-requirement-panel" class="data-section glass-surface" role="tabpanel" aria-labelledby="starforce-cost-tab-${esc(selectedProfile.id)}" tabindex="0">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><h3 id="starforce-requirements-profile-title" class="site-section-title starforce-requirement-heading">${esc(selectedProfile.title)}</h3><table class="starforce-requirement-table site-data-table site-table-hover site-table-rules site-table-framed" aria-label="${esc(data.title)}"><colgroup><col class="starforce-level-column"><col class="starforce-rate-column"><col class="starforce-rate-column"><col class="starforce-rate-column"><col class="starforce-rate-column"><col class="starforce-cost-column"></colgroup><thead><tr><th scope="col">升星</th><th scope="col">成功</th><th scope="col">維持</th><th scope="col">下降</th><th scope="col">破壞</th><th scope="col">楓幣（每次）</th></tr></thead><tbody id="starforce-requirement-rows">${renderRows(selectedProfile)}</tbody></table></div></section>
-        <section class="data-section glass-surface starforce-reminder">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><h3 class="site-section-title starforce-reminder-heading">強化提醒</h3><ul class="starforce-reminder-list"><li>本表不套用星星捕捉、幸運日、安全盾牌、裝備保護卷軸及費用折扣。</li><li>每次強化費用依裝備類型而異；本表不包含飾品、輔助武器與其他活動裝備。</li><li>有費用資料不代表每件裝備都能升到該星數；36星受裝備上限與擴充條件限制。</li></ul></div></section>
-        <section class="note-panel site-tool-version site-note-left glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>遊戲版本 ${esc(data.gameVersion)}</p></div></section>`;
+      app.innerHTML = `<nav id="starforce-cost-switch" class="site-view-switch" role="tablist" aria-label="Star Force cost type" data-export-exclude>${tabs}</nav>
+        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Starforce</div><h2>${esc(data.title)}</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button" data-export-title="${esc(data.title)}｜${esc(selectedProfile.title)}">Save Image</button></div></div></section>
+        <section id="starforce-requirement-panel" class="data-section glass-surface" role="tabpanel" aria-labelledby="starforce-cost-tab-${esc(selectedProfile.id)}" tabindex="0">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><h3 id="starforce-requirements-profile-title" class="site-section-title starforce-requirement-heading">${esc(selectedProfile.title)}</h3><table class="starforce-requirement-table site-data-table site-table-hover site-table-rules site-table-framed" aria-label="${esc(data.title)}"><colgroup><col class="starforce-level-column"><col class="starforce-rate-column"><col class="starforce-rate-column"><col class="starforce-rate-column"><col class="starforce-rate-column"><col class="starforce-cost-column"></colgroup><thead><tr><th scope="col">Star</th><th scope="col">Success</th><th scope="col">Maintain</th><th scope="col">Decrease</th><th scope="col">Destroy</th><th scope="col">Mesos (per attempt)</th></tr></thead><tbody id="starforce-requirement-rows">${renderRows(selectedProfile)}</tbody></table></div></section>
+        <section class="data-section glass-surface starforce-reminder">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><h3 class="site-section-title starforce-reminder-heading">Enhancement Notes</h3><ul class="starforce-reminder-list"><li>This table does not apply Star Catching, Lucky Day, Safeguard, Protection Scrolls or cost discounts.</li><li>Cost per attempt varies by equipment type; accessories, secondary weapons and other event equipment are not included.</li><li>Having cost data does not mean every item can reach that star; 36 stars depends on equipment caps and expansion conditions.</li></ul></div></section>
+        <section class="note-panel site-tool-version site-note-left glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>Game version ${esc(data.gameVersion)}</p></div></section>`;
       syncPageStyles();
       const nav = app.querySelector("#starforce-cost-switch");
       const selectProfile = profileId => {
@@ -1169,8 +1169,8 @@
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("星力強化資料載入失敗", e);
-      showLoadError("星力強化資料", "page");
+      console.error("Failed to load Star Force data", e);
+      showLoadError("Star Force data", "page");
     }
   }
 
@@ -1249,7 +1249,7 @@
     catalogRequest?.abort();
     const controller = new AbortController();
     catalogRequest = controller;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資訊…</div>`;
+    app.innerHTML = `<div class="glass-panel loading">Loading info…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
     try {
@@ -1261,8 +1261,8 @@
       if (controller.signal.aborted) return;
       root.classList.remove("is-info-home", "is-genesis-info-page", "is-light-sanctum-page", "is-hexa-page", "is-constellation-page", "is-hieros-page", "is-pet-food-page", "is-secondary-weapon-page", "is-starforce-requirements-page");
       setNav("");
-      console.error("資訊中心載入失敗", e);
-      showLoadError("資訊中心", "catalog");
+      console.error("Failed to load the info center", e);
+      showLoadError("Info center", "catalog");
     }
   }
 

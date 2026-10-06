@@ -1,12 +1,12 @@
 {
   "schema": "MapleStoryM.ConstellationCoreRequirements.V1",
   "updatedAt": "2026-10-04",
-  "title": "星座核心需求表",
+  "title": "Constellation Core Requirements",
   "gameVersion": "2026/09",
-  "material": "賽里昂",
-  "source": "拆檔資料（使用者提供）",
+  "material": "Serion",
+  "source": "Datamined data (user-provided)",
   "verifiedThroughLevel": 11,
-  "notice": "數據來源為拆檔目前正式驗證僅到11等，實際請以遊戲內顯示為主。",
+  "notice": "Data is datamined and only verified in-game up to Lv.11; in-game values take precedence.",
   "steps": [
     { "from": 0, "to": 1, "cost": 1, "basis": "unlock" },
     { "from": 1, "to": 2, "cost": 2, "basis": "level" },

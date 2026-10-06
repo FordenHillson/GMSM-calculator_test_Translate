@@ -132,7 +132,7 @@
 
     function resetSimulator() {
         if (!resetButton) return false;
-        // The site-level "重新模擬" contract clears both P137 state and site statistics.
+        // The site-level "Restart Simulation" contract clears both P137 state and site statistics.
         cumulativeCrystalUsed = 0;
         cumulativeMesoUsed = 0;
         lastCrystalBalance = null;

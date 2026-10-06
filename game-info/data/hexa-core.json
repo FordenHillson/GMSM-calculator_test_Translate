@@ -1,18 +1,18 @@
 {
   "schema": "MapleStoryM.HexaCoreRequirements.V1",
-  "title": "六轉核心需求表",
+  "title": "6th Job Core Requirements",
   "updatedAt": "2026-10-04",
   "source": {
     "path": "script.js",
     "constant": "reqData",
-    "calculator": "六轉進度計算機",
+    "calculator": "6th Job Progress Calculator",
     "gameVersion": "2026/01"
   },
-  "verificationNotice": "資料依六轉進度計算機整理；遊戲內實際需求如有更新，請以遊戲為準。",
+  "verificationNotice": "Data follows the 6th Job Progress Calculator; if in-game requirements change, the game takes precedence.",
   "types": [
     {
       "id": "skill",
-      "title": "技能核心",
+      "title": "Skill Core",
       "sol": [
         0,
         0,
@@ -82,7 +82,7 @@
     },
     {
       "id": "mastery",
-      "title": "精通核心",
+      "title": "Mastery Core",
       "sol": [
         0,
         1,
@@ -152,7 +152,7 @@
     },
     {
       "id": "enhance",
-      "title": "強化核心",
+      "title": "Enhancement Core",
       "sol": [
         0,
         1,
@@ -222,7 +222,7 @@
     },
     {
       "id": "common",
-      "title": "共用核心 I、II",
+      "title": "Common Core I, II",
       "sol": [
         0,
         10,

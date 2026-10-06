@@ -33,7 +33,7 @@
   tab.querySelectorAll('.genesis-alchemy-data-table').forEach(table=>table.classList.add('site-table-hover'));
   if(id==='hexa-lazy')tab.querySelectorAll('.lazy-table-container').forEach(scroll=>{
    scroll.classList.add('site-table-scroll');scroll.tabIndex=0;
-   scroll.setAttribute('role','region');scroll.setAttribute('aria-label','HEXA 懶人重製表，可左右捲動');
+   scroll.setAttribute('role','region');scroll.setAttribute('aria-label','HEXA Quick Decision Table, scrollable sideways');
   });
   G.decorateChoices(tab);
   if(id==='ignore')tab.querySelectorAll('.absolab-group .site-radio-option,.arcane-group .site-radio-option').forEach(control=>control.classList.add('site-choice-film'));
@@ -105,7 +105,7 @@
    if(!field.labels.length&&!field.hasAttribute('aria-label')) {
     const boss=field.closest('.liberation-boss-card')?.querySelector('header strong')?.textContent.trim();
     const core=field.closest('.prog-item')?.querySelector('.liquid-surface-content > div')?.textContent.trim();
-    if(boss||core)field.setAttribute('aria-label',boss?boss+'難度':core+'等級');
+    if(boss||core)field.setAttribute('aria-label',boss?boss+' difficulty':core+' level');
    }
    const selectShell=G.decorateSelect(field,{fitContent:true});
    if(selectShell&&(field.matches('.liberation-boss-difficulty')||field.closest('.rune-card-inputs,#genesis-panel-alchemy .genesis-alchemy-settings')))selectShell.classList.add('site-select-centered');

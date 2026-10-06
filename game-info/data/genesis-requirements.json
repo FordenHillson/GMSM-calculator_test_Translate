@@ -1,6 +1,6 @@
 {
   "schema": "MapleStoryM.GenesisRequirements.V1",
-  "title": "創世解放需求表",
+  "title": "Genesis Liberation Requirements",
   "source": {
     "file": "script.js",
     "stages": "liberationStages",
@@ -8,46 +8,46 @@
     "stone": "GENESIS_STONE_EXCHANGE_COST",
     "gameVersion": "2026/07"
   },
-  "notice": "資料來源為拆檔，部分數據來源尚未於遊戲內正式驗證，實際請以遊戲內顯示為主。",
+  "notice": "Data comes from datamining and some values are not yet verified in-game; in-game values take precedence.",
   "stages": [
     {
-      "phase": "階段 II",
-      "name": "黑暗的痕跡",
+      "phase": "Phase II",
+      "name": "Traces of Darkness",
       "traces": 500
     },
     {
-      "phase": "階段 III",
-      "name": "時間大神官阿卡伊農的行蹤",
+      "phase": "Phase III",
+      "name": "Whereabouts of Arkarium, High Priest of Time",
       "traces": 1000
     },
     {
-      "phase": "階段 V",
-      "name": "暴君梅格耐斯和赤紅魔女希拉的痕跡",
+      "phase": "Phase V",
+      "name": "Traces of Tyrant Magnus and Crimson Witch Hilla",
       "traces": 1500
     },
     {
-      "phase": "階段 VI",
-      "name": "翼之主史烏的痕跡",
+      "phase": "Phase VI",
+      "name": "Traces of Lotus, Master of Wings",
       "traces": 1500
     },
     {
-      "phase": "階段 VIII",
-      "name": "獅子王凡雷恩和破滅的劍戴米安的痕跡",
+      "phase": "Phase VIII",
+      "name": "Traces of Lion King Von Leon and Damien, Sword of Destruction",
       "traces": 2000
     },
     {
-      "phase": "階段 IX",
-      "name": "惡夢的主人露希妲的痕跡",
+      "phase": "Phase IX",
+      "name": "Traces of Lucid, Master of Nightmares",
       "traces": 2000
     },
     {
-      "phase": "階段 X",
-      "name": "蜘蛛之王威爾的痕跡",
+      "phase": "Phase X",
+      "name": "Traces of Will, King of Spiders",
       "traces": 2500
     },
     {
-      "phase": "階段 XI",
-      "name": "最後的痕跡",
+      "phase": "Phase XI",
+      "name": "The Final Trace",
       "traces": 2500
     }
   ],
