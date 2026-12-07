@@ -1,7 +1,7 @@
 // Theme initialization is owned by assets/js/site-theme.js.
 
 /* ========================================== */
-/* 1. 全域系統與頁籤路由 (已加入 GA4 追蹤)     */
+/* 1. Global System & Tab Routing (GA4 tracking added) */
 /* ========================================== */
 
 const menuToolBadgeConfig = {
@@ -62,7 +62,7 @@ function updateMenuToolBadges() {
         try {
             seenVersion = localStorage.getItem(menuToolBadgeStoragePrefix + tabId) || '';
         } catch (error) {
-            console.warn(`無法讀取 ${tabId} 選單標籤狀態：`, error);
+            console.warn(`Unable to read ${tabId} menu badge state:`, error);
         }
 
         badge.hidden = seenVersion === config.version;
@@ -76,7 +76,7 @@ function markMenuToolBadgeAsRead(tabId) {
     try {
         localStorage.setItem(menuToolBadgeStoragePrefix + tabId, config.version);
     } catch (error) {
-        console.warn(`無法儲存 ${tabId} 選單標籤狀態：`, error);
+        console.warn(`Unable to save ${tabId} menu badge state:`, error);
     }
 
     const badge = document.getElementById(config.elementId);
@@ -119,14 +119,14 @@ function exportSiteDataBackup() {
             if (value !== null) data[key] = value;
         });
     } catch (error) {
-        console.warn('無法讀取計算機備份資料：', error);
-        setDataBackupStatus('無法讀取瀏覽器內的計算資料。', 'error');
+        console.warn('Unable to read calculator backup data:', error);
+        setDataBackupStatus('Unable to read calculator data stored in the browser.', 'error');
         return;
     }
 
     const savedItemCount = Object.keys(data).length;
     if (savedItemCount === 0) {
-        setDataBackupStatus('目前沒有可匯出的計算資料。');
+        setDataBackupStatus('There is no calculator data to export.');
         return;
     }
 
@@ -151,13 +151,13 @@ function exportSiteDataBackup() {
     const downloadUrl = URL.createObjectURL(blob);
     const downloadLink = document.createElement('a');
     downloadLink.href = downloadUrl;
-    downloadLink.download = `楓之谷M也許有用的工具_備份_${fileTimestamp}.json`;
+    downloadLink.download = `MapleStoryM_Maybe-Useful-Tools_Backup_${fileTimestamp}.json`;
     document.body.appendChild(downloadLink);
     downloadLink.click();
     downloadLink.remove();
     setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
 
-    setDataBackupStatus(`已匯出 ${savedItemCount} 項計算資料。`, 'success');
+    setDataBackupStatus(`Exported ${savedItemCount} calculator data item(s).`, 'success');
 }
 
 function openSiteDataBackupImport() {
@@ -169,7 +169,7 @@ async function importSiteDataBackup(file) {
     if (!file) return;
 
     if (file.size > 5 * 1024 * 1024) {
-        setDataBackupStatus('備份檔案過大，請確認是否選到正確檔案。', 'error');
+        setDataBackupStatus('Backup file is too large. Please make sure you selected the correct file.', 'error');
         return;
     }
 
@@ -177,7 +177,7 @@ async function importSiteDataBackup(file) {
     try {
         payload = JSON.parse(await file.text());
     } catch (error) {
-        setDataBackupStatus('無法讀取檔案，請選擇本站匯出的 JSON 備份。', 'error');
+        setDataBackupStatus('Unable to read the file. Please select a JSON backup exported from this site.', 'error');
         return;
     }
 
@@ -189,7 +189,7 @@ async function importSiteDataBackup(file) {
         typeof payload.data !== 'object' ||
         Array.isArray(payload.data)
     ) {
-        setDataBackupStatus('備份格式不正確或版本不支援。', 'error');
+        setDataBackupStatus('Backup format is invalid or the version is not supported.', 'error');
         return;
     }
 
@@ -208,20 +208,20 @@ async function importSiteDataBackup(file) {
             importedEntries.push([key, value]);
         });
     } catch (error) {
-        setDataBackupStatus('備份內容損壞，沒有匯入任何資料。', 'error');
+        setDataBackupStatus('Backup content is corrupted. No data was imported.', 'error');
         return;
     }
 
     if (importedEntries.length === 0) {
-        setDataBackupStatus('備份內沒有可還原的計算資料。', 'error');
+        setDataBackupStatus('The backup contains no calculator data to restore.', 'error');
         return;
     }
 
     const shouldImport = window.confirm(
-        `將匯入 ${importedEntries.length} 項計算資料，並覆蓋目前已保存的內容。確定繼續嗎？`
+        `This will import ${importedEntries.length} calculator data item(s) and overwrite the currently saved content. Continue?`
     );
     if (!shouldImport) {
-        setDataBackupStatus('已取消匯入。');
+        setDataBackupStatus('Import cancelled.');
         return;
     }
 
@@ -239,33 +239,33 @@ async function importSiteDataBackup(file) {
             allowedKeys.forEach(key => localStorage.removeItem(key));
             Object.entries(previousData).forEach(([key, value]) => localStorage.setItem(key, value));
         } catch (rollbackError) {
-            console.warn('還原匯入前資料時發生錯誤：', rollbackError);
+            console.warn('Error restoring data before import:', rollbackError);
         }
 
-        console.warn('匯入計算機備份失敗：', error);
-        setDataBackupStatus('匯入失敗，原有資料已盡可能保留。', 'error');
+        console.warn('Failed to import calculator backup:', error);
+        setDataBackupStatus('Import failed. Existing data has been preserved as much as possible.', 'error');
         return;
     }
 
-    window.alert('資料匯入完成，頁面將重新載入。');
+    window.alert('Data import complete. The page will now reload.');
     window.location.reload();
 }
 
 function clearSavedCalculatorData() {
     const shouldClear = window.confirm(
-        '確定要清除所有已保存的計算機輸入嗎？'
+        'Are you sure you want to clear all saved calculator inputs?'
     );
     if (!shouldClear) return;
 
     try {
         getSiteDataStorageKeys().forEach(key => localStorage.removeItem(key));
     } catch (error) {
-        console.warn('清除計算機資料失敗：', error);
-        setDataBackupStatus('無法清除瀏覽器內的計算資料。', 'error');
+        console.warn('Failed to clear calculator data:', error);
+        setDataBackupStatus('Unable to clear calculator data stored in the browser.', 'error');
         return;
     }
 
-    window.alert('計算資料已清除，頁面將重新載入。');
+    window.alert('Calculator data cleared. The page will now reload.');
     window.location.reload();
 }
 
@@ -356,11 +356,11 @@ function switchTab(tabId) {
         window.location.assign(entry.href);
         return;
     }
-    // 1. 隱藏所有選單按鈕與分頁內容 (單純移除 active，不強制覆蓋 display 屬性，保護你的 CSS 排版)
+    // 1. Hide all tab buttons and contents (remove active without overriding CSS display)
     document.querySelectorAll('.tab-menu button').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
 
-    // 2. 顯示目標按鈕與分頁內容
+    // 2. Show target button and tab content
     const targetBtn = document.getElementById('btn-' + tabId);
     if (targetBtn) targetBtn.classList.add('active');
 
@@ -373,30 +373,30 @@ function switchTab(tabId) {
     markMenuToolBadgeAsRead(tabId);
 
     // ==========================================
-    // 🌟 頂部導航列動態控制 (保護 Grid 完美排版)
+    // Top Navigation Dynamic Control
     // ==========================================
     const subPageTitle = document.getElementById('sub-page-title');
     const backBtn = document.getElementById('btn-home');
 
     if (subPageTitle && backBtn) {
-        // 定義每個分頁的專屬副標題
+        // Define subtitle for each tab
         const titleMap = {
-            'home': '主選單',
-            'notice': '布告欄',
-            'ignore': '無視防禦計算機',
-            'hyper-stat': '極限屬性計算機',
-            'rune': '符文計算機',
-            'transcend': '超越模擬器',
-            'craft': '製作模擬器',
-            'hexa-prog': '六轉進度計算機',
-            'liberation': '創世解放計算機',
-            'hexa-visual': 'HEXA屬性模擬器',
-            'hexa-lazy': 'HEXA懶人決策表',
-            'hexa-reset': 'HEXA重置決策模擬',
-            'hexa-sim': 'HEXA目標機率模擬',
-            'will': '威爾二階練習機',
-            'acc-enhance': '飾品強化模擬器',
-            'emb-enhance': '紋章模擬器',
+            'home': 'Main Menu',
+            'notice': 'Notice Board',
+            'ignore': 'Ignore Defense Calculator',
+            'hyper-stat': 'Hyper Stat Calculator',
+            'rune': 'Rune Calculator',
+            'transcend': 'Transcendence Simulator',
+            'craft': 'Crafting Simulator',
+            'hexa-prog': '6th Job Progress Calculator',
+            'liberation': 'Genesis Liberation Calculator',
+            'hexa-visual': 'HEXA Stat Simulator',
+            'hexa-lazy': 'HEXA Quick Decision Table',
+            'hexa-reset': 'HEXA Reset Decision Simulator',
+            'hexa-sim': 'HEXA Target Probability Simulator',
+            'will': 'Will Phase 2 Practice Tool',
+            'acc-enhance': 'Accessory Enhancement Simulator',
+            'emb-enhance': 'Emblem Simulator',
         };
 
         if (titleMap[tabId]) {

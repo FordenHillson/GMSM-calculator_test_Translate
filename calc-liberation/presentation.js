@@ -12,16 +12,16 @@
     text(prefix+'-weekly-income',liberationFormatNumber(weekly));text(prefix+'-monthly-income',liberationFormatNumber(monthly));text(prefix+'-ticket-income',liberationFormatNumber(tickets));
    }
    const {currentLevel:alchemyCurrent,targetLevel:alchemyTarget}=genesisAlchemySelection();
-   text('genesis-alchemy-current-stage-label',alchemyCurrent?'第'+alchemyCurrent+'階':'尚未鍊成');text('genesis-alchemy-target-stage-label','第'+alchemyTarget+'階');
+   text('genesis-alchemy-current-stage-label',alchemyCurrent?'Stage '+alchemyCurrent:'Not started');text('genesis-alchemy-target-stage-label','Stage '+alchemyTarget);
    const selectedIndex=liberationGetSelectedStageIndex(),stage=liberationStages[selectedIndex];
    text('genesis-stage-description',stage.phase+' · '+stage.name);
-   if(document.getElementById('liberation-current-stage')?.textContent!=='已完成解放')text('liberation-current-stage',stage.phase+' · '+stage.name);
+   if(document.getElementById('liberation-current-stage')?.textContent!=='Liberation Complete')text('liberation-current-stage',stage.phase+' · '+stage.name);
    root.querySelectorAll('.liberation-stage-card').forEach(card=>{
     const copy=card.querySelector('.liberation-stage-copy');if(!copy)return;
     let status=copy.querySelector('.genesis-stage-status');
     if(!status){status=document.createElement('span');status.className='genesis-stage-status';copy.append(status);}
     const current=card.classList.contains('is-current'),complete=card.classList.contains('is-complete');
-    const label=current?(complete?'目前 · 完成':'目前'):complete?'✓ 完成':'';
+    const label=current?(complete?'Current · Complete':'Current'):complete?'✓ Complete':'';
     if(status.textContent!==label)status.textContent=label;
    });
   });

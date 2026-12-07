@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="site-theme glass-theme">
+<html lang="en" class="site-theme glass-theme">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>無視防禦計算機｜楓之谷M 也許有用的工具</title>
-<meta name="description" content="楓之谷M 無視防禦計算機">
-<meta property="og:title" content="無視防禦計算機｜楓之谷M 也許有用的工具">
-<meta property="og:description" content="楓之谷M 無視防禦計算機">
+<title>Ignore Defense Calculator | MapleStory M Maybe-Useful Tools</title>
+<meta name="description" content="MapleStory M Ignore Defense Calculator">
+<meta property="og:title" content="Ignore Defense Calculator | MapleStory M Maybe-Useful Tools">
+<meta property="og:description" content="MapleStory M Ignore Defense Calculator">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/calc-ignore/">
 <link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/calc-ignore/">
@@ -22,24 +22,24 @@
 <script src="../assets/js/site-analytics.js?v=20261202-ignore1" data-site-analytics-surface="ignore"></script>
 </head>
 <body class="standalone-tool ignore-tool"><main class="container">
-<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">無視防禦計算機</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+<header class="site-header"><h1 class="site-title">MapleStory M Maybe-Useful Tools</h1><nav class="unified-nav" aria-label="Page navigation"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>Main Menu</span></a><div class="unified-current" aria-current="page">Ignore Defense Calculator</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to Dark Mode" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
     <div id="tab-ignore" class="ignore-workspace active site-calculator">
         <div class="ignore-layout-wrapper">
             <div class="left-panel ignore-left-panel">
                 <div class="section-title ignore-input-header">
-                    <span class="ignore-input-title">自訂數值輸入區</span>
-                    <span class="ignore-input-notice site-note-glow-breath"><span class="ignore-input-notice-icon" aria-hidden="true">i</span><span>雙排星火無視請先自行加總</span></span>
+                    <span class="ignore-input-title">Custom Value Input</span>
+                    <span class="ignore-input-notice site-note-glow-breath"><span class="ignore-input-notice-icon" aria-hidden="true">i</span><span>Add up double-line Flame IED yourself first</span></span>
                 </div>
                 <div class="grid-container" id="equip-grid" style="flex: 1; margin-top: 10px;"></div>
             </div>
 
             <div class="right-panel ignore-right-panel">
                 <div class="panel-absolab" style="margin: 0;">
-                    <div class="section-title">航海師套組 (單選)</div>
-                    <div class="site-radio-group absolab-group" role="group" aria-label="航海師套組">
+                    <div class="section-title">AbsoLab Set (pick one)</div>
+                    <div class="site-radio-group absolab-group" role="group" aria-label="AbsoLab Set">
                     <div class="site-radio-option">
                         <input id="site-choice-absolab-0" type="radio" name="absolab" value="0" checked onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-absolab-0">無</label>
+                        <label class="site-radio-text" for="site-choice-absolab-0">None</label>
                     </div>
                     <div class="site-radio-option">
                         <input id="site-choice-absolab-3" type="radio" name="absolab" value="3" onchange="calculateIgnore()">
@@ -57,11 +57,11 @@
                 </div>
 
                 <div class="panel-arcane" style="margin: 0;">
-                    <div class="section-title">神秘冥界幽靈套組 (單選)</div>
-                    <div class="site-radio-group arcane-group" role="group" aria-label="神秘冥界幽靈套組">
+                    <div class="section-title">Arcane Umbra Set (pick one)</div>
+                    <div class="site-radio-group arcane-group" role="group" aria-label="Arcane Umbra Set">
                     <div class="site-radio-option">
                         <input id="site-choice-arcane-0" type="radio" name="arcane" value="0" checked onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-arcane-0">無</label>
+                        <label class="site-radio-text" for="site-choice-arcane-0">None</label>
                     </div>
                     <div class="site-radio-option">
                         <input id="site-choice-arcane-4" type="radio" name="arcane" value="4" onchange="calculateIgnore()">
@@ -78,12 +78,12 @@
                     </div>
                 </div>
 
-                <div class="ignore-result-surface"><div class="result-box result-gradient" id="result-ignore" aria-live="polite">總無視防禦：0.00%</div></div>
+                <div class="ignore-result-surface"><div class="result-box result-gradient" id="result-ignore" aria-live="polite">Total Ignore Defense: 0.00%</div></div>
 
-                <button onclick="clearIgnore()" class="btn-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">清除重置</span></button>
+                <button onclick="clearIgnore()" class="btn-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Clear / Reset</span></button>
                 <aside class="ignore-bug-notice" aria-labelledby="ignore-bug-title">
-                    <strong id="ignore-bug-title">⚠ HEXA 無視防禦已知 BUG</strong>
-                    <p>依目前實測，納入 HEXA 屬性的無視防禦後，本計算機結果可能與遊戲內面板出現小幅差異。（遊戲版本2026/06，測試）</p>
+                    <strong id="ignore-bug-title">⚠ Known HEXA Ignore Defense BUG</strong>
+                    <p>Based on current testing, including HEXA Stat ignore defense may make this calculator differ slightly from the in-game stat window. (Game version 2026/06, testing)</p>
                 </aside>
             </div>
         </div>

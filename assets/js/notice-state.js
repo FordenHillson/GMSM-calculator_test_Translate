@@ -8,7 +8,7 @@ function updateNoticeUnreadBadge() {
     try {
         lastReadVersion = localStorage.getItem(noticeReadStorageKey) || '';
     } catch (error) {
-        console.warn('無法讀取布告欄未讀狀態：', error);
+        console.warn('Unable to read Notice Board unread status:', error);
     }
 
     badge.hidden = lastReadVersion === latestNoticeVersion;
@@ -18,7 +18,7 @@ function markNoticeAsRead() {
     try {
         localStorage.setItem(noticeReadStorageKey, latestNoticeVersion);
     } catch (error) {
-        console.warn('無法儲存布告欄已讀狀態：', error);
+        console.warn('Unable to save Notice Board read status:', error);
     }
 
     const badge = document.getElementById('notice-unread-badge');

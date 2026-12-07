@@ -78,12 +78,12 @@ function renderTable(results) {
         <table class="lazy-table site-data-table site-table-hover site-table-rules site-table-framed">
             <thead>
                 <tr>
-                    <th onclick="sortTable('a')" style="cursor:pointer;">主屬性${currentSort.col === 'a' ? arrow : ''}</th>
-                    <th>較高附屬</th>
-                    <th>較低附屬</th>
-                    <th onclick="sortTable('occProb')" style="cursor:pointer;">發生機率${currentSort.col === 'occProb' ? arrow : ''}</th>
-                    <th onclick="sortTable('winRate')" style="cursor:pointer;">畢業機率${currentSort.col === 'winRate' ? arrow : ''}</th>
-                    <th>建議決策</th>
+                    <th onclick="sortTable('a')" style="cursor:pointer;">Main Stat${currentSort.col === 'a' ? arrow : ''}</th>
+                    <th>Higher Sub</th>
+                    <th>Lower Sub</th>
+                    <th onclick="sortTable('occProb')" style="cursor:pointer;">Occurrence Rate${currentSort.col === 'occProb' ? arrow : ''}</th>
+                    <th onclick="sortTable('winRate')" style="cursor:pointer;">Completion Rate${currentSort.col === 'winRate' ? arrow : ''}</th>
+                    <th>Suggested Decision</th>
                 </tr>
             </thead>
             <tbody>
@@ -92,13 +92,13 @@ function renderTable(results) {
     results.forEach(r => {
         let tagHtml = "";
         if (r.winRate > 50) {
-            tagHtml = `<span class="tag tag-green">極佳<span class="desktop-space"> </span><br class="mobile-br">(保留)</span>`;
+            tagHtml = `<span class="tag tag-green">Excellent<span class="desktop-space"> </span><br class="mobile-br">(Keep)</span>`;
         } else if (r.winRate > 35) {
-            tagHtml = `<span class="tag tag-green">普通<span class="desktop-space"> </span><br class="mobile-br">(保留)</span>`;
+            tagHtml = `<span class="tag tag-green">Average<span class="desktop-space"> </span><br class="mobile-br">(Keep)</span>`;
         } else if (r.winRate > 15) {
-            tagHtml = `<span class="tag tag-yellow">偏弱<span class="desktop-space"> </span><br class="mobile-br">(建議重置)</span>`;
+            tagHtml = `<span class="tag tag-yellow">Weak<span class="desktop-space"> </span><br class="mobile-br">(Reset recommended)</span>`;
         } else {
-            tagHtml = `<span class="tag tag-red">無法達成<span class="desktop-space"> </span><br class="mobile-br">(立刻重置)</span>`;
+            tagHtml = `<span class="tag tag-red">Unreachable<span class="desktop-space"> </span><br class="mobile-br">(Reset immediately)</span>`;
         }
 
         html += `<tr>

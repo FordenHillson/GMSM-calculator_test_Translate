@@ -1,19 +1,19 @@
 const hyperStatSkills = [
-    { id: 'final-damage', name: '最終傷害' },
-    { id: 'max-damage', name: '最大傷害' },
-    { id: 'physical-damage', name: '物理傷害' },
-    { id: 'magic-damage', name: '魔法傷害' },
-    { id: 'critical-rate', name: '致命攻擊率' },
-    { id: 'critical-damage', name: '致命攻擊傷害' },
-    { id: 'boss-damage', name: 'BOSS攻擊力' },
-    { id: 'exp', name: '經驗值' },
-    { id: 'star-force', name: '星力' },
-    { id: 'party-exp', name: '組隊經驗' },
-    { id: 'knockback-resistance', name: '格擋' },
-    { id: 'fever-duration', name: 'Fever Buff時間' },
-    { id: 'buff-item-duration', name: 'Buff道具時間' },
-    { id: 'ignore-damage-rate', name: '無視傷害率' },
-    { id: 'additional-skill-damage', name: '攻擊時追加技能傷害' }
+    { id: 'final-damage', name: 'Final Damage' },
+    { id: 'max-damage', name: 'Max Damage' },
+    { id: 'physical-damage', name: 'Physical Damage' },
+    { id: 'magic-damage', name: 'Magic Damage' },
+    { id: 'critical-rate', name: 'Critical Rate' },
+    { id: 'critical-damage', name: 'Critical Damage' },
+    { id: 'boss-damage', name: 'Boss Damage' },
+    { id: 'exp', name: 'EXP' },
+    { id: 'star-force', name: 'Starforce' },
+    { id: 'party-exp', name: 'Party EXP' },
+    { id: 'knockback-resistance', name: 'Stance' },
+    { id: 'fever-duration', name: 'Fever Buff Duration' },
+    { id: 'buff-item-duration', name: 'Buff Item Duration' },
+    { id: 'ignore-damage-rate', name: 'Ignore Damage Rate' },
+    { id: 'additional-skill-damage', name: 'Additional Skill Damage on Attack' }
 ];
 
 const hyperStatLevelCosts = [
@@ -64,7 +64,7 @@ function loadHyperStatState() {
         const savedJson = localStorage.getItem(hyperStatStorageKey);
         savedState = savedJson ? JSON.parse(savedJson) : null;
     } catch (error) {
-        console.warn('無法讀取極限屬性計算機資料：', error);
+        console.warn('Unable to read Hyper Stat Calculator data:', error);
     }
 
     const nextState = createDefaultHyperStatState();
@@ -93,7 +93,7 @@ function saveHyperStatState() {
     try {
         localStorage.setItem(hyperStatStorageKey, JSON.stringify(hyperStatState));
     } catch (error) {
-        console.warn('無法儲存極限屬性計算機資料：', error);
+        console.warn('Unable to save Hyper Stat Calculator data:', error);
     }
 }
 
@@ -109,27 +109,27 @@ function getHyperProfileTotals(profile) {
 
 function formatHyperNextCost(value) {
     if (value >= 100000000) {
-        return `${Number((value / 100000000).toFixed(1))}億`;
+        return `${Number((value / 1000000).toFixed(1))}M`;
     }
     if (value >= 10000) {
-        return `${(value / 10000).toLocaleString('zh-TW')}萬`;
+        return `${(value / 1000).toLocaleString('en-US')}K`;
     }
-    return value.toLocaleString('zh-TW');
+    return value.toLocaleString('en-US');
 }
 
 function formatHyperCompactCost(value) {
     // Display only: calculations and full accessible amounts retain exact values.
-    return value >= 10000000 ? `${Number((value / 100000000).toFixed(2))}億` : formatHyperNextCost(value);
+    return value >= 10000000 ? `${Number((value / 1000000).toFixed(0))}M` : formatHyperNextCost(value);
 }
 
 function formatHyperNextMarkup(level) {
-    const full = level < 25 ? `下一級 ${formatHyperNextCost(hyperStatLevelCosts[level + 1])}` : '已達最高等級';
-    const compact = level < 25 ? `↑${formatHyperCompactCost(hyperStatLevelCosts[level + 1])}` : '已滿';
+    const full = level < 25 ? `Next level ${formatHyperNextCost(hyperStatLevelCosts[level + 1])}` : 'Max level reached';
+    const compact = level < 25 ? `↑${formatHyperCompactCost(hyperStatLevelCosts[level + 1])}` : 'Max';
     return `<span class="hyper-next-full" aria-hidden="true">${full}</span><span class="hyper-next-short" aria-hidden="true">${compact}</span>`;
 }
 
 function formatHyperCostMarkup(value) {
-    return `<span class="hyper-cost-full" aria-hidden="true">${value.toLocaleString('zh-TW')}</span><span class="hyper-cost-short" aria-hidden="true">${formatHyperCompactCost(value)}</span>`;
+    return `<span class="hyper-cost-full" aria-hidden="true">${value.toLocaleString('en-US')}</span><span class="hyper-cost-short" aria-hidden="true">${formatHyperCompactCost(value)}</span>`;
 }
 
 function decorateHyperStatControls(root) {
@@ -156,28 +156,28 @@ function renderHyperSkillGrid(profile) {
                         <button id="hyper-max-${profile}-${skill.id}"
                             class="hyper-max-button${level === 25 ? ' is-clear' : ''}" type="button"
                             onclick="toggleHyperSkillMax('${profile}', '${skill.id}')"
-                            aria-label="${skill.name}${level === 25 ? '歸零' : '設為最高等級'}">${level === 25 ? '歸零' : 'MAX'}</button>
+                            aria-label="${skill.name} ${level === 25 ? 'reset to 0' : 'set to max level'}">${level === 25 ? 'Reset' : 'MAX'}</button>
                     </div>
                 </div>
                 <div class="hyper-skill-stepper">
-                    <button type="button" aria-label="${skill.name}降低一級"
+                    <button type="button" aria-label="Decrease ${skill.name} by one level"
                         onclick="adjustHyperSkill('${profile}', '${skill.id}', -1)">−</button>
                     <div class="hyper-skill-level-input site-value-control site-value-centered">
                         <span>Lv.</span>
                         <input id="hyper-level-${profile}-${skill.id}" type="number" inputmode="numeric"
-                            min="0" max="25" value="${level === 0 ? '' : level}" aria-label="${skill.name}等級"
+                            min="0" max="25" value="${level === 0 ? '' : level}" aria-label="${skill.name} level"
                             oninput="setHyperSkillLevel('${profile}', '${skill.id}', this.value)"
                             onchange="setHyperSkillLevel('${profile}', '${skill.id}', this.value, true)">
                     </div>
-                    <button type="button" aria-label="${skill.name}提高一級"
+                    <button type="button" aria-label="Increase ${skill.name} by one level"
                         onclick="adjustHyperSkill('${profile}', '${skill.id}', 1)">＋</button>
                 </div>
                 <div class="hyper-skill-cost">
                     <span class="hyper-skill-cost-main">
                         <img src="../assets/common/icon_楓幣.png?v=meso-asset1" alt="" aria-hidden="true">
-                        <strong id="hyper-cost-${profile}-${skill.id}" tabindex="0" title="${(hyperStatCumulativeCosts[level] || 0).toLocaleString('zh-TW')} 楓幣" aria-label="目前費用 ${(hyperStatCumulativeCosts[level] || 0).toLocaleString('zh-TW')} 楓幣">${formatHyperCostMarkup(hyperStatCumulativeCosts[level] || 0)}</strong>
+                        <strong id="hyper-cost-${profile}-${skill.id}" tabindex="0" title="${(hyperStatCumulativeCosts[level] || 0).toLocaleString('en-US')} Mesos" aria-label="Current cost ${(hyperStatCumulativeCosts[level] || 0).toLocaleString('en-US')} Mesos">${formatHyperCostMarkup(hyperStatCumulativeCosts[level] || 0)}</strong>
                     </span>
-                    <small id="hyper-next-${profile}-${skill.id}" title="${level < 25 ? '下一級 ' + hyperStatLevelCosts[level + 1].toLocaleString('zh-TW') + ' 楓幣' : '已達最高等級'}" aria-label="${level < 25 ? '下一級 ' + hyperStatLevelCosts[level + 1].toLocaleString('zh-TW') + ' 楓幣' : '已達最高等級'}">
+                    <small id="hyper-next-${profile}-${skill.id}" title="${level < 25 ? 'Next level ' + hyperStatLevelCosts[level + 1].toLocaleString('en-US') + ' Mesos' : 'Max level reached'}" aria-label="${level < 25 ? 'Next level ' + hyperStatLevelCosts[level + 1].toLocaleString('en-US') + ' Mesos' : 'Max level reached'}">
                         ${formatHyperNextMarkup(level)}
                     </small>
                 </div>
@@ -200,21 +200,21 @@ function updateHyperSkillCard(profile, skillId, syncInput = false) {
     if (cost) {
         const value = hyperStatCumulativeCosts[level] || 0;
         cost.innerHTML = formatHyperCostMarkup(value);
-        cost.title = `${value.toLocaleString('zh-TW')} 楓幣`;
-        cost.setAttribute('aria-label', `目前費用 ${value.toLocaleString('zh-TW')} 楓幣`);
+        cost.title = `${value.toLocaleString('en-US')} Mesos`;
+        cost.setAttribute('aria-label', `Current cost ${value.toLocaleString('en-US')} Mesos`);
     }
     if (next) {
         next.innerHTML = formatHyperNextMarkup(level);
-        next.title = level < 25 ? `下一級 ${hyperStatLevelCosts[level + 1].toLocaleString('zh-TW')} 楓幣` : '已達最高等級';
+        next.title = level < 25 ? `Next level ${hyperStatLevelCosts[level + 1].toLocaleString('en-US')} Mesos` : 'Max level reached';
         next.setAttribute('aria-label', next.title);
     }
     if (card) card.classList.toggle('is-max', level === 25);
     if (maxButton) {
         const isMax = level === 25;
-        (maxButton.querySelector('.liquid-surface-content') || maxButton).textContent = isMax ? '歸零' : 'MAX';
+        (maxButton.querySelector('.liquid-surface-content') || maxButton).textContent = isMax ? 'Reset' : 'MAX';
         maxButton.classList.toggle('is-clear', isMax);
         window.GMSMGlass?.decorateAction(maxButton, {kind:isMax ? 'danger' : 'neutral'});
-        maxButton.setAttribute('aria-label', `${skill?.name || '技能'}${isMax ? '歸零' : '設為最高等級'}`);
+        maxButton.setAttribute('aria-label', `${skill?.name || 'Skill'} ${isMax ? 'reset to 0' : 'set to max level'}`);
     }
 }
 
@@ -282,21 +282,21 @@ function updateHyperStatSummary() {
     const isOver = hasCharacterLevel && remainingPoints < 0;
     const setText = (id, value) => {const node = document.getElementById(id); if (node) node.textContent = value;};
 
-    setText('hyper-total-points', hasCharacterLevel ? totalPoints.toLocaleString('zh-TW') : '—');
-    setText('hyper-used-points', activeTotals.points.toLocaleString('zh-TW'));
-    setText('hyper-remaining-points', hasCharacterLevel ? remainingPoints.toLocaleString('zh-TW') : '—');
-    setText('hyper-total-mesos', activeTotals.mesos.toLocaleString('zh-TW'));
-    setText('hyper-level-hint', hasCharacterLevel ? '' : '請填寫角色等級');
-    setText('hyper-budget-status', isOver ? `超出 ${Math.abs(remainingPoints).toLocaleString('zh-TW')} 點` : '');
+    setText('hyper-total-points', hasCharacterLevel ? totalPoints.toLocaleString('en-US') : '—');
+    setText('hyper-used-points', activeTotals.points.toLocaleString('en-US'));
+    setText('hyper-remaining-points', hasCharacterLevel ? remainingPoints.toLocaleString('en-US') : '—');
+    setText('hyper-total-mesos', activeTotals.mesos.toLocaleString('en-US'));
+    setText('hyper-level-hint', hasCharacterLevel ? '' : 'Please enter your character level');
+    setText('hyper-budget-status', isOver ? `Over by ${Math.abs(remainingPoints).toLocaleString('en-US')} pts` : '');
     const status = document.getElementById('hyper-budget-status');
     if (status) status.hidden = !isOver;
     document.getElementById('hyper-remaining-card')?.classList.toggle('is-over', isOver);
     const reset = document.querySelector('#tab-hyper-stat .hyper-bottom-actions button');
     if (reset) (reset.querySelector('.liquid-surface-content') || reset).textContent =
-        `重設${hyperStatState.activeProfile === 'boss' ? '打王' : '掛機'}配置`;
+        `Reset ${hyperStatState.activeProfile === 'boss' ? 'Bossing' : 'AFK Farming'} preset`;
 
     ['boss', 'farm'].forEach(profile => {
-        setText(`hyper-profile-used-${profile}`, `已用 ${getHyperProfileTotals(profile).points.toLocaleString('zh-TW')} 點`);
+        setText(`hyper-profile-used-${profile}`, `Used ${getHyperProfileTotals(profile).points.toLocaleString('en-US')} pts`);
     });
 }
 

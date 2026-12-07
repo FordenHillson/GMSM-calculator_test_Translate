@@ -13,7 +13,7 @@ function clearReset() {
         document.getElementById('sim-million-reset').checked = false;
     }
 
-    // 隱藏新的兩張結果面板
+    // Hide the two new result panels
     let mp = document.getElementById('res-main-panel');
     let dp = document.getElementById('res-detail-panel');
     if (mp) mp.style.display = 'none';
@@ -31,7 +31,7 @@ function checkHexaReset() {
 
     let useMillionReset = document.getElementById('sim-million-reset') ? document.getElementById('sim-million-reset').checked : false;
     
-    // 🌟 新增：讀取玩家選擇的是「或(OR)」還是「且(AND)」
+    // 🌟 Read whether the player chose "OR" or "AND"
     let conditionRule = document.querySelector('input[name="reset-condition"]:checked');
     let isAndMode = conditionRule ? (conditionRule.value === 'and') : false;
 
@@ -42,18 +42,18 @@ function checkHexaReset() {
 
     if (a + b + c + rolls !== 20) {
         mainPanel.style.display = 'block'; detailPanel.style.display = 'none';
-        mainBox.innerHTML = `<div class="error-msg" style="text-align: center;"><div style="color: #FF3B30; font-weight: bold;">⚠️ 錯誤</div>目前等級總和 + 剩餘次數必須等於 20！</div>`;
+        mainBox.innerHTML = `<div class="error-msg" style="text-align: center;"><div style="color: #FF3B30; font-weight: bold;">⚠️ Error</div>Current level total + remaining attempts must equal 20!</div>`;
         detailBox.innerHTML = ""; return;
     }
 
     if (targetA === 0 && targetSub1 === 0 && targetSub2 === 0) {
         mainPanel.style.display = 'block'; detailPanel.style.display = 'none';
-        mainBox.innerHTML = `<div class="error-msg" style="text-align: center;"><div style="color: #FF3B30; font-weight: bold;">⚠️ 錯誤</div>請至少設定一項目標屬性！</div>`;
+        mainBox.innerHTML = `<div class="error-msg" style="text-align: center;"><div style="color: #FF3B30; font-weight: bold;">⚠️ Error</div>Please set at least one target stat!</div>`;
         detailBox.innerHTML = ""; return;
     }
     
     // ==========================================
-    // 🌟 雙模式動態防呆機制
+    // 🌟 Dual-mode dynamic sanity check
     // ==========================================
     let currMaxStart = Math.max(b, c);
     let currMinStart = Math.min(b, c);
@@ -66,14 +66,14 @@ function checkHexaReset() {
     let reqMsg = "";
 
     if (isAndMode) {
-        // AND 模式：所有缺口加起來如果大於剩餘次數，絕對不可能達成
+        // AND mode: if all gaps combined exceed the remaining attempts, it's absolutely impossible
         let totalReq = reqA + reqS1 + reqS2;
         if (totalReq > rolls) {
             impossible = true;
-            reqMsg = `您選擇「達成所有目標」，總共還需 <strong>${totalReq}</strong> 級，但只剩 <strong>${rolls}</strong> 次。`;
+            reqMsg = `You chose "reach all targets": a total of <strong>${totalReq}</strong> more level(s) is needed, but only <strong>${rolls}</strong> attempt(s) remain.`;
         }
     } else {
-        // OR 模式：最容易的一個目標如果都大於剩餘次數，才不可能達成
+        // OR mode: only impossible if even the easiest target exceeds the remaining attempts
         let arrReq = [];
         if (targetA > 0) arrReq.push(reqA);
         if (targetSub1 > 0) arrReq.push(reqS1);
@@ -81,7 +81,7 @@ function checkHexaReset() {
         let minReq = Math.min(...arrReq);
         if (minReq > rolls) {
             impossible = true;
-            reqMsg = `您選擇「達成任一目標」，最容易的目標還需 <strong>${minReq}</strong> 級，但只剩 <strong>${rolls}</strong> 次。`;
+            reqMsg = `You chose "reach any target": the easiest target still needs <strong>${minReq}</strong> more level(s), but only <strong>${rolls}</strong> attempt(s) remain.`;
         }
     }
 
@@ -89,8 +89,8 @@ function checkHexaReset() {
         mainPanel.style.display = 'block'; detailPanel.style.display = 'none';
         mainBox.innerHTML = `
             <div class="error-msg" style="text-align: center; line-height: 1.6;">
-                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ 數學上不可能達成</div>
-                <div style="display: inline-block; text-align: left;">${reqMsg}<br>物理上無法達成，建議立刻重置。</div>
+                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ Mathematically impossible</div>
+                <div style="display: inline-block; text-align: left;">${reqMsg}<br>This is physically impossible; resetting immediately is recommended.</div>
             </div>`;
         detailBox.innerHTML = "";
         return;
@@ -104,7 +104,7 @@ function checkHexaReset() {
     let countB = new Array(11).fill(0);
     let countC = new Array(11).fill(0);
 
-    // 🌟 1. 模擬「目前狀態」
+    // 🌟 1. Simulate the "current state"
     for (let i = 0; i < trials; i++) {
         let simA = a, simB = b, simC = c;
         for (let roll = 0; roll < rolls; roll++) {
@@ -121,7 +121,7 @@ function checkHexaReset() {
         
         let isSuccess = false;
         if (isAndMode) {
-            isSuccess = true; // 預設成功，只要有一個要求沒達成，就改為失敗
+            isSuccess = true; // Assume success; if any requirement is unmet, flip to failure
             if (targetA > 0 && !passA) isSuccess = false;
             if (targetSub1 > 0 && !passS1) isSuccess = false;
             if (targetSub2 > 0 && !passS2) isSuccess = false;
@@ -134,7 +134,7 @@ function checkHexaReset() {
         countA[simA]++; countB[simB]++; countC[simC]++;
     }
 
-    // 🌟 2. 模擬「全新核心 (0,0,0)」
+    // 🌟 2. Simulate a "brand-new core (0,0,0)"
     for (let i = 0; i < trials; i++) {
         let simA = 0, simB = 0, simC = 0;
         for (let roll = 0; roll < 20; roll++) {
@@ -173,43 +173,43 @@ function checkHexaReset() {
     let suggestion = "";
 
     if (winRate === 0) {
-        suggestion = "無法達成 (機率為 0%)，請立刻重置。";
+        suggestion = "Unreachable (0% chance) — reset immediately.";
     } else if (winRate >= baseWinRate * 3) {
-        suggestion = `歐洲人！(目前勝率 ${formatProb(winRate)} > 全新 ${formatProb(baseWinRate)}，衝！)`;
+        suggestion = `Incredibly lucky! (Current win rate ${formatProb(winRate)} > fresh core ${formatProb(baseWinRate)} — go for it!)`;
     } else if (winRate >= baseWinRate) {
-        suggestion = `狀態不錯！(目前勝率 ${formatProb(winRate)} > 全新 ${formatProb(baseWinRate)}，繼續)`;
+        suggestion = `Looking good! (Current win rate ${formatProb(winRate)} > fresh core ${formatProb(baseWinRate)} — keep going)`;
     } else if (winRate >= baseWinRate * 0.5) {
-        suggestion = `狀態偏弱 (目前勝率 ${formatProb(winRate)} < 全新 ${formatProb(baseWinRate)}，建議重置)`;
+        suggestion = `Somewhat weak (current win rate ${formatProb(winRate)} < fresh core ${formatProb(baseWinRate)} — reset recommended)`;
     } else {
-        suggestion = `狀態極差 (機率遠低於從頭來過，立刻重置)`;
+        suggestion = `Very poor (odds are far below starting over — reset immediately)`;
     }
 
     mainPanel.style.display = 'block';
     detailPanel.style.display = 'block';
 
-    let conditionText = isAndMode ? "(達成所有目標)" : "(達成任一目標)";
+    let conditionText = isAndMode ? "(reach all targets)" : "(reach any target)";
 
     mainBox.innerHTML = `
-        <div style="font-size: 18px; font-weight: 800; color: var(--text-main, #333); margin-bottom: 8px;">預估畢業勝率 <span style="font-size: 14px; font-weight: normal; color: #888;">${conditionText}</span>：${formatProb(winRate)}</div>
+        <div style="font-size: 18px; font-weight: 800; color: var(--text-main, #333); margin-bottom: 8px;">Estimated completion win rate <span style="font-size: 14px; font-weight: normal; color: #888;">${conditionText}</span>: ${formatProb(winRate)}</div>
         <div style="font-size: 15px; color: ${winRate >= baseWinRate ? '#34C759' : '#FF3B30'}; font-weight: 600;">${suggestion}</div>
     `;
 
-    let htmlA = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#007AFF; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">【主屬性 (A)】</div>`;
-    for (let i = Math.max(0, a); i <= 10; i++) { htmlA += `<div style="margin-bottom: 4px;">• ${i} 級：${((countA[i] / trials) * 100).toFixed(3)}%</div>`; }
+    let htmlA = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#007AFF; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">[Main Stat (A)]</div>`;
+    for (let i = Math.max(0, a); i <= 10; i++) { htmlA += `<div style="margin-bottom: 4px;">• Lv.${i}: ${((countA[i] / trials) * 100).toFixed(3)}%</div>`; }
     htmlA += `</div>`;
 
-    let htmlB = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#FF3B30; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">【附屬性 (B)】</div>`;
-    for (let i = Math.max(0, b); i <= 10; i++) { htmlB += `<div style="margin-bottom: 4px;">• ${i} 級：${((countB[i] / trials) * 100).toFixed(3)}%</div>`; }
+    let htmlB = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#FF3B30; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">[Sub Stat (B)]</div>`;
+    for (let i = Math.max(0, b); i <= 10; i++) { htmlB += `<div style="margin-bottom: 4px;">• Lv.${i}: ${((countB[i] / trials) * 100).toFixed(3)}%</div>`; }
     htmlB += `</div>`;
 
-    let htmlC = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#FF9500; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">【附屬性 (C)】</div>`;
-    for (let i = Math.max(0, c); i <= 10; i++) { htmlC += `<div style="margin-bottom: 4px;">• ${i} 級：${((countC[i] / trials) * 100).toFixed(3)}%</div>`; }
+    let htmlC = `<div style="flex: 1; min-width: 150px; color: var(--text-main, #333);"><div style="color:#FF9500; font-weight:bold; border-bottom: 1px solid var(--glass-border, #eee); padding-bottom: 5px; margin-bottom: 8px;">[Sub Stat (C)]</div>`;
+    for (let i = Math.max(0, c); i <= 10; i++) { htmlC += `<div style="margin-bottom: 4px;">• Lv.${i}: ${((countC[i] / trials) * 100).toFixed(3)}%</div>`; }
     htmlC += `</div>`;
 
     detailBox.innerHTML = `
         <div style="width:100%; text-align: left; font-size: 14px; color: var(--text-main, #333);">
-            <strong style="display:block; margin-bottom: 6px; font-size: 15px;">點完後可能性的機率分佈：</strong>
-            <span style="font-size: 13px; color: var(--text-muted, #888); display: block; margin-bottom: 15px;">(全新核心達成機率約為 ${formatProb(baseWinRate)})</span>
+            <strong style="display:block; margin-bottom: 6px; font-size: 15px;">Probability distribution of possible outcomes after all attempts:</strong>
+            <span style="font-size: 13px; color: var(--text-muted, #888); display: block; margin-bottom: 15px;">(A fresh core reaches the target about ${formatProb(baseWinRate)} of the time)</span>
             <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 10px;">
                 ${htmlA}${htmlB}${htmlC}
             </div>
@@ -269,7 +269,7 @@ function saveCalculatorTabState(tabId) {
     try {
         localStorage.setItem(config.storageKey, JSON.stringify(state));
     } catch (error) {
-        console.warn(`無法儲存 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to save ${tabId} calculator data:`, error);
     }
 }
 
@@ -285,7 +285,7 @@ function restoreCalculatorTabState(tabId) {
         const savedState = localStorage.getItem(config.storageKey);
         state = savedState ? JSON.parse(savedState) : null;
     } catch (error) {
-        console.warn(`無法讀取 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to read ${tabId} calculator data:`, error);
     }
 
     if (state && typeof state === 'object') {

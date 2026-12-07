@@ -10,13 +10,13 @@
         classic: {
             width: 1604,
             height: 963,
-            label: '樣式一：白底 1204 梗圖',
+            label: 'Style 1: White 1204 meme',
             fileSuffix: 'style-1'
         },
         'game-ui': {
             width: 1320,
             height: 963,
-            label: '樣式二：遊戲內提示視窗 UI',
+            label: 'Style 2: In-game notice window UI',
             fileSuffix: 'style-2'
         }
     };
@@ -73,7 +73,7 @@
         const prefix = normalizeFragment(customPrefixInput.value, MAX_PREFIX_LENGTH);
         const reason = normalizeReason(customReasonInput.value);
         const ending = normalizeFragment(customEndingInput.value, MAX_ENDING_LENGTH).replace(/[。．.]+$/g, '');
-        return `${prefix}根據內部政策(懲處原因：${reason})，${ending}受到限制。(1204)`;
+        return `${prefix ? `${prefix} ` : ''}According to internal policy (Reason: ${reason}), ${ending} has been restricted. (1204)`;
     }
 
     function buildMessage(reason, style = getSelectedStyle()) {
@@ -81,13 +81,13 @@
             return buildCustomMessage();
         }
         if (style === 'game-ui') {
-            return `根據內部政策(懲處原因：${reason})，遊戲服務受到限制。(1204)`;
+            return `According to internal policy (Reason: ${reason}), game service has been restricted. (1204)`;
         }
-        return `根據內部政策(懲處原因：${reason})，遊戲服務永久受到限制。(1204)`;
+        return `According to internal policy (Reason: ${reason}), game service has been permanently restricted. (1204)`;
     }
 
-    // 中文排版禁則：這些標點不應出現在新行開頭。
-    // Canvas 不會像瀏覽器文字排版一樣自動套用 CJK 禁則，因此在換行時手動處理。
+    // CJK line-breaking rule: these punctuation marks must not start a new line.
+    // Canvas does not apply CJK line-breaking rules like browser text layout, so they are handled manually when wrapping.
     const NO_LINE_START_PUNCTUATION = new Set(Array.from('，。！？：；、）》】」』〕〉”’…,.!?;:%)]}'));
 
     function splitTextToLines(text, maxWidth, fontSize, maxLines, weight = 500) {
@@ -99,29 +99,31 @@
             const paragraph = paragraphs[paragraphIndex] || '';
             let current = '';
 
-            for (const char of Array.from(paragraph)) {
-                const test = current + char;
-                if (ctx.measureText(test).width <= maxWidth || current.length === 0) {
+            // Latin words stay whole; every other character (including CJK) is its own token.
+            const tokens = paragraph.match(/[A-Za-z0-9'’\-]+ ?|./gu) || [];
+            for (const token of tokens) {
+                const test = current + token;
+                if (ctx.measureText(test.trimEnd()).width <= maxWidth || current.length === 0) {
                     current = test;
                     continue;
                 }
 
-                // 例如「...懲處原因：母胎單身)，」剛好碰到行寬時，
-                // 讓逗號留在右括號後方，不要把「，」單獨推到下一行。
-                if (NO_LINE_START_PUNCTUATION.has(char)) {
-                    current += char;
-                    lines.push(current);
+                // e.g. when "...Reason: single since birth)," hits the line width,
+                // keep the comma after the closing parenthesis instead of pushing it alone to the next line.
+                if (NO_LINE_START_PUNCTUATION.has(token)) {
+                    current += token;
+                    lines.push(current.trimEnd());
                     current = '';
                 } else {
-                    lines.push(current);
-                    current = char;
+                    lines.push(current.trimEnd());
+                    current = token === ' ' ? '' : token;
                 }
 
                 if (lines.length >= maxLines) break;
             }
 
             if (lines.length >= maxLines) break;
-            if (current || paragraph === '') lines.push(current);
+            if (current || paragraph === '') lines.push(current.trimEnd());
             if (lines.length >= maxLines) break;
         }
 
@@ -217,7 +219,7 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.font = '700 60px "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
-        ctx.fillText('確認', width / 2, buttonY + buttonHeight / 2 + 2);
+        ctx.fillText('OK', width / 2, buttonY + buttonHeight / 2 + 2);
         ctx.restore();
     }
 
@@ -226,7 +228,7 @@
         const height = STYLES['game-ui'].height;
         const message = buildMessage(reason, 'game-ui');
 
-        // 以參考 UI 的 614 × 448 為設計座標，再等比例放大到接近樣式一的輸出尺寸。
+        // Use the reference UI's 614 × 448 as design coordinates, then scale up proportionally to roughly match Style 1's output size.
         const designWidth = 614;
         const designHeight = 448;
         const scale = height / designHeight;
@@ -241,7 +243,7 @@
         ctx.translate(offsetX, 0);
         ctx.scale(scale, scale);
 
-        // 只輸出遊戲提示視窗本身；四角外側維持透明。
+        // Only output the in-game notice window itself; the area outside the corners stays transparent.
         roundedRectPath(ctx, 0, 0, designWidth, designHeight, 12);
         ctx.clip();
 
@@ -256,7 +258,7 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.font = '700 34px "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
-        ctx.fillText('提示', designWidth / 2, headerHeight / 2 + 1);
+        ctx.fillText('Notice', designWidth / 2, headerHeight / 2 + 1);
 
         const fitted = fitText(message, {
             maxWidth: 520,
@@ -298,7 +300,7 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.font = '700 24px "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
-        ctx.fillText('確認', designWidth / 2, buttonY + buttonHeight / 2 - 1);
+        ctx.fillText('OK', designWidth / 2, buttonY + buttonHeight / 2 - 1);
 
         ctx.restore();
     }
@@ -361,10 +363,10 @@
 
         if (isIOSDevice()) {
             memeImage.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            previewHint.textContent = '請長按上方圖片，接著選擇「儲存到照片」或「儲存影像」。';
+            previewHint.textContent = 'Long-press the image above, then choose "Save to Photos" or "Save Image".';
         } else {
             const link = document.createElement('a');
-            link.download = `1204 產生器_${config.fileSuffix}.png`;
+            link.download = `1204 Generator_${config.fileSuffix}.png`;
             link.href = dataUrl;
             document.body.appendChild(link);
             link.click();
@@ -411,8 +413,8 @@
 
     if (isIOSDevice()) {
         const downloadLabel = downloadBtn.querySelector(':scope > .liquid-surface-content') || downloadBtn;
-        downloadLabel.textContent = '長按圖片儲存';
-        previewHint.textContent = 'iPhone / iPad：圖片產生後可直接長按預覽圖，再選擇「儲存到照片」或「儲存影像」。';
+        downloadLabel.textContent = 'Long-press image to save';
+        previewHint.textContent = 'iPhone / iPad: once generated, long-press the preview and choose "Save to Photos" or "Save Image".';
     }
 
     updateCustomMode(false);

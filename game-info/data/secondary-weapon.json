@@ -1,11 +1,11 @@
 {
   "schema": "MapleStoryM.SecondaryWeaponAlchemyRequirements.V1",
-  "title": "輔助武器鍊成需求表",
-  "notice": "資料來源為拆檔，部分數據來源尚未於遊戲內正式驗證，實際請以遊戲內顯示為主。",
+  "title": "Secondary Weapon Refinement Requirements",
+  "notice": "Data comes from datamining and some values are not yet verified in-game; in-game values take precedence.",
   "costBasis": "per-attempt",
   "abilityBasis": "alchemy-added-total-excluding-item-base",
   "material": {
-    "name": "魯碧安",
+    "name": "Rubian",
     "itemId": 51076,
     "icon": "../assets/common/icon_魯碧安.png"
   },
@@ -31,7 +31,7 @@
   "grades": [
     {
       "id": "rare",
-      "name": "罕見",
+      "name": "Rare",
       "maxLevel": 10,
       "levels": [
         {
@@ -232,7 +232,7 @@
     },
     {
       "id": "legendary",
-      "name": "傳說",
+      "name": "Legendary",
       "maxLevel": 10,
       "levels": [
         {
@@ -433,7 +433,7 @@
     },
     {
       "id": "mythic",
-      "name": "神話",
+      "name": "Mythic",
       "maxLevel": 15,
       "levels": [
         {
@@ -729,7 +729,7 @@
     },
     {
       "id": "ancient",
-      "name": "古代",
+      "name": "Ancient",
       "maxLevel": 20,
       "levels": [
         {

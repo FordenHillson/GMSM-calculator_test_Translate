@@ -1,8 +1,8 @@
-(()=>{'use strict';const root=document.documentElement,app=document.getElementById('app'),nf=new Intl.NumberFormat('zh-TW'),routeRevision=1;
+(()=>{ 'use strict';const root=document.documentElement,app=document.getElementById('app'),nf=new Intl.NumberFormat('en-US'),routeRevision=1;
 const fmt=v=>v==null?'—':nf.format(v);
 async function fetchJson(path,signal){const response=await fetch(path,{cache:'no-store',signal});if(!response.ok)throw Error(response.status);return response.json();}
-function setNav(){document.getElementById('nav-title').textContent='寵物食品計算機';}
-function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入失敗，請重新整理頁面。</p>';app.setAttribute('aria-busy','false');}
+function setNav(){document.getElementById('nav-title').textContent='Pet Food Calculator';}
+function showLoadError(){app.innerHTML='<p role="alert">Failed to load pet food data. Please refresh the page.</p>';app.setAttribute('aria-busy','false');}
   function esc(v) {
     return String(v ?? "")
       .replaceAll("&", "&amp;")
@@ -24,12 +24,12 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
 }
   async function renderPetFood(item, revision, controller) {
     const initialView = "calculator";
-    const initialTitle = initialView === "calculator" ? "寵物食品計算機" : item.title;
+    const initialTitle = initialView === "calculator" ? "Pet Food Calculator" : item.title;
     root.classList.add("is-pet-food-page");
     root.dataset.petFoodView = initialView;
     setNav(initialTitle);
-    document.title = `${initialTitle}｜楓之谷M 也許有用的工具`;
-    app.innerHTML = `<div class="glass-panel loading">正在載入資料…</div>`;
+    document.title = `${initialTitle} | MapleStory M Maybe-Useful Tools`;
+    app.innerHTML = `<div class="glass-panel loading">Loading data…</div>`;
     syncPageStyles();
     app.setAttribute("aria-busy", "true");
     try {
@@ -37,40 +37,40 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
       data.food.icon = new URL(data.food.icon, new URL("../game-info/", document.baseURI)).href;
       if (revision !== routeRevision || controller.signal.aborted) return;
       if (!Array.isArray(data.levels) || !data.levels.length ||
-          !Number.isSafeInteger(data.food?.experience) || data.food.experience <= 0) throw new Error("找不到寵物等級資料");
+          !Number.isSafeInteger(data.food?.experience) || data.food.experience <= 0) throw new Error("Pet level data not found");
       const packSizes = data.food.packSizes;
-      if (!Array.isArray(packSizes) || packSizes.length !== 2 || packSizes.some(size => !Number.isSafeInteger(size) || size <= 0)) throw new Error("寵物食品組合包資料不完整");
-      const packageCards = packSizes.map(size => `<div class="pet-food-summary-card pet-food-package-card glass-surface">${glassLayers()}<div class="liquid-surface-content"><h3>${fmt(size)} 個兌換券</h3><div class="pet-food-price-field" data-export-exclude><label for="pet-food-pack-${size}-price">每包參考價格</label><input id="pet-food-pack-${size}-price" class="site-field site-glass-field" type="text" inputmode="decimal" maxlength="18" placeholder="請輸入" autocomplete="off" aria-describedby="pet-food-price-note pet-food-pack-${size}-cost"></div><div class="site-stat-content site-stat-value"><img src="${esc(data.food.icon)}" alt=""><span id="pet-food-pack-${size}-count">0 包</span></div><p id="pet-food-pack-${size}-surplus">兌換 0 個，剩餘 0 個</p><p id="pet-food-pack-${size}-cost">尚未輸入價格</p></div></div>`).join("");
-      const priceLimitCards = packSizes.map(size => `<div class="pet-food-summary-card glass-surface">${glassLayers()}<div class="liquid-surface-content"><h3>${fmt(size)} 個兌換券</h3><div id="pet-food-pack-${size}-limit" class="site-stat-value">—</div><p>以下可考慮購買</p></div></div>`).join("");
+      if (!Array.isArray(packSizes) || packSizes.length !== 2 || packSizes.some(size => !Number.isSafeInteger(size) || size <= 0)) throw new Error("Pet food bundle data is incomplete");
+      const packageCards = packSizes.map(size => `<div class="pet-food-summary-card pet-food-package-card glass-surface">${glassLayers()}<div class="liquid-surface-content"><h3>${fmt(size)} Vouchers</h3><div class="pet-food-price-field" data-export-exclude><label for="pet-food-pack-${size}-price">Reference price per pack</label><input id="pet-food-pack-${size}-price" class="site-field site-glass-field" type="text" inputmode="decimal" maxlength="18" placeholder="Enter" autocomplete="off" aria-describedby="pet-food-price-note pet-food-pack-${size}-cost"></div><div class="site-stat-content site-stat-value"><img src="${esc(data.food.icon)}" alt=""><span id="pet-food-pack-${size}-count">0 packs</span></div><p id="pet-food-pack-${size}-surplus">Get 0, 0 left over</p><p id="pet-food-pack-${size}-cost">No price entered</p></div></div>`).join("");
+      const priceLimitCards = packSizes.map(size => `<div class="pet-food-summary-card glass-surface">${glassLayers()}<div class="liquid-surface-content"><h3>${fmt(size)} Vouchers</h3><div id="pet-food-pack-${size}-limit" class="site-stat-value">—</div><p>or less is worth buying</p></div></div>`).join("");
       const firstLevel = data.levels[0].fromLevel;
       const lastLevel = data.levels.at(-1).toLevel;
       if (!Number.isSafeInteger(firstLevel) || data.levels.some((level, index) =>
         level.fromLevel !== firstLevel + index || level.toLevel !== level.fromLevel + 1 ||
-        !Number.isSafeInteger(level.experience) || level.experience < 0)) throw new Error("寵物等級資料不完整");
+        !Number.isSafeInteger(level.experience) || level.experience < 0)) throw new Error("Pet level data is incomplete");
       const levelOptions = selected => Array.from({ length: lastLevel - firstLevel + 1 }, (_, index) => {
         const level = firstLevel + index;
         return `<option value="${level}"${level === selected ? " selected" : ""}>Lv.${level}</option>`;
       }).join("");
       const petFields = Array.from({ length: 3 }, (_, index) => {
         const id = index + 1;
-        return `<div class="pet-food-pet-row" data-pet="${id}"><label class="site-toggle-control pet-food-pet-toggle" for="pet-food-pet-${id}-enabled"><input id="pet-food-pet-${id}-enabled" type="checkbox"${index === 0 ? " checked" : ""} aria-label="將寵物 ${id} 加入計算"><span>寵物 ${id}</span></label><div class="pet-food-level-fields"><div><label class="site-sr-only" for="pet-food-pet-${id}-start">寵物 ${id} 起始等級</label><select id="pet-food-pet-${id}-start">${levelOptions(firstLevel)}</select></div><span class="pet-food-level-arrow" aria-hidden="true">→</span><div><label class="site-sr-only" for="pet-food-pet-${id}-target">寵物 ${id} 目標等級</label><select id="pet-food-pet-${id}-target">${levelOptions(lastLevel)}</select></div></div><p class="pet-food-pet-demand" id="pet-food-pet-${id}-demand"></p></div>`;
+        return `<div class="pet-food-pet-row" data-pet="${id}"><label class="site-toggle-control pet-food-pet-toggle" for="pet-food-pet-${id}-enabled"><input id="pet-food-pet-${id}-enabled" type="checkbox"${index === 0 ? " checked" : ""} aria-label="Include pet ${id}"><span>Pet ${id}</span></label><div class="pet-food-level-fields"><div><label class="site-sr-only" for="pet-food-pet-${id}-start">Pet ${id} start level</label><select id="pet-food-pet-${id}-start">${levelOptions(firstLevel)}</select></div><span class="pet-food-level-arrow" aria-hidden="true">→</span><div><label class="site-sr-only" for="pet-food-pet-${id}-target">Pet ${id} target level</label><select id="pet-food-pet-${id}-target">${levelOptions(lastLevel)}</select></div></div><p class="pet-food-pet-demand" id="pet-food-pet-${id}-demand"></p></div>`;
       }).join("");
-      app.innerHTML = `<nav class="pet-food-links site-view-switch" aria-label="寵物食品功能" data-export-exclude><a class="site-view-tab "  href="../game-info/?page=pet-food">需求表</a><a class="site-view-tab is-active" aria-current="page" href="./">計算機</a></nav>
-        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Pet Food</div><h2 id="pet-food-page-title">寵物食品計算機</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">儲存圖片</button></div></div></section>
+      app.innerHTML = `<nav class="pet-food-links site-view-switch" aria-label="Pet food features" data-export-exclude><a class="site-view-tab "  href="../game-info/?page=pet-food">Requirement Table</a><a class="site-view-tab is-active" aria-current="page" href="./">Calculator</a></nav>
+        <section class="hero-compact glass-surface">${glassLayers()}<div class="liquid-surface-content hero-surface-content"><div class="hero-copy"><div class="eyebrow">Growth · Pet Food</div><h2 id="pet-food-page-title">Pet Food Calculator</h2></div><div class="hero-actions"><button id="save-table-image" class="action-btn site-important-action" type="button">Save Image</button></div></div></section>
         <div id="pet-food-panel-calculator" class="pet-food-view-panel site-tool-flow">
           <section class="data-section glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content">
-            <h3 class="pet-food-settings-title" data-export-exclude>寵物與庫存設定</h3>
+            <h3 class="pet-food-settings-title" data-export-exclude>Pets & Inventory</h3>
             <div class="pet-food-settings-layout">
               <form id="pet-food-calculator-form" class="pet-food-calculator-form" data-export-exclude>
-                <div class="pet-food-pet-header" aria-hidden="true"><span>加入計算</span><div class="pet-food-level-header"><span>起始等級</span><span></span><span>目標等級</span></div><span>食品需求</span></div>
+                <div class="pet-food-pet-header" aria-hidden="true"><span>Include</span><div class="pet-food-level-header"><span>Start Level</span><span></span><span>Target Level</span></div><span>Food Needed</span></div>
                 <div class="pet-food-pet-list">${petFields}</div>
               </form>
               <div class="pet-food-inventory-panel">
-                <div class="pet-food-stock-field" data-export-exclude><label for="pet-food-owned-food">已持有食品</label><input id="pet-food-owned-food" form="pet-food-calculator-form" class="site-field site-glass-field" type="text" inputmode="numeric" maxlength="20" value="0" placeholder="0" autocomplete="off" aria-describedby="pet-food-stock-error"><span>個</span></div>
-                <p id="pet-food-stock-error" class="pet-food-stock-error" role="alert" hidden data-export-exclude>請輸入 0 或正整數。</p>
+                <div class="pet-food-stock-field" data-export-exclude><label for="pet-food-owned-food">Food Owned</label><input id="pet-food-owned-food" form="pet-food-calculator-form" class="site-field site-glass-field" type="text" inputmode="numeric" maxlength="20" value="0" placeholder="0" autocomplete="off" aria-describedby="pet-food-stock-error"><span>pcs</span></div>
+                <p id="pet-food-stock-error" class="pet-food-stock-error" role="alert" hidden data-export-exclude>Enter 0 or a positive integer.</p>
                 <div class="pet-food-settings-summary" role="status" aria-live="polite" aria-atomic="true">
-                  <header class="pet-food-panel-heading"><h3 id="pet-food-calculator-range">合計需求（1 隻寵物）</h3><p id="pet-food-stock-balance" class="pet-food-stock-balance"></p></header>
-                  <section id="pet-food-calculator-summary" class="pet-food-summary-card glass-surface" aria-label="食品需求與庫存">${glassLayers()}<div class="liquid-surface-content site-stat-content site-stat-value"><img src="${esc(data.food.icon)}" alt="${esc(data.food.name)}"><h3>缺少</h3><span id="pet-food-calculator-food">${fmt(data.totalFoodEquivalent)} 個</span></div></section>
+                  <header class="pet-food-panel-heading"><h3 id="pet-food-calculator-range">Total Needed (1 pet)</h3><p id="pet-food-stock-balance" class="pet-food-stock-balance"></p></header>
+                  <section id="pet-food-calculator-summary" class="pet-food-summary-card glass-surface" aria-label="Food requirement and inventory">${glassLayers()}<div class="liquid-surface-content site-stat-content site-stat-value"><img src="${esc(data.food.icon)}" alt="${esc(data.food.name)}"><h3>Missing</h3><span id="pet-food-calculator-food">${fmt(data.totalFoodEquivalent)} pcs</span></div></section>
                   <p id="pet-food-selected-ranges" class="pet-food-selected-ranges"></p>
                 </div>
               </div>
@@ -78,12 +78,12 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
           </div></section>
           <div id="pet-food-calculator-result" class="pet-food-calculator-result site-tool-flow" role="status" aria-live="polite" aria-atomic="true">
             <section class="data-section pet-food-package-options glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content">
-              <header class="pet-food-panel-heading"><h3>組合包需求與價格</h3><p id="pet-food-price-note" class="pet-food-price-note">價格使用相同單位；包數為單買需求，總價僅供參考。</p></header><section class="pet-food-summary site-stat-grid" aria-label="各種組合包單獨購買時的需求包數、剩餘食品與參考總價">${packageCards}</section>
+              <header class="pet-food-panel-heading"><h3>Bundles & Prices</h3><p id="pet-food-price-note" class="pet-food-price-note">Use the same unit for prices; pack counts assume buying only that bundle, and totals are for reference only.</p></header><section class="pet-food-summary site-stat-grid" aria-label="Packs needed, leftover food and reference total when buying each bundle alone">${packageCards}</section>
             </div></section>
-            <section class="data-section pet-food-price-reference glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><h3>購買價格參考</h3><p id="pet-food-reference-status">請輸入兩種組合包的參考價格。</p><section id="pet-food-price-limits" class="pet-food-summary site-stat-grid" aria-label="各種組合包的單包購買價格上限" hidden>${priceLimitCards}</section><p id="pet-food-reference-detail"></p></div></section>
+            <section class="data-section pet-food-price-reference glass-surface">${glassLayers()}<div class="liquid-surface-content site-table-frame-content"><h3>Price Reference</h3><p id="pet-food-reference-status">Enter reference prices for both bundles.</p><section id="pet-food-price-limits" class="pet-food-summary site-stat-grid" aria-label="Maximum worthwhile price per pack for each bundle" hidden>${priceLimitCards}</section><p id="pet-food-reference-detail"></p></div></section>
           </div>
         </div>
-        <section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>遊戲版本 ${esc(data.gameVersion)}</p></div></section>`;
+        <section class="note-panel site-tool-version site-note-left site-note-compact-mobile glass-surface">${glassLayers()}<div class="liquid-surface-content"><p>Game version ${esc(data.gameVersion)}</p></div></section>`;
       app.querySelectorAll(".pet-food-level-fields select").forEach(field => window.GMSMGlass.decorateSelect(field, { fitContent: true })?.classList.add("site-select-centered"));
       syncPageStyles();
       const pets = Array.from({ length: 3 }, (_, index) => {
@@ -96,9 +96,9 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
       const exportButton = app.querySelector("#save-table-image");
       let activeView = "calculator";
       const updateExportTitle = () => {
-        const title = activeView === "table" ? data.title : "寵物食品計算機";
+        const title = activeView === "table" ? data.title : "Pet Food Calculator";
         exportButton.dataset.exportTitle = title;
-        exportButton.dataset.exportFilename = activeView === "table" ? `${title}_Lv${firstLevel}-${lastLevel}` : `${title}_${selectedPets.length}隻寵物`;
+        exportButton.dataset.exportFilename = activeView === "table" ? `${title}_Lv${firstLevel}-${lastLevel}` : `${title}_${selectedPets.length}_pets`;
       };
       const priceInputs = new Map(packSizes.map(size => [size, app.querySelector(`#pet-food-pack-${size}-price`)]));
       // Compare unit costs as integer ratios; round purchase limits down to hundredths.
@@ -121,9 +121,9 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
           const cost = app.querySelector(`#pet-food-pack-${size}-cost`);
           if (price.state === "valid") cost.dataset.petFoodUnitPrice = formatPrice(price.cents);
           else delete cost.dataset.petFoodUnitPrice;
-          cost.textContent = food === null ? "請先修正庫存數量" : price.state === "valid"
-            ? `單買參考總價 ${formatPrice(BigInt(Math.ceil(food / size)) * price.cents)}`
-            : price.state === "empty" ? "尚未輸入價格" : "請輸入非負價格，最多兩位小數。";
+          cost.textContent = food === null ? "Fix the inventory amount first" : price.state === "valid"
+            ? `Reference total ${formatPrice(BigInt(Math.ceil(food / size)) * price.cents)}`
+            : price.state === "empty" ? "No price entered" : "Enter a non-negative price with up to two decimals.";
           return price;
         });
         const status = app.querySelector("#pet-food-reference-status");
@@ -133,16 +133,16 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
         detail.textContent = "";
         for (const size of packSizes) app.querySelector(`#pet-food-pack-${size}-limit`).textContent = "—";
         if (food === null) {
-          status.textContent = "請先修正已持有食品數量。";
+          status.textContent = "Fix the owned food amount first.";
           return;
         }
         if (food === 0) {
-          status.textContent = !selectedPets.length ? "請先勾選要計算的寵物。" : inventory.required > 0 ? "庫存足夠，不需購買組合包。" : "不需購買組合包。";
-          if (selectedPets.length) detail.textContent = `使用 ${fmt(inventory.required)} 個後，庫存剩餘 ${fmt(inventory.owned - inventory.required)} 個。`;
+          status.textContent = !selectedPets.length ? "Select the pets to calculate first." : inventory.required > 0 ? "Your inventory is enough; no bundles needed." : "No bundles needed.";
+          if (selectedPets.length) detail.textContent = `After using ${fmt(inventory.required)}, ${fmt(inventory.owned - inventory.required)} remain in inventory.`;
           return;
         }
         if (prices.some(price => price.state !== "valid")) {
-          status.textContent = prices.some(price => price.state === "invalid") ? "請修正價格後再比較。" : "請輸入兩種組合包的參考價格。";
+          status.textContent = prices.some(price => price.state === "invalid") ? "Fix the prices before comparing." : "Enter reference prices for both bundles.";
           return;
         }
         // Cross multiplication keeps the comparison exact, without rounding the unit price.
@@ -156,9 +156,9 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
           app.querySelector(`#pet-food-pack-${size}-limit`).textContent = formatPrice(limit);
         }
         status.textContent = firstCost === secondCost
-          ? "兩種組合包的每個食品成本相同，以此價格換算購買上限。"
-          : `以 ${fmt(packSizes[baseIndex])} 個兌換券較低的每個食品成本，換算購買上限。`;
-        detail.textContent = "其他賣家的單包價格不超過上述金額，即符合參考成本；請依實際庫存分批購買。";
+          ? "Both bundles have the same cost per food; purchase limits are based on that price."
+          : `Purchase limits are based on the lower per-food cost of the ${fmt(packSizes[baseIndex])}-voucher bundle.`;
+        detail.textContent = "Any seller's pack price at or below these amounts matches the reference cost; buy in batches based on your actual inventory.";
         limits.hidden = false;
       };
       const updateCalculation = () => {
@@ -174,8 +174,8 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
           const to = Number(pet.target.value);
           const experience = data.levels.reduce((sum, level) => sum + (level.fromLevel >= from && level.toLevel <= to ? level.experience : 0), 0);
           const food = Math.ceil(experience / data.food.experience);
-          pet.demand.textContent = included ? `${fmt(food)} 個` : "未計入";
-          pet.demand.title = included ? `寵物 ${pet.id}：Lv.${from} → Lv.${to}` : "未加入計算";
+          pet.demand.textContent = included ? `${fmt(food)} pcs` : "Excluded";
+          pet.demand.title = included ? `Pet ${pet.id}: Lv.${from} → Lv.${to}` : "Not included";
           if (included) selectedPets.push({ id: pet.id, from, to, food });
         }
         // Round each pet independently: leftover experience cannot be transferred between pets.
@@ -190,14 +190,14 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
         for (const size of packSizes) {
           const packs = missing === null ? null : Math.ceil(missing / size);
           const totalFood = packs === null ? null : packs * size;
-          app.querySelector(`#pet-food-pack-${size}-count`).textContent = `${fmt(packs)} 包`;
-          app.querySelector(`#pet-food-pack-${size}-surplus`).textContent = missing === null ? "請先修正庫存數量" : `兌換 ${fmt(totalFood)} 個，剩餘 ${fmt(Math.max(0, inventory.owned + totalFood - inventory.required))} 個`;
+          app.querySelector(`#pet-food-pack-${size}-count`).textContent = `${fmt(packs)} packs`;
+          app.querySelector(`#pet-food-pack-${size}-surplus`).textContent = missing === null ? "Fix the inventory amount first" : `Get ${fmt(totalFood)}, ${fmt(Math.max(0, inventory.owned + totalFood - inventory.required))} left over`;
         }
-        app.querySelector("#pet-food-calculator-range").textContent = `合計需求（${selectedPets.length} 隻寵物）`;
-        app.querySelector("#pet-food-selected-ranges").textContent = selectedPets.map(pet => `寵物 ${pet.id}：Lv.${pet.from} → Lv.${pet.to}`).join("；");
-        app.querySelector("#pet-food-calculator-food").textContent = `${fmt(missing)} 個`;
-        app.querySelector("#pet-food-stock-balance").textContent = validStock ? `總需求 ${fmt(food)} 個 · 已持有 ${fmt(owned)} 個` : `總需求 ${fmt(food)} 個 · 庫存數量待修正`;
-        app.querySelector("#pet-food-calculator-summary").setAttribute("aria-label", `已選 ${selectedPets.length} 隻寵物，食品總需求 ${fmt(food)} 個，${validStock ? `已持有 ${fmt(owned)} 個，缺少 ${fmt(missing)} 個` : "庫存數量待修正"}`);
+        app.querySelector("#pet-food-calculator-range").textContent = `Total Needed (${selectedPets.length} pets)`;
+        app.querySelector("#pet-food-selected-ranges").textContent = selectedPets.map(pet => `Pet ${pet.id}: Lv.${pet.from} → Lv.${pet.to}`).join("; ");
+        app.querySelector("#pet-food-calculator-food").textContent = `${fmt(missing)} pcs`;
+        app.querySelector("#pet-food-stock-balance").textContent = validStock ? `Total ${fmt(food)} · Owned ${fmt(owned)}` : `Total ${fmt(food)} · Inventory amount needs fixing`;
+        app.querySelector("#pet-food-calculator-summary").setAttribute("aria-label", `${selectedPets.length} pets selected, ${fmt(food)} food needed in total, ${validStock ? `${fmt(owned)} owned, ${fmt(missing)} missing` : "inventory amount needs fixing"}`);
         updateExportTitle();
         updatePriceComparison(missing);
       };
@@ -212,9 +212,9 @@ function showLoadError(){app.innerHTML='<p role="alert">寵物食品資料載入
       app.setAttribute("aria-busy", "false");
     } catch (e) {
       if (revision !== routeRevision || controller.signal.aborted) return;
-      console.error("寵物食品資料載入失敗", e);
-      showLoadError("寵物食品資料", "page");
+      console.error("Failed to load pet food data", e);
+      showLoadError("Pet food data", "page");
     }
   }
 
-document.addEventListener('DOMContentLoaded',()=>{renderPetFood({title:'寵物食品需求表',data:'../game-info/data/pet-food.json'},1,new AbortController());window.GMSMAnalytics?.viewMain('pet-food-calculator');});})();
+document.addEventListener('DOMContentLoaded',()=>{renderPetFood({title:'Pet Food Requirement Table',data:'../game-info/data/pet-food.json'},1,new AbortController());window.GMSMAnalytics?.viewMain('pet-food-calculator');});})();

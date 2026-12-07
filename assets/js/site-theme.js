@@ -13,8 +13,8 @@
         const button = document.getElementById('theme-toggle');
         if (button) {
             button.setAttribute('aria-pressed', String(dark));
-            button.setAttribute('aria-label', dark ? '切換至日間模式' : '切換至夜間模式');
-            button.title = dark ? '切換至日間模式' : '切換至夜間模式';
+            button.setAttribute('aria-label', dark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+            button.title = dark ? 'Switch to Light Mode' : 'Switch to Dark Mode';
         }
         if (save) {
             try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (_) {}

@@ -31,14 +31,14 @@
                 try {
                     if (typeof image.decode === "function") await image.decode();
                 } catch (decodeError) {
-                    // 部分舊版行動瀏覽器會拒絕已完成載入圖片的 decode()，
-                    // 此時 onload 已代表圖片可正常使用，不阻止特效播放。
+                    // Some older mobile browsers reject decode() on images that have already loaded;
+                    // in that case onload already means the image is usable, so effect playback is not blocked.
                 }
                 resolve(image);
             };
             image.onerror = () => {
                 imageCache.delete(path);
-                reject(new Error(`製作特效圖集載入失敗：${path}`));
+                reject(new Error(`Failed to load craft effect atlas: ${path}`));
             };
             image.src = path;
         });
@@ -53,7 +53,7 @@
         return loadAtlas(path, priority)
             .then(() => true)
             .catch(error => {
-                console.warn(`製作特效預載失敗：${family}`, error);
+                console.warn(`Failed to preload craft effects: ${family}`, error);
                 return false;
             });
     }
@@ -348,7 +348,7 @@
     window.cr_preloadCraftEffects = preloadCraftEffects;
 })();
 
-// 威爾素材載入可靠性修正：不改 UI、不記錄素材失敗統計，只在背景自動恢復。
+// Will asset loading reliability fix: no UI changes, no failure stats; it just recovers automatically in the background.
 (() => {
     "use strict";
 

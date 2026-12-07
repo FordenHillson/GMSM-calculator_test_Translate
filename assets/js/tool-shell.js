@@ -6,20 +6,20 @@
  const fieldSelectors='.hexa-inputs,.level-setting-row,.hyper-profile-tabs,.prog-resource-stats';
  const rules={
   // Ignore keeps its original in-place BUG notice and game-version text; share spacing only.
-  ignore:{title:'無視防禦計算機'},
-  'hyper-stat':{title:'極限屬性計算機',gameVersion:'2026/07/29',remove:':scope > .hint'},
-  rune:{title:'符文計算機',gameVersion:'2026/07/29',criticalSource:'[data-tool-note=rune]'},
-  transcend:{title:'超越模擬器'},
-  craft:{title:'製作模擬器'},
-  'hexa-prog':{title:'六轉進度計算機',criticalSource:'[data-tool-note=hexa-prog]'},
-  liberation:{title:'創世解放與鍊成',gameVersion:'2026/11',criticalSource:'[data-tool-note=liberation]'},
-  'hexa-visual':{title:'HEXA 屬性模擬器'},
-  'hexa-lazy':{title:'HEXA 懶人重製表',operationSource:':scope > .hint'},
-  'hexa-reset':{title:'HEXA 重置決策模擬',operationSource:':scope > .hint'},
-  'hexa-sim':{title:'HEXA 目標機率模擬',operationSource:':scope > .hint'},
-  will:{title:'威爾二階練習機',operationSource:':scope > .hint'},
-  'acc-enhance':{title:'飾品強化模擬器'},
-  'emb-enhance':{title:'紋章模擬器'}
+  ignore:{title:'Ignore Defense Calculator'},
+  'hyper-stat':{title:'Hyper Stat Calculator',gameVersion:'2026/07/29',remove:':scope > .hint'},
+  rune:{title:'Rune Calculator',gameVersion:'2026/07/29',criticalSource:'[data-tool-note=rune]'},
+  transcend:{title:'Transcendence Simulator'},
+  craft:{title:'Crafting Simulator'},
+  'hexa-prog':{title:'6th Job Progress Calculator',criticalSource:'[data-tool-note=hexa-prog]'},
+  liberation:{title:'Genesis Liberation & Alchemy',gameVersion:'2026/11',criticalSource:'[data-tool-note=liberation]'},
+  'hexa-visual':{title:'HEXA Stat Simulator'},
+  'hexa-lazy':{title:'HEXA Quick Decision Table',operationSource:':scope > .hint'},
+  'hexa-reset':{title:'HEXA Reset Decision Simulator',operationSource:':scope > .hint'},
+  'hexa-sim':{title:'HEXA Target Probability Simulator',operationSource:':scope > .hint'},
+  will:{title:'Will Phase 2 Practice Tool',operationSource:':scope > .hint'},
+  'acc-enhance':{title:'Accessory Enhancement Simulator'},
+  'emb-enhance':{title:'Emblem Simulator'}
  };
  const watchers=new WeakSet();
  const mountedRoots=new WeakMap();
@@ -53,7 +53,7 @@
  }
  function dataNote(text,version){
   const month=formatGameMonth(version);
-  return String(text||'')+(month?'（遊戲版本'+month+'）':'');
+  return String(text||'')+(month?' (Game version '+month+')':'');
  }
  function noticeText(text,breathing=false){
   const content=make('span','site-note-text'+(breathing?' site-note-breath':''));
@@ -109,10 +109,10 @@
   if(!root||mountedRoots.get(root)?.parentElement===root)return;
   root.dataset.toolShell=config.id||config.title;
   root.classList.add('site-tool-flow');
-  const critical=(config.critical||take(root,config.criticalSource)).replace(/（遊戲版本：[^）]*）/g,'').replace(/^💡\s*提示\s*[：:]\s*/,''),operation=(config.operation||take(root,config.operationSource)||'').replace(/^↻\s*/, '');
+  const critical=(config.critical||take(root,config.criticalSource)).replace(/\s*\(Game version:[^)]*\)/g,'').replace(/^💡\s*Tip\s*:\s*/,''),operation=(config.operation||take(root,config.operationSource)||'').replace(/^↻\s*/, '');
   if(config.remove)root.querySelectorAll(config.remove).forEach(n=>n.remove());
   const notices=make('aside','site-tool-notices');
-  notices.setAttribute('aria-label','重要提醒');
+  notices.setAttribute('aria-label','Important notices');
   for(const [severity,text]of [['critical',critical],['operation',operation]]){
    if(!text)continue;
    const row=make('p','site-tool-notice');row.dataset.severity=severity;
@@ -128,7 +128,7 @@
    // Keep the prayer table's export hook (.note-panel).
    footer.replaceChildren();
    const version=make('p','');
-   version.append(make('span','site-version-line','遊戲版本 '+formatGameMonth(config.gameVersion)));
+   version.append(make('span','site-version-line','Game version '+formatGameMonth(config.gameVersion)));
    footer.append(version);root.append(footer);material(footer);
   }else config.footerNode?.remove();
   spacing(root);
@@ -249,8 +249,8 @@
    });
    root.classList.add('site-tool-flow');spacing(root);
   }
-  if(document.body.classList.contains('generator-tool'))mount(document.querySelector('main.container'),{id:'1204',title:'1204 產生器'});
-  if(document.body.classList.contains('pray-tool'))mount(document.querySelector('main.container'),{id:'pray',title:'光之聖所祈禱模擬器',operationSource:'#orientation-hint'});
+  if(document.body.classList.contains('generator-tool'))mount(document.querySelector('main.container'),{id:'1204',title:'1204 Generator'});
+  if(document.body.classList.contains('pray-tool'))mount(document.querySelector('main.container'),{id:'pray',title:'Light Sanctum Prayer Simulator',operationSource:'#orientation-hint'});
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

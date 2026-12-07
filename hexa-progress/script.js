@@ -20,20 +20,20 @@ const reqData = {
 };
 
 const coreConfig = [
-    { id: 'sk1', label: '啟源技能', type: 'skill', mandatory: false, default: true, border: '#6A3CBB', bg: 'rgba(106, 60, 187, 0.08)' },
-    { id: 'sk2', label: '技能核心 2', type: 'skill', mandatory: false, default: false, border: '#6A3CBB', bg: 'rgba(106, 60, 187, 0.08)' },
-    { id: 'ma1', label: '精通核心 1', type: 'mastery', mandatory: false, default: true, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
-    { id: 'ma2', label: '精通核心 2', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
-    { id: 'ma3', hidden: true, label: '精通核心 3', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
-    { id: 'ma4', hidden: true, label: '精通核心 4', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
-    { id: 'en1', label: '強化核心 1', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
-    { id: 'en2', label: '強化核心 2', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
-    { id: 'en3', label: '強化核心 3', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
-    { id: 'en4', label: '強化核心 4', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
-    { id: 'co1', label: '共通核心 1', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
-    { id: 'co2', label: '共通核心 2', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
-    { id: 'co3', wideOnly: true, label: '共通核心 3', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
-    { id: 'co4', wideOnly: true, label: '共通核心 4', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' }
+    { id: 'sk1', label: 'Origin Skill', type: 'skill', mandatory: false, default: true, border: '#6A3CBB', bg: 'rgba(106, 60, 187, 0.08)' },
+    { id: 'sk2', label: 'Skill Core 2', type: 'skill', mandatory: false, default: false, border: '#6A3CBB', bg: 'rgba(106, 60, 187, 0.08)' },
+    { id: 'ma1', label: 'Mastery Core 1', type: 'mastery', mandatory: false, default: true, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
+    { id: 'ma2', label: 'Mastery Core 2', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
+    { id: 'ma3', hidden: true, label: 'Mastery Core 3', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
+    { id: 'ma4', hidden: true, label: 'Mastery Core 4', type: 'mastery', mandatory: false, default: false, border: '#9D3EA8', bg: 'rgba(157, 62, 168, 0.08)' },
+    { id: 'en1', label: 'Enhancement Core 1', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
+    { id: 'en2', label: 'Enhancement Core 2', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
+    { id: 'en3', label: 'Enhancement Core 3', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
+    { id: 'en4', label: 'Enhancement Core 4', type: 'enhance', mandatory: false, default: true, border: '#73D6FF', bg: 'rgba(115, 214, 255, 0.15)' },
+    { id: 'co1', label: 'Common Core 1', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
+    { id: 'co2', label: 'Common Core 2', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
+    { id: 'co3', wideOnly: true, label: 'Common Core 3', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' },
+    { id: 'co4', wideOnly: true, label: 'Common Core 4', type: 'common', mandatory: false, default: false, border: '#4D518C', bg: 'rgba(77, 81, 140, 0.08)' }
 ];
 
 function getCumul(arr, lv) {
@@ -189,7 +189,7 @@ function saveCalculatorTabState(tabId) {
     try {
         localStorage.setItem(config.storageKey, JSON.stringify(state));
     } catch (error) {
-        console.warn(`無法儲存 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to save ${tabId} calculator data:`, error);
     }
 }
 
@@ -205,7 +205,7 @@ function restoreCalculatorTabState(tabId) {
         const savedState = localStorage.getItem(config.storageKey);
         state = savedState ? JSON.parse(savedState) : null;
     } catch (error) {
-        console.warn(`無法讀取 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to read ${tabId} calculator data:`, error);
     }
 
     if (state && typeof state === 'object') {

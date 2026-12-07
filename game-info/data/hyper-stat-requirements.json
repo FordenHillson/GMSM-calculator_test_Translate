@@ -1,6 +1,6 @@
 {
   "schema": "MapleStoryM.HyperStatRequirements.V1",
-  "title": "極限屬性",
+  "title": "Hyper Stats",
   "gameVersion": "2026/10",
   "source": {
     "file": "HyperStatPlayerTable.csv",
@@ -10,8 +10,8 @@
   "abilities": [
     {
       "id": "final-damage",
-      "name": "最終傷害",
-      "sourceName": "最終傷害增加(%)",
+      "name": "Final Damage",
+      "sourceName": "Final Damage Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -174,8 +174,8 @@
     },
     {
       "id": "max-damage",
-      "name": "最大傷害",
-      "sourceName": "最大傷害增加",
+      "name": "Max Damage",
+      "sourceName": "Max Damage Increase",
       "maxLevel": 25,
       "levels": [
         {
@@ -338,8 +338,8 @@
     },
     {
       "id": "physical-damage",
-      "name": "物理傷害",
-      "sourceName": "物理傷害增加(%)",
+      "name": "Physical Damage",
+      "sourceName": "Physical Damage Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -502,8 +502,8 @@
     },
     {
       "id": "magic-damage",
-      "name": "魔法傷害",
-      "sourceName": "魔法傷害增加(%)",
+      "name": "Magic Damage",
+      "sourceName": "Magic Damage Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -666,8 +666,8 @@
     },
     {
       "id": "critical-rate",
-      "name": "致命攻擊率",
-      "sourceName": "致命攻擊率增加(%)",
+      "name": "Critical Rate",
+      "sourceName": "Critical Rate Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -830,8 +830,8 @@
     },
     {
       "id": "critical-damage",
-      "name": "致命攻擊傷害",
-      "sourceName": "致命攻擊傷害(%)",
+      "name": "Critical Damage",
+      "sourceName": "Critical Damage Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -994,8 +994,8 @@
     },
     {
       "id": "boss-damage",
-      "name": "BOSS攻擊力",
-      "sourceName": "BOSS攻擊力增加(%)",
+      "name": "Boss Damage",
+      "sourceName": "Boss Attack Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -1158,8 +1158,8 @@
     },
     {
       "id": "exp",
-      "name": "經驗值",
-      "sourceName": "經驗值增加(%)",
+      "name": "EXP",
+      "sourceName": "EXP Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -1322,8 +1322,8 @@
     },
     {
       "id": "star-force",
-      "name": "星力",
-      "sourceName": "星力增加",
+      "name": "Starforce",
+      "sourceName": "Starforce Increase",
       "maxLevel": 20,
       "levels": [
         {
@@ -1456,8 +1456,8 @@
     },
     {
       "id": "party-exp",
-      "name": "組隊經驗",
-      "sourceName": "隊伍經驗值增加(%)",
+      "name": "Party EXP",
+      "sourceName": "Party EXP Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -1620,8 +1620,8 @@
     },
     {
       "id": "knockback-resistance",
-      "name": "格擋",
-      "sourceName": "格擋增加",
+      "name": "Stance",
+      "sourceName": "Stance Increase",
       "maxLevel": 25,
       "levels": [
         {
@@ -1784,8 +1784,8 @@
     },
     {
       "id": "fever-duration",
-      "name": "Fever Buff時間",
-      "sourceName": "增加Fever Buff時間",
+      "name": "Fever Buff Duration",
+      "sourceName": "Fever Buff Duration Increase",
       "maxLevel": 25,
       "levels": [
         {
@@ -1948,8 +1948,8 @@
     },
     {
       "id": "buff-item-duration",
-      "name": "Buff道具時間",
-      "sourceName": "增加Buff道具時間",
+      "name": "Buff Item Duration",
+      "sourceName": "Buff Item Duration Increase",
       "maxLevel": 25,
       "levels": [
         {
@@ -2112,8 +2112,8 @@
     },
     {
       "id": "ignore-damage-rate",
-      "name": "無視傷害率",
-      "sourceName": "無視傷害率增加(%)",
+      "name": "Ignore Damage Rate",
+      "sourceName": "Ignore Damage Rate Increase (%)",
       "maxLevel": 25,
       "levels": [
         {
@@ -2276,8 +2276,8 @@
     },
     {
       "id": "additional-skill-damage",
-      "name": "攻擊時追加技能傷害",
-      "sourceName": "攻擊時追加技能傷害",
+      "name": "Additional Skill Damage on Attack",
+      "sourceName": "Additional Skill Damage on Attack",
       "maxLevel": 25,
       "levels": [
         {

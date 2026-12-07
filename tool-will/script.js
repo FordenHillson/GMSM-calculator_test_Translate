@@ -5,7 +5,7 @@ window.toggleWillFullscreen = function() {
     const isNativeFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
     const isFakeFullscreen = wrapper.classList.contains('fake-fullscreen');
 
-    // 狀態 1：退出全螢幕
+    // State 1: Exit fullscreen
     if (isNativeFullscreen || isFakeFullscreen) {
         if (isNativeFullscreen) {
             if (document.exitFullscreen) document.exitFullscreen();
@@ -18,7 +18,7 @@ window.toggleWillFullscreen = function() {
         return;
     }
 
-    // 狀態 2：進入全螢幕
+    // State 2: Enter fullscreen
     const isAppleDevice = /Mac|iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
     const enterPageFullscreen = () => {
         wrapper.classList.add('fake-fullscreen');
@@ -27,7 +27,7 @@ window.toggleWillFullscreen = function() {
     };
 
     if (!isAppleDevice && (wrapper.requestFullscreen || wrapper.webkitRequestFullscreen)) {
-        // 安卓與電腦：完美原生全螢幕
+        // Android & desktop: native fullscreen
         try {
             const request = wrapper.requestFullscreen
                 ? wrapper.requestFullscreen()
@@ -37,7 +37,7 @@ window.toggleWillFullscreen = function() {
             enterPageFullscreen();
         }
     } else {
-        // iOS 方案：強制套用 fake-fullscreen 與背景鎖死
+        // iOS workaround: force fake-fullscreen and lock background scrolling
         enterPageFullscreen();
     }
 };
@@ -68,7 +68,7 @@ function will_zoomStep(amount) {
 }
 
 // =========================================================================
-// 🖼️ 【修改素材區】
+// 🖼️ [Asset Customization Area]
 // =========================================================================
 const wAssets = {
     bgSmooth: new Image(), bgCrack: new Image(), boss: new Image(),
@@ -100,7 +100,7 @@ function will_loadAssets() {
         return new Promise(resolve => {
             image.addEventListener('load', () => resolve({ key, loaded: true }), { once: true });
             image.addEventListener('error', () => {
-                console.warn(`威爾素材載入失敗：${src}`);
+                console.warn(`Failed to load Will asset: ${src}`);
                 resolve({ key, loaded: false });
             }, { once: true });
             image.src = src;
@@ -122,11 +122,11 @@ const wSprites = {
 };
 
 // =========================================================================
-// 🕷️ 終極 1:1 蜘蛛角陣型題庫設定
+// 🕷️ Ultimate 1:1 spider-leg formation question bank settings
 // =========================================================================
 const WILL_PATTERNS = [
     {
-        name: "困難混沌無地裂1 (中 ➔ 小左 ➔ 中)", crack: false, hint: "中 ➔ 小左 ➔ 中",
+        name: "Hard/Chaos, no crack 1 (Mid ➔ Slight Left ➔ Mid)", crack: false, hint: "Mid ➔ Slight Left ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.LL, POS.L2, POS.L1], top: [POS.R1, POS.R2, POS.RR] },
             { safe: POS.L1, bot: [POS.LL - 150, POS.M, POS.R1, POS.R2, POS.RR, POS.RR + 200], top: [POS.L2] },
@@ -134,7 +134,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "困難混沌無地裂2 (中 ➔ 小右 ➔ 大右 ➔ 中)", crack: false, hint: "中 ➔ 小右 ➔ 大右 ➔ 中",
+        name: "Hard/Chaos, no crack 2 (Mid ➔ Slight Right ➔ Far Right ➔ Mid)", crack: false, hint: "Mid ➔ Slight Right ➔ Far Right ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.L2, POS.R1, POS.L2, POS.RR], top: [POS.L1 - 50, POS.LL, POS.R2] },
             { safe: POS.R1, bot: [POS.L1, POS.R2], top: [POS.L2 - 50, POS.M - 50, POS.RR - 50] },
@@ -142,7 +142,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌無地裂3 (中 ➔ 大右 ➔ 小右 ➔ 中)", crack: false, hint: "中 ➔ 大右 ➔ 小右(中) ➔ 中",
+        name: "Chaos, no crack 3 (Mid ➔ Far Right ➔ Slight Right ➔ Mid)", crack: false, hint: "Mid ➔ Far Right ➔ Slight Right (Mid) ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.L2, POS.L1 + 130, POS.RR + 50], top: [POS.LL, POS.L1 - 80, ] },
             { safe: POS.R2, bot: [POS.LL, POS.L1 - 30, POS.RR - 30], top: [POS.L2 - 50, POS.M - 130, POS.M + 50] },
@@ -150,7 +150,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌無地裂4 (中 ➔ 大左 ➔ 不動 ➔ 中) ", crack: false, hint: "中 ➔ 大左 ➔ 不動 ➔ 中",
+        name: "Chaos, no crack 4 (Mid ➔ Far Left ➔ Stay ➔ Mid) ", crack: false, hint: "Mid ➔ Far Left ➔ Stay ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.LL - 70, POS.M - 80, POS.M + 100, POS.RR - 80, POS.RR + 80], top: [POS.L2 - 50, POS.R1 + 90], noDeduct: true },
             { safe: POS.L2, bot: [POS.RR - 50], top: [POS.LL - 100, POS.M - 100, POS.R1 - 120, POS.R2 - 150] },
@@ -158,7 +158,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌地裂1 (中 ➔ 大左 ➔ 更大左 ➔ 中)", crack: true, hint: "中 ➔ 大左 ➔ 更大左 ➔ 中",
+        name: "Chaos, crack 1 (Mid ➔ Far Left ➔ Farther Left ➔ Mid)", crack: true, hint: "Mid ➔ Far Left ➔ Farther Left ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.M, POS.R1 + 50, POS.R2 + 100], top: [POS.RR + 30] },
             { safe: POS.L2, bot: [POS.LL], top: [POS.L2 + 100] },
@@ -166,7 +166,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌地裂2-型態1 (中 ➔ 大右 ➔ 中)", crack: true, hint: "中 ➔ 大右 ➔ 中",
+        name: "Chaos, crack 2 - Form 1 (Mid ➔ Far Right ➔ Mid)", crack: true, hint: "Mid ➔ Far Right ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.M, POS.R1], top: [POS.LL - 150, POS.LL + 50] },
             { safe: POS.R2, bot: [POS.L2 - 80, POS.L2 + 120], top: [POS.R1 + 80, POS.R2 + 30] },
@@ -174,7 +174,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "混沌地裂3-型態2 (中 ➔ 大右 ➔ 中)", crack: true, hint: "中 ➔ 大右 ➔ 中",
+        name: "Chaos, crack 3 - Form 2 (Mid ➔ Far Right ➔ Mid)", crack: true, hint: "Mid ➔ Far Right ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.LL - 100, POS.M], top: [POS.LL, POS.R1 - 80] },
             { safe: POS.R2, bot: [POS.L2 + 70, POS.R2 + 50], top: [POS.LL + 70, POS.R1 + 70] },
@@ -182,7 +182,7 @@ const WILL_PATTERNS = [
         ]
     },
     {
-        name: "困難混沌有地裂 (中 ➔ 大左 ➔ 中)", crack: true, hint: "中 ➔ 大左 ➔ 中",
+        name: "Hard/Chaos, with crack (Mid ➔ Far Left ➔ Mid)", crack: true, hint: "Mid ➔ Far Left ➔ Mid",
         strikes: [
             { safe: POS.M, bot: [POS.LL - 100, POS.M], top: [POS.LL, POS.R1 - 80] },
             { safe: POS.R2, bot: [POS.L2 + 70, POS.R2 + 50], top: [POS.LL + 70, POS.R1 + 70] },
@@ -200,7 +200,7 @@ let mTouchLeft = false;
 let mTouchRight = false;
 let isJoyDragging = false;
 
-// 🌟 遊戲核心狀態 (包含防作弊機制與抽籤袋)
+// 🌟 Core game state (includes anti-cheat mechanism and the draw bag)
 let wGame = {
     hits: 0,
     questionsAnswered: 0,
@@ -217,17 +217,17 @@ let wGame = {
     currentHp: 1204000,
     targetHp: 1204000,
     healTimer: 0,
-    patternBag: [], // 抽籤袋
-    hasUsedHintThisGame: false // 🌟 防作弊追蹤器
+    patternBag: [], // Draw bag
+    hasUsedHintThisGame: false // 🌟 Anti-cheat tracker
 };
 
-// 🌟 背景音樂管理
+// 🌟 Background music management
 let willBgm = createDeferredAudio('../assets/audio/MirrorCage.mp3');
 willBgm.loop = true;
 willBgm.volume = 0.3;
 let isBgmPlaying = false;
 
-// 🌟 設定狀態
+// 🌟 Settings state
 let wSettings = {
     mode: 'chaos',
     endless: false,
@@ -269,7 +269,7 @@ function tickSprite(cfg, dt, loop = true) {
     }
 }
 
-// 🌟 更新設定面板
+// 🌟 Update the settings panel
 window.will_updateSettings = function() {
     let modeRadio = document.querySelector('input[name="will-mode"]:checked');
     let lengthRadio = document.querySelector('input[name="will-length"]:checked');
@@ -291,7 +291,7 @@ window.will_updateSettings = function() {
 
     if (hintCheck) wSettings.hint = hintCheck.checked;
 
-    // 🎵 處理背景音樂
+    // 🎵 Handle background music
     if (bgmCheck) {
         wSettings.bgm = bgmCheck.checked;
         if (!wSettings.bgm && isBgmPlaying) {
@@ -310,7 +310,7 @@ window.will_updateSettings = function() {
     }
 };
 
-// 🌟 點擊遊戲內暫停按鈕
+// 🌟 Click the in-game pause button
 window.will_togglePauseState = function() {
     if (wGame.phase === 'stopped') return;
     wGame.isPaused = !wGame.isPaused;
@@ -319,24 +319,24 @@ window.will_togglePauseState = function() {
 
     if (wGame.isPaused) {
         if (pauseBtn) pauseBtn.innerText = '►';
-        will_updateUI("⏸ 遊戲暫停", "#f1c40f", "點擊右上角 ► 繼續");
+        will_updateUI("⏸ Game Paused", "#f1c40f", "Click ► in the top-right to resume");
 
-        // 🌟 音樂連動：遊戲暫停時，暫停音樂 (不洗掉播放進度)
+        // 🌟 Music sync: pause the music when the game pauses (without resetting playback position)
         if (isBgmPlaying) {
             willBgm.pause();
         }
     } else {
         if (pauseBtn) pauseBtn.innerText = '❚❚';
-        will_updateUI("▶ 遊戲繼續", "#2ecc71", "準備...");
+        will_updateUI("▶ Game Resumed", "#2ecc71", "Get ready...");
 
-        // 🌟 音樂連動：遊戲繼續時，如果設定有開音樂，就「接續」播放
+        // 🌟 Music sync: when the game resumes, if music is enabled in settings, "continue" playback
         if (wSettings.bgm) {
             willBgm.play().then(() => { isBgmPlaying = true; }).catch(e => console.log(e));
         }
     }
 };
 
-// 🌟 點擊遊戲內燈泡切換提示 (結合防作弊)
+// 🌟 Click the in-game light bulb to toggle hints (with anti-cheat)
 window.will_toggleHintClick = function() {
     if (wGame.phase === 'stopped') return;
     let hintCheck = document.getElementById('will-hint-toggle');
@@ -345,23 +345,23 @@ window.will_toggleHintClick = function() {
     }
     will_updateSettings();
 
-    // 🛡️ 防作弊核心：只要這局被打開過，永遠標記作弊
+    // 🛡️ Anti-cheat core: once hints are opened in a round, it is permanently flagged
     if (wSettings.hint === true) {
         wGame.hasUsedHintThisGame = true;
     }
 };
 
-// 🌟 顯示開始畫面 (重置並停止音樂)
+// 🌟 Show the start screen (reset and stop the music)
 window.will_showStartScreen = function() {
     wGame.phase = 'stopped';
     willBgm.pause();
     isBgmPlaying = false;
 
-    // 🎯 呼叫總指揮：切換到 START 狀態
+    // 🎯 Call the central controller: switch to the START state
     will_updateUIState('START');
 };
 
-// 🌟 按下「開始」按鈕 (結合題數與防作弊初始化)
+// 🌟 Pressing the "Start" button (with question count and anti-cheat initialization)
 window.will_startGame = function() {
     will_updateSettings();
     let nameInput = document.getElementById('will-player-name').value.trim();
@@ -400,7 +400,7 @@ window.will_startGame = function() {
     wGame.healTimer = 0;
 
     const hitHud = document.getElementById('ms-hit-text');
-    if (hitHud) hitHud.innerText = `被擊中次數: 0`;
+    if (hitHud) hitHud.innerText = `Times hit: 0`;
     const hpBar = document.getElementById('ms-hp-bar');
     const hpText = document.getElementById('ms-hp-text');
     if (hpBar) hpBar.style.width = `100%`;
@@ -419,14 +419,14 @@ window.will_startGame = function() {
     const pauseBtn = document.getElementById('btn-will-pause');
     if (pauseBtn) pauseBtn.innerText = '❚❚';
 
-    // 🎯 呼叫總指揮：切換到 PLAYING 狀態 (取代了原本好幾行手動隱藏的代碼)
+    // 🎯 Call the central controller: switch to the PLAYING state (replaces several lines of manual hiding code)
     will_updateUIState('PLAYING');
 
-    will_updateUI("練習開始", "#2ecc71", "準備...");
+    will_updateUI("Practice Start", "#2ecc71", "Get ready...");
 
     willBgm.currentTime = 0;
     if (wSettings.bgm) {
-        willBgm.play().then(() => { isBgmPlaying = true; }).catch(e => console.log("需互動"));
+        willBgm.play().then(() => { isBgmPlaying = true; }).catch(e => console.log("Interaction required"));
     } else {
         isBgmPlaying = false;
     }
@@ -434,60 +434,60 @@ window.will_startGame = function() {
     wLastTime = performance.now();
 };
 
-// 🌟 顯示成績單 (純淨版：JS 僅負責邏輯，外觀交給 CSS Class)
+// 🌟 Show the score report (clean version: JS only handles logic; appearance is delegated to CSS classes)
 window.will_showResultScreen = function() {
     document.getElementById('res-name').innerText = wGame.playerName || "nickname1204";
 
-    let diffStr = "混沌";
-    if (wSettings.mode === 'hard') diffStr = "困難";
-    else if (wSettings.mode === 'random') diffStr = "動態隨機";
+    let diffStr = "Chaos";
+    if (wSettings.mode === 'hard') diffStr = "Hard";
+    else if (wSettings.mode === 'random') diffStr = "Dynamic Random";
 
     document.getElementById('res-diff').innerText = diffStr;
 
-    let modeStr = "全機制1次";
+    let modeStr = "All mechanics ×1";
     if (wSettings.isCustom) {
-        modeStr = `全機制${wSettings.customRounds}次`;
+        modeStr = `All mechanics ×${wSettings.customRounds}`;
     }
 
-    // 🛡️ JS 僅負責套用乾淨的 HTML 結構與 Class，不再寫死 Style
+    // 🛡️ JS only applies clean HTML structure and classes; no more hard-coded styles
     if (wSettings.endless) {
-        modeStr = `<span class="mode-title-wrapper">無限練習<span class="mode-subtitle note-gray">(完成 ${wGame.questionsAnswered} 題)</span></span>`;
+        modeStr = `<span class="mode-title-wrapper">Endless Practice<span class="mode-subtitle note-gray">(completed ${wGame.questionsAnswered} question(s))</span></span>`;
     } else if (wGame.questionsAnswered < wGame.totalQuestions) {
-        modeStr = `<span class="mode-title-wrapper">${modeStr}<span class="mode-subtitle note-red">(未完成)</span></span>`;
+        modeStr = `<span class="mode-title-wrapper">${modeStr}<span class="mode-subtitle note-red">(incomplete)</span></span>`;
     }
 
     document.getElementById('res-mode').innerHTML = modeStr;
-    document.getElementById('res-hint').innerText = wGame.hasUsedHintThisGame ? "已開啟" : "未開啟";
+    document.getElementById('res-hint').innerText = wGame.hasUsedHintThisGame ? "Used" : "Not used";
 
-    // 🌟 完美通關變色處理 (必須 0次 + 完整通關 才亮綠色)
+    // 🌟 Perfect-clear color handling (must be 0 hits AND a full clear to turn green)
     const hitValueElem = document.getElementById('res-hits');
     hitValueElem.innerText = wGame.hits;
 
     const hitWrapper = hitValueElem.parentElement;
     hitWrapper.removeAttribute('style');
 
-    // 🛡️ 新增嚴格判斷：0次 且 (是無限模式 或 答題數達到總題數) 才算真正完美
+    // 🛡️ New strict check: 0 hits AND (endless mode OR all questions answered) counts as truly perfect
     let isPerfectClear = (wGame.hits === 0) && (wSettings.endless || wGame.questionsAnswered >= wGame.totalQuestions);
 
     if (isPerfectClear) {
         hitWrapper.classList.remove('hit-danger');
         hitWrapper.classList.add('hit-success');
     } else {
-        // 有被擊中，或者「雖然 0 次但未完成」，一律給紅色！
+        // If hit at all, or "0 hits but incomplete", always show red!
         hitWrapper.classList.remove('hit-success');
         hitWrapper.classList.add('hit-danger');
     }
 
-    // 🎯 呼叫總指揮：切換到 RESULT 狀態
+    // 🎯 Call the central controller: switch to the RESULT state
     will_updateUIState('RESULT');
 };
 
-// 🌟 🏁 提早結算功能 (純結算，不強制增加擊中次數)
+// 🌟 🏁 Early finish feature (pure scoring; does not force-add hit counts)
 window.will_forceEndGame = function() {
     if (wGame.phase === 'stopped' || wGame.phase === 'victory') return;
 
     wGame.phase = 'victory';
-    will_updateUI("提早結算", "#f1c40f", "計算成績中...");
+    will_updateUI("Early Finish", "#f1c40f", "Calculating results...");
 
     setTimeout(() => {
         will_showResultScreen();
@@ -506,7 +506,7 @@ window.will_updateVolume = function() {
     }
 };
 
-// 🌟 遊戲初始化綁定
+// 🌟 Game initialization bindings
 function will_init() {
     if (!wCanvas) return;
     wCanvas.width = WORLD_W;
@@ -533,19 +533,19 @@ function will_init() {
     requestAnimationFrame(will_gameLoop);
 }
 
-// 🌟 智慧選題系統 (支援原有固定題庫與全新動態隨機模式)
+// 🌟 Smart pattern picker (supports the original fixed question bank and the new dynamic random mode)
 function will_pickNextPattern() {
     // =========================================================================
-    // 🌟 新增：如果玩家選取了全新的「動態隨機」模式
+    // 🌟 New: when the player selects the brand-new "Dynamic Random" mode
     // =========================================================================
     if (wSettings.mode === 'random') {
         const lanes = [POS.LL, POS.L2, POS.L1, POS.M, POS.R1, POS.R2, POS.RR];
-        const isCrack = Math.random() < 0.5; // 50% 機率有地裂，50% 無地裂
+        const isCrack = Math.random() < 0.5; // 50% chance of a ground crack, 50% chance of none
         let randomStrikes = [];
-        let lastSafeIdx = 3; // 第一波安全區從中央(M)開始算，防暴走
+        let lastSafeIdx = 3; // The first wave's safe zone starts from the center (M) to prevent wild swings
 
         for (let s = 0; s < 3; s++) {
-            // 演算法防呆：下一波的安全軌道，只能在上一波的左右一格內 (-1, 0, 1)
+            // Algorithm sanity check: the next wave's safe lane can only shift one slot left/right (-1, 0, 1)
             let shift = Math.floor(Math.random() * 3) - 1;
             let currentSafeIdx = lastSafeIdx + shift;
             if (currentSafeIdx < 0) currentSafeIdx = 0;
@@ -557,14 +557,14 @@ function will_pickNextPattern() {
             let topLegs = [];
 
             if (isCrack === false) {
-                // 【無地裂模式：閃躲腳】安全區絕不生腳，其餘軌道 40% 機率長蜘蛛腳
+                // [No-crack mode: dodge the legs] The safe zone never spawns legs; other lanes have a 40% chance to grow spider legs
                 for (let i = 0; i < lanes.length; i++) {
                     if (i === currentSafeIdx) continue;
                     if (Math.random() < 0.4) botLegs.push(lanes[i]);
                     if (Math.random() < 0.4) topLegs.push(lanes[i]);
                 }
             } else {
-                // 【有地裂模式：接住腳】安全區必生蜘蛛腳讓玩家踩，其餘軌道 15% 機率生出干擾干擾腳
+                // [Crack mode: catch the legs] The safe zone always spawns a spider leg for the player to step on; other lanes have a 15% chance to spawn decoy legs
                 let legType = Math.random();
                 if (legType < 0.4) {
                     botLegs.push(safeX);
@@ -587,18 +587,18 @@ function will_pickNextPattern() {
             randomStrikes.push({ safe: safeX, bot: botLegs, top: topLegs });
         }
 
-        // 🎯 核心防爆技巧：把現場臨時印製的隨機題目塞到第 8 號虛擬槽位，0~7 號原本題庫動都不會動！
+        // 🎯 Core safety trick: stash the freshly generated random pattern into virtual slot 8, so slots 0–7 of the original bank stay untouched!
         WILL_PATTERNS[8] = {
-            name: `動態隨機機制 (${isCrack ? "有地裂" : "無地裂"})`,
+            name: `Dynamic random mechanic (${isCrack ? "with crack" : "no crack"})`,
             crack: isCrack,
-            hint: isCrack ? "請找腳踩進去！" : "請避開所有腳！",
+            hint: isCrack ? "Find a leg and step on it!" : "Avoid all the legs!",
             strikes: randomStrikes
         };
-        return 8; // 叫遊戲引擎直接去讀取第 8 號槽位
+        return 8; // Tell the game engine to read slot 8 directly
     }
 
     // =========================================================================
-    // 🔒 原本的固定題庫邏輯，100% 完整保留，完全沒變動！
+    // 🔒 The original fixed question-bank logic, 100% preserved and untouched!
     // =========================================================================
     let allowedIndices = (wSettings.mode === 'hard') ? [0, 1, 7] : [0, 1, 2, 3, 4, 5, 6];
 
@@ -692,29 +692,29 @@ function will_updateUI(text, color, subtext = "") {
     }
 }
 
-// 🌟 智慧型提示文字動態翻譯機
+// 🌟 Smart dynamic hint-text translator
 function will_getHintText(currPattern) {
     if (!wSettings.hint) return " ";
-    // 如果是原本的固定模式，直接回傳原廠寫好的 hint 即可
-    if (wSettings.mode !== 'random') return `提示: ${currPattern.hint}`;
+    // For the original fixed modes, simply return the pre-written hint
+    if (wSettings.mode !== 'random') return `Hint: ${currPattern.hint}`;
 
-    // 如果是全新的動態隨機模式，自動將隨機座標 (870, 440) 翻譯成精美文字路徑！
+    // For the new dynamic random mode, automatically translate the random coordinates (870, 440) into a nice text path!
     let pathNames = currPattern.strikes.map(s => {
-        if (s.safe === POS.M) return "中";
-        if (s.safe === POS.L1) return "小左";
-        if (s.safe === POS.L2) return "大左";
-        if (s.safe === POS.LL) return "極左";
-        if (s.safe === POS.R1) return "小右";
-        if (s.safe === POS.R2) return "大右";
-        if (s.safe === POS.RR) return "極右";
-        return "未知";
+        if (s.safe === POS.M) return "Mid";
+        if (s.safe === POS.L1) return "Slight Left";
+        if (s.safe === POS.L2) return "Far Left";
+        if (s.safe === POS.LL) return "Farthest Left";
+        if (s.safe === POS.R1) return "Slight Right";
+        if (s.safe === POS.R2) return "Far Right";
+        if (s.safe === POS.RR) return "Farthest Right";
+        return "Unknown";
     }).join(" ➔ ");
 
-    return `提示 [${currPattern.crack ? "接腳" : "躲腳"}]: ${pathNames}`;
+    return `Hint [${currPattern.crack ? "catch legs" : "dodge legs"}]: ${pathNames}`;
 }
 
 // =========================================================================
-// 🎮 遊戲 UI 狀態中央控制器 (純淨防誤殺版)
+// 🎮 Central game UI state controller (clean, no-accidental-hiding edition)
 // =========================================================================
 function will_updateUIState(state) {
     const startOverlay = document.getElementById('will-start-overlay');
@@ -778,7 +778,7 @@ function will_nextQuestion() {
 
     if (!wSettings.endless && wGame.questionsAnswered >= wGame.totalQuestions) {
         wGame.phase = 'victory';
-        will_updateUI("練習完成", "#f1c40f", "計算成績中...");
+        will_updateUI("Practice Complete", "#f1c40f", "Calculating results...");
 
         setTimeout(() => {
             will_showResultScreen();
@@ -819,7 +819,7 @@ function will_update(dt) {
     tickSprite(wSprites.boss, dt);
 
     // ============================================
-    // 🌟 在這裡貼上這段：更新受擊特效 (播完就自動關閉)
+    // 🌟 Update the hit effect (auto-disables when the animation finishes)
     // ============================================
     if (wSprites.hitEffect.active) {
         wSprites.hitEffect.tick += dt;
@@ -827,31 +827,31 @@ function will_update(dt) {
             wSprites.hitEffect.tick = 0;
             wSprites.hitEffect.curr++;
             if (wSprites.hitEffect.curr >= wSprites.hitEffect.frames) {
-                wSprites.hitEffect.active = false; // 9幀播完，關閉特效
+                wSprites.hitEffect.active = false; // All 9 frames played; disable the effect
             }
         }
     }
 
     // ============================================
-    // 🌟 新增：Boss 自動追蹤玩家系統
+    // 🌟 Boss auto-tracking system that follows the player
     // ============================================
     let distToPlayer = wPlayer.x - wBoss.x;
     let absDist = Math.abs(distToPlayer);
 
-    // 當距離超過我們設定的「保持距離」時，Boss 才會開始移動
+    // The boss only starts moving once the distance exceeds our configured "keep distance"
     if (absDist > CONFIG.boss.followDistance) {
-        let dir = distToPlayer > 0 ? 1 : -1; // 1 代表往右走，-1 代表往左走
+        let dir = distToPlayer > 0 ? 1 : -1; // 1 means walking right, -1 means walking left
         let moveDistance = CONFIG.boss.speed * (dt / 16.666);
 
-        // 防抖動處理：如果王已經快貼到保持距離了，就直接定位，避免前後瘋狂抽搐
+        // Anti-jitter handling: if the boss is nearly at the keep distance, snap into position to avoid twitching back and forth
         if (absDist - CONFIG.boss.followDistance < moveDistance) {
             wBoss.x = wPlayer.x - (dir * CONFIG.boss.followDistance);
         } else {
-            wBoss.x += dir * moveDistance; // Boss 移動
+            wBoss.x += dir * moveDistance; // Move the boss
         }
     }
 
-    // 讓王永遠盯著玩家的方向看
+    // Keep the boss always facing the player
     wBoss.facing = distToPlayer > 0 ? 'right' : 'left';
 
     if (wGame.flashRed > 0) wGame.flashRed -= dt;
@@ -887,7 +887,7 @@ function will_update(dt) {
 
             let qNumStr = wSettings.endless ? `${wGame.questionsAnswered + 1}` : `${wGame.questionsAnswered + 1}/${wGame.totalQuestions}`;
             let hintStr = will_getHintText(currPattern);
-            will_updateUI(`第 ${qNumStr} 題`, "white", hintStr);
+            will_updateUI(`Question ${qNumStr}`, "white", hintStr);
         }
 
         if (wGame.phase === 'warn' || wGame.phase === 'strike' || wGame.phase === 'idle') {
@@ -917,18 +917,18 @@ function will_update(dt) {
                 let isHit = currPattern.crack ? !inDangerZone : inDangerZone;
 
                 if (isHit) {
-                    // 🌟 觸發特效：每次被打中都從第 0 幀開始播
+                    // 🌟 Trigger the effect: every hit restarts playback from frame 0
                     wSprites.hitEffect.active = true;
                     wSprites.hitEffect.curr = 0;
                     wSprites.hitEffect.tick = 0;
 
                     wSprites.hitEffect.hitX = wPlayer.x;
-                    // 同時鎖定 Y 軸，這樣就算之後王飄高了，特效依然在原地爆炸
+                    // Also lock the Y axis, so even if the boss floats up later, the effect still explodes in place
                     wSprites.hitEffect.hitY = CONFIG.pos.floorY - 70;
 
                     if (currentStrike.noDeduct) {
                         wGame.flashRed = 500;
-                        will_updateUI("此被擊中次數不增加", "#f39c12", " ");
+                        will_updateUI("This hit does not add to the count", "#f39c12", " ");
                     } else {
                         wGame.hits++;
                         wGame.flashRed = 500;
@@ -937,28 +937,28 @@ function will_update(dt) {
                         wGame.healTimer = 600;
 
                         const hitHud = document.getElementById('ms-hit-text');
-                        if (hitHud) hitHud.innerText = `被擊中次數: ${wGame.hits}`;
+                        if (hitHud) hitHud.innerText = `Times hit: ${wGame.hits}`;
                     }
                 }
             }
             if (wGame.timer <= 0) {
                 wGame.phase = 'idle';
                 wGame.timer = CONFIG.time.idle;
-                // 🌟 這裡保持乾淨！不要在這裡洗掉文字，讓提示文字可以「活過」接下來的 300ms
+                // 🌟 Keep this spot clean! Don't wipe the text here, so the hint can "survive" the upcoming 300ms
             }
         }
         else if (wGame.phase === 'idle' && wGame.timer <= 0) {
             // ============================================
-            // 🌟 核心修正：搬到這裡！等 300ms 空窗期「結束」，下一波蜘蛛腳準備出來前才洗掉文字
+            // 🌟 Core fix: moved here! Only wipe the text after the 300ms gap "ends", right before the next wave of spider legs comes out
             // ============================================
             let currPattern = WILL_PATTERNS[wGame.currentPatternIdx];
             let qNumStr = wSettings.endless ? `${wGame.questionsAnswered + 1}` : `${wGame.questionsAnswered + 1}/${wGame.totalQuestions}`;
             let hintStr = will_getHintText(currPattern);
-            will_updateUI(`第 ${qNumStr} 題`, "white", hintStr);
+            will_updateUI(`Question ${qNumStr}`, "white", hintStr);
 
             wGame.strikeIndex++;
             if (wGame.strikeIndex >= currPattern.strikes.length) {
-                will_updateUI("✅ 本題結束！", "#2ecc71", " ");
+                will_updateUI("✅ Question complete!", "#2ecc71", " ");
                 wGame.phase = 'next_wait';
                 wGame.timer = 1000;
             } else {
@@ -1006,8 +1006,8 @@ function will_draw() {
         will_drawSprite(wCtx, wAssets.crack, wSprites.crack, CONFIG.pos.crackX, CONFIG.pos.crackY, CONFIG.scale.crack, false, 'center');
     }
 
-    // 🌟 將原本寫死的 WORLD_CENTER 改成 wBoss.x，並加上轉身機制
-    let isBossFlipped = (wBoss.facing === 'right'); // 假設你的王圖預設是面向左
+    // 🌟 Replaced the hard-coded WORLD_CENTER with wBoss.x and added a turn-around mechanic
+    let isBossFlipped = (wBoss.facing === 'right'); // Assumes your boss sprite faces left by default
     will_drawSprite(wCtx, wAssets.boss, wSprites.boss, wBoss.x, CONFIG.pos.bossY, CONFIG.scale.boss, isBossFlipped, 'bottom-center');
 
     if ((wGame.phase === 'warn' || wGame.phase === 'strike' || wGame.phase === 'idle') && wGame.strikeIndex < currPattern.strikes.length) {
@@ -1029,10 +1029,10 @@ function will_draw() {
     //}
 
     // ============================================
-    // 🌟 貼上這段：畫出受擊特效
+    // 🌟 Draw the hit effect
     // ============================================
     if (wSprites.hitEffect.active) {
-        // 使用 'center' 對齊，並將 Y 軸設定在 floorY - 70 (大約是玩家身體中心點)
+        // Use 'center' alignment and set the Y axis to floorY - 70 (roughly the player's body center)
         will_drawSprite(wCtx, wAssets.hitEffect, wSprites.hitEffect, wSprites.hitEffect.hitX, wSprites.hitEffect.hitY, CONFIG.scale.hitEffect, false, 'center');
     }
 
@@ -1068,8 +1068,8 @@ function will_gameLoop(timestamp) {
 
 
 document.addEventListener('DOMContentLoaded',()=>{
- const start=document.getElementById('will-start-btn');start.disabled=true;start.textContent='素材載入中…';
- will_loadAssets().finally(()=>{start.disabled=false;start.textContent='開始';});
+ const start=document.getElementById('will-start-btn');start.disabled=true;start.textContent='Loading assets…';
+ will_loadAssets().finally(()=>{start.disabled=false;start.textContent='Start';});
  will_init();window.GMSMSimulatorSettings.decorateTab('will');window.GMSMAnalytics?.viewMain('will');
 });
 window.addEventListener('pagehide',()=>{willGameActive=false;willBgm.pause();isBgmPlaying=false;});

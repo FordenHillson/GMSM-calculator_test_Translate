@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-TW" class="site-theme glass-theme">
+<html lang="en" class="site-theme glass-theme">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>紋章模擬器｜楓之谷M 也許有用的工具</title>
-<meta name="description" content="楓之谷M 紋章模擬器">
-<meta property="og:title" content="紋章模擬器｜楓之谷M 也許有用的工具">
-<meta property="og:description" content="楓之谷M 紋章模擬器">
+<title>Emblem Simulator | MapleStory M Maybe-Useful Tools</title>
+<meta name="description" content="MapleStory M Emblem Simulator">
+<meta property="og:title" content="Emblem Simulator | MapleStory M Maybe-Useful Tools">
+<meta property="og:description" content="MapleStory M Emblem Simulator">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/sim-emblem-enhance/">
 <link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/sim-emblem-enhance/">
@@ -28,23 +28,23 @@
 <script src="../assets/js/site-analytics.js?v=20261202-hyper1" data-site-analytics-surface="emb-enhance"></script>
 </head>
 <body class="standalone-tool emblem-tool"><main class="container">
-<header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span></a><div class="unified-current" aria-current="page">紋章模擬器</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+<header class="site-header"><h1 class="site-title">MapleStory M Maybe-Useful Tools</h1><nav class="unified-nav" aria-label="Page navigation"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../" onclick="if(location.protocol==='file:')this.href='../index.html'"><span class="back-chevron" aria-hidden="true">‹</span><span>Main Menu</span></a><div class="unified-current" aria-current="page">Emblem Simulator</div><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to Dark Mode" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
     <div id="tab-emb-enhance" class="emblem-workspace active">
         <div class="msm-forge-ui" id="emb-game-ui-container">
 
             <div class="forge-header">
-                鐵匠鋪 <div class="forge-info-icon"><span>i</span></div>
+                Blacksmith <div class="forge-info-icon"><span>i</span></div>
             </div>
 
             <div class="forge-body">
                 <div class="forge-sidebar">
-                    <div class="menu-item">合成</div>
-                    <div class="menu-item">星力強化</div>
-                    <div class="menu-item">變更屬性</div>
-                    <div class="menu-item">附加屬性變更</div>
-                    <div class="menu-item">傳承</div>
-                    <div class="menu-item">超越</div>
-                    <div class="menu-item active">紋章</div>
+                    <div class="menu-item">Fuse</div>
+                    <div class="menu-item">Starforce Enhance</div>
+                    <div class="menu-item">Change Stats</div>
+                    <div class="menu-item">Bonus Stats Change</div>
+                    <div class="menu-item">Transfer</div>
+                    <div class="menu-item">Transcend</div>
+                    <div class="menu-item active">Emblem</div>
                 </div>
 
                 <div class="forge-main">
@@ -54,8 +54,8 @@
                     </div>
 
                     <div class="emb-tabs">
-                        <div class="emb-tab active">強化</div>
-                        <div class="emb-tab inactive">分解</div>
+                        <div class="emb-tab active">Enhance</div>
+                        <div class="emb-tab inactive">Disassemble</div>
                     </div>
 
                     <div class="emb-top-section">
@@ -68,11 +68,11 @@
                                 <div id="emb-ui-star-badge" class="equip-badge-star"><span>M</span></div>
                                 <div id="emb-ui-lv-badge" class="equip-badge-lv"><span>Lv.70</span></div>
                             </div>
-                            <div class="emb-equip-name" id="emb-ui-equip-name">航海師十字鎚</div>
+                            <div class="emb-equip-name" id="emb-ui-equip-name">AbsoLab Cross Hammer</div>
                         </div>
 
                         <div class="emb-stat-col">
-                            <div class="emb-emblem-name">殘忍的紋章</div>
+                            <div class="emb-emblem-name">Cruel Emblem</div>
                             <div class="emb-lv-row">
                                 <span class="emb-lv-text">Lv.<span id="emb-ui-curr-lv">5</span></span>
                                 <span class="emb-lv-arrow">»</span>
@@ -87,7 +87,7 @@
 
                     <div class="emb-mid-section">
                         <div class="emb-mid-hint">
-                            強化時，追加使用楓幣和材料後，<br>可增加成功機率。
+                            When enhancing, spending extra Mesos and materials<br>increases the success rate.
                         </div>
 
                         <div class="emb-mat-area">
@@ -96,11 +96,11 @@
                             </div>
                             <div class="emb-rate-col">
                                 <div class="emb-rate-row">
-                                    <span class="emb-rate-label">成功機率</span>
+                                    <span class="emb-rate-label">Success Rate</span>
                                     <span class="emb-rate-val-s" id="emb-ui-prob-s">20%</span>
                                 </div>
                                 <div class="emb-rate-row">
-                                    <span class="emb-rate-label">維持率</span>
+                                    <span class="emb-rate-label">Maintain Rate</span>
                                     <span class="emb-rate-val-m" id="emb-ui-prob-m">80%</span>
                                 </div>
                             </div>
@@ -110,23 +110,23 @@
                             <button class="emb-ctrl-btn emb-ctrl-btn-minus" onclick="emb_changeMat(-1)">−</button>
                             <div class="emb-ctrl-display"><span id="emb-ui-mat-curr">1</span> / <span id="emb-ui-mat-max">5</span></div>
                             <button class="emb-ctrl-btn emb-ctrl-btn-plus" onclick="emb_changeMat(1)">+</button>
-                            <button class="emb-ctrl-btn emb-ctrl-max" id="emb-ui-mat-max-btn" onclick="emb_setMaxMat()">最大</button>
+                            <button class="emb-ctrl-btn emb-ctrl-max" id="emb-ui-mat-max-btn" onclick="emb_setMaxMat()">Max</button>
                         </div>
                     </div>
 
                     <div class="sec-bottom" style="background-color: #FCFCFC;">
                         <div class="coin-box">
-                            <img src="../assets/common/icon_楓幣.png?v=meso-asset1" alt="楓幣" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'">
+                            <img src="../assets/common/icon_楓幣.png?v=meso-asset1" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'">
                             <span>1,204</span>
                         </div>
-                        <button class="btn-action-tr" id="btn-emb-action" onclick="emb_executeEnhance()">紋章強化</button>
+                        <button class="btn-action-tr" id="btn-emb-action" onclick="emb_executeEnhance()">Emblem Enhance</button>
                     </div>
                 </div>
             </div>
         </div>
 
         <div class="emb-premium-external-panel is-disabled" id="emb-ui-premium-row" aria-disabled="true">
-            <div class="emb-premium-label" role="img" aria-label="優質混沌紋章的痕跡" title="優質混沌紋章的痕跡">
+            <div class="emb-premium-label" role="img" aria-label="Premium Chaos Emblem Trace" title="Premium Chaos Emblem Trace">
                 <img src="../assets/emblem/Item_優質混沌紋章的痕跡.png" alt="" onerror="this.style.display='none'">
             </div>
             <div class="emb-controller-wrap emb-premium-controller" id="emb-ui-premium-controller">
@@ -135,23 +135,23 @@
                     <span id="emb-ui-premium-curr">0</span>
                 </div>
                 <button class="emb-ctrl-btn emb-ctrl-btn-plus" onclick="emb_changePremiumMat(1)" disabled>+</button>
-                <button class="emb-ctrl-btn emb-ctrl-max" onclick="emb_setMaxPremiumMat()" disabled>最大</button>
+                <button class="emb-ctrl-btn emb-ctrl-max" onclick="emb_setMaxPremiumMat()" disabled>Max</button>
             </div>
         </div>
 
         <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
             <div class="settings-title">
-                <span>⚙️ 紋章模擬器設定</span>
-                <button id="btn-sound-toggle-emb" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="emb_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 音效：開啟</span></button>
+                <span>⚙️ Emblem Simulator Settings</span>
+                <button id="btn-sound-toggle-emb" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="emb_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 Sound: On</span></button>
             </div>
 
             <div class="setting-row">
-                <label>裝備選擇：</label>
+                <label>Equipment:</label>
                 <select id="emb-equip-select" onchange="emb_changeEquip()" style="width: 160px;"></select>
             </div>
 
             <div class="setting-row">
-                <label>目前紋章等級：</label>
+                <label>Current Emblem Level:</label>
                 <select id="emb-lv-select" onchange="emb_forceStateChange()" style="width: 80px;">
                     <option value="1">Lv.1</option>
                     <option value="2">Lv.2</option>
@@ -171,12 +171,12 @@
             </div>
 
             <div class="stats-text" id="emb-stats-container"></div>
-            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="emb_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">重新模擬 (清除所有狀態)</span></button>
+            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="emb_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Restart Simulation (clear all state)</span></button>
         </div></div>
 
         <div class="modal-backdrop" id="emb-result-modal">
             <div class="modal-box acc-modal-box">
-                <div class="modal-header" id="emb-m-title">紋章強化成功</div>
+                <div class="modal-header" id="emb-m-title">Emblem Enhancement Success</div>
 
                 <div class="m-enh-grey-top">
                     <div class="emb-img-box">
@@ -188,13 +188,13 @@
                         <div id="emb-m-lv-badge" class="equip-badge-lv"><span>Lv.70</span></div>
                     </div>
 
-                    <div class="m-item-name" id="emb-m-equip-name">航海師十字鎚</div>
-                    <div class="m-fail-text acc-m-attempts" id="emb-m-attempts-text">累積強化 <span class="acc-m-attempts-num">0</span> 次</div>
+                    <div class="m-item-name" id="emb-m-equip-name">AbsoLab Cross Hammer</div>
+                    <div class="m-fail-text acc-m-attempts" id="emb-m-attempts-text">Total attempts: <span class="acc-m-attempts-num">0</span></div>
 
                     <div class="emb-m-lv-row">
-                        <span class="emb-m-lv-old">Lv.<span id="emb-m-old-lv">5</span> 紋章</span>
+                        <span class="emb-m-lv-old">Lv.<span id="emb-m-old-lv">5</span> Emblem</span>
                         <span class="emb-m-lv-arr">>></span>
-                        <span class="emb-m-lv-new" id="emb-m-new-lv-color">Lv.<span id="emb-m-new-lv">6</span> 紋章</span>
+                        <span class="emb-m-lv-new" id="emb-m-new-lv-color">Lv.<span id="emb-m-new-lv">6</span> Emblem</span>
                     </div>
                 </div>
 
@@ -204,7 +204,7 @@
                 </div>
 
                 <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="emb_closeResult()">確認</button>
+                    <button class="m-btn" onclick="emb_closeResult()">OK</button>
                 </div>
             </div>
         </div>

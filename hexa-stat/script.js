@@ -88,9 +88,9 @@ function updateVisualUI() {
         probC = remProb / 2;
     }
 
-    document.getElementById('vprob-a').innerText = '強化機率：' + (vA < 10 ? formatProb(probA) : 'MAX');
-    document.getElementById('vprob-b').innerText = '強化機率：' + (vB < 10 ? formatProb(probB) : 'MAX');
-    document.getElementById('vprob-c').innerText = '強化機率：' + (vC < 10 ? formatProb(probC) : 'MAX');
+    document.getElementById('vprob-a').innerText = 'Enhance Rate: ' + (vA < 10 ? formatProb(probA) : 'MAX');
+    document.getElementById('vprob-b').innerText = 'Enhance Rate: ' + (vB < 10 ? formatProb(probB) : 'MAX');
+    document.getElementById('vprob-c').innerText = 'Enhance Rate: ' + (vC < 10 ? formatProb(probC) : 'MAX');
 
     document.getElementById('v-clicks').innerText = vClicks;
 
@@ -127,7 +127,7 @@ function toggleMute() {
     isMuted = !isMuted;
     const muteBtn = document.getElementById('btn-mute-v');
     const caption = muteBtn.querySelector('.liquid-surface-content') || muteBtn;
-    caption.textContent = isMuted ? '🔇 音效：關閉' : '🔊 音效：開啟';
+    caption.textContent = isMuted ? '🔇 Sound: Off' : '🔊 Sound: On';
     muteBtn.classList.toggle('muted', isMuted);
     muteBtn.setAttribute('aria-pressed', String(isMuted));
     if (typeof gtag === 'function') {
@@ -143,7 +143,7 @@ function clickVisualEnhance() {
 
     if (!isMuted) {
         enhanceSound.currentTime = 0;
-        enhanceSound.play().catch(error => { console.log("音效撥放失敗：", error); });
+        enhanceSound.play().catch(error => { console.log("Sound playback failed:", error); });
     }
 
     let cost = getHexaCost(vA);
@@ -173,7 +173,7 @@ function clickVisualEnhance10x() {
 
     if (!isMuted) {
         enhanceSound.currentTime = 0;
-        enhanceSound.play().catch(error => { console.log("音效撥放失敗：", error); });
+        enhanceSound.play().catch(error => { console.log("Sound playback failed:", error); });
     }
 
     for (let i = 0; i < rolls; i++) {
@@ -201,7 +201,7 @@ function clickVisualEnhance10x() {
 
 function resetVisual() {
     if (vClicks < 10) {
-        alert("⚠️ 依據真實遊戲設定，必須點滿 10 次才能重置喔！");
+        alert("⚠️ Per the real in-game rules, you must enhance a full 10 times before you can reset!");
         return;
     }
     resetCountTracker++;

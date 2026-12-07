@@ -21,25 +21,25 @@ const calculatorPersistenceConfig = {
 const restoredCalculatorTabs=new Set();
 const LIBERATION_TOTAL_TRACES = 13500;
 const liberationStages = [
-    { phase: '階段 II', roman: 'II', name: '黑暗的痕跡', traces: 500, image: '../assets/liberation/stage/Img_Quest_02.png' },
-    { phase: '階段 III', roman: 'III', name: '時間大神官阿卡伊農的行蹤', traces: 1000, image: '../assets/liberation/stage/Img_Quest_03.png' },
-    { phase: '階段 V', roman: 'V', name: '暴君梅格耐斯和赤紅魔女希拉的痕跡', traces: 1500, image: '../assets/liberation/stage/Img_Quest_05.png' },
-    { phase: '階段 VI', roman: 'VI', name: '翼之主史烏的痕跡', traces: 1500, image: '../assets/liberation/stage/Img_Quest_06.png' },
-    { phase: '階段 VIII', roman: 'VIII', name: '獅子王凡雷恩和破滅的劍戴米安的痕跡', traces: 2000, image: '../assets/liberation/stage/Img_Quest_08.png' },
-    { phase: '階段 IX', roman: 'IX', name: '惡夢的主人露希妲的痕跡', traces: 2000, image: '../assets/liberation/stage/Img_Quest_09.png' },
-    { phase: '階段 X', roman: 'X', name: '蜘蛛之王威爾的痕跡', traces: 2500, image: '../assets/liberation/stage/Img_Quest_10.png' },
-    { phase: '階段 XI', roman: 'XI', name: '最後的痕跡', traces: 2500, image: '../assets/liberation/stage/Img_Quest_11.png' }
+    { phase: 'Phase II', roman: 'II', name: 'Traces of Darkness', traces: 500, image: '../assets/liberation/stage/Img_Quest_02.png' },
+    { phase: 'Phase III', roman: 'III', name: 'Whereabouts of Arkarium, High Priest of Time', traces: 1000, image: '../assets/liberation/stage/Img_Quest_03.png' },
+    { phase: 'Phase V', roman: 'V', name: 'Traces of Tyrant Magnus and Crimson Witch Hilla', traces: 1500, image: '../assets/liberation/stage/Img_Quest_05.png' },
+    { phase: 'Phase VI', roman: 'VI', name: 'Traces of Lotus, Master of Wings', traces: 1500, image: '../assets/liberation/stage/Img_Quest_06.png' },
+    { phase: 'Phase VIII', roman: 'VIII', name: 'Traces of Lion King Von Leon and Damien, Sword of Destruction', traces: 2000, image: '../assets/liberation/stage/Img_Quest_08.png' },
+    { phase: 'Phase IX', roman: 'IX', name: 'Traces of Lucid, Master of Nightmares', traces: 2000, image: '../assets/liberation/stage/Img_Quest_09.png' },
+    { phase: 'Phase X', roman: 'X', name: 'Traces of Will, King of Spiders', traces: 2500, image: '../assets/liberation/stage/Img_Quest_10.png' },
+    { phase: 'Phase XI', roman: 'XI', name: 'The Final Trace', traces: 2500, image: '../assets/liberation/stage/Img_Quest_11.png' }
 ];
 
 const liberationBosses = [
-    { id: 'black-mage', name: '黑魔法師', cycle: '每月', image: '../assets/liberation/boss/黑魔法師.png', ticket: '../assets/liberation/ticket/黑魔法師入場券.png', options: [{ value: 'hard', label: '困難', traces: 300 }], monthly: true },
-    { id: 'dunkel', name: '頓凱爾', cycle: '每週', image: '../assets/liberation/boss/頓凱爾.png', ticket: '../assets/liberation/ticket/頓凱爾入場券.png', options: [{ value: 'hard', label: '困難', traces: 50 }] },
-    { id: 'verus-hilla', name: '真希拉', cycle: '每週', image: '../assets/liberation/boss/真希拉.png', ticket: '../assets/liberation/ticket/真希拉入場券.png', options: [{ value: 'hard', label: '困難', traces: 35 }, { value: 'normal', label: '普通', traces: 30 }] },
-    { id: 'will', name: '威爾', cycle: '每週', image: '../assets/liberation/boss/威爾.png', ticket: '../assets/liberation/ticket/威爾入場券.png', options: [{ value: 'chaos', label: '混沌', traces: 45 }, { value: 'hard', label: '困難', traces: 25 }] },
-    { id: 'darknell', name: '戴斯克', cycle: '每週', image: '../assets/liberation/boss/戴斯克.png', ticket: '../assets/liberation/ticket/戴斯克入場券.png', options: [{ value: 'hard', label: '困難', traces: 20 }] },
-    { id: 'lucid', name: '露希妲', cycle: '每週', image: '../assets/liberation/boss/露希妲.png', ticket: '../assets/liberation/ticket/露希妲入場券.png', options: [{ value: 'chaos', label: '混沌', traces: 40 }, { value: 'hard', label: '困難', traces: 15 }] },
-    { id: 'damien', name: '戴米安', cycle: '每週', image: '../assets/liberation/boss/戴米安.png', ticket: '../assets/liberation/ticket/戴米安入場券.png', options: [{ value: 'hard', label: '困難', traces: 15 }, { value: 'normal', label: '普通', traces: 10 }] },
-    { id: 'lotus', name: '史烏', cycle: '每週', image: '../assets/liberation/boss/史烏.png', ticket: '../assets/liberation/ticket/史烏入場券.png', options: [{ value: 'hard', label: '困難', traces: 5 }] }
+    { id: 'black-mage', name: 'Black Mage', cycle: 'Monthly', image: '../assets/liberation/boss/黑魔法師.png', ticket: '../assets/liberation/ticket/黑魔法師入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 300 }], monthly: true },
+    { id: 'dunkel', name: 'Darknell', cycle: 'Weekly', image: '../assets/liberation/boss/頓凱爾.png', ticket: '../assets/liberation/ticket/頓凱爾入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 50 }] },
+    { id: 'verus-hilla', name: 'Verus Hilla', cycle: 'Weekly', image: '../assets/liberation/boss/真希拉.png', ticket: '../assets/liberation/ticket/真希拉入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 35 }, { value: 'normal', label: 'Normal', traces: 30 }] },
+    { id: 'will', name: 'Will', cycle: 'Weekly', image: '../assets/liberation/boss/威爾.png', ticket: '../assets/liberation/ticket/威爾入場券.png', options: [{ value: 'chaos', label: 'Chaos', traces: 45 }, { value: 'hard', label: 'Hard', traces: 25 }] },
+    { id: 'darknell', name: 'Gloom', cycle: 'Weekly', image: '../assets/liberation/boss/戴斯克.png', ticket: '../assets/liberation/ticket/戴斯克入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 20 }] },
+    { id: 'lucid', name: 'Lucid', cycle: 'Weekly', image: '../assets/liberation/boss/露希妲.png', ticket: '../assets/liberation/ticket/露希妲入場券.png', options: [{ value: 'chaos', label: 'Chaos', traces: 40 }, { value: 'hard', label: 'Hard', traces: 15 }] },
+    { id: 'damien', name: 'Damien', cycle: 'Weekly', image: '../assets/liberation/boss/戴米安.png', ticket: '../assets/liberation/ticket/戴米安入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 15 }, { value: 'normal', label: 'Normal', traces: 10 }] },
+    { id: 'lotus', name: 'Lotus', cycle: 'Weekly', image: '../assets/liberation/boss/史烏.png', ticket: '../assets/liberation/ticket/史烏入場券.png', options: [{ value: 'hard', label: 'Hard', traces: 5 }] }
 ];
 
 function liberationTodayValue() {
@@ -49,7 +49,7 @@ function liberationTodayValue() {
 }
 
 function liberationFormatNumber(value) {
-    return Math.max(0, Math.round(Number(value) || 0)).toLocaleString('zh-TW');
+    return Math.max(0, Math.round(Number(value) || 0)).toLocaleString('en-US');
 }
 
 function liberationReadNumber(id) {
@@ -73,7 +73,7 @@ function liberationGetCustomBossOption(prefix, boss, toggleId) {
     const input = document.getElementById(`${prefix}-${boss.id}-custom-traces`);
     const raw = String(input?.value || '').trim();
     if (!raw) return null;
-    return { value: 'custom', label: '自訂', traces: liberationReadNumber(input.id) };
+    return { value: 'custom', label: 'Custom', traces: liberationReadNumber(input.id) };
 }
 
 function liberationSyncBossCustomMode(prefix, toggleId, listId) {
@@ -101,7 +101,7 @@ function liberationSyncPassOptions() {
         if (!select) return;
         boss.options.forEach(option => {
             const entry = Array.from(select.options).find(item => item.value === option.value);
-            if (entry) entry.textContent = `${option.label} · ${option.traces * multiplier} 痕跡`;
+            if (entry) entry.textContent = `${option.label} · ${option.traces * multiplier} Traces`;
         });
     });
 }
@@ -197,13 +197,13 @@ function initLiberationCalculator() {
             ? `<img src="${stage.image}" alt="${stage.phase} ${stage.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span hidden>${stage.roman}</span>`
             : `<span>${stage.roman}</span>`;
         const artClass = stage.image ? 'liberation-stage-art has-image' : 'liberation-stage-art';
-        return `<button type="button" class="liberation-stage-card" data-stage-index="${index}" aria-pressed="false" onclick="liberationSelectStage(${index})" title="選擇${stage.phase}｜${stage.name}｜需求 ${liberationFormatNumber(stage.traces)} 痕跡"><div class="${artClass}">${stageArt}</div><div class="liberation-stage-copy"><span class="liberation-stage-number">${stage.phase}</span><strong>${stage.name}</strong><small>${liberationFormatNumber(stage.traces)} 痕跡</small><span class="liberation-stage-cumulative">累積 ${liberationFormatNumber(cumulative)}</span></div></button>`;
+        return `<button type="button" class="liberation-stage-card" data-stage-index="${index}" aria-pressed="false" onclick="liberationSelectStage(${index})" title="Select ${stage.phase} | ${stage.name} | Requires ${liberationFormatNumber(stage.traces)} Traces"><div class="${artClass}">${stageArt}</div><div class="liberation-stage-copy"><span class="liberation-stage-number">${stage.phase}</span><strong>${stage.name}</strong><small>${liberationFormatNumber(stage.traces)} Traces</small><span class="liberation-stage-cumulative">Cumulative ${liberationFormatNumber(cumulative)}</span></div></button>`;
     }).join('');
 
     bossList.innerHTML = liberationBosses.map(boss => {
-        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} 痕跡</option>`).join('');
-        const difficultyControl = `<select class="liberation-boss-difficulty" id="liberation-${boss.id}-difficulty"><option value="">未設定</option>${options}</select><input class="liberation-boss-custom-traces" id="liberation-${boss.id}-custom-traces" type="text" aria-label="${boss.name}自訂獎勵" inputmode="numeric" placeholder="自訂痕跡" autocomplete="off">`;
-        return `<article class="liberation-boss-card" data-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>可得 <b class="liberation-boss-reward">0</b> 痕跡</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name}入場券"><img src="${boss.ticket}" alt="${boss.name}入場券" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>券</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name}入場券張數"><button type="button" onclick="liberationAdjustTickets('${boss.id}', -1)" aria-label="減少${boss.name}入場券">−</button><input id="liberation-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name}入場券張數" autocomplete="off"><button type="button" onclick="liberationAdjustTickets('${boss.id}', 1)" aria-label="增加${boss.name}入場券">＋</button></div></div></div></article>`;
+        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} Traces</option>`).join('');
+        const difficultyControl = `<select class="liberation-boss-difficulty" id="liberation-${boss.id}-difficulty"><option value="">Not set</option>${options}</select><input class="liberation-boss-custom-traces" id="liberation-${boss.id}-custom-traces" type="text" aria-label="${boss.name} custom reward" inputmode="numeric" placeholder="Custom Traces" autocomplete="off">`;
+        return `<article class="liberation-boss-card" data-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>Gain <b class="liberation-boss-reward">0</b> Traces</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name} Entry Ticket"><img src="${boss.ticket}" alt="${boss.name} Entry Ticket" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>Tix</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name} Entry Ticket count"><button type="button" onclick="liberationAdjustTickets('${boss.id}', -1)" aria-label="Decrease ${boss.name} Entry Tickets">−</button><input id="liberation-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name} Entry Ticket count" autocomplete="off"><button type="button" onclick="liberationAdjustTickets('${boss.id}', 1)" aria-label="Increase ${boss.name} Entry Tickets">＋</button></div></div></div></article>`;
     }).join('');
 
     const dateInput = document.getElementById('liberation-reference-date');
@@ -343,7 +343,7 @@ function liberationUpdateUI() {
         }
     });
     const stageElement = document.getElementById('liberation-current-stage');
-    if (stageElement) stageElement.textContent = traces >= LIBERATION_TOTAL_TRACES ? '已完成解放' : `${selectedStage.phase} · ${selectedStage.name}`;
+    if (stageElement) stageElement.textContent = traces >= LIBERATION_TOTAL_TRACES ? 'Liberation Complete' : `${selectedStage.phase} · ${selectedStage.name}`;
 
     const visualStage = selectedStage;
     const visualImage = document.getElementById('liberation-current-stage-image');
@@ -371,10 +371,10 @@ function liberationUpdateUI() {
     const forecastDate = document.getElementById('liberation-forecast-date');
     const remainingDays = document.getElementById('liberation-remaining-days');
     if (!forecast) {
-        if (forecastDate) forecastDate.textContent = '請設定可完成王';
+        if (forecastDate) forecastDate.textContent = 'Set clearable bosses first';
         if (remainingDays) remainingDays.textContent = '—';
     } else if (forecast.completed) {
-        if (forecastDate) forecastDate.textContent = '已完成解放';
+        if (forecastDate) forecastDate.textContent = 'Liberation Complete';
         if (remainingDays) remainingDays.textContent = '0';
     } else {
         if (forecastDate) forecastDate.textContent = liberationFormatDate(forecast.date);
@@ -405,7 +405,7 @@ function liberationReset() {
 }
 
 /* ========================================== */
-/* 創世鍊成計算機                              */
+/* Genesis Alchemy Calculator                 */
 /* ========================================== */
 const GENESIS_ALCHEMY_REQUIREMENTS = [{"level": 1, "attack": 1000, "damage": 5.0, "rate": 100, "material": 1, "mesos": 500000000}, {"level": 2, "attack": 1300, "damage": 6.0, "rate": 50.0, "material": 2000, "mesos": 500000000}, {"level": 3, "attack": 1600, "damage": 7.0, "rate": 50.0, "material": 2050, "mesos": 500000000}, {"level": 4, "attack": 1900, "damage": 8.0, "rate": 50.0, "material": 2150, "mesos": 500000000}, {"level": 5, "attack": 2200, "damage": 9.0, "rate": 50.0, "material": 2200, "mesos": 500000000}, {"level": 6, "attack": 2500, "damage": 10.0, "rate": 50.0, "material": 2300, "mesos": 500000000}, {"level": 7, "attack": 2800, "damage": 11.0, "rate": 50.0, "material": 2400, "mesos": 500000000}, {"level": 8, "attack": 3100, "damage": 12.0, "rate": 45.0, "material": 2450, "mesos": 500000000}, {"level": 9, "attack": 3400, "damage": 13.0, "rate": 45.0, "material": 2550, "mesos": 500000000}, {"level": 10, "attack": 3700, "damage": 14.0, "rate": 40.0, "material": 2650, "mesos": 500000000}, {"level": 11, "attack": 4000, "damage": 15.0, "rate": 40.0, "material": 2750, "mesos": 500000000}, {"level": 12, "attack": 4300, "damage": 16.0, "rate": 35.0, "material": 2800, "mesos": 500000000}, {"level": 13, "attack": 4600, "damage": 17.0, "rate": 35.0, "material": 2900, "mesos": 500000000}, {"level": 14, "attack": 4900, "damage": 18.0, "rate": 30.0, "material": 3000, "mesos": 500000000}, {"level": 15, "attack": 5200, "damage": 19.0, "rate": 30.0, "material": 3150, "mesos": 500000000}, {"level": 16, "attack": 5500, "damage": 20.0, "rate": 25.0, "material": 3250, "mesos": 500000000}, {"level": 17, "attack": 5800, "damage": 21.0, "rate": 25.0, "material": 3350, "mesos": 500000000}, {"level": 18, "attack": 6100, "damage": 22.0, "rate": 20.0, "material": 3450, "mesos": 500000000}, {"level": 19, "attack": 6400, "damage": 23.0, "rate": 20.0, "material": 3600, "mesos": 500000000}, {"level": 20, "attack": 6700, "damage": 24.0, "rate": 20.0, "material": 3700, "mesos": 500000000}, {"level": 21, "attack": 7000, "damage": 25.0, "rate": 15.0, "material": 3850, "mesos": 500000000}, {"level": 22, "attack": 7300, "damage": 26.0, "rate": 15.0, "material": 4000, "mesos": 500000000}, {"level": 23, "attack": 7600, "damage": 27.0, "rate": 15.0, "material": 4100, "mesos": 500000000}, {"level": 24, "attack": 7900, "damage": 28.0, "rate": 15.0, "material": 4250, "mesos": 500000000}, {"level": 25, "attack": 8200, "damage": 29.0, "rate": 10.0, "material": 4400, "mesos": 500000000}, {"level": 26, "attack": 8500, "damage": 30.0, "rate": 10.0, "material": 4550, "mesos": 500000000}, {"level": 27, "attack": 8800, "damage": 31.0, "rate": 10.0, "material": 4750, "mesos": 500000000}, {"level": 28, "attack": 9100, "damage": 32.0, "rate": 10.0, "material": 4900, "mesos": 500000000}, {"level": 29, "attack": 9400, "damage": 33.0, "rate": 10.0, "material": 5050, "mesos": 500000000}, {"level": 30, "attack": 9700, "damage": 34.0, "rate": 10.0, "material": 5250, "mesos": 500000000}];
 const GENESIS_ALCHEMY_MAX_LEVEL = GENESIS_ALCHEMY_REQUIREMENTS.length;
@@ -465,7 +465,7 @@ function genesisAlchemyNormalizeState() {
     try {
         applyFreshDefaults = localStorage.getItem(GENESIS_ALCHEMY_DEFAULTS_VERSION_KEY) !== '1';
     } catch (error) {
-        console.warn('無法讀取創世鍊成預設設定：', error);
+        console.warn('Unable to read Genesis Alchemy default settings:', error);
     }
 
     if (current && (!validCurrent || current.value === '')) current.value = '0';
@@ -484,7 +484,7 @@ function genesisAlchemyNormalizeState() {
         try {
             localStorage.setItem(GENESIS_ALCHEMY_DEFAULTS_VERSION_KEY, '1');
         } catch (error) {
-            console.warn('無法儲存創世鍊成預設設定：', error);
+            console.warn('Unable to save Genesis Alchemy default settings:', error);
         }
     }
 }
@@ -535,21 +535,21 @@ function initGenesisAlchemyCalculator() {
     const tableRows = document.getElementById('genesis-alchemy-table-rows');
     if (!panel || !currentSelect || !targetSelect || !bossList || !tableRows || panel.dataset.initialized === 'true') return;
 
-    currentSelect.innerHTML = '<option value="0">尚未鍊成</option>' + Array.from(
+    currentSelect.innerHTML = '<option value="0">Not alchemized yet</option>' + Array.from(
         { length: GENESIS_ALCHEMY_MAX_LEVEL },
-        (_, index) => `<option value="${index + 1}">第${index + 1}階</option>`
+        (_, index) => `<option value="${index + 1}">Stage ${index + 1}</option>`
     ).join('');
     targetSelect.innerHTML = Array.from(
         { length: GENESIS_ALCHEMY_MAX_LEVEL },
-        (_, index) => `<option value="${index + 1}"${index === GENESIS_ALCHEMY_MAX_LEVEL - 1 ? ' selected' : ''}>第${index + 1}階</option>`
+        (_, index) => `<option value="${index + 1}"${index === GENESIS_ALCHEMY_MAX_LEVEL - 1 ? ' selected' : ''}>Stage ${index + 1}</option>`
     ).join('');
 
-    document.getElementById('genesis-alchemy-stage').innerHTML = Array.from({ length: GENESIS_ALCHEMY_MAX_LEVEL }, (_, i) => `<option value="${i + 1}">第${i + 1}階</option>`).join('');
+    document.getElementById('genesis-alchemy-stage').innerHTML = Array.from({ length: GENESIS_ALCHEMY_MAX_LEVEL }, (_, i) => `<option value="${i + 1}">Stage ${i + 1}</option>`).join('');
 
     bossList.innerHTML = liberationBosses.map(boss => {
-        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} 殘像</option>`).join('');
-        const difficultyControl = `<select class="liberation-boss-difficulty" id="genesis-alchemy-${boss.id}-difficulty"><option value="">不計入</option>${options}</select><input class="liberation-boss-custom-traces" id="genesis-alchemy-${boss.id}-custom-traces" type="text" aria-label="${boss.name}自訂獎勵" inputmode="numeric" placeholder="自訂殘像" autocomplete="off">`;
-        return `<article class="liberation-boss-card" data-alchemy-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>可得 <b class="genesis-alchemy-boss-reward">0</b> 殘像</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name}入場券"><img src="${boss.ticket}" alt="${boss.name}入場券" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>券</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name}入場券張數"><button type="button" onclick="genesisAlchemyAdjustTickets('${boss.id}', -1)" aria-label="減少${boss.name}入場券">−</button><input id="genesis-alchemy-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name}入場券張數" autocomplete="off"><button type="button" onclick="genesisAlchemyAdjustTickets('${boss.id}', 1)" aria-label="增加${boss.name}入場券">＋</button></div></div></div></article>`;
+        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} Afterimages</option>`).join('');
+        const difficultyControl = `<select class="liberation-boss-difficulty" id="genesis-alchemy-${boss.id}-difficulty"><option value="">Excluded</option>${options}</select><input class="liberation-boss-custom-traces" id="genesis-alchemy-${boss.id}-custom-traces" type="text" aria-label="${boss.name} custom reward" inputmode="numeric" placeholder="Custom Afterimages" autocomplete="off">`;
+        return `<article class="liberation-boss-card" data-alchemy-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>Gain <b class="genesis-alchemy-boss-reward">0</b> Afterimages</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name} Entry Ticket"><img src="${boss.ticket}" alt="${boss.name} Entry Ticket" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>Tix</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name} Entry Ticket count"><button type="button" onclick="genesisAlchemyAdjustTickets('${boss.id}', -1)" aria-label="Decrease ${boss.name} Entry Tickets">−</button><input id="genesis-alchemy-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name} Entry Ticket count" autocomplete="off"><button type="button" onclick="genesisAlchemyAdjustTickets('${boss.id}', 1)" aria-label="Increase ${boss.name} Entry Tickets">＋</button></div></div></div></article>`;
     }).join('');
 
     tableRows.innerHTML = Array.from({ length: GENESIS_ALCHEMY_MAX_LEVEL }, (_, index) => {
@@ -559,8 +559,8 @@ function initGenesisAlchemyCalculator() {
             ? '../assets/liberation/material/創世鍊成石.png'
             : '../assets/liberation/material/黑暗的殘像.png';
         const requirement = GENESIS_ALCHEMY_REQUIREMENTS[index];
-        const materialText = `${isFirstLevel ? '鍊成石' : '殘像'} ×${liberationFormatNumber(requirement.material)}`;
-        return `<div class="genesis-alchemy-table-row data-row" role="row"><span class="genesis-alchemy-table-level" role="rowheader"><b>第${level}階</b></span><span class="genesis-alchemy-table-material" role="cell"><span><img src="${materialImage}" alt="">${materialText}</span></span><span class="genesis-alchemy-table-rate" role="cell"><b>${requirement.rate}%</b></span><span class="genesis-alchemy-table-attack" role="cell"><b>${liberationFormatNumber(genesisAlchemyAttack(level))}</b></span><span class="genesis-alchemy-table-damage" role="cell"><b>${requirement.damage}%</b></span></div>`;
+        const materialText = `${isFirstLevel ? 'Alchemy Stone' : 'Afterimages'} ×${liberationFormatNumber(requirement.material)}`;
+        return `<div class="genesis-alchemy-table-row data-row" role="row"><span class="genesis-alchemy-table-level" role="rowheader"><b>Stage ${level}</b></span><span class="genesis-alchemy-table-material" role="cell"><span><img src="${materialImage}" alt="">${materialText}</span></span><span class="genesis-alchemy-table-rate" role="cell"><b>${requirement.rate}%</b></span><span class="genesis-alchemy-table-attack" role="cell"><b>${liberationFormatNumber(genesisAlchemyAttack(level))}</b></span><span class="genesis-alchemy-table-damage" role="cell"><b>${requirement.damage}%</b></span></div>`;
     }).join('');
 
     window.GMSMGlass?.decorateAction(document.getElementById('genesis-alchemy-next-stage'));
@@ -587,11 +587,11 @@ function genesisAlchemyUpdateUI() {
     const next = document.getElementById('genesis-alchemy-next-stage');
     next.disabled = targetLevel >= GENESIS_ALCHEMY_MAX_LEVEL;
     const nextCaption = next.querySelector(':scope > .liquid-surface-content') || next;
-    nextCaption.textContent = next.disabled ? '已是最後一階' : '下一階段';
+    nextCaption.textContent = next.disabled ? 'Final stage reached' : 'Next Stage';
     const successRate = document.getElementById('genesis-alchemy-success-rate');
     const successStage = document.getElementById('genesis-alchemy-success-stage');
     if (successRate) successRate.textContent = `${GENESIS_ALCHEMY_REQUIREMENTS[targetLevel - 1].rate}%`;
-    if (successStage) successStage.textContent = `第${targetLevel}階`;
+    if (successStage) successStage.textContent = `Stage ${targetLevel}`;
 
     const heldAfterimages = liberationReadNumber('genesis-alchemy-current-afterimages');
     const plannedRequirements = GENESIS_ALCHEMY_REQUIREMENTS.filter(row => row.level > currentLevel && row.level <= targetLevel);
@@ -620,10 +620,10 @@ function genesisAlchemyUpdateUI() {
     const forecastDate = document.getElementById('genesis-alchemy-forecast-date');
     const remainingDays = document.getElementById('genesis-alchemy-remaining-days');
     if (!forecast) {
-        if (forecastDate) forecastDate.textContent = '請設定可完成王';
+        if (forecastDate) forecastDate.textContent = 'Set clearable bosses first';
         if (remainingDays) remainingDays.textContent = '—';
     } else if (forecast.completed) {
-        if (forecastDate) forecastDate.textContent = requiredAfterimages === 0 ? '無需追加殘像' : '殘像已足夠';
+        if (forecastDate) forecastDate.textContent = requiredAfterimages === 0 ? 'No extra Afterimages needed' : 'Materials sufficient';
         if (remainingDays) remainingDays.textContent = '0';
     } else {
         if (forecastDate) forecastDate.textContent = liberationFormatDate(forecast.date);
@@ -639,11 +639,11 @@ function genesisAlchemyUpdateUI() {
     if (mesos) mesos.textContent = liberationFormatNumber(neededMesos);
     if (stones) stones.textContent = liberationFormatNumber(neededStones);
     if (currentAttack) currentAttack.textContent = liberationFormatNumber(genesisAlchemyAttack(currentLevel));
-    if (attackGain) attackGain.textContent = `達標增加 +${liberationFormatNumber(genesisAlchemyAttack(targetLevel) - genesisAlchemyAttack(currentLevel))}`;
+    if (attackGain) attackGain.textContent = `Gain at target +${liberationFormatNumber(genesisAlchemyAttack(targetLevel) - genesisAlchemyAttack(currentLevel))}`;
 
     const currentDamage = currentLevel ? GENESIS_ALCHEMY_REQUIREMENTS[currentLevel - 1].damage : 0;
     document.getElementById('genesis-alchemy-current-damage').textContent = `${currentDamage}%`;
-    document.getElementById('genesis-alchemy-damage-gain').textContent = `達標增加 +${GENESIS_ALCHEMY_REQUIREMENTS[targetLevel - 1].damage - currentDamage}%`;
+    document.getElementById('genesis-alchemy-damage-gain').textContent = `Gain at target +${GENESIS_ALCHEMY_REQUIREMENTS[targetLevel - 1].damage - currentDamage}%`;
 
     window.GMSMGenesisLayout?.update();
 }
@@ -680,7 +680,7 @@ function genesisAlchemyReset() {
 }
 
 /* ========================================== */
-/* 創世鍊成石兌換                              */
+/* Genesis Alchemy Stone Exchange             */
 /* ========================================== */
 const GENESIS_STONE_EXCHANGE_COST = 20000;
 
@@ -723,9 +723,9 @@ function initGenesisStoneCalculator() {
     if (!panel || !input || !bossList || panel.dataset.initialized === 'true') return;
 
     bossList.innerHTML = liberationBosses.map(boss => {
-        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} 殘像</option>`).join('');
-        const difficultyControl = `<select class="liberation-boss-difficulty" id="genesis-stone-${boss.id}-difficulty"><option value="">不計入</option>${options}</select><input class="liberation-boss-custom-traces" id="genesis-stone-${boss.id}-custom-traces" type="text" aria-label="${boss.name}自訂獎勵" inputmode="numeric" placeholder="自訂殘像" autocomplete="off">`;
-        return `<article class="liberation-boss-card" data-stone-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>可得 <b class="genesis-stone-boss-reward">0</b> 殘像</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name}入場券"><img src="${boss.ticket}" alt="${boss.name}入場券" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>券</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name}入場券張數"><button type="button" onclick="genesisStoneAdjustTickets('${boss.id}', -1)" aria-label="減少${boss.name}入場券">−</button><input id="genesis-stone-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name}入場券張數" autocomplete="off"><button type="button" onclick="genesisStoneAdjustTickets('${boss.id}', 1)" aria-label="增加${boss.name}入場券">＋</button></div></div></div></article>`;
+        const options = boss.options.map((option, optionIndex) => `<option value="${option.value}"${optionIndex === 0 ? ' selected' : ''}>${option.label} · ${option.traces} Afterimages</option>`).join('');
+        const difficultyControl = `<select class="liberation-boss-difficulty" id="genesis-stone-${boss.id}-difficulty"><option value="">Excluded</option>${options}</select><input class="liberation-boss-custom-traces" id="genesis-stone-${boss.id}-custom-traces" type="text" aria-label="${boss.name} custom reward" inputmode="numeric" placeholder="Custom Afterimages" autocomplete="off">`;
+        return `<article class="liberation-boss-card" data-stone-boss-id="${boss.id}"><div class="liberation-boss-art"><img src="${boss.image}" alt="${boss.name}" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><span class="liberation-boss-art-placeholder" hidden>${boss.name}</span><b>${boss.cycle}</b></div><div class="liberation-boss-body"><header><strong>${boss.name}</strong><span>Gain <b class="genesis-stone-boss-reward">0</b> Afterimages</span></header><div class="liberation-boss-controls">${difficultyControl}</div><div class="liberation-ticket-row"><span class="liberation-ticket-icon" title="${boss.name} Entry Ticket"><img src="${boss.ticket}" alt="${boss.name} Entry Ticket" onerror="this.hidden=true; this.nextElementSibling.hidden=false"><i hidden>Tix</i></span><div class="liberation-ticket-stepper" role="group" aria-label="${boss.name} Entry Ticket count"><button type="button" onclick="genesisStoneAdjustTickets('${boss.id}', -1)" aria-label="Decrease ${boss.name} Entry Tickets">−</button><input id="genesis-stone-${boss.id}-tickets" type="text" inputmode="numeric" aria-label="${boss.name} Entry Ticket count" autocomplete="off"><button type="button" onclick="genesisStoneAdjustTickets('${boss.id}', 1)" aria-label="Increase ${boss.name} Entry Tickets">＋</button></div></div></div></article>`;
     }).join('');
 
     const dateInput = document.getElementById('genesis-stone-reference-date');
@@ -784,7 +784,7 @@ function genesisStoneUpdateUI() {
     if (neededElement) neededElement.textContent = liberationFormatNumber(needed);
 
     if (!forecast) {
-        if (forecastDate) forecastDate.textContent = '請設定可完成王';
+        if (forecastDate) forecastDate.textContent = 'Set clearable bosses first';
         if (remainingDays) remainingDays.textContent = '—';
     } else {
         if (forecastDate) forecastDate.textContent = liberationFormatDate(forecast.date);
@@ -867,7 +867,7 @@ function saveCalculatorTabState(tabId) {
     try {
         localStorage.setItem(config.storageKey, JSON.stringify(state));
     } catch (error) {
-        console.warn(`無法儲存 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to save ${tabId} calculator data:`, error);
     }
 }
 
@@ -883,7 +883,7 @@ function restoreCalculatorTabState(tabId) {
         const savedState = localStorage.getItem(config.storageKey);
         state = savedState ? JSON.parse(savedState) : null;
     } catch (error) {
-        console.warn(`無法讀取 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to read ${tabId} calculator data:`, error);
     }
 
     if (state && typeof state === 'object') {

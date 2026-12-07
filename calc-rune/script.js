@@ -12,12 +12,12 @@ const arcaneRuneCosts = [
 ];
 
 const arcaneRuneSymbols = [
-    { id: 'vanishing', name: '消逝的旅途', short: '旅', tone: 'violet', image: '../assets/runes/icon_消逝的旅途.png', costs: arcaneRuneCosts },
-    { id: 'chu-chu', name: '啾啾艾爾蘭', short: '啾', tone: 'aqua', image: '../assets/runes/icon_啾啾艾爾蘭.png', costs: arcaneRuneCosts },
-    { id: 'lachelein', name: '拉契爾恩', short: '契', tone: 'rose', image: '../assets/runes/icon_拉契爾恩.png', costs: arcaneRuneCosts },
-    { id: 'arcana', name: '阿爾卡娜', short: '卡', tone: 'indigo', image: '../assets/runes/icon_阿爾卡娜.png', costs: arcaneRuneCosts },
-    { id: 'morass', name: '魔菈斯', short: '菈', tone: 'amber', image: '../assets/runes/icon_魔菈斯.png', costs: arcaneRuneCosts },
-    { id: 'esfera', name: '艾斯佩拉', short: '艾', tone: 'blue', image: '../assets/runes/icon_艾斯佩拉.png', costs: arcaneRuneCosts }
+    { id: 'vanishing', name: 'Vanishing Journey', short: 'VJ', tone: 'violet', image: '../assets/runes/icon_消逝的旅途.png', costs: arcaneRuneCosts },
+    { id: 'chu-chu', name: 'Chu Chu Island', short: 'CC', tone: 'aqua', image: '../assets/runes/icon_啾啾艾爾蘭.png', costs: arcaneRuneCosts },
+    { id: 'lachelein', name: 'Lachelein', short: 'La', tone: 'rose', image: '../assets/runes/icon_拉契爾恩.png', costs: arcaneRuneCosts },
+    { id: 'arcana', name: 'Arcana', short: 'Ar', tone: 'indigo', image: '../assets/runes/icon_阿爾卡娜.png', costs: arcaneRuneCosts },
+    { id: 'morass', name: 'Morass', short: 'Mo', tone: 'amber', image: '../assets/runes/icon_魔菈斯.png', costs: arcaneRuneCosts },
+    { id: 'esfera', name: 'Esfera', short: 'Es', tone: 'blue', image: '../assets/runes/icon_艾斯佩拉.png', costs: arcaneRuneCosts }
 ];
 
 const authenticRuneRequirements = [13, 33, 53, 73, 93, 113, 133, 153, 173, 193];
@@ -27,20 +27,20 @@ const esetraAuthenticRuneCosts = [
 ];
 const cerniumAuthenticRuneCosts = [...esetraAuthenticRuneCosts];
 const authenticRuneSymbols = [
-    { id: 'esetra', region: '愛琳', name: '埃賽特拉', short: '埃', tone: 'aqua', image: '../assets/runes/icon_埃賽特拉.png', costs: esetraAuthenticRuneCosts },
-    { id: 'aer', region: '愛琳', name: '阿埃爾（아에르）', short: '阿', tone: 'rose', image: '../assets/runes/icon_阿埃爾.png', locked: true },
+    { id: 'esetra', region: 'Elin', name: 'Esetra', short: 'Es', tone: 'aqua', image: '../assets/runes/icon_埃賽特拉.png', costs: esetraAuthenticRuneCosts },
+    { id: 'aer', region: 'Elin', name: 'Aer (아에르)', short: 'Ae', tone: 'rose', image: '../assets/runes/icon_阿埃爾.png', locked: true },
     {
         id: 'cernium',
-        region: '格蘭蒂斯',
-        name: '賽爾尼溫',
-        short: '賽',
+        region: 'Grandis',
+        name: 'Cernium',
+        short: 'Ce',
         tone: 'indigo',
         image: '../assets/runes/icon_賽爾尼溫.png',
         costs: cerniumAuthenticRuneCosts,
         provisionalCosts: true
     },
-    { id: 'arcs', region: '格蘭蒂斯', name: '阿爾克斯', short: '克', tone: 'amber', image: '../assets/runes/icon_阿爾克斯.png', locked: true },
-    { id: 'odium', region: '格蘭蒂斯', name: '奧迪溫', short: '奧', tone: 'blue', image: '../assets/runes/icon_奧迪溫.png', locked: true }
+    { id: 'arcs', region: 'Grandis', name: 'Arcus', short: 'Ar', tone: 'amber', image: '../assets/runes/icon_阿爾克斯.png', locked: true },
+    { id: 'odium', region: 'Grandis', name: 'Odium', short: 'Od', tone: 'blue', image: '../assets/runes/icon_奧迪溫.png', locked: true }
 ];
 const runeStorageKey = 'gmsm-rune-calculator-state-v1';
 let runeStateReady = false;
@@ -73,29 +73,29 @@ function initRuneCalculator() {
 
             <div class="rune-card-inputs">
                 <label>
-                    <span>目前等級</span>
-                    <select id="rune-current-${symbol.id}" aria-label="${symbol.name}目前等級" onchange="handleRuneLevelChange('${symbol.id}')">
+                    <span>Current Level</span>
+                    <select id="rune-current-${symbol.id}" aria-label="${symbol.name} current level" onchange="handleRuneLevelChange('${symbol.id}')">
                         ${runeLevelOptions(1)}
                     </select>
                 </label>
                 <label>
-                    <span>已投入成長值</span>
+                    <span>Invested Growth</span>
                     <div class="rune-progress-input site-value-centered">
-                        <input id="rune-progress-${symbol.id}" type="text" inputmode="numeric" value="0" aria-label="${symbol.name}已投入成長值" oninput="updateRuneCard('${symbol.id}')">
-                        <small class="site-value-affix site-value-suffix">個</small>
+                        <input id="rune-progress-${symbol.id}" type="text" inputmode="numeric" value="0" aria-label="${symbol.name} invested growth" oninput="updateRuneCard('${symbol.id}')">
+                        <small class="site-value-affix site-value-suffix">pcs</small>
                     </div>
-                    <small class="rune-current-requirement" id="rune-next-requirement-${symbol.id}">升級需要 15</small>
+                    <small class="rune-current-requirement" id="rune-next-requirement-${symbol.id}">Upgrade requires 15</small>
                 </label>
                 <label>
-                    <span>目標等級</span>
-                    <select id="rune-target-${symbol.id}" aria-label="${symbol.name}目標等級" onchange="updateRuneCard('${symbol.id}')">
+                    <span>Target Level</span>
+                    <select id="rune-target-${symbol.id}" aria-label="${symbol.name} target level" onchange="updateRuneCard('${symbol.id}')">
                         ${runeLevelOptions(20)}
                     </select>
                 </label>
             </div>
 
             <div class="rune-card-results" aria-live="polite">
-                <div class="rune-card-result resource" aria-label="尚需符文">
+                <div class="rune-card-result resource" aria-label="Runes still needed">
                     <span class="rune-card-resource-line">
                         <span class="rune-card-resource-icon" aria-hidden="true">
                             <img src="${symbol.image}" alt="" onerror="this.style.display='none'">
@@ -103,7 +103,7 @@ function initRuneCalculator() {
                         <strong id="rune-needed-${symbol.id}">0</strong>
                     </span>
                 </div>
-                <div class="rune-card-result meso" aria-label="強化費用">
+                <div class="rune-card-result meso" aria-label="Enhancement cost">
                     <span class="rune-card-meso-line">
                         <span class="rune-card-coin-icon" aria-hidden="true">
                             <span class="rune-coin-fallback">₥</span>
@@ -194,26 +194,26 @@ function updateRuneCard(runeId, updateGrandTotal = true) {
     const nextElement = document.getElementById(`rune-next-requirement-${runeId}`);
     const cardElement = document.getElementById(`rune-card-${runeId}`);
 
-    neededElement.textContent = neededSymbols.toLocaleString('zh-TW');
-    mesosElement.textContent = totalMesos.toLocaleString('zh-TW');
+    neededElement.textContent = neededSymbols.toLocaleString('en-US');
+    mesosElement.textContent = totalMesos.toLocaleString('en-US');
     neededElement.dataset.value = String(neededSymbols);
     mesosElement.dataset.value = String(totalMesos);
     badgeElement.textContent = `Lv.${currentLevel}`;
     nextElement.textContent = currentLevel < 20
-        ? `目前升級需要 ${nextRequirement.toLocaleString('zh-TW')}`
-        : '目前已達最高等級';
+        ? `Current upgrade requires ${nextRequirement.toLocaleString('en-US')}`
+        : 'Already at max level';
 
     cardElement.classList.toggle('is-ready', neededSymbols === 0 && targetLevel > currentLevel);
     cardElement.classList.toggle('is-complete', targetLevel === currentLevel);
 
     if (targetLevel === currentLevel) {
-        statusElement.textContent = `目標同為 Lv.${currentLevel}，不需要額外資源。`;
+        statusElement.textContent = `Target is already Lv.${currentLevel}; no extra resources needed.`;
     } else if (neededSymbols === 0) {
         statusElement.textContent = excessProgress > 0
-            ? `已投入的成長值足夠升至 Lv.${targetLevel}，超過此目標 ${excessProgress.toLocaleString('zh-TW')} 個。`
-            : `已投入的成長值剛好足夠升至 Lv.${targetLevel}。`;
+            ? `Invested growth is enough to reach Lv.${targetLevel}, exceeding the target by ${excessProgress.toLocaleString('en-US')}.`
+            : `Invested growth is exactly enough to reach Lv.${targetLevel}.`;
     } else {
-        statusElement.textContent = `區間需求 ${rangeSymbols.toLocaleString('zh-TW')}，已投入 ${investedProgress.toLocaleString('zh-TW')}。`;
+        statusElement.textContent = `Range requirement ${rangeSymbols.toLocaleString('en-US')}, invested ${investedProgress.toLocaleString('en-US')}.`;
     }
 
     if (updateGrandTotal) updateRuneGrandTotal();
@@ -228,13 +228,13 @@ function updateRuneGrandTotal() {
         const mesosElement = document.getElementById(`rune-mesos-${symbol.id}`);
         const grandNeededElement = document.getElementById(`rune-grand-needed-${symbol.id}`);
         if (grandNeededElement) {
-            grandNeededElement.textContent = (Number(neededElement?.dataset.value) || 0).toLocaleString('zh-TW');
+            grandNeededElement.textContent = (Number(neededElement?.dataset.value) || 0).toLocaleString('en-US');
         }
         grandMesos += Number(mesosElement?.dataset.value) || 0;
     });
 
     const grandMesosElement = document.getElementById('rune-grand-mesos');
-    if (grandMesosElement) grandMesosElement.textContent = grandMesos.toLocaleString('zh-TW');
+    if (grandMesosElement) grandMesosElement.textContent = grandMesos.toLocaleString('en-US');
 }
 
 function resetAllRuneCards() {
@@ -264,7 +264,7 @@ function renderAuthenticRuneCard(symbol) {
                     <div class="rune-card-title">
                         <h3>${symbol.name}</h3>
                     </div>
-                    <span class="authentic-locked-badge">尚未開放</span>
+                    <span class="authentic-locked-badge">Not yet available</span>
                 </div>
             </article>
         `;
@@ -285,29 +285,29 @@ function renderAuthenticRuneCard(symbol) {
 
             <div class="rune-card-inputs">
                 <label>
-                    <span>目前等級</span>
-                    <select id="authentic-current-${symbol.id}" aria-label="${symbol.name}目前等級" onchange="handleAuthenticLevelChange('${symbol.id}')">
+                    <span>Current Level</span>
+                    <select id="authentic-current-${symbol.id}" aria-label="${symbol.name} current level" onchange="handleAuthenticLevelChange('${symbol.id}')">
                         ${runeLevelOptions(1, 11)}
                     </select>
                 </label>
                 <label>
-                    <span>已投入成長值</span>
+                    <span>Invested Growth</span>
                     <div class="rune-progress-input site-value-centered">
-                        <input id="authentic-progress-${symbol.id}" type="text" inputmode="numeric" value="0" aria-label="${symbol.name}已投入成長值" oninput="updateAuthenticRuneCard('${symbol.id}')">
-                        <small class="site-value-affix site-value-suffix">個</small>
+                        <input id="authentic-progress-${symbol.id}" type="text" inputmode="numeric" value="0" aria-label="${symbol.name} invested growth" oninput="updateAuthenticRuneCard('${symbol.id}')">
+                        <small class="site-value-affix site-value-suffix">pcs</small>
                     </div>
-                    <small class="rune-current-requirement" id="authentic-next-requirement-${symbol.id}">目前升級需要 13</small>
+                    <small class="rune-current-requirement" id="authentic-next-requirement-${symbol.id}">Current upgrade requires 13</small>
                 </label>
                 <label>
-                    <span>目標等級</span>
-                    <select id="authentic-target-${symbol.id}" aria-label="${symbol.name}目標等級" onchange="updateAuthenticRuneCard('${symbol.id}')">
+                    <span>Target Level</span>
+                    <select id="authentic-target-${symbol.id}" aria-label="${symbol.name} target level" onchange="updateAuthenticRuneCard('${symbol.id}')">
                         ${runeLevelOptions(11, 11)}
                     </select>
                 </label>
             </div>
 
             <div class="rune-card-results" aria-live="polite">
-                <div class="rune-card-result resource" aria-label="尚需符文">
+                <div class="rune-card-result resource" aria-label="Runes still needed">
                     <span class="rune-card-resource-line">
                         <span class="rune-card-resource-icon" aria-hidden="true">
                             <img src="${symbol.image}" alt="" onerror="this.style.display='none'">
@@ -315,7 +315,7 @@ function renderAuthenticRuneCard(symbol) {
                         <strong id="authentic-needed-${symbol.id}">0</strong>
                     </span>
                 </div>
-                <div class="rune-card-result meso" aria-label="強化費用">
+                <div class="rune-card-result meso" aria-label="Enhancement cost">
                     <span class="rune-card-meso-line">
                         <span class="rune-card-coin-icon" aria-hidden="true">
                             <span class="rune-coin-fallback">₥</span>
@@ -335,7 +335,7 @@ function initAuthenticRuneCalculator() {
     const authenticGrandList = document.getElementById('authentic-grand-symbol-list');
     if (!authenticList || !authenticGrandList || authenticList.children.length) return;
 
-    const authenticRegions = ['愛琳', '格蘭蒂斯'];
+    const authenticRegions = ['Elin', 'Grandis'];
     authenticList.innerHTML = authenticRegions.map(region => {
         const regionSymbols = authenticRuneSymbols.filter(symbol => symbol.region === region);
         return `
@@ -421,26 +421,26 @@ function updateAuthenticRuneCard(runeId) {
     const nextElement = document.getElementById(`authentic-next-requirement-${runeId}`);
     const cardElement = document.getElementById(`authentic-card-${runeId}`);
 
-    neededElement.textContent = neededSymbols.toLocaleString('zh-TW');
-    mesosElement.textContent = totalMesos.toLocaleString('zh-TW');
+    neededElement.textContent = neededSymbols.toLocaleString('en-US');
+    mesosElement.textContent = totalMesos.toLocaleString('en-US');
     neededElement.dataset.value = String(neededSymbols);
     mesosElement.dataset.value = String(totalMesos);
     badgeElement.textContent = `Lv.${currentLevel}`;
     nextElement.textContent = currentLevel < 11
-        ? `目前升級需要 ${nextRequirement.toLocaleString('zh-TW')}`
-        : '目前已達最高等級';
+        ? `Current upgrade requires ${nextRequirement.toLocaleString('en-US')}`
+        : 'Already at max level';
 
     cardElement.classList.toggle('is-ready', neededSymbols === 0 && targetLevel > currentLevel);
     cardElement.classList.toggle('is-complete', targetLevel === currentLevel);
 
     if (targetLevel === currentLevel) {
-        statusElement.textContent = `目標同為 Lv.${currentLevel}，不需要額外資源。`;
+        statusElement.textContent = `Target is already Lv.${currentLevel}; no extra resources needed.`;
     } else if (neededSymbols === 0) {
         statusElement.textContent = excessProgress > 0
-            ? `已投入的成長值足夠升至 Lv.${targetLevel}，超過此目標 ${excessProgress.toLocaleString('zh-TW')} 個。`
-            : `已投入的成長值剛好足夠升至 Lv.${targetLevel}。`;
+            ? `Invested growth is enough to reach Lv.${targetLevel}, exceeding the target by ${excessProgress.toLocaleString('en-US')}.`
+            : `Invested growth is exactly enough to reach Lv.${targetLevel}.`;
     } else {
-        statusElement.textContent = `區間需求 ${rangeSymbols.toLocaleString('zh-TW')}，已投入 ${investedProgress.toLocaleString('zh-TW')}。`;
+        statusElement.textContent = `Range requirement ${rangeSymbols.toLocaleString('en-US')}, invested ${investedProgress.toLocaleString('en-US')}.`;
     }
 
     updateAuthenticGrandTotal();
@@ -455,13 +455,13 @@ function updateAuthenticGrandTotal() {
         const mesosElement = document.getElementById(`authentic-mesos-${symbol.id}`);
         const grandNeededElement = document.getElementById(`authentic-grand-needed-${symbol.id}`);
         if (grandNeededElement) {
-            grandNeededElement.textContent = (Number(neededElement?.dataset.value) || 0).toLocaleString('zh-TW');
+            grandNeededElement.textContent = (Number(neededElement?.dataset.value) || 0).toLocaleString('en-US');
         }
         grandMesos += Number(mesosElement?.dataset.value) || 0;
     });
 
     const grandMesosElement = document.getElementById('authentic-grand-mesos');
-    if (grandMesosElement) grandMesosElement.textContent = grandMesos.toLocaleString('zh-TW');
+    if (grandMesosElement) grandMesosElement.textContent = grandMesos.toLocaleString('en-US');
 }
 
 function resetAllAuthenticRuneCards() {
@@ -505,7 +505,7 @@ function saveRuneCalculatorState() {
     try {
         localStorage.setItem(runeStorageKey, JSON.stringify(savedState));
     } catch (error) {
-        // 無痕模式或瀏覽器停用儲存時，維持計算功能但不阻擋操作。
+        // Keep calculations working without blocking actions in incognito mode or when storage is disabled.
     }
 }
 

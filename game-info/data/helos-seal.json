@@ -1,7 +1,7 @@
 {
   "schema": "MapleStoryM.HierosForceRequirements.V1",
   "updatedAt": "2026-10-04",
-  "title": "海洛斯封印能力需求表",
+  "title": "Hieros's Seal Stat Requirements",
   "gameVersion": "2026/06",
   "clientTableVersion": "2.420.5697_04fb425d",
   "sourceTable": "ThemaDungeon/Hieros/HierosForceRequired",
@@ -10,7 +10,7 @@
     "HierosForceRequired_source_rules.csv"
   ],
   "sourceRules": "hieros-force-rules.json",
-  "notice": "資料來源為拆檔，部分樓層已與遊戲內確認，實際請以遊戲內顯示為主。",
+  "notice": "Data comes from datamining and some floors have been confirmed in-game; in-game values take precedence.",
   "verifiedFloors": [
     55
   ],

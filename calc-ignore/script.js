@@ -1,16 +1,43 @@
 const calculatorPersistenceConfig={ignore:{tabId:'tab-ignore',storageKey:'gmsm-calculator-ignore-v1',afterRestore:()=>calculateIgnore()}};
 const restoredCalculatorTabs=new Set();
 const equipCategories = [
-    { title: "防具類", type: "armor", items: ["帽子", "手套", "套服", "護肩", "鞋子", "腰帶", "披風"] },
-    { title: "武器類", type: "weapon", items: ["輔助武器", "徽章"] },
-    { title: "飾品類", type: "acc", items: ["支配者墜飾", "苦痛的根源", "巨大的恐怖", "被詛咒的魔導書", "指揮官力量耳環", "創世胸章", "勳章"] },
-    { title: "能力類", type: "ability", items: ["HEXA屬性", "群星共振"] },
-    { title: "活動類", type: "special", items: ["活動"] },
-    // 預留格保留編號，確保輸入欄位 ID 唯一。
-    { title: "預留", type: "reserve", items: ["預留1", "預留2"] }
+    { title: "Armor", type: "armor", items: [
+        { id: "帽子", label: "Hat" },
+        { id: "手套", label: "Gloves" },
+        { id: "套服", label: "Overall" },
+        { id: "護肩", label: "Shoulder" },
+        { id: "鞋子", label: "Shoes" },
+        { id: "腰帶", label: "Belt" },
+        { id: "披風", label: "Cape" }
+    ] },
+    { title: "Weapons", type: "weapon", items: [
+        { id: "輔助武器", label: "Secondary Weapon" },
+        { id: "徽章", label: "Emblem" }
+    ] },
+    { title: "Accessories", type: "acc", items: [
+        { id: "支配者墜飾", label: "Dominator Pendant" },
+        { id: "苦痛的根源", label: "Source of Suffering" },
+        { id: "巨大的恐怖", label: "Endless Terror" },
+        { id: "被詛咒的魔導書", label: "Cursed Spellbook" },
+        { id: "指揮官力量耳環", label: "Commanding Force Earring" },
+        { id: "創世胸章", label: "Genesis Badge" },
+        { id: "勳章", label: "Medal" }
+    ] },
+    { title: "Abilities", type: "ability", items: [
+        { id: "HEXA屬性", label: "HEXA Stat" },
+        { id: "群星共振", label: "Stellar Resonance" }
+    ] },
+    { title: "Events", type: "special", items: [
+        { id: "活動", label: "Event" }
+    ] },
+    // Reserved slots keep their numbering so input IDs stay unique.
+    { title: "Reserved", type: "reserve", items: [
+        { id: "預留1", label: "Reserved" },
+        { id: "預留2", label: "Reserved" }
+    ] }
 ];
 
-const equipments = equipCategories.flatMap(cat => cat.items);
+const equipments = equipCategories.flatMap(cat => cat.items.map(item => item.id));
 
 function initIgnoreGrid() {
     const grid = document.getElementById('equip-grid');
@@ -18,18 +45,19 @@ function initIgnoreGrid() {
     grid.innerHTML = '';
 
     equipCategories.forEach(category => {
-        category.items.forEach(equip => {
+        category.items.forEach(item => {
+            const equip = item.id;
             const card = document.createElement('div');
             card.className = `equip-card bg-${category.type}`;
 
-            // 👇 2. 關鍵：如果名字結尾有數字（如預留1），在畫面上把數字去掉，保持視覺乾淨
-            const displayTitle = equip.replace(/\d+$/, '');
+            // Key detail: the visible title comes from the English label, keeping the display clean.
+            const displayTitle = item.label;
 
             card.innerHTML = `
                 <div class="card-title">${displayTitle}</div>
                 <div class="card-input-wrapper">
-                    <button type="button" class="ignore-sign-toggle" onclick="toggleIgnoreSign('${equip}')" aria-label="切換${displayTitle}正負值" aria-pressed="false" title="改為負值"><span class="ignore-sign-symbol" aria-hidden="true">＋</span></button>
-                    <input type="text" inputmode="decimal" id="input-${equip}" oninput="calculateIgnore()" placeholder="" autocomplete="off" aria-label="${displayTitle}無視防禦百分比">
+                    <button type="button" class="ignore-sign-toggle" onclick="toggleIgnoreSign('${equip}')" aria-label="Toggle ${displayTitle} positive/negative" aria-pressed="false" title="Make negative"><span class="ignore-sign-symbol" aria-hidden="true">＋</span></button>
+                    <input type="text" inputmode="decimal" id="input-${equip}" oninput="calculateIgnore()" placeholder="" autocomplete="off" aria-label="${displayTitle} ignore defense percentage">
                 </div>
             `;
             grid.appendChild(card);
@@ -47,7 +75,7 @@ function syncIgnoreSignToggle(input) {
     const symbol = button.querySelector('.ignore-sign-symbol');
     if (symbol) symbol.textContent = isNegative ? '−' : '＋';
     button.setAttribute('aria-pressed', String(isNegative));
-    button.title = isNegative ? '改為正值' : '改為負值';
+    button.title = isNegative ? 'Make positive' : 'Make negative';
 }
 
 function toggleIgnoreSign(equip) {
@@ -75,17 +103,17 @@ function calculateIgnore() {
         const input = document.getElementById('input-' + equip);
         if (!input) return;
         syncIgnoreSignToggle(input);
-        // 保留正負號；負數代表移除該來源，而非增加一項負無視。
+        // Keep the sign; a negative value removes that source rather than adding negative ignore defense.
         const text = input.value.trim().replace(/[−－]/g, '-').replace(/＋/g, '+');
-        // 單獨的正負號視為尚未輸入完成，方便手機先切換符號再輸入數字。
+        // A lone sign counts as unfinished input, so mobile users can toggle the sign before typing digits.
         if (!text || text === '-' || text === '+') return;
         if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)\s*[%％]?$/.test(text)) {
-            inputError = inputError || '請輸入有效無視值，例如 2.4 或 -2.4';
+            inputError = inputError || 'Enter a valid ignore defense value, e.g. 2.4 or -2.4';
             return;
         }
         const value = Number(text.replace(/\s*[%％]?$/, ''));
         if (!Number.isFinite(value) || value > 100 || value <= -100) {
-            inputError = inputError || '單項無視不能超過 100%，也不能移除 100% 的來源';
+            inputError = inputError || 'A single source cannot exceed 100%, and a 100% source cannot be removed';
             return;
         }
         values.push(value);
@@ -107,7 +135,7 @@ function calculateIgnore() {
         }
     });
     if (!Number.isFinite(multiplier) || multiplier > 1 + 1e-10) {
-        inputError = inputError || '移除後無視低於 0%，請確認欲移除的來源數值';
+        inputError = inputError || 'Ignore defense would drop below 0% after removal; check the values you are removing';
     }
 
     const result = document.getElementById('result-ignore');
@@ -116,7 +144,7 @@ function calculateIgnore() {
         return NaN;
     }
     const totalIgnore = Math.max(0, Math.min(100, (1 - multiplier) * 100));
-    if (result) result.innerText = '總無視防禦：' + totalIgnore.toFixed(2) + '%';
+    if (result) result.innerText = 'Total Ignore Defense: ' + totalIgnore.toFixed(2) + '%';
     return totalIgnore;
 }
 
@@ -191,7 +219,7 @@ function saveCalculatorTabState(tabId) {
     try {
         localStorage.setItem(config.storageKey, JSON.stringify(state));
     } catch (error) {
-        console.warn(`無法儲存 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to save ${tabId} calculator data:`, error);
     }
 }
 
@@ -207,7 +235,7 @@ function restoreCalculatorTabState(tabId) {
         const savedState = localStorage.getItem(config.storageKey);
         state = savedState ? JSON.parse(savedState) : null;
     } catch (error) {
-        console.warn(`無法讀取 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to read ${tabId} calculator data:`, error);
     }
 
     if (state && typeof state === 'object') {

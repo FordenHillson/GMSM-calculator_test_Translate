@@ -1,7 +1,7 @@
 function createDeferredAudio(src){const audio=new Audio();audio.preload='none';audio.src=src;return audio;}
-let tr_equip_idx = 0;  // 超越預設裝備 (星光權杖)
+let tr_equip_idx = 0;  // Default transcendence equipment (Starlight Scepter)
 
-// 網頁載入時，自動填入裝備選單
+// Auto-populate the equipment dropdown when the page loads
 document.addEventListener('DOMContentLoaded', () => {
     let trSelect = document.getElementById('tr-equip-select');
 
@@ -13,12 +13,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (trSelect) {
         trSelect.innerHTML = optionsHtml;
         trSelect.value = tr_equip_idx;
-        tr_changeEquip(); // 初始化超越圖片
+        tr_changeEquip(); // Initialize transcendence image
     }
 });
 
-// 🌟 紋章裝備切換邏輯
-// 🌟 超越裝備切換邏輯
+// 🌟 Transcendence equipment switching logic
 function tr_changeEquip() {
     let select = document.getElementById('tr-equip-select');
     if (!select) return;
@@ -26,25 +25,25 @@ function tr_changeEquip() {
     tr_equip_idx = parseInt(select.value) || 0;
     let item = shared_equip_items[tr_equip_idx];
 
-    // 更新主畫面
+    // Update main screen
     let uiImg = document.getElementById('tr-ui-img-equip');
     let uiName = document.getElementById('tr-ui-equip-name');
     if (uiImg) uiImg.src = item.img;
     if (uiName) uiName.innerText = item.name;
 
-    // 動態控制主畫面遮罩
+    // Dynamically control the main-screen overlays
     let uiStar = document.getElementById('tr-ui-star-badge');
     let uiLv = document.getElementById('tr-ui-lv-badge');
     if (uiStar) { uiStar.style.display = item.hasStar ? 'flex' : 'none'; uiStar.innerHTML = `<span>${item.starText}</span>`; }
-    if (uiLv) { uiLv.style.display = item.hasLv ? 'block' : 'none'; uiLv.innerHTML = `<span>${item.lvText}</span>`; } // 初始文字，可能會被超越的 JS 覆寫
+    if (uiLv) { uiLv.style.display = item.hasLv ? 'block' : 'none'; uiLv.innerHTML = `<span>${item.lvText}</span>`; } // Initial text; may be overwritten by the Transcendence JS
 
-    // 更新彈出視窗
+    // Update popup window
     let mImg = document.getElementById('tr-m-img');
     let mName = document.getElementById('tr-m-equip-name');
     if (mImg) mImg.src = item.img;
     if (mName) mName.innerText = item.name;
 
-    // 動態控制彈出視窗遮罩
+    // Dynamically control the popup overlays
     let mStar = document.getElementById('tr-m-star-badge');
     let mLv = document.getElementById('tr-m-lv-badge');
     if (mStar) { mStar.style.display = item.hasStar ? 'flex' : 'none'; mStar.innerHTML = `<span>${item.starText}</span>`; }
@@ -52,13 +51,7 @@ function tr_changeEquip() {
 }
 
 /* ========================================== */
-/* 2. 六轉進度計算機引擎                       */
-/* ========================================== */
-/* ========================================== */
-/* 3. 無視防禦計算機                           */
-/* ========================================== */
-/* ========================================== */
-/* 5. 超越強化模擬器                           */
+/* 5. Transcendence Enhancement Simulator     */
 /* ========================================== */
 let tr_lv = 30;
 let tr_fails = 0;
@@ -98,10 +91,10 @@ function tr_toggleSound() {
     tr_isMuted = !tr_isMuted;
     const soundBtn = document.getElementById('btn-sound-toggle');
     if (tr_isMuted) {
-        soundBtn.innerText = "🔇 音效：關閉";
+        soundBtn.innerText = "🔇 Sound: Off";
         soundBtn.classList.add('muted');
     } else {
-        soundBtn.innerText = "🔊 音效：開啟";
+        soundBtn.innerText = "🔊 Sound: On";
         soundBtn.classList.remove('muted');
     }
     if (typeof gtag === 'function') {
@@ -179,14 +172,14 @@ function tr_updateUI() {
     document.getElementById('ui-lv-curr').innerText = tr_lv;
     document.getElementById('ui-lv-next').innerText = (tr_lv >= 70) ? "MAX" : tr_lv + 2;
 
-    // 🌟 修正 1：主畫面等級遮罩
+    // 🌟 Fix 1: main-screen level overlay
     let uiLvBadge = document.getElementById('tr-ui-lv-badge');
     if (uiLvBadge) {
         uiLvBadge.innerHTML = `<span>Lv.${tr_lv}</span>`;
     }
 
     let failTextDOM = document.getElementById('ui-fails');
-    failTextDOM.innerText = `失敗次數 ${tr_fails} / 7`;
+    failTextDOM.innerText = `Fail count ${tr_fails} / 7`;
     failTextDOM.style.color = (tr_fails >= 7) ? "#E42123" : "#888";
 
     let stoneImg = document.getElementById('ui-stone-img');
@@ -203,11 +196,11 @@ function tr_updateUI() {
         document.getElementById('ui-coin-box').style.display = 'flex';
 
         let totalRate = Math.min(100, baseRate + tr_bonus);
-        let stoneName = "超越石";
+        let stoneName = "Transcendence Stone";
         let imgSrc = "../assets/transcend/Item_超越石.png";
 
-        if (tr_lv >= 40 && tr_lv < 50) { stoneName = "發光超越石"; imgSrc = "../assets/transcend/Item_發光超越石.png"; }
-        if (tr_lv >= 50 && tr_lv <= 70) { stoneName = "混沌超越石"; imgSrc = "../assets/transcend/Item_混沌超越石.png"; }
+        if (tr_lv >= 40 && tr_lv < 50) { stoneName = "Radiant Transcendence Stone"; imgSrc = "../assets/transcend/Item_發光超越石.png"; }
+        if (tr_lv >= 50 && tr_lv <= 70) { stoneName = "Chaos Transcendence Stone"; imgSrc = "../assets/transcend/Item_混沌超越石.png"; }
 
         stoneNameDOM.innerText = `${stoneName} ${baseRate}%`;
         stoneImg.src = imgSrc;
@@ -217,7 +210,7 @@ function tr_updateUI() {
         document.getElementById('ui-bonus-rate').innerText = `${tr_bonus.toFixed(0)}%`;
         document.getElementById('ui-add-rate').innerText = `+${bonusStep}%`;
 
-        btnMain.innerText = "超越";
+        btnMain.innerText = "Transcend";
         btnMain.disabled = (tr_lv >= 70 || tr_fails >= 7 || tr_isAnimating);
 
     } else {
@@ -229,10 +222,10 @@ function tr_updateUI() {
         let scrollRate = tr_getSelectedRate('scroll-rate', 'custom-scroll-rate');
         let imgSrc = (scrollRate < 70) ? "../assets/transcend/Item_超越失敗扣除卷軸A.png" : "../assets/transcend/Item_超越失敗扣除卷軸B.png";
 
-        stoneNameDOM.innerText = `超越失敗扣除卷軸 ${scrollRate}%`;
+        stoneNameDOM.innerText = `Transcendence Fail Deduction Scroll ${scrollRate}%`;
         stoneImg.src = imgSrc;
 
-        btnMain.innerText = "套用";
+        btnMain.innerText = "Apply";
         btnMain.disabled = (tr_fails <= 0 || tr_isAnimating);
     }
 
@@ -271,7 +264,7 @@ function tr_showModal(type, isSuccess, oldLv, newLv, oldBonus, newBonus, oldFail
         document.getElementById('m-enh-old-lv').innerText = oldLv;
         document.getElementById('m-enh-new-lv').innerText = newLv;
 
-        // 🌟 修正 2：超越成功彈出視窗的等級遮罩
+        // 🌟 Fix 2: level overlay on the transcendence-success popup
         let mLvBadge = document.getElementById('tr-m-lv-badge');
         if (mLvBadge) {
             mLvBadge.innerHTML = `<span>Lv.${newLv}</span>`;
@@ -283,43 +276,43 @@ function tr_showModal(type, isSuccess, oldLv, newLv, oldBonus, newBonus, oldFail
         let bonusSection = document.getElementById('m-enh-bonus-section');
 
         if (isSuccess) {
-            header.innerText = "超越成功";
-            failContainer.innerHTML = `失敗次數 <span id="m-enh-fail-count">${oldFails} / 7</span><span id="m-enh-fail-change" class="m-fail-change"></span>`;
+            header.innerText = "Transcendence Success";
+            failContainer.innerHTML = `Fail count <span id="m-enh-fail-count">${oldFails} / 7</span><span id="m-enh-fail-change" class="m-fail-change"></span>`;
             failContainer.style.color = "#777";
             failContainer.style.fontWeight = "normal";
-            statusTitle.innerText = "超越成功。";
+            statusTitle.innerText = "Transcendence succeeded.";
             bonusSection.style.display = 'block';
-            document.getElementById('m-enh-status-sub').innerText = "追加超越成功機率重置";
+            document.getElementById('m-enh-status-sub').innerText = "Bonus transcendence success rate reset";
             document.getElementById('m-enh-bonus-rate').innerText = "0%";
             document.getElementById('m-enh-bonus-rate').style.color = "#f3724c";
             document.getElementById('m-enh-bonus-hint').innerText = "";
         } else {
-            header.innerText = "超越失敗";
+            header.innerText = "Transcendence Failed";
             if (oldFails === 6 && newFails >= 7) {
-                failContainer.innerHTML = `已達最大超越次數。`;
+                failContainer.innerHTML = `Maximum transcendence attempts reached.`;
                 failContainer.style.color = "#E42123";
                 failContainer.style.fontWeight = "bold";
             } else {
-                failContainer.innerHTML = `失敗次數 <span id="m-enh-fail-count">${oldFails} / 7</span><span id="m-enh-fail-change" class="m-fail-change">(+1)</span>`;
+                failContainer.innerHTML = `Fail count <span id="m-enh-fail-count">${oldFails} / 7</span><span id="m-enh-fail-change" class="m-fail-change">(+1)</span>`;
                 failContainer.style.color = "#777";
                 failContainer.style.fontWeight = "normal";
             }
-            statusTitle.innerText = "超越失敗。";
+            statusTitle.innerText = "Transcendence failed.";
             if (newBonus === 0 || oldBonus === newBonus) {
                 bonusSection.style.display = 'none';
             } else {
                 bonusSection.style.display = 'block';
-                document.getElementById('m-enh-status-sub').innerText = "追加超越成功機率獲得";
-                document.getElementById('m-enh-bonus-rate').innerText = `獎勵機率 ${oldBonus.toFixed(0)}% > ${newBonus.toFixed(0)}%`;
+                document.getElementById('m-enh-status-sub').innerText = "Bonus transcendence success rate gained";
+                document.getElementById('m-enh-bonus-rate').innerText = `Bonus rate ${oldBonus.toFixed(0)}% > ${newBonus.toFixed(0)}%`;
                 document.getElementById('m-enh-bonus-rate').style.color = "#f3724c";
-                document.getElementById('m-enh-bonus-hint').innerText = "獎勵機率最高可累積至50%。";
+                document.getElementById('m-enh-bonus-hint').innerText = "Bonus rate can accumulate up to 50%.";
             }
         }
     } else {
         document.getElementById('modal-box-enhance').style.display = 'none';
         document.getElementById('modal-box-scroll').style.display = 'flex';
 
-        // 🌟 修正 3：卷軸彈出視窗的等級遮罩
+        // 🌟 Fix 3: level overlay on the scroll popup
         let mScrLvBadge = document.getElementById('tr-m-scr-lv-badge');
         if (mScrLvBadge) {
             mScrLvBadge.innerHTML = `<span>Lv.${oldLv}</span>`;
@@ -329,12 +322,12 @@ function tr_showModal(type, isSuccess, oldLv, newLv, oldBonus, newBonus, oldFail
         let resultBox = document.getElementById('m-scr-result-box');
 
         if (isSuccess) {
-            topText.innerText = "該裝備的超越失敗次數已扣除1。";
-            resultBox.innerText = "失敗次數扣除成功！";
+            topText.innerText = "This equipment's transcendence fail count has been reduced by 1.";
+            resultBox.innerText = "Fail count deduction succeeded!";
             resultBox.className = "m-scr-grey-box m-scr-text-orange";
         } else {
-            topText.innerText = "該裝備的超越失敗次數未扣除。";
-            resultBox.innerText = "失敗次數扣除失敗";
+            topText.innerText = "This equipment's transcendence fail count was not reduced.";
+            resultBox.innerText = "Fail count deduction failed";
             resultBox.className = "m-scr-grey-box m-scr-text-grey";
         }
     }

@@ -21,7 +21,7 @@ function decorateLiberationPage(){
  const shell=n.closest('.site-select-shell,.genesis-editor,.liberation-ticket-stepper');n.classList.toggle('site-field-inner',Boolean(shell));
  if(shell)shell.classList.add('site-field-shell');if(shell?.matches('.genesis-editor,.liberation-ticket-stepper')){shell.classList.add('site-value-control');G.decorate(shell);}});
  root.querySelectorAll('select:not([hidden])').forEach(n=>{
- if(!n.labels.length&&!n.hasAttribute('aria-label')){const boss=n.closest('.liberation-boss-card')?.querySelector('header strong')?.textContent.trim();if(boss)n.setAttribute('aria-label',boss+'難度');}
+ if(!n.labels.length&&!n.hasAttribute('aria-label')){const boss=n.closest('.liberation-boss-card')?.querySelector('header strong')?.textContent.trim();if(boss)n.setAttribute('aria-label',boss+' difficulty');}
  const shell=G.decorateSelect(n,{fitContent:true});if(shell&&(n.matches('.liberation-boss-difficulty')||n.closest('#genesis-panel-alchemy .genesis-alchemy-settings')))shell.classList.add('site-select-centered');});
  root.querySelectorAll('.action-btn,.liberation-reset-btn').forEach(n=>G.decorateAction(n,{kind:n.matches('.clear-btn,.liberation-reset-btn')?'danger':'primary'}));
  G.bindWebsiteInteractions(root,{groups:'.liberation-boss-card'});

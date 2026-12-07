@@ -45,8 +45,8 @@ function runHexaSimulation() {
         resBox.style.display = 'block';
         resBox.innerHTML = `
             <div class="error-msg" style="text-align: center; line-height: 1.6;">
-                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ 錯誤</div>
-                <div style="display: inline-block; text-align: left;">目前等級總和 (${sA + sB + sC}) + 剩餘次數 (${rolls}) 必須等於 20 喔！<br>請確認輸入的數字是否正確。</div>
+                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ Error</div>
+                <div style="display: inline-block; text-align: left;">Current level total (${sA + sB + sC}) + remaining attempts (${rolls}) must equal 20!<br>Please double-check the numbers you entered.</div>
             </div>`;
         return;
     }
@@ -55,8 +55,8 @@ function runHexaSimulation() {
         resBox.style.display = 'block';
         resBox.innerHTML = `
             <div class="error-msg" style="text-align: center; line-height: 1.6;">
-                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ 錯誤</div>
-                <div>請至少設定一項目標屬性等級 (>0) 才能進行模擬！</div>
+                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ Error</div>
+                <div>Please set at least one target stat level (&gt;0) to run the simulation!</div>
             </div>`;
         return;
     }
@@ -74,11 +74,11 @@ function runHexaSimulation() {
         resBox.style.display = 'block';
         resBox.innerHTML = `
             <div class="error-msg" style="text-align: center; line-height: 1.6;">
-                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ 數學上不可能達成</div>
+                <div style="color: #FF3B30; font-weight: bold; margin-bottom: 6px;">⚠️ Mathematically impossible</div>
                 <div style="display: inline-block; text-align: left;">
-                    您設定的目標中，最容易的一個都還需要 <strong>${minReq}</strong> 級，<br>
-                    但目前只剩下 <strong>${rolls}</strong> 次點擊機會，這在物理上是不可能達成的！<br>
-                    請調低目標或重新確認起始狀態。
+                    Even the easiest of your targets still needs <strong>${minReq}</strong> more level(s),<br>
+                    but only <strong>${rolls}</strong> attempt(s) remain — this is physically impossible!<br>
+                    Please lower your targets or re-check the starting state.
                 </div>
             </div>`;
         return; 
@@ -92,11 +92,11 @@ function runHexaSimulation() {
     let cHitAny = 0;   
     let cHitAll = 0;   
 
-    // 原本：只計算成功的那顆核心花了多少碎片
+    // Original: only counts the fragments spent on the core that succeeded
     let totalFragFirst = 0; 
     let totalFragAll = 0;   
 
-    // 🌟 新增：計算所有失敗墊檔的總碎片 (真實累積期望花費)
+    // 🌟 New: counts the total fragments spent on all failed attempts (true cumulative expected cost)
     let globalFragFirst = 0;
     let globalFragAll = 0;
 
@@ -181,22 +181,22 @@ function runHexaSimulation() {
         if (finalPassS1) cHitSub1++;
         if (finalPassS2) cHitSub2++;
 
-        // 🌟 計算「任一目標就收手」策略的花費
+        // 🌟 Cost of the "stop at any target" strategy
         if (hitAny) {
             cHitAny++;
             if (hitFirstFrag === -1) hitFirstFrag = attFrag; 
             totalFragFirst += hitFirstFrag;
-            globalFragFirst += hitFirstFrag; // 成功的話，這宇宙花的是成功時的碎片
+            globalFragFirst += hitFirstFrag; // On success, this universe spends the fragments used at the moment of success
         } else {
-            globalFragFirst += attFrag; // 失敗的話，這宇宙陪葬的碎片全部加進去
+            globalFragFirst += attFrag; // On failure, all fragments burned in this universe are added in
         }
         
-        // 🌟 計算「追求所有目標」策略的花費
+        // 🌟 Cost of the "pursue all targets" strategy
         if (hitAll) {
             cHitAll++;
             totalFragAll += attFrag;
         }
-        globalFragAll += attFrag; // 無論成敗，追求全拿的策略就是砸到最後
+        globalFragAll += attFrag; // Win or lose, the all-in strategy spends everything to the very end
     }
 
     function formatProb(count) {
@@ -206,11 +206,11 @@ function runHexaSimulation() {
         return p.toFixed(2) + " %";
     }
 
-    let htmlOutput = `<div style="font-size: 18px; font-weight: 800; color: var(--text-main, #333); margin-bottom: 8px;">【 模擬 ${trials.toLocaleString()} 次結果 】</div>`;
+    let htmlOutput = `<div style="font-size: 18px; font-weight: 800; color: var(--text-main, #333); margin-bottom: 8px;">[ Results of ${trials.toLocaleString()} Simulations ]</div>`;
 
     if (useStopLoss) {
         htmlOutput += `<div style="color:var(--text-muted, #888); font-size: 13px; margin-bottom: 15px;">`;
-        htmlOutput += `(套用智慧停損：只有當「所有設定目標」都無望時，才會提早放棄以節省碎片)`;
+        htmlOutput += `(Smart stop-loss applied: gives up early to save fragments only when ALL configured targets are hopeless)`;
         htmlOutput += `</div>`;
     } else {
         htmlOutput += `<div style="margin-bottom: 15px;"></div>`;
@@ -218,51 +218,51 @@ function runHexaSimulation() {
 
     htmlOutput += `<div style="text-align: left; line-height: 1.8; color: var(--text-main, #333); font-size: 15px;">`;
 
-    if (hasA) htmlOutput += `• 達成 [主屬性 ${tA} 級] 的機率：<strong style="color:#007AFF; font-size: 16px;">${formatProb(cHitA)}</strong><br>`;
-    if (hasS1) htmlOutput += `• 達成 [較高附屬 ${tSub1} 級] 的機率：<strong style="color:#FF3B30; font-size: 16px;">${formatProb(cHitSub1)}</strong><br>`;
-    if (hasS2) htmlOutput += `• 達成 [較低附屬 ${tSub2} 級] 的機率：<strong style="color:#FF9500; font-size: 16px;">${formatProb(cHitSub2)}</strong><br>`;
+    if (hasA) htmlOutput += `• Chance of reaching [Main Stat Lv.${tA}]: <strong style="color:#007AFF; font-size: 16px;">${formatProb(cHitA)}</strong><br>`;
+    if (hasS1) htmlOutput += `• Chance of reaching [Higher Sub Lv.${tSub1}]: <strong style="color:#FF3B30; font-size: 16px;">${formatProb(cHitSub1)}</strong><br>`;
+    if (hasS2) htmlOutput += `• Chance of reaching [Lower Sub Lv.${tSub2}]: <strong style="color:#FF9500; font-size: 16px;">${formatProb(cHitSub2)}</strong><br>`;
 
     if (targetCount > 1) {
         htmlOutput += `<div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ccc;">`;
-        htmlOutput += `• 達成 <strong>【任一目標】</strong> 的機率：<strong style="color:#34C759; font-size: 16px;">${formatProb(cHitAny)}</strong><br>`;
-        htmlOutput += `• 同時達成 <strong>【所有目標】</strong> 的機率：<strong style="color:#AF52DE; font-size: 18px;">${formatProb(cHitAll)}</strong>`;
+        htmlOutput += `• Chance of reaching <strong>[Any Target]</strong>: <strong style="color:#34C759; font-size: 16px;">${formatProb(cHitAny)}</strong><br>`;
+        htmlOutput += `• Chance of reaching <strong>[All Targets]</strong> simultaneously: <strong style="color:#AF52DE; font-size: 18px;">${formatProb(cHitAll)}</strong>`;
         htmlOutput += `</div>`;
     }
     htmlOutput += `</div>`;
     htmlOutput += `<div style="width: 100%; height: 1px; background-color: var(--glass-border, #eee); margin: 20px 0;"></div>`;
 
-    // 🌟 輸出真實期望花費與單顆造價
+    // 🌟 Output the true expected cost and the per-core build cost
     if (cHitAny > 0) {
         let winCostFirst = Math.round(totalFragFirst / cHitAny);
         let trueCostFirst = Math.round(globalFragFirst / cHitAny);
         
-        // 這裡外層已經設定了 var(--text-main, #333)，裡面的文字只要不寫死顏色就會自動繼承！
+        // The outer wrapper already sets var(--text-main, #333); inner text inherits automatically as long as no color is hard-coded!
         htmlOutput += `<div style="color: var(--text-main, #333); font-size: 15px;">`;
         
         if (targetCount > 1) {
             let winCostAll = cHitAll > 0 ? Math.round(totalFragAll / cHitAll).toLocaleString() : "∞";
             let trueCostAll = cHitAll > 0 ? Math.round(globalFragAll / cHitAll).toLocaleString() : "∞";
             
-            htmlOutput += `<div style="margin-bottom:6px; font-weight:bold;">預估累積碎片需求 (包含重製的成本)：</div>`;
+            htmlOutput += `<div style="margin-bottom:6px; font-weight:bold;">Estimated cumulative fragment requirement (including reroll costs):</div>`;
             
-            // 💡 修正點 1：移除了寫死的 #555，小字改用 var(--text-muted, #888)
-            htmlOutput += `<div style="font-size: 14px; margin-bottom:12px;">▶ 若達成 <strong>任一目標</strong> 就收手，平均需準備 <strong style="font-size: 17px; color:#34C759;">${trueCostFirst.toLocaleString()}</strong> 個碎片<br><span style="font-size:12px; color:var(--text-muted, #888);">(其中那顆成功核心本身的造價約為 ${winCostFirst.toLocaleString()} 個)</span></div>`;
+            // 💡 Fix 1: removed the hard-coded #555; small text now uses var(--text-muted, #888)
+            htmlOutput += `<div style="font-size: 14px; margin-bottom:12px;">▶ If you stop at <strong>any target</strong>, prepare on average <strong style="font-size: 17px; color:#34C759;">${trueCostFirst.toLocaleString()}</strong> fragments<br><span style="font-size:12px; color:var(--text-muted, #888);">(the successful core itself costs about ${winCostFirst.toLocaleString()})</span></div>`;
             
             if (cHitAll > 0) {
-                // 💡 修正點 2
-                htmlOutput += `<div style="font-size: 14px;">▶ 若追求 <strong>所有目標</strong> 全拿，平均需準備 <strong style="font-size: 17px; color:#AF52DE;">${trueCostAll}</strong> 個碎片<br><span style="font-size:12px; color:var(--text-muted, #888);">(其中那顆成功核心本身成本約為 ${winCostAll} 個)</span></div>`;
+                // 💡 Fix 2
+                htmlOutput += `<div style="font-size: 14px;">▶ If you pursue <strong>all targets</strong>, prepare on average <strong style="font-size: 17px; color:#AF52DE;">${trueCostAll}</strong> fragments<br><span style="font-size:12px; color:var(--text-muted, #888);">(the successful core itself costs about ${winCostAll})</span></div>`;
             } else {
-                // 💡 修正點 3
-                htmlOutput += `<div style="font-size: 14px; color:var(--text-muted, #888);">▶ 追求所有目標的成功率趨近於 0，強烈不建議嘗試。</div>`;
+                // 💡 Fix 3
+                htmlOutput += `<div style="font-size: 14px; color:var(--text-muted, #888);">▶ The success rate of pursuing all targets is close to 0 — strongly not recommended.</div>`;
             }
         } else {
-             htmlOutput += `<div style="margin-bottom:6px; font-weight:bold;">預估累積碎片需求 (包含重製的成本)：</div>`;
-             // 💡 修正點 4
-             htmlOutput += `<div style="font-size: 14px;">平均需準備約 <strong style="font-size: 19px; color:#FF3B30;">${trueCostFirst.toLocaleString()}</strong> 個碎片才能達成目標<br><span style="font-size:13px; color:var(--text-muted, #888);">(其中那顆成功核心本身成本約為 ${winCostFirst.toLocaleString()} 個)</span></div>`;
+             htmlOutput += `<div style="margin-bottom:6px; font-weight:bold;">Estimated cumulative fragment requirement (including reroll costs):</div>`;
+             // 💡 Fix 4
+             htmlOutput += `<div style="font-size: 14px;">Prepare on average about <strong style="font-size: 19px; color:#FF3B30;">${trueCostFirst.toLocaleString()}</strong> fragments to reach the target<br><span style="font-size:13px; color:var(--text-muted, #888);">(the successful core itself costs about ${winCostFirst.toLocaleString()})</span></div>`;
         }
         htmlOutput += `</div>`;
     } else {
-        htmlOutput += `<div style="color: #FF3B30; font-size: 15px; font-weight: bold;">在目前的起點與剩餘次數下，達成目標的機率為 0%，建議降低標準或重新模擬。</div>`;
+        htmlOutput += `<div style="color: #FF3B30; font-size: 15px; font-weight: bold;">With the current starting point and remaining attempts, the chance of reaching the target is 0%. Consider lowering your standards or re-running the simulation.</div>`;
     }
 
     resBox.style.display = 'block';
@@ -320,7 +320,7 @@ function saveCalculatorTabState(tabId) {
     try {
         localStorage.setItem(config.storageKey, JSON.stringify(state));
     } catch (error) {
-        console.warn(`無法儲存 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to save ${tabId} calculator data:`, error);
     }
 }
 
@@ -336,7 +336,7 @@ function restoreCalculatorTabState(tabId) {
         const savedState = localStorage.getItem(config.storageKey);
         state = savedState ? JSON.parse(savedState) : null;
     } catch (error) {
-        console.warn(`無法讀取 ${tabId} 計算機資料：`, error);
+        console.warn(`Unable to read ${tabId} calculator data:`, error);
     }
 
     if (state && typeof state === 'object') {

@@ -1,25 +1,25 @@
 function createDeferredAudio(src){const audio=new Audio();audio.preload='none';audio.src=src;return audio;}
 const cr_equip_db = [
     {
-        label: "天之星光權杖",
-        mythic: { name: "龍尾巴天之星光權杖", img: "../assets/equipment/龍尾巴天之星光權杖.png", hasEmblem: true },
-        ancient: { name: "龍尾巴天之星光權杖", img: "../assets/equipment/龍尾巴天之星光權杖.webp", hasEmblem: true },
-        chaos: { name: "混沌天之星光權杖", img: "../assets/equipment/混沌天之星光權杖.webp", hasEmblem: true },
-        necro: { name: "死靈天之星光權杖", img: "../assets/equipment/死靈天之星光權杖.webp", hasEmblem: true },
-        absolab: { name: "航海師天之星光權杖", img: "../assets/equipment/航海師天之星光權杖.webp", hasEmblem: true },
-        arcane: { name: "神秘冥界幽靈天之星光權杖", img: "../assets/equipment/神秘冥界幽靈天之星光權杖.webp", hasEmblem: true }
+        label: "Heavenly Starlight Scepter",
+        mythic: { name: "Dragon Tail Heavenly Starlight Scepter", img: "../assets/equipment/龍尾巴天之星光權杖.png", hasEmblem: true },
+        ancient: { name: "Dragon Tail Heavenly Starlight Scepter", img: "../assets/equipment/龍尾巴天之星光權杖.webp", hasEmblem: true },
+        chaos: { name: "Chaos Heavenly Starlight Scepter", img: "../assets/equipment/混沌天之星光權杖.webp", hasEmblem: true },
+        necro: { name: "Necro Heavenly Starlight Scepter", img: "../assets/equipment/死靈天之星光權杖.webp", hasEmblem: true },
+        absolab: { name: "AbsoLab Heavenly Starlight Scepter", img: "../assets/equipment/航海師天之星光權杖.webp", hasEmblem: true },
+        arcane: { name: "Arcane Umbra Heavenly Starlight Scepter", img: "../assets/equipment/神秘冥界幽靈天之星光權杖.webp", hasEmblem: true }
     }/*,
     {
-        label: "克拉",
-        mythic: { name: "獅子心形克拉", img: "../assets/equipment/獅子心形克拉.png", hasEmblem: true },
-        ancient: { name: "獅子心形克拉", img: "../assets/equipment/獅子心形克拉.webp", hasEmblem: true },
-        necro: { name: "死靈克拉", img: "../assets/equipment/死靈克拉.webp", hasEmblem: true },
-        absolab: { name: "航海師克拉", img: "../assets/equipment/航海師克拉.webp", hasEmblem: true },
-        arcane: { name: "神秘冥界幽靈克拉", img: "../assets/equipment/神秘冥界幽靈克拉.webp", hasEmblem: true }
+        label: "Kalla",
+        mythic: { name: "Lionheart Kalla", img: "../assets/equipment/獅子心形克拉.png", hasEmblem: true },
+        ancient: { name: "Lionheart Kalla", img: "../assets/equipment/獅子心形克拉.webp", hasEmblem: true },
+        necro: { name: "Necro Kalla", img: "../assets/equipment/死靈克拉.webp", hasEmblem: true },
+        absolab: { name: "AbsoLab Kalla", img: "../assets/equipment/航海師克拉.webp", hasEmblem: true },
+        arcane: { name: "Arcane Umbra Kalla", img: "../assets/equipment/神秘冥界幽靈克拉.webp", hasEmblem: true }
     }*/
 ];
 
-let cr_equip_idx = 0; // 預設為權杖
+let cr_equip_idx = 0; // Defaults to the scepter
 let cr_fails = 0;
 let cr_successes = 0;
 let cr_crystals_used = 0;
@@ -53,82 +53,82 @@ function cr_playCraftResultSound(isSuccess) {
     const sfx = isSuccess ? cr_sfx_success : cr_sfx_fail;
     sfx.play().catch(error => {
         if (error?.name !== 'AbortError' && error?.name !== 'NotAllowedError') {
-            console.warn('製作結果音效播放失敗：', error);
+            console.warn('Craft result sound playback failed:', error);
         }
     });
 }
 
-// 🌟 修改：將寫死的圖片與名稱移除，改為 fromKey 與 toKey 指向資料庫
+// 🌟 Change: hard-coded images and names removed; fromKey and toKey now point into the database
 const CRAFT_DATA = {
     mythic_inherit: {
         fromKey: 'mythic', toKey: 'ancient',
         baseRate: 30, additionalRate: 0,
-        fromText: "神話", toText: "古代", fromColor: "#E42123", toColor: "#1cd1ed",
-        desc: "<br>對選擇的裝備進行繼承製作。<br><br>可獲得和所選裝備相同類別的<span class='txt-sharp' style='color:#1cd1ed;'>古代裝備</span>。",
-        meso: "1,204", crystalName: "古代武器結晶", crystalImg: "../assets/craft/Item_古代武器結晶.png", crystalReq: 1,
-        scrollName: "幸運的古代製作卷軸", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
+        fromText: "Mythic", toText: "Ancient", fromColor: "#E42123", toColor: "#1cd1ed",
+        desc: "<br>Perform Inheritance Crafting on the selected equipment.<br><br>You can obtain an <span class='txt-sharp' style='color:#1cd1ed;'>Ancient equipment</span> of the same category as the selected equipment.",
+        meso: "1,204", crystalName: "Ancient Weapon Crystal", crystalImg: "../assets/craft/Item_古代武器結晶.png", crystalReq: 1,
+        scrollName: "Lucky Ancient Crafting Scroll", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
         confirmCustomHTML: `
-            要進行古代級道具<span style="color:#f3724c; font-weight:bold;">繼承製作</span>嗎？<br>
-            製作Lv.31以上的裝備成功時，裝備等級會重置，並且會顯示為能力下降。<br>
-            原有裝備的基本能力值會以相同比例維持。<br><br>
-            死靈轉換製作：製作<span style="color:#1cd1ed; font-weight:bold;">古代級</span>的死靈道具<br>
-            繼承製作：獲得相同類別的<span style="color:#1cd1ed; font-weight:bold;">古代</span>道具
+            Perform <span style="color:#f3724c; font-weight:bold;">Inheritance Crafting</span> of an Ancient-tier item?<br>
+            When crafting equipment of Lv.31 or above succeeds, the equipment level resets and stats may appear reduced.<br>
+            The original equipment's base stats are maintained at the same ratio.<br><br>
+            Necro Conversion Crafting: crafts an <span style="color:#1cd1ed; font-weight:bold;">Ancient-tier</span> Necro item<br>
+            Inheritance Crafting: obtains an <span style="color:#1cd1ed; font-weight:bold;">Ancient</span> item of the same category
         `,
-        confirmHighlight: "古代", confirmTier: "古代級", confirmTierColor: "#ed7245",
-        successFromText: "神話", successFromColor: "#E42123", successToText: "古代", successToColor: "#1cd1ed",
-        failFromText: "神話", failFromColor: "#E42123", failToText: "神話", failToColor: "#E42123"
+        confirmHighlight: "Ancient", confirmTier: "Ancient-tier", confirmTierColor: "#ed7245",
+        successFromText: "Mythic", successFromColor: "#E42123", successToText: "Ancient", successToColor: "#1cd1ed",
+        failFromText: "Mythic", failFromColor: "#E42123", failToText: "Mythic", failToColor: "#E42123"
     },
     mythic_necro: {
         fromKey: 'mythic', toKey: 'necro',
         baseRate: 4, additionalRate: 4,
-        fromText: "神話", toText: "古代", fromColor: "#E42123", toColor: "#1cd1ed",
-        desc: "對選擇的裝備進行死靈轉換製作。<br><br>製作成功時可獲得<span class='txt-sharp' style='color:#1cd1ed;'>古代</span>死靈道具。<br>把神話鍊成道具作為基本使用時，製作成功機率會提高。<br>",
-        meso: "1,204", crystalName: "古代武器結晶", crystalImg: "../assets/craft/Item_古代武器結晶.png", crystalReq: 1,
-        scrollName: "幸運的古代製作卷軸", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
+        fromText: "Mythic", toText: "Ancient", fromColor: "#E42123", toColor: "#1cd1ed",
+        desc: "Perform Necro Conversion Crafting on the selected equipment.<br><br>On success you can obtain an <span class='txt-sharp' style='color:#1cd1ed;'>Ancient</span> Necro item.<br>Using a Mythic alchemized item as the base increases the crafting success rate.<br>",
+        meso: "1,204", crystalName: "Ancient Weapon Crystal", crystalImg: "../assets/craft/Item_古代武器結晶.png", crystalReq: 1,
+        scrollName: "Lucky Ancient Crafting Scroll", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
         confirmCustomHTML: `
-            要進行古代級道具<span style="color:#f3724c; font-weight:bold;">死靈轉換製作</span>嗎？<br>
-            製作Lv.31以上的裝備成功時，裝備等級會重置，並且會顯示為能力下降。<br>
-            原有裝備的基本能力值會以相同比例維持。<br><br>
-            死靈轉換製作：製作<span style="color:#1cd1ed; font-weight:bold;">古代級</span>的死靈道具<br>
-            繼承製作：獲得相同類別的<span style="color:#1cd1ed; font-weight:bold;">古代</span>道具
+            Perform <span style="color:#f3724c; font-weight:bold;">Necro Conversion Crafting</span> of an Ancient-tier item?<br>
+            When crafting equipment of Lv.31 or above succeeds, the equipment level resets and stats may appear reduced.<br>
+            The original equipment's base stats are maintained at the same ratio.<br><br>
+            Necro Conversion Crafting: crafts an <span style="color:#1cd1ed; font-weight:bold;">Ancient-tier</span> Necro item<br>
+            Inheritance Crafting: obtains an <span style="color:#1cd1ed; font-weight:bold;">Ancient</span> item of the same category
         `,
-        confirmHighlight: "死靈", confirmTier: "死靈級", confirmTierColor: "#1cd1ed",
-        successFromText: "神話", successFromColor: "#E42123", successToText: "死靈", successToColor: "#1cd1ed",
-        failFromText: "神話", failFromColor: "#E42123", failToText: "神話", failToColor: "#E42123"
+        confirmHighlight: "Necro", confirmTier: "Necro-tier", confirmTierColor: "#1cd1ed",
+        successFromText: "Mythic", successFromColor: "#E42123", successToText: "Necro", successToColor: "#1cd1ed",
+        failFromText: "Mythic", failFromColor: "#E42123", failToText: "Mythic", failToColor: "#E42123"
     },
     absolab: {
         fromKey: 'necro', toKey: 'absolab',
         baseRate: 12, additionalRate: 0,
-        fromText: "死靈", toText: "航海師", fromColor: "#1cd1ed", toColor: "#CC9ED8",
-        desc: "以<span class='txt-sharp' style='color:#1cd1ed;'>在死靈裝備</span>製作<span class='txt-sharp' style='color:#CC9ED8;'>航海師裝備</span>。",
-        meso: "1,204", crystalName: "烙印武器結晶", crystalImg: "../assets/craft/Item_烙印武器結晶.png", crystalReq: 1,
-        scrollName: "幸運的混沌製作卷軸(武器)", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
-        confirmHighlight: "航海師", confirmHighlightColor: "#ed7245", confirmTier: "混沌級", confirmTierColor: "#D02E9D",
-        successFromText: "古代", successFromColor: "#1cd1ed", successToText: "混沌", successToColor: "#CC9ED8",
-        failFromText: "古代", failFromColor: "#1cd1ed", failToText: "古代", failToColor: "#1cd1ed"
+        fromText: "Necro", toText: "AbsoLab", fromColor: "#1cd1ed", toColor: "#CC9ED8",
+        desc: "Craft <span class='txt-sharp' style='color:#CC9ED8;'>AbsoLab equipment</span> from <span class='txt-sharp' style='color:#1cd1ed;'>Necro equipment</span>.",
+        meso: "1,204", crystalName: "Branded Weapon Crystal", crystalImg: "../assets/craft/Item_烙印武器結晶.png", crystalReq: 1,
+        scrollName: "Lucky Chaos Crafting Scroll (Weapon)", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
+        confirmHighlight: "AbsoLab", confirmHighlightColor: "#ed7245", confirmTier: "Chaos-tier", confirmTierColor: "#D02E9D",
+        successFromText: "Ancient", successFromColor: "#1cd1ed", successToText: "Chaos", successToColor: "#CC9ED8",
+        failFromText: "Ancient", failFromColor: "#1cd1ed", failToText: "Ancient", failToColor: "#1cd1ed"
     },
     chaos_absolab: {
         fromKey: 'chaos', toKey: 'absolab',
         baseRate: 7, additionalRate: 0,
         fromLevel: 40, fromStar: "30", resultStar: "29",
-        fromText: "混沌", toText: "航海師", fromColor: "#CC9ED8", toColor: "#CC9ED8",
-        desc: "以<span class='txt-sharp' style='color:#CC9ED8;'>在混沌裝備</span>製作<span class='txt-sharp' style='color:#CC9ED8;'>航海師裝備</span>。",
-        meso: "1,204", crystalName: "混沌武器結晶", crystalImg: "../assets/craft/Item_混沌武器結晶.png", crystalReq: 1,
-        scrollName: "幸運的混沌製作卷軸(武器)", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
-        confirmHighlight: "航海師", confirmHighlightColor: "#ed7245", confirmTier: "混沌級", confirmTierColor: "#D02E9D",
-        successFromText: "混沌", successFromColor: "#CC9ED8", successToText: "混沌", successToColor: "#CC9ED8",
-        failFromText: "混沌", failFromColor: "#CC9ED8", failToText: "混沌", failToColor: "#CC9ED8"
+        fromText: "Chaos", toText: "AbsoLab", fromColor: "#CC9ED8", toColor: "#CC9ED8",
+        desc: "Craft <span class='txt-sharp' style='color:#CC9ED8;'>AbsoLab equipment</span> from <span class='txt-sharp' style='color:#CC9ED8;'>Chaos equipment</span>.",
+        meso: "1,204", crystalName: "Chaos Weapon Crystal", crystalImg: "../assets/craft/Item_混沌武器結晶.png", crystalReq: 1,
+        scrollName: "Lucky Chaos Crafting Scroll (Weapon)", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
+        confirmHighlight: "AbsoLab", confirmHighlightColor: "#ed7245", confirmTier: "Chaos-tier", confirmTierColor: "#D02E9D",
+        successFromText: "Chaos", successFromColor: "#CC9ED8", successToText: "Chaos", successToColor: "#CC9ED8",
+        failFromText: "Chaos", failFromColor: "#CC9ED8", failToText: "Chaos", failToColor: "#CC9ED8"
     },
     arcane: {
         fromKey: 'absolab', toKey: 'arcane',
         baseRate: 10, additionalRate: 0,
-        fromText: "航海師", toText: "神秘冥界幽靈", fromColor: "#CC9ED8", toColor: "#CC9ED8",
-        desc: "<span class='txt-sharp' style='color:#CC9ED8;'>在航海師裝備</span>上製作<span class='txt-sharp' style='color:#CC9ED8;'>神秘冥界幽靈裝備</span>。",
-        meso: "1,204", crystalName: "夏德貝爾結晶(武器)", crystalImg: "../assets/craft/Item_夏德貝爾結晶(武器).png", crystalReq: 1,
-        scrollName: "幸運的混沌製作卷軸(武器)", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
-        confirmHighlight: "神秘冥界幽靈", confirmHighlightColor: "#ed7245", confirmTier: "混沌級", confirmTierColor: "#D02E9D",
-        successFromText: "混沌", successFromColor: "#CC9ED8", successToText: "混沌", successToColor: "#CC9ED8",
-        failFromText: "混沌", failFromColor: "#CC9ED8", failToText: "混沌", failToColor: "#CC9ED8"
+        fromText: "AbsoLab", toText: "Arcane Umbra", fromColor: "#CC9ED8", toColor: "#CC9ED8",
+        desc: "Craft <span class='txt-sharp' style='color:#CC9ED8;'>Arcane Umbra equipment</span> from <span class='txt-sharp' style='color:#CC9ED8;'>AbsoLab equipment</span>.",
+        meso: "1,204", crystalName: "Shadebell Crystal (Weapon)", crystalImg: "../assets/craft/Item_夏德貝爾結晶(武器).png", crystalReq: 1,
+        scrollName: "Lucky Chaos Crafting Scroll (Weapon)", scrollImg: "../assets/common/Item_卷軸空格.png", scrollReq: 2,
+        confirmHighlight: "Arcane Umbra", confirmHighlightColor: "#ed7245", confirmTier: "Chaos-tier", confirmTierColor: "#D02E9D",
+        successFromText: "Chaos", successFromColor: "#CC9ED8", successToText: "Chaos", successToColor: "#CC9ED8",
+        failFromText: "Chaos", failFromColor: "#CC9ED8", failToText: "Chaos", failToColor: "#CC9ED8"
     }
 };
 
@@ -197,16 +197,16 @@ function cr_updateRateDetails(data, rateBreakdown) {
     const detail = document.getElementById('cr-rate-detail');
     if (!detail) return;
     const rateTitle = cr_stage === 'necro'
-        ? (cr_mythic_type === 'necro' ? '死靈轉換' : '繼承')
+        ? (cr_mythic_type === 'necro' ? 'Necro Conversion' : 'Inheritance')
         : data.toText;
 
     detail.innerHTML = `
-        <div class="cr-rate-detail-title">${rateTitle}製作成功機率</div>
-        <div class="cr-rate-detail-row is-total"><span>最終成功機率</span><strong>${rateBreakdown.totalRate}%</strong></div>
-        <div class="cr-rate-detail-row"><span>基本成功機率</span><strong>${rateBreakdown.baseRate}%</strong></div>
-        <div class="cr-rate-detail-row"><span>鍊成獎勵</span><strong>${rateBreakdown.alchemyRate}%</strong></div>
-        <div class="cr-rate-detail-row"><span>製作失敗獎勵</span><strong>${rateBreakdown.failureRewardRate}%</strong></div>
-        <div class="cr-rate-detail-row"><span>幸運製作卷軸</span><strong>${rateBreakdown.scrollRate}%</strong></div>
+        <div class="cr-rate-detail-title">${rateTitle} Crafting Success Rate</div>
+        <div class="cr-rate-detail-row is-total"><span>Final Success Rate</span><strong>${rateBreakdown.totalRate}%</strong></div>
+        <div class="cr-rate-detail-row"><span>Base Success Rate</span><strong>${rateBreakdown.baseRate}%</strong></div>
+        <div class="cr-rate-detail-row"><span>Alchemy Bonus</span><strong>${rateBreakdown.alchemyRate}%</strong></div>
+        <div class="cr-rate-detail-row"><span>Craft Failure Bonus</span><strong>${rateBreakdown.failureRewardRate}%</strong></div>
+        <div class="cr-rate-detail-row"><span>Lucky Crafting Scroll</span><strong>${rateBreakdown.scrollRate}%</strong></div>
     `;
 }
 
@@ -239,7 +239,7 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') cr_closeRateDetails();
 });
 
-// 網頁載入時自動初始化選單
+// Automatically initialize the dropdown on page load
 document.addEventListener('DOMContentLoaded', () => {
     let selectElem = document.getElementById('cr-equip-select');
     if (selectElem) {
@@ -265,7 +265,7 @@ function cr_changeEquip() {
 function cr_toggleSound() {
     cr_isMuted = !cr_isMuted;
     if (cr_isMuted) cr_stopCraftSounds();
-    document.getElementById('btn-sound-toggle-cr').innerText = cr_isMuted ? "🔇 音效：關閉" : "🔊 音效：開啟";
+    document.getElementById('btn-sound-toggle-cr').innerText = cr_isMuted ? "🔇 Sound: Off" : "🔊 Sound: On";
     document.getElementById('btn-sound-toggle-cr').className = cr_isMuted ? "btn-sound muted" : "btn-sound";
 }
 
@@ -349,7 +349,7 @@ function cr_updateUI() {
     let rateBreakdown = cr_getRateBreakdown(data, scrollInfo, accumulatedFailures);
     let rateFormula = cr_formatRateFormula(rateBreakdown);
 
-    // 🌟 從資料庫抓取當前選擇武器的對應圖片與名稱
+    // 🌟 Pull the image and name of the currently selected weapon from the database
     let equipData = cr_equip_db[cr_equip_idx];
     let fromEquip = equipData[data.fromKey];
 
@@ -364,7 +364,7 @@ function cr_updateUI() {
     }
     if (equipNameElem) equipNameElem.innerHTML = fromEquip.name;
 
-    // 🌟 動態更新主畫面的遮罩標籤：起始畫面固定為星星 M、對應初始等級
+    // 🌟 Dynamically update the main-screen overlay badges: the starting screen always shows star M and the corresponding initial level
     let startLv = data.fromLevel ?? ((cr_stage === 'necro') ? 30 : (cr_stage === 'absolab' ? 40 : 60));
     let startStar = data.fromStar ?? "M";
     if (uiLvBadge) { uiLvBadge.style.display = 'block'; uiLvBadge.innerHTML = `<span>Lv.${startLv}</span>`; }
@@ -399,10 +399,10 @@ function cr_updateUI() {
                 <div style="background-color: #FFFFFF; border-bottom: 1px solid #e1e4e8; padding: 4px 0; display: flex; justify-content: center;">
                     <div style="display: flex; gap: 110px; width: 400px; padding-left: 0px;">
                         <label style="cursor: pointer; display: flex; align-items: center; user-select: none; font-size: 14px; font-weight: bold; color: #555;">
-                            <input type="checkbox" ${cr_mythic_type === 'inherit' ? 'checked' : ''} onchange="cr_changeMythicSub('inherit')" style="margin-right: 8px; width: 18px; height: 18px; accent-color: #3498db; cursor: pointer;"> 繼承
+                            <input type="checkbox" ${cr_mythic_type === 'inherit' ? 'checked' : ''} onchange="cr_changeMythicSub('inherit')" style="margin-right: 8px; width: 18px; height: 18px; accent-color: #3498db; cursor: pointer;"> Inheritance
                         </label>
                         <label style="cursor: pointer; display: flex; align-items: center; user-select: none; font-size: 14px; font-weight: bold; color: #555;">
-                            <input type="checkbox" ${cr_mythic_type === 'necro' ? 'checked' : ''} onchange="cr_changeMythicSub('necro')" style="margin-right: 8px; width: 18px; height: 18px; accent-color: #3498db; cursor: pointer;"> 死靈轉換
+                            <input type="checkbox" ${cr_mythic_type === 'necro' ? 'checked' : ''} onchange="cr_changeMythicSub('necro')" style="margin-right: 8px; width: 18px; height: 18px; accent-color: #3498db; cursor: pointer;"> Necro Conversion
                         </label>
                     </div>
                 </div>
@@ -442,7 +442,7 @@ function cr_updateUI() {
             scrollCol.style.opacity = '0.3';
             scrollName.style.color = '#555';
             scrollName.style.fontWeight = 'normal';
-            scrollName.innerHTML = `卷軸`;
+            scrollName.innerHTML = `Scroll`;
         }
     }
 
@@ -450,7 +450,7 @@ function cr_updateUI() {
     if (rateBox) {
         const rateInfoButtonHTML = `
             <button id="cr-rate-info-button" class="cr-rate-info-button" type="button"
-                aria-label="查看製作成功率詳情" aria-expanded="false"
+                aria-label="View crafting success rate details" aria-expanded="false"
                 onclick="cr_toggleRateDetails(event)">!</button>
         `;
         const rateInfoPopoverHTML = `<div id="cr-rate-detail" class="cr-rate-detail-popover" hidden></div>`;
@@ -462,7 +462,7 @@ function cr_updateUI() {
             rateBox.innerHTML = `
                 <div style="background-color: #F0F0F0; width: 100%; padding: 10px 0;">
                     <div class="txt-sharp cr-craft-rate-line" style="color: #f3724c; font-size: 15px;">
-                        死靈轉換製作成功機率 : ${rateFormula}
+                        Necro Conversion Crafting Success Rate : ${rateFormula}
                         ${rateInfoButtonHTML}
                     </div>
                 </div>
@@ -472,7 +472,7 @@ function cr_updateUI() {
             rateBox.innerHTML = `
                 <div style="background-color: #F0F0F0; width: 100%; padding: 10px 0 10px 0;">
                     <div class="txt-sharp cr-craft-rate-line" style="color: #f3724c; font-size: 15px;">
-                        繼承製作成功機率 : ${rateFormula}
+                        Inheritance Crafting Success Rate : ${rateFormula}
                         ${rateInfoButtonHTML}
                     </div>
                 </div>
@@ -481,7 +481,7 @@ function cr_updateUI() {
         } else {
             rateBox.innerHTML = `
                 <div class="txt-sharp cr-craft-rate-line" style="color: #f3724c; font-size: 15px; padding-bottom: 10px; margin-bottom: 0;">
-                    <span id="cr-stage-to-name-color">${data.toText}</span>製作成功率 :
+                    <span id="cr-stage-to-name-color">${data.toText}</span> Crafting Success Rate :
                     <span id="cr-total-rate" style="margin-left: 2px;">${rateFormula}</span>
                     ${rateInfoButtonHTML}
                 </div>
@@ -537,10 +537,10 @@ function cr_showConfirm() {
             } else {
                 let highlightColor = data.confirmHighlightColor || data.toColor;
                 confirmBody.innerHTML = `
-                    要製作<span style="color:${highlightColor}; font-weight:bold;">${data.confirmHighlight}</span>道具嗎？<br>
-                    裝備等級會重置，能力可能會顯示下降。<br>
-                    原有裝備持有的基本能力會以相同比例維持。<br><br>
-                    ${data.confirmHighlight} 製作：<span style="color:${data.confirmTierColor}; font-weight:bold;">${data.confirmTier}</span>的${data.confirmHighlight}製作
+                    Craft a <span style="color:${highlightColor}; font-weight:bold;">${data.confirmHighlight}</span> item?<br>
+                    The equipment level will reset and stats may appear reduced.<br>
+                    The original equipment's base stats are maintained at the same ratio.<br><br>
+                    ${data.confirmHighlight} Crafting: crafts a <span style="color:${data.confirmTierColor}; font-weight:bold;">${data.confirmTier}</span> ${data.confirmHighlight}
                 `;
             }
         }
@@ -573,9 +573,9 @@ function cr_setCraftingBackgroundEmpty(isEmpty) {
     const scrollName = document.getElementById('cr-scroll-name');
     const scrollColumn = document.getElementById('cr-scroll-col');
 
-    if (equipName) equipName.textContent = '基本';
-    if (crystalName) crystalName.textContent = '古代結晶';
-    if (scrollName) scrollName.textContent = '卷軸';
+    if (equipName) equipName.textContent = 'Base';
+    if (crystalName) crystalName.textContent = 'Ancient Crystal';
+    if (scrollName) scrollName.textContent = 'Scroll';
     if (scrollColumn) scrollColumn.style.opacity = '1';
 }
 
@@ -620,7 +620,7 @@ async function cr_executeCraft() {
             try {
                 playedOriginalEffect = await window.cr_playOriginalCraftEffect(effectKey, startSound);
             } catch (effectError) {
-                console.warn('遊戲原始製作特效載入失敗，改用 CSS 備援效果。', effectError);
+                console.warn('Failed to load the original in-game crafting effect; falling back to the CSS effect.', effectError);
             }
         }
 
@@ -658,7 +658,7 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
 
     let statsBox = document.getElementById('cr-m-stats-box');
     let mLvBadge = document.getElementById('cr-m-lv-badge');
-    let mStarBadge = document.getElementById('cr-m-star-badge'); // 🌟 加入星星抓取
+    let mStarBadge = document.getElementById('cr-m-star-badge'); // 🌟 Also grab the star badge
     let failCont = document.getElementById('cr-m-fail-text-container');
     let resultImgElem = document.getElementById('cr-m-equip-img');
 
@@ -678,19 +678,19 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
             stageToElem.innerText = data.successToText; stageToElem.style.color = data.successToColor;
         }
 
-        document.getElementById('cr-m-title').innerText = "製作成功";
+        document.getElementById('cr-m-title').innerText = "Craft Success";
         if (resultImgElem) { resultImgElem.style.display = ''; resultImgElem.src = toEquip.img; }
         document.getElementById('cr-m-equip-name').innerText = toEquip.name;
 
-        // 🌟 成功後等級強制重置為 Lv.1
+        // 🌟 After success, the level is force-reset to Lv.1
         if (mLvBadge) { mLvBadge.style.display = 'block'; mLvBadge.innerHTML = `<span>Lv.1</span>`; }
 
-        // 🌟 成功後星星依照不同階段扣除
+        // 🌟 After success, stars drop depending on the stage
         if (mStarBadge) {
             let newStar = data.resultStar ?? "M";
-            if (cr_stage === 'necro') newStar = "29";      // 神話 ➔ 古代/死靈 掉星為29
-            else if (cr_stage === 'absolab') newStar = "29"; // 死靈 ➔ 航海師 掉星為29
-            else if (cr_stage === 'arcane') newStar = "34";  // 航海師 ➔ 神秘 掉星為34
+            if (cr_stage === 'necro') newStar = "29";      // Mythic ➔ Ancient/Necro drops stars to 29
+            else if (cr_stage === 'absolab') newStar = "29"; // Necro ➔ AbsoLab drops stars to 29
+            else if (cr_stage === 'arcane') newStar = "34";  // AbsoLab ➔ Arcane drops stars to 34
 
             mStarBadge.style.display = 'flex';
             mStarBadge.innerHTML = `<span>${newStar}</span>`;
@@ -698,13 +698,13 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
 
         if (failCont) {
             failCont.style.display = "block";
-            failCont.innerHTML = `累積製作 <span style="color:#e67e22; font-weight:bold;">${attempts_taken}</span> 次`;
+            failCont.innerHTML = `Total crafts: <span style="color:#e67e22; font-weight:bold;">${attempts_taken}</span>`;
         }
         if (statsBox) {
             statsBox.innerHTML = `
-                <div class="cr-stat-row"><span style="color:#333;">攻擊力</span><span style="color:#f3724c;">1,204 <span style="color:#58C701;">(▲1,204)</span></span></div>
-                <div class="cr-stat-row"><span style="color:#E42123;">最終傷害增加</span><span style="color:#E42123;">1,204</span></div>
-                <div class="cr-stat-row"><span style="color:#E42123;">最終傷害增加</span><span style="color:#E42123;">1,204</span></div>
+                <div class="cr-stat-row"><span style="color:#333;">Attack</span><span style="color:#f3724c;">1,204 <span style="color:#58C701;">(▲1,204)</span></span></div>
+                <div class="cr-stat-row"><span style="color:#E42123;">Final Damage Increase</span><span style="color:#E42123;">1,204</span></div>
+                <div class="cr-stat-row"><span style="color:#E42123;">Final Damage Increase</span><span style="color:#E42123;">1,204</span></div>
             `;
         }
     } else {
@@ -713,17 +713,17 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
             stageToElem.innerText = data.failToText; stageToElem.style.color = data.failToColor;
         }
 
-        document.getElementById('cr-m-title').innerText = "製作失敗";
+        document.getElementById('cr-m-title').innerText = "Craft Failed";
         if (resultImgElem) { resultImgElem.style.display = ''; resultImgElem.src = fromEquip.img; }
         document.getElementById('cr-m-equip-name').innerText = fromEquip.name;
 
-        // 🌟 失敗後等級維持原狀 (防呆判斷初始等級)
+        // 🌟 After failure, the level stays the same (sanity-check the initial level)
         if (mLvBadge) {
             let failLv = data.fromLevel ?? ((cr_stage === 'necro') ? 30 : (cr_stage === 'absolab' ? 40 : 60));
             mLvBadge.style.display = 'block'; mLvBadge.innerHTML = `<span>Lv.${failLv}</span>`;
         }
 
-        // 🌟 失敗後星星維持原本的 M
+        // 🌟 After failure, the star badge keeps the original M
         if (mStarBadge) {
             mStarBadge.style.display = 'flex';
             mStarBadge.innerHTML = `<span>${data.fromStar ?? "M"}</span>`;
@@ -733,9 +733,9 @@ function cr_showResult(isSuccess, attempts_taken = 0) {
             const accumulatedFailures = cr_getAccumulatedFailures(activeKey);
             const failureRewardRate = cr_getFailureRewardRate(accumulatedFailures);
             failCont.style.display = "block";
-            failCont.innerHTML = `累積失敗 <span style="color:#e74c3c; font-weight:bold;">${accumulatedFailures}</span> 次 · 成功率 +${failureRewardRate}%`;
+            failCont.innerHTML = `Accumulated fails: <span style="color:#e74c3c; font-weight:bold;">${accumulatedFailures}</span> · Success rate +${failureRewardRate}%`;
         }
-        if (statsBox) { statsBox.innerHTML = `<div style="text-align:center; padding: 15px 0; color:#555; font-size:14px; font-weight:bold;">能力值沒有變化。</div>`; }
+        if (statsBox) { statsBox.innerHTML = `<div style="text-align:center; padding: 15px 0; color:#555; font-size:14px; font-weight:bold;">Stats did not change.</div>`; }
     }
 }
 

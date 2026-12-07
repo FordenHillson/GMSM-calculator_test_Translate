@@ -1,10 +1,10 @@
 {
   "schema": "MapleStoryM.FlameExpectations.V1",
-  "title": "輪迴星火",
+  "title": "Reincarnation Flame",
   "gameVersion": "2026/09",
   "source": {
     "file": "Reincarnation_Flame_Analysis.xlsx",
-    "sheet": "三能力整合版",
+    "sheet": "Three-Stat Combined",
     "sha256": "abb03fb5d9f1f9ecf2f48dd460f1e26d66a78835bfd74ddd0c80b57c6d5ef2cb"
   },
   "model": {
@@ -16,17 +16,17 @@
   "abilities": [
     {
       "id": "final-damage",
-      "name": "最終傷害",
+      "name": "Final Damage",
       "groups": [
         {
           "parts": [
-            "武器",
-            "輔助武器",
-            "機器人",
-            "戒指",
-            "項鍊",
-            "臉部裝飾",
-            "眼部裝飾"
+            "Weapon",
+            "Secondary Weapon",
+            "Android",
+            "Ring",
+            "Pendant",
+            "Face Accessory",
+            "Eye Accessory"
           ],
           "candidateCount": 64,
           "targetValueCount": 4,
@@ -44,15 +44,15 @@
           },
           "legendaryValues": [
             2.5,
-            3.0,
+            3,
             3.5,
-            4.0
+            4
           ],
           "mythicValues": [
             4.5,
-            5.0,
+            5,
             5.5,
-            6.0
+            6
           ],
           "sourceRow": 14
         }
@@ -60,11 +60,11 @@
     },
     {
       "id": "ignore-defense",
-      "name": "無視防禦",
+      "name": "Ignore Defense",
       "groups": [
         {
           "parts": [
-            "腰帶"
+            "Belt"
           ],
           "candidateCount": 56,
           "targetValueCount": 4,
@@ -90,13 +90,13 @@
             2.8,
             3.2,
             3.6,
-            4.0
+            4
           ],
           "sourceRow": 15
         },
         {
           "parts": [
-            "手套"
+            "Gloves"
           ],
           "candidateCount": 60,
           "targetValueCount": 4,
@@ -122,19 +122,19 @@
             2.8,
             3.2,
             3.6,
-            4.0
+            4
           ],
           "sourceRow": 16
         },
         {
           "parts": [
-            "帽子",
-            "鞋子",
-            "披風",
-            "護肩",
-            "口袋",
-            "耳環",
-            "胸章"
+            "Hat",
+            "Shoes",
+            "Cape",
+            "Shoulder",
+            "Pocket",
+            "Earring",
+            "Badge"
           ],
           "candidateCount": 64,
           "targetValueCount": 4,
@@ -160,15 +160,15 @@
             2.8,
             3.2,
             3.6,
-            4.0
+            4
           ],
           "sourceRow": 17
         },
         {
           "parts": [
-            "套服",
-            "上衣",
-            "徽章"
+            "Overall",
+            "Top",
+            "Emblem"
           ],
           "candidateCount": 68,
           "targetValueCount": 4,
@@ -194,7 +194,7 @@
             2.8,
             3.2,
             3.6,
-            4.0
+            4
           ],
           "sourceRow": 18
         }
@@ -202,17 +202,17 @@
     },
     {
       "id": "item-drop",
-      "name": "道具掉落率",
+      "name": "Item Drop Rate",
       "groups": [
         {
           "parts": [
-            "戒指",
-            "項鍊",
-            "臉部裝飾",
-            "眼部裝飾",
-            "口袋",
-            "耳環",
-            "胸章"
+            "Ring",
+            "Pendant",
+            "Face Accessory",
+            "Eye Accessory",
+            "Pocket",
+            "Earring",
+            "Badge"
           ],
           "candidateCount": 64,
           "targetValueCount": 4,
@@ -238,7 +238,7 @@
             3.8,
             4.2,
             4.6,
-            5.0
+            5
           ],
           "sourceRow": 19
         }
