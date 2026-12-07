@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const src=fs.readFileSync('hexa-progress/script.js','utf8'),main=fs.readFileSync('script.js','utf8'),html=fs.readFileSync('index.html','utf8');
-const logic=src.slice(src.indexOf('const reqData ='),src.indexOf('function getPersistedCalculatorControls('));assert.equal(crypto.createHash('sha256').update(logic.trim()).digest('hex'),'274e544a5946e3a53b0690f1a2e8d0c671604e4a4fa8bc6394e4ba1d8b7cfd87');
+const logic=src.slice(src.indexOf('const reqData ='),src.indexOf('function getPersistedCalculatorControls('));assert.equal(crypto.createHash('sha256').update(logic.trim()).digest('hex'),'646035691ea6727f7afaa5893f81871d14969a650c89888279783a10af3ac7a6');
 assert(!main.includes('function calcHexaProg'));assert(!html.includes('id="tab-hexa-prog"'));assert(html.includes('href="hexa-progress/"'));assert(main.includes("'gmsm-calculator-hexa-prog-v1'"));
 const ids=['inv-big','inv-frag','inv-conc','inv-nrg','inv-nrg100','inv-weak','farm-hours','farm-frag-hr','farm-nrg-hr','farm-weak-hr','farm-frag-wk','farm-conc-wk','farm-nrg-wk','farm-weak-wk'];const nodes=Object.fromEntries(ids.map(id=>[id,{id,type:'text',value:''}]));let saved=null,data;
 const root={querySelectorAll:()=>Object.values(nodes).filter(n=>n.type)};

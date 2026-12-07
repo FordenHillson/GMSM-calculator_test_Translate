@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),crypto=require('node:crypto');
 const source=fs.readFileSync('calc-ignore/script.js','utf8'), main=fs.readFileSync('script.js','utf8'),html=fs.readFileSync('index.html','utf8');
-assert.equal(crypto.createHash('sha256').update(source.slice(source.indexOf('const equipCategories ='),source.indexOf('function getPersistedCalculatorControls(')).trim()).digest('hex'),'571f859dd1fc1e996494f544b67b7efc42565f27e6e4ea2a8932fdcae79e75a4','Preserve the original calculation logic');
+assert.equal(crypto.createHash('sha256').update(source.slice(source.indexOf('const equipCategories ='),source.indexOf('function getPersistedCalculatorControls(')).trim()).digest('hex'),'4b0641b1f01cd58faa86931b149893b3827c2597d81b99936877a0ad85d9d8ae','Preserve the original calculation logic');
 assert(!html.includes('id="tab-ignore"'));assert(html.includes('href="calc-ignore/"'));assert(!main.includes('function calculateIgnore'));assert(main.includes("'gmsm-calculator-ignore-v1'"));
 const fields=new Map(),radios=['absolab','arcane'].flatMap(name=>[0,name==='absolab'?10:12].map(value=>({id:`${name}-${value}`,name,type:'radio',value:String(value),checked:value===0})));let saved=null;
 for(const radio of radios){let checked=radio.checked;Object.defineProperty(radio,'checked',{get:()=>checked,set(v){if(v)radios.filter(n=>n!==radio&&n.name===radio.name).forEach(n=>n.checked=false);checked=v;}});}

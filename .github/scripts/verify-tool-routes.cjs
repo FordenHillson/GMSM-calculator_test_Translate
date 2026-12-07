@@ -8,6 +8,6 @@ for(const [old,next] of Object.entries(routes)){
   let target;vm.runInNewContext(fallback,{URL,location:{href:prefix+old+suffix+'?test=1#section',replace(v){target=v}},document:{getElementById(){throw Error('Unexpected fallback')}}});
   assert.equal(target,prefix+next+'/?test=1#section');
  }
- for(const key of ['description','og:description']){const value=html.match(new RegExp('(?:name|property)="'+key+'" content="([^"]+)"'))?.[1];assert(value?.startsWith('楓之谷M '));assert(!/[。.]$/.test(value));}
+ for(const key of ['description','og:description']){const value=html.match(new RegExp('(?:name|property)="'+key+'" content="([^"]+)"'))?.[1];assert(value?.startsWith('MapleStory M '));assert(!/[。.]$/.test(value));}
 }
 console.log('PASS tool route names, clean root, local/project redirects, query/hash preservation and preview descriptions');
