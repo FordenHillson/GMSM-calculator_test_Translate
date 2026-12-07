@@ -36,7 +36,7 @@
   const app=p8?.app;
   const startup=safe(()=>({...window.__releaseStartup}));
   const status=document.querySelector('#phone-diagnostics summary');
-  if(status)status.textContent=startup?.optionalReady?'手機診斷：已就緒，可操作':startup?.status==='FAILED'||startup?.optionalError?'手機診斷：載入失敗':'手機診斷：仍在載入';
+  if(status)status.textContent=startup?.optionalReady?'Phone Diag: Ready':startup?.status==='FAILED'||startup?.optionalError?'Phone Diag: Load failed':'Phone Diag: Loading';
   const presentation=safe(()=>{const frame=window.frameElement;if(!frame)return{visibility:document.visibilityState};const r=frame.getBoundingClientRect(),v=parent.visualViewport;return{visibility:document.visibilityState,parentScrollY:parent.scrollY,frameTop:r.top,frameBottom:r.bottom,parentHeight:v?.height||parent.innerHeight,intersectsParentViewport:r.bottom>0&&r.top<(v?.height||parent.innerHeight)};});
   bounded(samples,{presentation,startup,at:Math.round(performance.now()-started),frames:gaps.length,p95:sorted[Math.floor(sorted.length*.95)]||0,max:sorted.at(-1)||0,over100:gaps.filter(x=>x>100).length,p8,flow:safe(()=>window.__phoneFlow?.()),lucky:rect('luckyFeverOverlay'),compositionError:rect('compositionError'),loadState:rect('compositionLoadState'),stage:rect('stage'),canvas:[...document.querySelectorAll('canvas')].map(c=>({id:c.id,w:c.width,h:c.height}))},600);
   gaps=[];
@@ -45,28 +45,28 @@
  function download(){const blob=new Blob([JSON.stringify(report(),null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Crystal-Treasure-Box-phone-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
  function install(){
   const panel=document.createElement('details');panel.id='phone-diagnostics';panel.style.cssText='position:fixed;left:4px;top:4px;z-index:2147483647;background:#fff;color:#111;padding:6px;font:14px system-ui;max-width:85vw';
-  panel.innerHTML='<summary>手機診斷記錄中</summary><p>重現問題後下載紀錄</p><input id="phone-note" placeholder="例如 Lucky 沒出現／翻卡卡頓"><button id="phone-mark">標記問題</button><button id="phone-download">下載診斷</button><button id="phone-stop">停止記錄</button>';
+  panel.innerHTML='<summary>Phone Diagnostics Recording</summary><p>Download log after reproducing issue</p><input id="phone-note" placeholder="e.g. Lucky missing / flip stutter"><button id="phone-mark">Mark Issue</button><button id="phone-download">Download Log</button><button id="phone-stop">Stop Recording</button>';
   document.body.append(panel);
   const video=document.getElementById('movie');
   if(video){
-    const sourceLabel=document.createElement('p');sourceLabel.textContent='影片尚未播放';panel.append(sourceLabel);
-    video.addEventListener('playing',()=>{sourceLabel.textContent='本輪影片：'+(video.currentSrc||video.src).split('/').pop();});
+    const sourceLabel=document.createElement('p');sourceLabel.textContent='No video played yet';panel.append(sourceLabel);
+    video.addEventListener('playing',()=>{sourceLabel.textContent='Current movie: '+(video.currentSrc||video.src).split('/').pop();});
   }
 
   if (new URLSearchParams(location.search).get('luckyProbe') === '1') {
     const luckyButton = document.createElement('button');
-    luckyButton.textContent = '本輪播放 Lucky（診斷）';
+    luckyButton.textContent = 'Play Lucky This Round (Diag)';
     luckyButton.onclick = () => {
       const accepted = window.__phoneLuckyArm?.() === true;
       event('diagnostic-lucky-arm', { accepted });
-      luckyButton.textContent = accepted ? '已設定，請 Flip All' : '請先抽 10+1，發完後未翻卡時再按';
+      luckyButton.textContent = accepted ? 'Armed, tap Flip All' : 'Draw 10+1 first, tap before flipping';
     };
     panel.append(luckyButton);
   }
 
   panel.querySelector('#phone-mark').onclick=()=>event('player-mark',panel.querySelector('#phone-note').value);
   panel.querySelector('#phone-download').onclick=download;
-  panel.querySelector('#phone-stop').onclick=()=>{sample();recording=false;cancelAnimationFrame(raf);clearInterval(timer);panel.querySelector('summary').textContent='手機診斷已停止';};
+  panel.querySelector('#phone-stop').onclick=()=>{sample();recording=false;cancelAnimationFrame(raf);clearInterval(timer);panel.querySelector('summary').textContent='Phone Diagnostics Stopped';};
   raf=requestAnimationFrame(frame);timer=setInterval(sample,1000);
  }
  document.addEventListener('DOMContentLoaded',install,{once:true});

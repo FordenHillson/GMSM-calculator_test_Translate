@@ -23,7 +23,7 @@
     function render() {
         if (!button) return;
         const enabled = isEnabled();
-        button.textContent = enabled ? '🔊 音效：開啟' : '🔇 音效：關閉';
+        button.textContent = enabled ? '🔊 Sound: On' : '🔇 Sound: Off';
         button.classList.toggle('muted', !enabled);
         button.setAttribute('aria-pressed', String(enabled));
     }

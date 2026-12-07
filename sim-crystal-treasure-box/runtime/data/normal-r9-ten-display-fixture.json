@@ -9,7 +9,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"14\"]",
-      "expectedName": "指南羅盤",
+      "expectedName": "Guiding Compass",
       "resultIndex": 0,
       "expectedOfficialProbabilityPercentRaw": "0.01",
       "oddsSource": {
@@ -30,7 +30,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"30\"]",
-      "expectedName": "艾利歐格血腥頭箍",
+      "expectedName": "Eligos Bloody Headband",
       "resultIndex": 1,
       "expectedOfficialProbabilityPercentRaw": "0.032",
       "oddsSource": {
@@ -51,7 +51,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"52\"]",
-      "expectedName": "艾利歐格天之星光權杖",
+      "expectedName": "Eligos Celestial Light",
       "resultIndex": 2,
       "expectedOfficialProbabilityPercentRaw": "0.518",
       "oddsSource": {
@@ -72,7 +72,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"54\"]",
-      "expectedName": "烏特卡勒德天之星光權杖",
+      "expectedName": "Utgard Celestial Light",
       "resultIndex": 3,
       "expectedOfficialProbabilityPercentRaw": "0.518",
       "oddsSource": {
@@ -93,7 +93,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"70\"]",
-      "expectedName": "慕斯貝爾法師帽",
+      "expectedName": "Muspell Magician Hat",
       "resultIndex": 4,
       "expectedOfficialProbabilityPercentRaw": "0.296",
       "oddsSource": {
@@ -114,7 +114,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"88\"]",
-      "expectedName": "伊克雷帝帽",
+      "expectedName": "Eclectic Hat",
       "resultIndex": 5,
       "expectedOfficialProbabilityPercentRaw": "0.538",
       "oddsSource": {
@@ -135,7 +135,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"90\"]",
-      "expectedName": "伊克雷帝奧丁鞋",
+      "expectedName": "Eclectic Odin Shoes",
       "resultIndex": 6,
       "expectedOfficialProbabilityPercentRaw": "0.538",
       "oddsSource": {
@@ -156,7 +156,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"100\"]",
-      "expectedName": "血腥披肩",
+      "expectedName": "Bloody Cape",
       "resultIndex": 7,
       "expectedOfficialProbabilityPercentRaw": "0.538",
       "oddsSource": {
@@ -177,7 +177,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": null,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"118\"]",
-      "expectedName": "烏特卡勒德天之星光權杖",
+      "expectedName": "Utgard Celestial Light",
       "resultIndex": 8,
       "expectedOfficialProbabilityPercentRaw": "3.113",
       "oddsSource": {
@@ -198,7 +198,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": "normal-local-r5-player-visual-only",
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"13\"]",
-      "expectedName": "古代輔助武器結晶",
+      "expectedName": "Ancient Secondary Weapon Crystal",
       "resultIndex": 9,
       "expectedOfficialProbabilityPercentRaw": "0.01",
       "oddsSource": {
@@ -219,7 +219,7 @@
       "ticketRule": "NORMAL_BUCKET_START_TEST_ONLY",
       "expectedPreviewKind": "normal-local-r6-announcement-grade-web-only",
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"26\"]",
-      "expectedName": "貴族護肩",
+      "expectedName": "Noble Shoulder",
       "resultIndex": 10,
       "expectedOfficialProbabilityPercentRaw": "0.032",
       "oddsSource": {

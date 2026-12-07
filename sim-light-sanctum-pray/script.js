@@ -36,7 +36,7 @@
         if (active) window.scrollTo(0,0); else window.requestAnimationFrame(()=>window.scrollTo(0,fakeFullscreenReturnY));
         updateFullscreenLabel(); requestAnimationFrame(reflowStage); window.setTimeout(reflowStage,80); window.setTimeout(reflowStage,250);
     }
-    function updateFullscreenLabel() { if (!fullscreenToggle) return; const active=isFullscreen(); fullscreenToggle.textContent=active?'離開全螢幕':'全螢幕'; fullscreenToggle.setAttribute('aria-label',active?'離開全螢幕':'全螢幕顯示模擬器'); }
+    function updateFullscreenLabel() { if (!fullscreenToggle) return; const active=isFullscreen(); fullscreenToggle.textContent=active?'Exit Fullscreen':'Fullscreen'; fullscreenToggle.setAttribute('aria-label',active?'Exit Fullscreen':'Show simulator fullscreen'); }
     async function toggleFullscreen() {
         if (!stageHost) return;
         try {
@@ -44,7 +44,7 @@
             if (isIOSLike() || (!stageHost.requestFullscreen && !stageHost.webkitRequestFullscreen)) { setFakeFullscreen(true); return; }
             if(stageHost.requestFullscreen) await stageHost.requestFullscreen(); else if(stageHost.webkitRequestFullscreen) stageHost.webkitRequestFullscreen();
             try { if(screen.orientation&&typeof screen.orientation.lock==='function') await screen.orientation.lock('landscape'); } catch(error) {}
-        } catch(error) { console.warn('原生全螢幕失敗，改用頁面全螢幕：',error); setFakeFullscreen(true); }
+        } catch(error) { console.warn('Native fullscreen failed, falling back to page fullscreen:',error); setFakeFullscreen(true); }
         finally { updateFullscreenLabel(); requestAnimationFrame(reflowStage); }
     }
     function viewportSize(){const vv=window.visualViewport;return{width:Math.max(1,vv?vv.width:window.innerWidth),height:Math.max(1,vv?vv.height:window.innerHeight)}}
@@ -68,7 +68,7 @@
         requestAnimationFrame(fitConsumptionValues);
     }
     function finiteNumber(value,fallback=0){const number=Number(value);return Number.isFinite(number)?number:fallback}
-    function formatInteger(value){return Math.max(0,Math.round(finiteNumber(value,0))).toLocaleString('zh-TW')}
+    function formatInteger(value){return Math.max(0,Math.round(finiteNumber(value,0))).toLocaleString('en-US')}
     function setConsumptionValue(element,value){if(!element)return;element.textContent=formatInteger(value);requestAnimationFrame(()=>fitConsumptionValue(element));}
     function setControlsEnabled(enabled){if(currentLevelSelect)currentLevelSelect.disabled=!enabled;if(resetSimulatorButton)resetSimulatorButton.disabled=!enabled}
     function postToRuntime(payload){const target=simulatorFrame?.contentWindow;if(!target)return false;target.postMessage({channel:BRIDGE_CHANNEL,...payload},'*');return true}

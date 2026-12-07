@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="zh-TW" class="site-theme glass-theme">
+<html lang="en" class="site-theme glass-theme">
 <head>
  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta name="robots" content="noindex,nofollow"><meta name="application-name" content="Crystal Treasure Box">
- <title>水晶寶箱模擬器｜楓之谷M 也許有用的工具</title>
+ <title>Crystal Treasure Box Simulator | MapleStory M Maybe Useful Tools</title>
   <link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/sim-crystal-treasure-box/">
- <meta name="description" content="楓之谷M 水晶寶箱模擬器">
- <meta property="og:title" content="水晶寶箱模擬器｜楓之谷M 也許有用的工具">
- <meta property="og:description" content="楓之谷M 水晶寶箱模擬器">
+ <meta name="description" content="MapleStory M Crystal Treasure Box Simulator">
+ <meta property="og:title" content="Crystal Treasure Box Simulator | MapleStory M Maybe Useful Tools">
+ <meta property="og:description" content="MapleStory M Crystal Treasure Box Simulator">
  <meta property="og:type" content="website">
  <meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/sim-crystal-treasure-box/">
  <script src="../assets/js/site-theme.js?v=20261202-shared1"></script>
@@ -20,17 +20,17 @@
 </head>
 <body class="standalone-tool">
  <main>
-  <header class="site-header"><h1 class="site-title">楓之谷M 也許有用的工具</h1><nav class="unified-nav" aria-label="頁面導覽"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../">‹ 主選單</a><span class="unified-current" aria-current="page">水晶寶箱模擬器</span><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
-  <div id="stage-tools" class="stage-tools"><button id="fullscreen-toggle" type="button" aria-label="全螢幕顯示模擬器" title="全螢幕">⛶</button></div>
-  <section id="stage-section" class="stage-section" aria-label="水晶寶箱模擬器">
-   <div id="stage-host" class="stage-host"><div id="stage-viewport" class="stage-viewport"><iframe id="crystal-frame" title="水晶寶箱模擬器" allowfullscreen></iframe></div></div>
+  <header class="site-header"><h1 class="site-title">MapleStory M Maybe Useful Tools</h1><nav class="unified-nav" aria-label="Page navigation"><span class="nav-glass-light" aria-hidden="true"></span><a class="unified-home" href="../">‹ Main Menu</a><span class="unified-current" aria-current="page">Crystal Treasure Box</span><div class="theme-seat"><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span></button></div></nav></header>
+  <div id="stage-tools" class="stage-tools"><button id="fullscreen-toggle" type="button" aria-label="Show simulator in fullscreen" title="Fullscreen">⛶</button></div>
+  <section id="stage-section" class="stage-section" aria-label="Crystal Treasure Box Simulator">
+   <div id="stage-host" class="stage-host"><div id="stage-viewport" class="stage-viewport"><iframe id="crystal-frame" title="Crystal Treasure Box Simulator" allowfullscreen></iframe></div></div>
   </section>
   <section id="player-settings" class="settings-panel site-calculator calculator-section glass-surface site-card site-card-input" aria-labelledby="settings-title"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
-   <div class="settings-title"><h2 id="settings-title">水晶寶箱模擬器設定</h2><button id="sound-toggle" class="btn-sound" type="button" aria-pressed="false" disabled>🔊 音效：開啟</button></div>
-   <div id="draw-panel" class="stats-text site-summary-card glass-surface site-card site-card-info"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content"><h3>累積抽取紀錄</h3><dl id="draw-stats" class="stat-grid"></dl></div></div>
-   <div id="item-panel" class="stats-text site-summary-card glass-surface site-card site-card-info"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content"><h3>獲得物品數量</h3><dl id="item-stats" class="stat-grid"></dl></div></div>
+   <div class="settings-title"><h2 id="settings-title">Crystal Treasure Box Settings</h2><button id="sound-toggle" class="btn-sound" type="button" aria-pressed="false" disabled>🔊 Sound: On</button></div>
+   <div id="draw-panel" class="stats-text site-summary-card glass-surface site-card site-card-info"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content"><h3>Cumulative Draw Records</h3><dl id="draw-stats" class="stat-grid"></dl></div></div>
+   <div id="item-panel" class="stats-text site-summary-card glass-surface site-card site-card-info"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content"><h3>Items Obtained</h3><dl id="item-stats" class="stat-grid"></dl></div></div>
 
-   <button id="reset-simulator" class="btn-reset-simulator site-button glass-action glass-action-danger" type="button" disabled>重新模擬（清除所有狀態與紀錄）</button>
+   <button id="reset-simulator" class="btn-reset-simulator site-button glass-action glass-action-danger" type="button" disabled>Reset Simulation (Clear All State &amp; Records)</button>
   </div></section>
 
  </main>

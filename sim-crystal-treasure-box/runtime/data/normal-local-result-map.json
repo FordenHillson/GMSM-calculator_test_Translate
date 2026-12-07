@@ -16,7 +16,7 @@
       "displayOrder": 1,
       "sourceIndex": 1,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"13\"]",
-      "announcementName": "古代輔助武器結晶",
+      "announcementName": "Ancient Secondary Weapon Crystal",
       "officialProbabilityPercentRaw": "0.01",
       "officialExactFractionRaw": "0.0001",
       "identity": {
@@ -50,7 +50,7 @@
       "displayOrder": 2,
       "sourceIndex": 2,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"14\"]",
-      "announcementName": "指南羅盤",
+      "announcementName": "Guiding Compass",
       "officialProbabilityPercentRaw": "0.01",
       "officialExactFractionRaw": "0.0001",
       "identity": {
@@ -70,14 +70,14 @@
         "item": {
           "itemID": 59263,
           "itemType": "Equip",
-          "name": "指南羅盤",
-          "classification": "輔助武器",
+          "name": "Guiding Compass",
+          "classification": "Secondary Weapon",
           "parts": "SubWeapon",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/87",
               "sourceId": "gradeEvidence"
@@ -147,7 +147,7 @@
       "displayOrder": 3,
       "sourceIndex": 3,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"15\"]",
-      "announcementName": "普錫杰勒天之星光權杖",
+      "announcementName": "Briser Celestial Light",
       "officialProbabilityPercentRaw": "0.056",
       "officialExactFractionRaw": "0.00056",
       "identity": {
@@ -167,14 +167,14 @@
         "item": {
           "itemID": 54419,
           "itemType": "Equip",
-          "name": "普錫杰勒天之星光權杖",
-          "classification": "武器",
+          "name": "Briser Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/94",
               "sourceId": "gradeEvidence"
@@ -245,7 +245,7 @@
       "displayOrder": 4,
       "sourceIndex": 4,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"16\"]",
-      "announcementName": "伊克雷帝奧丁神袍",
+      "announcementName": "Eclectic Odin",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -281,7 +281,7 @@
       "displayOrder": 5,
       "sourceIndex": 5,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"17\"]",
-      "announcementName": "混沌結晶碎片5個 交換券",
+      "announcementName": "Chaos Crystal Piece x5 Ticket",
       "officialProbabilityPercentRaw": "4",
       "officialExactFractionRaw": "0.04",
       "identity": {
@@ -315,7 +315,7 @@
       "displayOrder": 6,
       "sourceIndex": 6,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"18\"]",
-      "announcementName": "混沌結晶碎片 10個交換券",
+      "announcementName": "Chaos Crystal Piece x10 Ticket",
       "officialProbabilityPercentRaw": "2",
       "officialExactFractionRaw": "0.02",
       "identity": {
@@ -349,7 +349,7 @@
       "displayOrder": 7,
       "sourceIndex": 7,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"19\"]",
-      "announcementName": "指南羅盤",
+      "announcementName": "Guiding Compass",
       "officialProbabilityPercentRaw": "0.2",
       "officialExactFractionRaw": "0.002",
       "identity": {
@@ -369,14 +369,14 @@
         "item": {
           "itemID": 59262,
           "itemType": "Equip",
-          "name": "指南羅盤",
-          "classification": "輔助武器",
+          "name": "Guiding Compass",
+          "classification": "Secondary Weapon",
           "parts": "SubWeapon",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/86",
               "sourceId": "gradeEvidence"
@@ -446,7 +446,7 @@
       "displayOrder": 8,
       "sourceIndex": 8,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"20\"]",
-      "announcementName": "艾利歐格天之星光權杖",
+      "announcementName": "Eligos Celestial Light",
       "officialProbabilityPercentRaw": "0.056",
       "officialExactFractionRaw": "0.00056",
       "identity": {
@@ -466,14 +466,14 @@
         "item": {
           "itemID": 54420,
           "itemType": "Equip",
-          "name": "艾利歐格天之星光權杖",
-          "classification": "武器",
+          "name": "Eligos Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/132",
               "sourceId": "gradeEvidence"
@@ -544,7 +544,7 @@
       "displayOrder": 9,
       "sourceIndex": 9,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"21\"]",
-      "announcementName": "傑伊希恩天之星光權杖",
+      "announcementName": "Jaihin Celestial Light",
       "officialProbabilityPercentRaw": "0.056",
       "officialExactFractionRaw": "0.00056",
       "identity": {
@@ -564,14 +564,14 @@
         "item": {
           "itemID": 54421,
           "itemType": "Equip",
-          "name": "傑伊希恩天之星光權杖",
-          "classification": "武器",
+          "name": "Jaihin Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/46",
               "sourceId": "gradeEvidence"
@@ -642,7 +642,7 @@
       "displayOrder": 10,
       "sourceIndex": 10,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"22\"]",
-      "announcementName": "烏特卡勒德天之星光權杖",
+      "announcementName": "Utgard Celestial Light",
       "officialProbabilityPercentRaw": "0.056",
       "officialExactFractionRaw": "0.00056",
       "identity": {
@@ -662,14 +662,14 @@
         "item": {
           "itemID": 54422,
           "itemType": "Equip",
-          "name": "烏特卡勒德天之星光權杖",
-          "classification": "武器",
+          "name": "Utgard Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/112",
               "sourceId": "gradeEvidence"
@@ -740,7 +740,7 @@
       "displayOrder": 11,
       "sourceIndex": 11,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"23\"]",
-      "announcementName": "伊克雷帝帽",
+      "announcementName": "Eclectic Hat",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -760,14 +760,14 @@
         "item": {
           "itemID": 53377,
           "itemType": "Equip",
-          "name": "伊克雷帝帽",
-          "classification": "帽子",
+          "name": "Eclectic Hat",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/16",
               "sourceId": "gradeEvidence"
@@ -838,7 +838,7 @@
       "displayOrder": 12,
       "sourceIndex": 12,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"24\"]",
-      "announcementName": "伊克雷帝奧丁手套",
+      "announcementName": "Eclectic Odin Gloves",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -858,14 +858,14 @@
         "item": {
           "itemID": 53378,
           "itemType": "Equip",
-          "name": "伊克雷帝奧丁手套",
-          "classification": "手套",
+          "name": "Eclectic Odin Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/1",
               "sourceId": "gradeEvidence"
@@ -936,7 +936,7 @@
       "displayOrder": 13,
       "sourceIndex": 13,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"25\"]",
-      "announcementName": "伊克雷帝奧丁鞋",
+      "announcementName": "Eclectic Odin Shoes",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -956,14 +956,14 @@
         "item": {
           "itemID": 53379,
           "itemType": "Equip",
-          "name": "伊克雷帝奧丁鞋",
-          "classification": "鞋子",
+          "name": "Eclectic Odin Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/11",
               "sourceId": "gradeEvidence"
@@ -1034,7 +1034,7 @@
       "displayOrder": 14,
       "sourceIndex": 14,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"26\"]",
-      "announcementName": "貴族護肩",
+      "announcementName": "Noble Shoulder",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1069,7 +1069,7 @@
       "displayOrder": 15,
       "sourceIndex": 15,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"27\"]",
-      "announcementName": "藍色黃金腰帶",
+      "announcementName": "Blue Gilded Belt",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1104,7 +1104,7 @@
       "displayOrder": 16,
       "sourceIndex": 16,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"28\"]",
-      "announcementName": "天狼星披風",
+      "announcementName": "Sirius Cape",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1139,7 +1139,7 @@
       "displayOrder": 17,
       "sourceIndex": 17,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"29\"]",
-      "announcementName": "艾利歐格血腥長袍",
+      "announcementName": "Eligos Bloody Mail",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1159,14 +1159,14 @@
         "item": {
           "itemID": 53406,
           "itemType": "Equip",
-          "name": "艾利歐格血腥長袍",
-          "classification": "套服",
+          "name": "Eligos Bloody Mail",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/137",
               "sourceId": "gradeEvidence"
@@ -1237,7 +1237,7 @@
       "displayOrder": 18,
       "sourceIndex": 18,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"30\"]",
-      "announcementName": "艾利歐格血腥頭箍",
+      "announcementName": "Eligos Bloody Headband",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1257,14 +1257,14 @@
         "item": {
           "itemID": 53407,
           "itemType": "Equip",
-          "name": "艾利歐格血腥頭箍",
-          "classification": "帽子",
+          "name": "Eligos Bloody Headband",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/142",
               "sourceId": "gradeEvidence"
@@ -1335,7 +1335,7 @@
       "displayOrder": 19,
       "sourceIndex": 19,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"31\"]",
-      "announcementName": "格帝艾利歐格手套",
+      "announcementName": "Grand Eligos Gloves",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1355,14 +1355,14 @@
         "item": {
           "itemID": 53408,
           "itemType": "Equip",
-          "name": "格帝艾利歐格手套",
-          "classification": "手套",
+          "name": "Grand Eligos Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/99",
               "sourceId": "gradeEvidence"
@@ -1433,7 +1433,7 @@
       "displayOrder": 20,
       "sourceIndex": 20,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"32\"]",
-      "announcementName": "格帝艾利歐格鞋",
+      "announcementName": "Grand Eligos Shoes",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1453,14 +1453,14 @@
         "item": {
           "itemID": 53409,
           "itemType": "Equip",
-          "name": "格帝艾利歐格鞋",
-          "classification": "鞋子",
+          "name": "Grand Eligos Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/104",
               "sourceId": "gradeEvidence"
@@ -1531,7 +1531,7 @@
       "displayOrder": 21,
       "sourceIndex": 21,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"33\"]",
-      "announcementName": "挑戰者肩膀",
+      "announcementName": "Challenger Shoulder",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1551,14 +1551,14 @@
         "item": {
           "itemID": 53487,
           "itemType": "Equip",
-          "name": "挑戰者肩膀",
-          "classification": "護肩",
+          "name": "Challenger Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/89",
               "sourceId": "gradeEvidence"
@@ -1629,7 +1629,7 @@
       "displayOrder": 22,
       "sourceIndex": 22,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"34\"]",
-      "announcementName": "太陽腰帶",
+      "announcementName": "Rising Sun Belt",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1649,14 +1649,14 @@
         "item": {
           "itemID": 53486,
           "itemType": "Equip",
-          "name": "太陽腰帶",
-          "classification": "腰帶",
+          "name": "Rising Sun Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/62",
               "sourceId": "gradeEvidence"
@@ -1727,7 +1727,7 @@
       "displayOrder": 23,
       "sourceIndex": 23,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"35\"]",
-      "announcementName": "血腥披肩",
+      "announcementName": "Bloody Cape",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1747,14 +1747,14 @@
         "item": {
           "itemID": 53485,
           "itemType": "Equip",
-          "name": "血腥披肩",
-          "classification": "披風",
+          "name": "Bloody Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/152",
               "sourceId": "gradeEvidence"
@@ -1825,7 +1825,7 @@
       "displayOrder": 24,
       "sourceIndex": 24,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"36\"]",
-      "announcementName": "慕斯貝爾法師套裝",
+      "announcementName": "Muspell Magician Suit",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1845,14 +1845,14 @@
         "item": {
           "itemID": 53436,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師套裝",
-          "classification": "套服",
+          "name": "Muspell Magician Suit",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/67",
               "sourceId": "gradeEvidence"
@@ -1923,7 +1923,7 @@
       "displayOrder": 25,
       "sourceIndex": 25,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"37\"]",
-      "announcementName": "慕斯貝爾法師帽",
+      "announcementName": "Muspell Magician Hat",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -1943,14 +1943,14 @@
         "item": {
           "itemID": 53437,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師帽",
-          "classification": "帽子",
+          "name": "Muspell Magician Hat",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/72",
               "sourceId": "gradeEvidence"
@@ -2021,7 +2021,7 @@
       "displayOrder": 26,
       "sourceIndex": 26,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"38\"]",
-      "announcementName": "慕斯貝爾法師手套",
+      "announcementName": "Muspell Magician Gloves",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2041,14 +2041,14 @@
         "item": {
           "itemID": 53438,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師手套",
-          "classification": "手套",
+          "name": "Muspell Magician Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/77",
               "sourceId": "gradeEvidence"
@@ -2119,7 +2119,7 @@
       "displayOrder": 27,
       "sourceIndex": 27,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"39\"]",
-      "announcementName": "慕斯貝爾法師鞋",
+      "announcementName": "Muspell Magician Shoes",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2139,14 +2139,14 @@
         "item": {
           "itemID": 53439,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師鞋",
-          "classification": "鞋子",
+          "name": "Muspell Magician Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/82",
               "sourceId": "gradeEvidence"
@@ -2217,7 +2217,7 @@
       "displayOrder": 28,
       "sourceIndex": 28,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"40\"]",
-      "announcementName": "皇家護肩",
+      "announcementName": "Royal Shoulder",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2252,7 +2252,7 @@
       "displayOrder": 29,
       "sourceIndex": 29,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"41\"]",
-      "announcementName": "終極腰帶",
+      "announcementName": "Extreme Belt",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2272,14 +2272,14 @@
         "item": {
           "itemID": 53489,
           "itemType": "Equip",
-          "name": "終極腰帶",
-          "classification": "腰帶",
+          "name": "Extreme Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/122",
               "sourceId": "gradeEvidence"
@@ -2350,7 +2350,7 @@
       "displayOrder": 30,
       "sourceIndex": 30,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"42\"]",
-      "announcementName": "冒險家的披風",
+      "announcementName": "Adventurer Cape",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2370,14 +2370,14 @@
         "item": {
           "itemID": 53488,
           "itemType": "Equip",
-          "name": "冒險家的披風",
-          "classification": "披風",
+          "name": "Adventurer Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/51",
               "sourceId": "gradeEvidence"
@@ -2448,7 +2448,7 @@
       "displayOrder": 31,
       "sourceIndex": 31,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"43\"]",
-      "announcementName": "佩沙里洛巫師長袍",
+      "announcementName": "Pensalir Mage Robe",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2468,14 +2468,14 @@
         "item": {
           "itemID": 53466,
           "itemType": "Equip",
-          "name": "佩沙里洛巫師長袍",
-          "classification": "套服",
+          "name": "Pensalir Mage Robe",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/21",
               "sourceId": "gradeEvidence"
@@ -2546,7 +2546,7 @@
       "displayOrder": 32,
       "sourceIndex": 32,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"44\"]",
-      "announcementName": "佩沙里洛魔導士頭盔",
+      "announcementName": "Pensalir Mage Sallet",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2566,14 +2566,14 @@
         "item": {
           "itemID": 53467,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士頭盔",
-          "classification": "帽子",
+          "name": "Pensalir Mage Sallet",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/41",
               "sourceId": "gradeEvidence"
@@ -2644,7 +2644,7 @@
       "displayOrder": 33,
       "sourceIndex": 33,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"45\"]",
-      "announcementName": "佩沙里洛魔導士手套",
+      "announcementName": "Pensalir Mage Gloves",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2664,14 +2664,14 @@
         "item": {
           "itemID": 53468,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士手套",
-          "classification": "手套",
+          "name": "Pensalir Mage Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/31",
               "sourceId": "gradeEvidence"
@@ -2742,7 +2742,7 @@
       "displayOrder": 34,
       "sourceIndex": 34,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"46\"]",
-      "announcementName": "佩沙里洛魔導士靴",
+      "announcementName": "Pensalir Mage Boots",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2762,14 +2762,14 @@
         "item": {
           "itemID": 53469,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士靴",
-          "classification": "鞋子",
+          "name": "Pensalir Mage Boots",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/36",
               "sourceId": "gradeEvidence"
@@ -2840,7 +2840,7 @@
       "displayOrder": 35,
       "sourceIndex": 35,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"47\"]",
-      "announcementName": "騎士護肩",
+      "announcementName": "Knight Shoulder",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2860,14 +2860,14 @@
         "item": {
           "itemID": 53493,
           "itemType": "Equip",
-          "name": "騎士護肩",
-          "classification": "護肩",
+          "name": "Knight Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/162",
               "sourceId": "gradeEvidence"
@@ -2938,7 +2938,7 @@
       "displayOrder": 36,
       "sourceIndex": 36,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"48\"]",
-      "announcementName": "綠色鎖扣腰帶",
+      "announcementName": "Clover Belt",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -2958,14 +2958,14 @@
         "item": {
           "itemID": 53492,
           "itemType": "Equip",
-          "name": "綠色鎖扣腰帶",
-          "classification": "腰帶",
+          "name": "Clover Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/127",
               "sourceId": "gradeEvidence"
@@ -3036,7 +3036,7 @@
       "displayOrder": 37,
       "sourceIndex": 37,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"49\"]",
-      "announcementName": "佩沙里洛披肩",
+      "announcementName": "Pensalir Cape",
       "officialProbabilityPercentRaw": "0.032",
       "officialExactFractionRaw": "0.00032",
       "identity": {
@@ -3056,14 +3056,14 @@
         "item": {
           "itemID": 53491,
           "itemType": "Equip",
-          "name": "佩沙里洛披肩",
-          "classification": "披風",
+          "name": "Pensalir Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Ancient",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Ancient",
-            "localizedText": "古代",
+            "localizedText": "Ancient",
             "source": {
               "locator": "/keyDecisions/26",
               "sourceId": "gradeEvidence"
@@ -3134,7 +3134,7 @@
       "displayOrder": 38,
       "sourceIndex": 38,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"50\"]",
-      "announcementName": "歐特羅盤",
+      "announcementName": "Oort Compass",
       "officialProbabilityPercentRaw": "1.19",
       "officialExactFractionRaw": "0.0119",
       "identity": {
@@ -3169,7 +3169,7 @@
       "displayOrder": 39,
       "sourceIndex": 39,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"51\"]",
-      "announcementName": "普錫杰勒天之星光權杖",
+      "announcementName": "Briser Celestial Light",
       "officialProbabilityPercentRaw": "0.518",
       "officialExactFractionRaw": "0.00518",
       "identity": {
@@ -3189,14 +3189,14 @@
         "item": {
           "itemID": 54376,
           "itemType": "Equip",
-          "name": "普錫杰勒天之星光權杖",
-          "classification": "武器",
+          "name": "Briser Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/96",
               "sourceId": "gradeEvidence"
@@ -3266,7 +3266,7 @@
       "displayOrder": 40,
       "sourceIndex": 40,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"52\"]",
-      "announcementName": "艾利歐格天之星光權杖",
+      "announcementName": "Eligos Celestial Light",
       "officialProbabilityPercentRaw": "0.518",
       "officialExactFractionRaw": "0.00518",
       "identity": {
@@ -3286,14 +3286,14 @@
         "item": {
           "itemID": 54382,
           "itemType": "Equip",
-          "name": "艾利歐格天之星光權杖",
-          "classification": "武器",
+          "name": "Eligos Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/134",
               "sourceId": "gradeEvidence"
@@ -3363,7 +3363,7 @@
       "displayOrder": 41,
       "sourceIndex": 41,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"53\"]",
-      "announcementName": "傑伊希恩天之星光權杖",
+      "announcementName": "Jaihin Celestial Light",
       "officialProbabilityPercentRaw": "0.518",
       "officialExactFractionRaw": "0.00518",
       "identity": {
@@ -3383,14 +3383,14 @@
         "item": {
           "itemID": 54388,
           "itemType": "Equip",
-          "name": "傑伊希恩天之星光權杖",
-          "classification": "武器",
+          "name": "Jaihin Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/48",
               "sourceId": "gradeEvidence"
@@ -3460,7 +3460,7 @@
       "displayOrder": 42,
       "sourceIndex": 42,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"54\"]",
-      "announcementName": "烏特卡勒德天之星光權杖",
+      "announcementName": "Utgard Celestial Light",
       "officialProbabilityPercentRaw": "0.518",
       "officialExactFractionRaw": "0.00518",
       "identity": {
@@ -3480,14 +3480,14 @@
         "item": {
           "itemID": 54394,
           "itemType": "Equip",
-          "name": "烏特卡勒德天之星光權杖",
-          "classification": "武器",
+          "name": "Utgard Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/114",
               "sourceId": "gradeEvidence"
@@ -3557,7 +3557,7 @@
       "displayOrder": 43,
       "sourceIndex": 43,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"55\"]",
-      "announcementName": "伊克雷帝奧丁神袍",
+      "announcementName": "Eclectic Odin",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -3577,14 +3577,14 @@
         "item": {
           "itemID": 40165,
           "itemType": "Equip",
-          "name": "伊克雷帝奧丁神袍",
-          "classification": "套服",
+          "name": "Eclectic Odin",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/8",
               "sourceId": "gradeEvidence"
@@ -3654,7 +3654,7 @@
       "displayOrder": 44,
       "sourceIndex": 44,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"56\"]",
-      "announcementName": "伊克雷帝帽",
+      "announcementName": "Eclectic Hat",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -3674,14 +3674,14 @@
         "item": {
           "itemID": 40166,
           "itemType": "Equip",
-          "name": "伊克雷帝帽",
-          "classification": "帽子",
+          "name": "Eclectic Hat",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/18",
               "sourceId": "gradeEvidence"
@@ -3751,7 +3751,7 @@
       "displayOrder": 45,
       "sourceIndex": 45,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"57\"]",
-      "announcementName": "伊克雷帝奧丁手套",
+      "announcementName": "Eclectic Odin Gloves",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -3771,14 +3771,14 @@
         "item": {
           "itemID": 40167,
           "itemType": "Equip",
-          "name": "伊克雷帝奧丁手套",
-          "classification": "手套",
+          "name": "Eclectic Odin Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/3",
               "sourceId": "gradeEvidence"
@@ -3848,7 +3848,7 @@
       "displayOrder": 46,
       "sourceIndex": 46,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"58\"]",
-      "announcementName": "伊克雷帝奧丁鞋",
+      "announcementName": "Eclectic Odin Shoes",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -3868,14 +3868,14 @@
         "item": {
           "itemID": 40168,
           "itemType": "Equip",
-          "name": "伊克雷帝奧丁鞋",
-          "classification": "鞋子",
+          "name": "Eclectic Odin Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/13",
               "sourceId": "gradeEvidence"
@@ -3945,7 +3945,7 @@
       "displayOrder": 47,
       "sourceIndex": 47,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"59\"]",
-      "announcementName": "貴族護肩",
+      "announcementName": "Noble Shoulder",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -3965,14 +3965,14 @@
         "item": {
           "itemID": 40924,
           "itemType": "Equip",
-          "name": "貴族護肩",
-          "classification": "護肩",
+          "name": "Noble Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/159",
               "sourceId": "gradeEvidence"
@@ -4042,7 +4042,7 @@
       "displayOrder": 48,
       "sourceIndex": 48,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"60\"]",
-      "announcementName": "藍色黃金腰帶",
+      "announcementName": "Blue Gilded Belt",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4062,14 +4062,14 @@
         "item": {
           "itemID": 40923,
           "itemType": "Equip",
-          "name": "藍色黃金腰帶",
-          "classification": "腰帶",
+          "name": "Blue Gilded Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/149",
               "sourceId": "gradeEvidence"
@@ -4139,7 +4139,7 @@
       "displayOrder": 49,
       "sourceIndex": 49,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"61\"]",
-      "announcementName": "天狼星披風",
+      "announcementName": "Sirius Cape",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4159,14 +4159,14 @@
         "item": {
           "itemID": 40922,
           "itemType": "Equip",
-          "name": "天狼星披風",
-          "classification": "披風",
+          "name": "Sirius Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/59",
               "sourceId": "gradeEvidence"
@@ -4236,7 +4236,7 @@
       "displayOrder": 50,
       "sourceIndex": 50,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"62\"]",
-      "announcementName": "艾利歐格血腥長袍",
+      "announcementName": "Eligos Bloody Mail",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4256,14 +4256,14 @@
         "item": {
           "itemID": 40345,
           "itemType": "Equip",
-          "name": "艾利歐格血腥長袍",
-          "classification": "套服",
+          "name": "Eligos Bloody Mail",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/139",
               "sourceId": "gradeEvidence"
@@ -4333,7 +4333,7 @@
       "displayOrder": 51,
       "sourceIndex": 51,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"63\"]",
-      "announcementName": "艾利歐格血腥頭箍",
+      "announcementName": "Eligos Bloody Headband",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4353,14 +4353,14 @@
         "item": {
           "itemID": 40346,
           "itemType": "Equip",
-          "name": "艾利歐格血腥頭箍",
-          "classification": "帽子",
+          "name": "Eligos Bloody Headband",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/144",
               "sourceId": "gradeEvidence"
@@ -4430,7 +4430,7 @@
       "displayOrder": 52,
       "sourceIndex": 52,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"64\"]",
-      "announcementName": "格帝艾利歐格手套",
+      "announcementName": "Grand Eligos Gloves",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4450,14 +4450,14 @@
         "item": {
           "itemID": 40347,
           "itemType": "Equip",
-          "name": "格帝艾利歐格手套",
-          "classification": "手套",
+          "name": "Grand Eligos Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/101",
               "sourceId": "gradeEvidence"
@@ -4527,7 +4527,7 @@
       "displayOrder": 53,
       "sourceIndex": 53,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"65\"]",
-      "announcementName": "格帝艾利歐格鞋",
+      "announcementName": "Grand Eligos Shoes",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4547,14 +4547,14 @@
         "item": {
           "itemID": 40348,
           "itemType": "Equip",
-          "name": "格帝艾利歐格鞋",
-          "classification": "鞋子",
+          "name": "Grand Eligos Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/106",
               "sourceId": "gradeEvidence"
@@ -4624,7 +4624,7 @@
       "displayOrder": 54,
       "sourceIndex": 54,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"66\"]",
-      "announcementName": "挑戰者肩膀",
+      "announcementName": "Challenger Shoulder",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4644,14 +4644,14 @@
         "item": {
           "itemID": 40942,
           "itemType": "Equip",
-          "name": "挑戰者肩膀",
-          "classification": "護肩",
+          "name": "Challenger Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/91",
               "sourceId": "gradeEvidence"
@@ -4721,7 +4721,7 @@
       "displayOrder": 55,
       "sourceIndex": 55,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"67\"]",
-      "announcementName": "太陽腰帶",
+      "announcementName": "Rising Sun Belt",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4741,14 +4741,14 @@
         "item": {
           "itemID": 40941,
           "itemType": "Equip",
-          "name": "太陽腰帶",
-          "classification": "腰帶",
+          "name": "Rising Sun Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/64",
               "sourceId": "gradeEvidence"
@@ -4818,7 +4818,7 @@
       "displayOrder": 56,
       "sourceIndex": 56,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"68\"]",
-      "announcementName": "血腥披肩",
+      "announcementName": "Bloody Cape",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4838,14 +4838,14 @@
         "item": {
           "itemID": 40940,
           "itemType": "Equip",
-          "name": "血腥披肩",
-          "classification": "披風",
+          "name": "Bloody Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/154",
               "sourceId": "gradeEvidence"
@@ -4915,7 +4915,7 @@
       "displayOrder": 57,
       "sourceIndex": 57,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"69\"]",
-      "announcementName": "慕斯貝爾法師套裝",
+      "announcementName": "Muspell Magician Suit",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -4935,14 +4935,14 @@
         "item": {
           "itemID": 40525,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師套裝",
-          "classification": "套服",
+          "name": "Muspell Magician Suit",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/69",
               "sourceId": "gradeEvidence"
@@ -5012,7 +5012,7 @@
       "displayOrder": 58,
       "sourceIndex": 58,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"70\"]",
-      "announcementName": "慕斯貝爾法師帽",
+      "announcementName": "Muspell Magician Hat",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5032,14 +5032,14 @@
         "item": {
           "itemID": 40526,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師帽",
-          "classification": "帽子",
+          "name": "Muspell Magician Hat",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/74",
               "sourceId": "gradeEvidence"
@@ -5109,7 +5109,7 @@
       "displayOrder": 59,
       "sourceIndex": 59,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"71\"]",
-      "announcementName": "慕斯貝爾法師手套",
+      "announcementName": "Muspell Magician Gloves",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5129,14 +5129,14 @@
         "item": {
           "itemID": 40527,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師手套",
-          "classification": "手套",
+          "name": "Muspell Magician Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/79",
               "sourceId": "gradeEvidence"
@@ -5206,7 +5206,7 @@
       "displayOrder": 60,
       "sourceIndex": 60,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"72\"]",
-      "announcementName": "慕斯貝爾法師鞋",
+      "announcementName": "Muspell Magician Shoes",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5226,14 +5226,14 @@
         "item": {
           "itemID": 40528,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師鞋",
-          "classification": "鞋子",
+          "name": "Muspell Magician Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/84",
               "sourceId": "gradeEvidence"
@@ -5303,7 +5303,7 @@
       "displayOrder": 61,
       "sourceIndex": 61,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"73\"]",
-      "announcementName": "皇家護肩",
+      "announcementName": "Royal Shoulder",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5323,14 +5323,14 @@
         "item": {
           "itemID": 40960,
           "itemType": "Equip",
-          "name": "皇家護肩",
-          "classification": "護肩",
+          "name": "Royal Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/119",
               "sourceId": "gradeEvidence"
@@ -5400,7 +5400,7 @@
       "displayOrder": 62,
       "sourceIndex": 62,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"74\"]",
-      "announcementName": "終極腰帶",
+      "announcementName": "Extreme Belt",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5420,14 +5420,14 @@
         "item": {
           "itemID": 40959,
           "itemType": "Equip",
-          "name": "終極腰帶",
-          "classification": "腰帶",
+          "name": "Extreme Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/124",
               "sourceId": "gradeEvidence"
@@ -5497,7 +5497,7 @@
       "displayOrder": 63,
       "sourceIndex": 63,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"75\"]",
-      "announcementName": "冒險家的披風",
+      "announcementName": "Adventurer Cape",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5517,14 +5517,14 @@
         "item": {
           "itemID": 40958,
           "itemType": "Equip",
-          "name": "冒險家的披風",
-          "classification": "披風",
+          "name": "Adventurer Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/53",
               "sourceId": "gradeEvidence"
@@ -5594,7 +5594,7 @@
       "displayOrder": 64,
       "sourceIndex": 64,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"76\"]",
-      "announcementName": "佩沙里洛巫師長袍",
+      "announcementName": "Pensalir Mage Robe",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5614,14 +5614,14 @@
         "item": {
           "itemID": 40705,
           "itemType": "Equip",
-          "name": "佩沙里洛巫師長袍",
-          "classification": "套服",
+          "name": "Pensalir Mage Robe",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/23",
               "sourceId": "gradeEvidence"
@@ -5691,7 +5691,7 @@
       "displayOrder": 65,
       "sourceIndex": 65,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"77\"]",
-      "announcementName": "佩沙里洛魔導士頭盔",
+      "announcementName": "Pensalir Mage Sallet",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5711,14 +5711,14 @@
         "item": {
           "itemID": 40706,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士頭盔",
-          "classification": "帽子",
+          "name": "Pensalir Mage Sallet",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/43",
               "sourceId": "gradeEvidence"
@@ -5788,7 +5788,7 @@
       "displayOrder": 66,
       "sourceIndex": 66,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"78\"]",
-      "announcementName": "佩沙里洛魔導士手套",
+      "announcementName": "Pensalir Mage Gloves",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5808,14 +5808,14 @@
         "item": {
           "itemID": 40707,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士手套",
-          "classification": "手套",
+          "name": "Pensalir Mage Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/33",
               "sourceId": "gradeEvidence"
@@ -5885,7 +5885,7 @@
       "displayOrder": 67,
       "sourceIndex": 67,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"79\"]",
-      "announcementName": "佩沙里洛魔導士靴",
+      "announcementName": "Pensalir Mage Boots",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -5905,14 +5905,14 @@
         "item": {
           "itemID": 40708,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士靴",
-          "classification": "鞋子",
+          "name": "Pensalir Mage Boots",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/38",
               "sourceId": "gradeEvidence"
@@ -5982,7 +5982,7 @@
       "displayOrder": 68,
       "sourceIndex": 68,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"80\"]",
-      "announcementName": "騎士護肩",
+      "announcementName": "Knight Shoulder",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -6002,14 +6002,14 @@
         "item": {
           "itemID": 40978,
           "itemType": "Equip",
-          "name": "騎士護肩",
-          "classification": "護肩",
+          "name": "Knight Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/164",
               "sourceId": "gradeEvidence"
@@ -6079,7 +6079,7 @@
       "displayOrder": 69,
       "sourceIndex": 69,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"81\"]",
-      "announcementName": "綠色鎖扣腰帶",
+      "announcementName": "Clover Belt",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -6099,14 +6099,14 @@
         "item": {
           "itemID": 40977,
           "itemType": "Equip",
-          "name": "綠色鎖扣腰帶",
-          "classification": "腰帶",
+          "name": "Clover Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/129",
               "sourceId": "gradeEvidence"
@@ -6176,7 +6176,7 @@
       "displayOrder": 70,
       "sourceIndex": 70,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"82\"]",
-      "announcementName": "佩沙里洛披肩",
+      "announcementName": "Pensalir Cape",
       "officialProbabilityPercentRaw": "0.296",
       "officialExactFractionRaw": "0.00296",
       "identity": {
@@ -6196,14 +6196,14 @@
         "item": {
           "itemID": 40976,
           "itemType": "Equip",
-          "name": "佩沙里洛披肩",
-          "classification": "披風",
+          "name": "Pensalir Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Mythic",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Artefact",
-            "localizedText": "神話",
+            "localizedText": "Mythic",
             "source": {
               "locator": "/keyDecisions/28",
               "sourceId": "gradeEvidence"
@@ -6273,7 +6273,7 @@
       "displayOrder": 71,
       "sourceIndex": 71,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"83\"]",
-      "announcementName": "普錫杰勒天之星光權杖",
+      "announcementName": "Briser Celestial Light",
       "officialProbabilityPercentRaw": "0.942",
       "officialExactFractionRaw": "0.00942",
       "identity": {
@@ -6293,14 +6293,14 @@
         "item": {
           "itemID": 54375,
           "itemType": "Equip",
-          "name": "普錫杰勒天之星光權杖",
-          "classification": "武器",
+          "name": "Briser Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/93",
               "sourceId": "gradeEvidence"
@@ -6370,7 +6370,7 @@
       "displayOrder": 72,
       "sourceIndex": 72,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"84\"]",
-      "announcementName": "艾利歐格天之星光權杖",
+      "announcementName": "Eligos Celestial Light",
       "officialProbabilityPercentRaw": "0.942",
       "officialExactFractionRaw": "0.00942",
       "identity": {
@@ -6390,14 +6390,14 @@
         "item": {
           "itemID": 54381,
           "itemType": "Equip",
-          "name": "艾利歐格天之星光權杖",
-          "classification": "武器",
+          "name": "Eligos Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/131",
               "sourceId": "gradeEvidence"
@@ -6467,7 +6467,7 @@
       "displayOrder": 73,
       "sourceIndex": 73,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"85\"]",
-      "announcementName": "傑伊希恩天之星光權杖",
+      "announcementName": "Jaihin Celestial Light",
       "officialProbabilityPercentRaw": "0.942",
       "officialExactFractionRaw": "0.00942",
       "identity": {
@@ -6487,14 +6487,14 @@
         "item": {
           "itemID": 54387,
           "itemType": "Equip",
-          "name": "傑伊希恩天之星光權杖",
-          "classification": "武器",
+          "name": "Jaihin Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/45",
               "sourceId": "gradeEvidence"
@@ -6564,7 +6564,7 @@
       "displayOrder": 74,
       "sourceIndex": 74,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"86\"]",
-      "announcementName": "烏特卡勒德天之星光權杖",
+      "announcementName": "Utgard Celestial Light",
       "officialProbabilityPercentRaw": "0.942",
       "officialExactFractionRaw": "0.00942",
       "identity": {
@@ -6584,14 +6584,14 @@
         "item": {
           "itemID": 54393,
           "itemType": "Equip",
-          "name": "烏特卡勒德天之星光權杖",
-          "classification": "武器",
+          "name": "Utgard Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/111",
               "sourceId": "gradeEvidence"
@@ -6661,7 +6661,7 @@
       "displayOrder": 75,
       "sourceIndex": 75,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"87\"]",
-      "announcementName": "伊克雷帝奧丁神袍",
+      "announcementName": "Eclectic Odin",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -6681,14 +6681,14 @@
         "item": {
           "itemID": 40135,
           "itemType": "Equip",
-          "name": "伊克雷帝奧丁神袍",
-          "classification": "套服",
+          "name": "Eclectic Odin",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/5",
               "sourceId": "gradeEvidence"
@@ -6758,7 +6758,7 @@
       "displayOrder": 76,
       "sourceIndex": 76,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"88\"]",
-      "announcementName": "伊克雷帝帽",
+      "announcementName": "Eclectic Hat",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -6778,14 +6778,14 @@
         "item": {
           "itemID": 40136,
           "itemType": "Equip",
-          "name": "伊克雷帝帽",
-          "classification": "帽子",
+          "name": "Eclectic Hat",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/15",
               "sourceId": "gradeEvidence"
@@ -6855,7 +6855,7 @@
       "displayOrder": 77,
       "sourceIndex": 77,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"89\"]",
-      "announcementName": "伊克雷帝奧丁手套",
+      "announcementName": "Eclectic Odin Gloves",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -6875,14 +6875,14 @@
         "item": {
           "itemID": 40137,
           "itemType": "Equip",
-          "name": "伊克雷帝奧丁手套",
-          "classification": "手套",
+          "name": "Eclectic Odin Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/0",
               "sourceId": "gradeEvidence"
@@ -6952,7 +6952,7 @@
       "displayOrder": 78,
       "sourceIndex": 78,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"90\"]",
-      "announcementName": "伊克雷帝奧丁鞋",
+      "announcementName": "Eclectic Odin Shoes",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -6972,14 +6972,14 @@
         "item": {
           "itemID": 40138,
           "itemType": "Equip",
-          "name": "伊克雷帝奧丁鞋",
-          "classification": "鞋子",
+          "name": "Eclectic Odin Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/10",
               "sourceId": "gradeEvidence"
@@ -7049,7 +7049,7 @@
       "displayOrder": 79,
       "sourceIndex": 79,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"91\"]",
-      "announcementName": "貴族護肩",
+      "announcementName": "Noble Shoulder",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7069,14 +7069,14 @@
         "item": {
           "itemID": 40921,
           "itemType": "Equip",
-          "name": "貴族護肩",
-          "classification": "護肩",
+          "name": "Noble Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/156",
               "sourceId": "gradeEvidence"
@@ -7146,7 +7146,7 @@
       "displayOrder": 80,
       "sourceIndex": 80,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"92\"]",
-      "announcementName": "藍色黃金腰帶",
+      "announcementName": "Blue Gilded Belt",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7166,14 +7166,14 @@
         "item": {
           "itemID": 40920,
           "itemType": "Equip",
-          "name": "藍色黃金腰帶",
-          "classification": "腰帶",
+          "name": "Blue Gilded Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/146",
               "sourceId": "gradeEvidence"
@@ -7243,7 +7243,7 @@
       "displayOrder": 81,
       "sourceIndex": 81,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"93\"]",
-      "announcementName": "天狼星披風",
+      "announcementName": "Sirius Cape",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7278,7 +7278,7 @@
       "displayOrder": 82,
       "sourceIndex": 82,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"94\"]",
-      "announcementName": "艾利歐格血腥長袍",
+      "announcementName": "Eligos Bloody Mail",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7298,14 +7298,14 @@
         "item": {
           "itemID": 40315,
           "itemType": "Equip",
-          "name": "艾利歐格血腥長袍",
-          "classification": "套服",
+          "name": "Eligos Bloody Mail",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/136",
               "sourceId": "gradeEvidence"
@@ -7375,7 +7375,7 @@
       "displayOrder": 83,
       "sourceIndex": 83,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"95\"]",
-      "announcementName": "艾利歐格血腥頭箍",
+      "announcementName": "Eligos Bloody Headband",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7395,14 +7395,14 @@
         "item": {
           "itemID": 40316,
           "itemType": "Equip",
-          "name": "艾利歐格血腥頭箍",
-          "classification": "帽子",
+          "name": "Eligos Bloody Headband",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/141",
               "sourceId": "gradeEvidence"
@@ -7472,7 +7472,7 @@
       "displayOrder": 84,
       "sourceIndex": 84,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"96\"]",
-      "announcementName": "格帝艾利歐格手套",
+      "announcementName": "Grand Eligos Gloves",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7492,14 +7492,14 @@
         "item": {
           "itemID": 40317,
           "itemType": "Equip",
-          "name": "格帝艾利歐格手套",
-          "classification": "手套",
+          "name": "Grand Eligos Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/98",
               "sourceId": "gradeEvidence"
@@ -7569,7 +7569,7 @@
       "displayOrder": 85,
       "sourceIndex": 85,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"97\"]",
-      "announcementName": "格帝艾利歐格鞋",
+      "announcementName": "Grand Eligos Shoes",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7589,14 +7589,14 @@
         "item": {
           "itemID": 40318,
           "itemType": "Equip",
-          "name": "格帝艾利歐格鞋",
-          "classification": "鞋子",
+          "name": "Grand Eligos Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/103",
               "sourceId": "gradeEvidence"
@@ -7666,7 +7666,7 @@
       "displayOrder": 86,
       "sourceIndex": 86,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"98\"]",
-      "announcementName": "挑戰者肩膀",
+      "announcementName": "Challenger Shoulder",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7686,14 +7686,14 @@
         "item": {
           "itemID": 40939,
           "itemType": "Equip",
-          "name": "挑戰者肩膀",
-          "classification": "護肩",
+          "name": "Challenger Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/88",
               "sourceId": "gradeEvidence"
@@ -7763,7 +7763,7 @@
       "displayOrder": 87,
       "sourceIndex": 87,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"99\"]",
-      "announcementName": "太陽腰帶",
+      "announcementName": "Rising Sun Belt",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7783,14 +7783,14 @@
         "item": {
           "itemID": 40938,
           "itemType": "Equip",
-          "name": "太陽腰帶",
-          "classification": "腰帶",
+          "name": "Rising Sun Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/61",
               "sourceId": "gradeEvidence"
@@ -7860,7 +7860,7 @@
       "displayOrder": 88,
       "sourceIndex": 88,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"100\"]",
-      "announcementName": "血腥披肩",
+      "announcementName": "Bloody Cape",
       "officialProbabilityPercentRaw": "0.538",
       "officialExactFractionRaw": "0.00538",
       "identity": {
@@ -7880,14 +7880,14 @@
         "item": {
           "itemID": 40937,
           "itemType": "Equip",
-          "name": "血腥披肩",
-          "classification": "披風",
+          "name": "Bloody Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/151",
               "sourceId": "gradeEvidence"
@@ -7957,7 +7957,7 @@
       "displayOrder": 89,
       "sourceIndex": 89,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"101\"]",
-      "announcementName": "慕斯貝爾法師套裝",
+      "announcementName": "Muspell Magician Suit",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -7977,14 +7977,14 @@
         "item": {
           "itemID": 40495,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師套裝",
-          "classification": "套服",
+          "name": "Muspell Magician Suit",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/66",
               "sourceId": "gradeEvidence"
@@ -8054,7 +8054,7 @@
       "displayOrder": 90,
       "sourceIndex": 90,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"102\"]",
-      "announcementName": "慕斯貝爾法師帽",
+      "announcementName": "Muspell Magician Hat",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8074,14 +8074,14 @@
         "item": {
           "itemID": 40496,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師帽",
-          "classification": "帽子",
+          "name": "Muspell Magician Hat",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/71",
               "sourceId": "gradeEvidence"
@@ -8151,7 +8151,7 @@
       "displayOrder": 91,
       "sourceIndex": 91,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"103\"]",
-      "announcementName": "慕斯貝爾法師手套",
+      "announcementName": "Muspell Magician Gloves",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8171,14 +8171,14 @@
         "item": {
           "itemID": 40497,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師手套",
-          "classification": "手套",
+          "name": "Muspell Magician Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/76",
               "sourceId": "gradeEvidence"
@@ -8248,7 +8248,7 @@
       "displayOrder": 92,
       "sourceIndex": 92,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"104\"]",
-      "announcementName": "慕斯貝爾法師鞋",
+      "announcementName": "Muspell Magician Shoes",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8268,14 +8268,14 @@
         "item": {
           "itemID": 40498,
           "itemType": "Equip",
-          "name": "慕斯貝爾法師鞋",
-          "classification": "鞋子",
+          "name": "Muspell Magician Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/81",
               "sourceId": "gradeEvidence"
@@ -8345,7 +8345,7 @@
       "displayOrder": 93,
       "sourceIndex": 93,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"105\"]",
-      "announcementName": "皇家護肩",
+      "announcementName": "Royal Shoulder",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8365,14 +8365,14 @@
         "item": {
           "itemID": 40957,
           "itemType": "Equip",
-          "name": "皇家護肩",
-          "classification": "護肩",
+          "name": "Royal Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/116",
               "sourceId": "gradeEvidence"
@@ -8442,7 +8442,7 @@
       "displayOrder": 94,
       "sourceIndex": 94,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"106\"]",
-      "announcementName": "終極腰帶",
+      "announcementName": "Extreme Belt",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8462,14 +8462,14 @@
         "item": {
           "itemID": 40956,
           "itemType": "Equip",
-          "name": "終極腰帶",
-          "classification": "腰帶",
+          "name": "Extreme Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/121",
               "sourceId": "gradeEvidence"
@@ -8539,7 +8539,7 @@
       "displayOrder": 95,
       "sourceIndex": 95,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"107\"]",
-      "announcementName": "冒險家的披風",
+      "announcementName": "Adventurer Cape",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8559,14 +8559,14 @@
         "item": {
           "itemID": 40955,
           "itemType": "Equip",
-          "name": "冒險家的披風",
-          "classification": "披風",
+          "name": "Adventurer Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/50",
               "sourceId": "gradeEvidence"
@@ -8636,7 +8636,7 @@
       "displayOrder": 96,
       "sourceIndex": 96,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"108\"]",
-      "announcementName": "佩沙里洛巫師長袍",
+      "announcementName": "Pensalir Mage Robe",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8656,14 +8656,14 @@
         "item": {
           "itemID": 40675,
           "itemType": "Equip",
-          "name": "佩沙里洛巫師長袍",
-          "classification": "套服",
+          "name": "Pensalir Mage Robe",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/20",
               "sourceId": "gradeEvidence"
@@ -8733,7 +8733,7 @@
       "displayOrder": 97,
       "sourceIndex": 97,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"109\"]",
-      "announcementName": "佩沙里洛魔導士頭盔",
+      "announcementName": "Pensalir Mage Sallet",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8753,14 +8753,14 @@
         "item": {
           "itemID": 40676,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士頭盔",
-          "classification": "帽子",
+          "name": "Pensalir Mage Sallet",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/40",
               "sourceId": "gradeEvidence"
@@ -8830,7 +8830,7 @@
       "displayOrder": 98,
       "sourceIndex": 98,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"110\"]",
-      "announcementName": "佩沙里洛魔導士手套",
+      "announcementName": "Pensalir Mage Gloves",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8850,14 +8850,14 @@
         "item": {
           "itemID": 40677,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士手套",
-          "classification": "手套",
+          "name": "Pensalir Mage Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/30",
               "sourceId": "gradeEvidence"
@@ -8927,7 +8927,7 @@
       "displayOrder": 99,
       "sourceIndex": 99,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"111\"]",
-      "announcementName": "佩沙里洛魔導士靴",
+      "announcementName": "Pensalir Mage Boots",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -8947,14 +8947,14 @@
         "item": {
           "itemID": 40678,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士靴",
-          "classification": "鞋子",
+          "name": "Pensalir Mage Boots",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/35",
               "sourceId": "gradeEvidence"
@@ -9024,7 +9024,7 @@
       "displayOrder": 100,
       "sourceIndex": 100,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"112\"]",
-      "announcementName": "騎士護肩",
+      "announcementName": "Knight Shoulder",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -9044,14 +9044,14 @@
         "item": {
           "itemID": 40975,
           "itemType": "Equip",
-          "name": "騎士護肩",
-          "classification": "護肩",
+          "name": "Knight Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/161",
               "sourceId": "gradeEvidence"
@@ -9121,7 +9121,7 @@
       "displayOrder": 101,
       "sourceIndex": 101,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"113\"]",
-      "announcementName": "綠色鎖扣腰帶",
+      "announcementName": "Clover Belt",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -9141,14 +9141,14 @@
         "item": {
           "itemID": 40974,
           "itemType": "Equip",
-          "name": "綠色鎖扣腰帶",
-          "classification": "腰帶",
+          "name": "Clover Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/126",
               "sourceId": "gradeEvidence"
@@ -9218,7 +9218,7 @@
       "displayOrder": 102,
       "sourceIndex": 102,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"114\"]",
-      "announcementName": "佩沙里洛披肩",
+      "announcementName": "Pensalir Cape",
       "officialProbabilityPercentRaw": "0.539",
       "officialExactFractionRaw": "0.00539",
       "identity": {
@@ -9238,14 +9238,14 @@
         "item": {
           "itemID": 40973,
           "itemType": "Equip",
-          "name": "佩沙里洛披肩",
-          "classification": "披風",
+          "name": "Pensalir Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Legendary",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Legendary",
-            "localizedText": "傳說",
+            "localizedText": "Legendary",
             "source": {
               "locator": "/keyDecisions/25",
               "sourceId": "gradeEvidence"
@@ -9315,7 +9315,7 @@
       "displayOrder": 103,
       "sourceIndex": 103,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"115\"]",
-      "announcementName": "普錫杰勒天之星光權杖",
+      "announcementName": "Briser Celestial Light",
       "officialProbabilityPercentRaw": "3.113",
       "officialExactFractionRaw": "0.03113",
       "identity": {
@@ -9335,14 +9335,14 @@
         "item": {
           "itemID": 54374,
           "itemType": "Equip",
-          "name": "普錫杰勒天之星光權杖",
-          "classification": "武器",
+          "name": "Briser Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/97",
               "sourceId": "gradeEvidence"
@@ -9413,7 +9413,7 @@
       "displayOrder": 104,
       "sourceIndex": 104,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"116\"]",
-      "announcementName": "艾利歐格天之星光權杖",
+      "announcementName": "Eligos Celestial Light",
       "officialProbabilityPercentRaw": "3.113",
       "officialExactFractionRaw": "0.03113",
       "identity": {
@@ -9433,14 +9433,14 @@
         "item": {
           "itemID": 54380,
           "itemType": "Equip",
-          "name": "艾利歐格天之星光權杖",
-          "classification": "武器",
+          "name": "Eligos Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/135",
               "sourceId": "gradeEvidence"
@@ -9511,7 +9511,7 @@
       "displayOrder": 105,
       "sourceIndex": 105,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"117\"]",
-      "announcementName": "傑伊希恩天之星光權杖",
+      "announcementName": "Jaihin Celestial Light",
       "officialProbabilityPercentRaw": "3.113",
       "officialExactFractionRaw": "0.03113",
       "identity": {
@@ -9531,14 +9531,14 @@
         "item": {
           "itemID": 54386,
           "itemType": "Equip",
-          "name": "傑伊希恩天之星光權杖",
-          "classification": "武器",
+          "name": "Jaihin Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/49",
               "sourceId": "gradeEvidence"
@@ -9609,7 +9609,7 @@
       "displayOrder": 106,
       "sourceIndex": 106,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"118\"]",
-      "announcementName": "烏特卡勒德天之星光權杖",
+      "announcementName": "Utgard Celestial Light",
       "officialProbabilityPercentRaw": "3.113",
       "officialExactFractionRaw": "0.03113",
       "identity": {
@@ -9629,14 +9629,14 @@
         "item": {
           "itemID": 54392,
           "itemType": "Equip",
-          "name": "烏特卡勒德天之星光權杖",
-          "classification": "武器",
+          "name": "Utgard Celestial Light",
+          "classification": "Weapon",
           "parts": "Weapon",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/115",
               "sourceId": "gradeEvidence"
@@ -9707,7 +9707,7 @@
       "displayOrder": 107,
       "sourceIndex": 107,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"119\"]",
-      "announcementName": "伊克雷帝奧丁神袍",
+      "announcementName": "Eclectic Odin",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -9742,7 +9742,7 @@
       "displayOrder": 108,
       "sourceIndex": 108,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"120\"]",
-      "announcementName": "伊克雷帝帽",
+      "announcementName": "Eclectic Hat",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -9777,7 +9777,7 @@
       "displayOrder": 109,
       "sourceIndex": 109,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"121\"]",
-      "announcementName": "伊克雷帝奧丁手套",
+      "announcementName": "Eclectic Odin Gloves",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -9812,7 +9812,7 @@
       "displayOrder": 110,
       "sourceIndex": 110,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"122\"]",
-      "announcementName": "伊克雷帝奧丁鞋",
+      "announcementName": "Eclectic Odin Shoes",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -9847,7 +9847,7 @@
       "displayOrder": 111,
       "sourceIndex": 111,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"123\"]",
-      "announcementName": "貴族護肩",
+      "announcementName": "Noble Shoulder",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -9867,14 +9867,14 @@
         "item": {
           "itemID": 40918,
           "itemType": "Equip",
-          "name": "貴族護肩",
-          "classification": "護肩",
+          "name": "Noble Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/160",
               "sourceId": "gradeEvidence"
@@ -9945,7 +9945,7 @@
       "displayOrder": 112,
       "sourceIndex": 112,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"124\"]",
-      "announcementName": "藍色黃金腰帶",
+      "announcementName": "Blue Gilded Belt",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -9965,14 +9965,14 @@
         "item": {
           "itemID": 40917,
           "itemType": "Equip",
-          "name": "藍色黃金腰帶",
-          "classification": "腰帶",
+          "name": "Blue Gilded Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/150",
               "sourceId": "gradeEvidence"
@@ -10043,7 +10043,7 @@
       "displayOrder": 113,
       "sourceIndex": 113,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"125\"]",
-      "announcementName": "天狼星披風",
+      "announcementName": "Sirius Cape",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10063,14 +10063,14 @@
         "item": {
           "itemID": 40916,
           "itemType": "Equip",
-          "name": "天狼星披風",
-          "classification": "披風",
+          "name": "Sirius Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/60",
               "sourceId": "gradeEvidence"
@@ -10141,7 +10141,7 @@
       "displayOrder": 114,
       "sourceIndex": 114,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"126\"]",
-      "announcementName": "艾利歐格血腥長袍",
+      "announcementName": "Eligos Bloody Mail",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10161,14 +10161,14 @@
         "item": {
           "itemID": 40285,
           "itemType": "Equip",
-          "name": "艾利歐格血腥長袍",
-          "classification": "套服",
+          "name": "Eligos Bloody Mail",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/140",
               "sourceId": "gradeEvidence"
@@ -10239,7 +10239,7 @@
       "displayOrder": 115,
       "sourceIndex": 115,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"127\"]",
-      "announcementName": "艾利歐格血腥頭箍",
+      "announcementName": "Eligos Bloody Headband",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10259,14 +10259,14 @@
         "item": {
           "itemID": 40286,
           "itemType": "Equip",
-          "name": "艾利歐格血腥頭箍",
-          "classification": "帽子",
+          "name": "Eligos Bloody Headband",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/145",
               "sourceId": "gradeEvidence"
@@ -10337,7 +10337,7 @@
       "displayOrder": 116,
       "sourceIndex": 116,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"128\"]",
-      "announcementName": "格帝艾利歐格手套",
+      "announcementName": "Grand Eligos Gloves",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10357,14 +10357,14 @@
         "item": {
           "itemID": 40287,
           "itemType": "Equip",
-          "name": "格帝艾利歐格手套",
-          "classification": "手套",
+          "name": "Grand Eligos Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/102",
               "sourceId": "gradeEvidence"
@@ -10435,7 +10435,7 @@
       "displayOrder": 117,
       "sourceIndex": 117,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"129\"]",
-      "announcementName": "格帝艾利歐格鞋",
+      "announcementName": "Grand Eligos Shoes",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10455,14 +10455,14 @@
         "item": {
           "itemID": 40288,
           "itemType": "Equip",
-          "name": "格帝艾利歐格鞋",
-          "classification": "鞋子",
+          "name": "Grand Eligos Shoes",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/107",
               "sourceId": "gradeEvidence"
@@ -10533,7 +10533,7 @@
       "displayOrder": 118,
       "sourceIndex": 118,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"130\"]",
-      "announcementName": "挑戰者肩膀",
+      "announcementName": "Challenger Shoulder",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10553,14 +10553,14 @@
         "item": {
           "itemID": 40936,
           "itemType": "Equip",
-          "name": "挑戰者肩膀",
-          "classification": "護肩",
+          "name": "Challenger Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/92",
               "sourceId": "gradeEvidence"
@@ -10631,7 +10631,7 @@
       "displayOrder": 119,
       "sourceIndex": 119,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"131\"]",
-      "announcementName": "太陽腰帶",
+      "announcementName": "Rising Sun Belt",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10666,7 +10666,7 @@
       "displayOrder": 120,
       "sourceIndex": 120,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"132\"]",
-      "announcementName": "血腥披肩",
+      "announcementName": "Bloody Cape",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10686,14 +10686,14 @@
         "item": {
           "itemID": 40934,
           "itemType": "Equip",
-          "name": "血腥披肩",
-          "classification": "披風",
+          "name": "Bloody Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/155",
               "sourceId": "gradeEvidence"
@@ -10764,7 +10764,7 @@
       "displayOrder": 121,
       "sourceIndex": 121,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"133\"]",
-      "announcementName": "慕斯貝爾法師套裝",
+      "announcementName": "Muspell Magician Suit",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10799,7 +10799,7 @@
       "displayOrder": 122,
       "sourceIndex": 122,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"134\"]",
-      "announcementName": "慕斯貝爾法師帽",
+      "announcementName": "Muspell Magician Hat",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10834,7 +10834,7 @@
       "displayOrder": 123,
       "sourceIndex": 123,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"135\"]",
-      "announcementName": "慕斯貝爾法師手套",
+      "announcementName": "Muspell Magician Gloves",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10869,7 +10869,7 @@
       "displayOrder": 124,
       "sourceIndex": 124,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"136\"]",
-      "announcementName": "慕斯貝爾法師鞋",
+      "announcementName": "Muspell Magician Shoes",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10904,7 +10904,7 @@
       "displayOrder": 125,
       "sourceIndex": 125,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"137\"]",
-      "announcementName": "皇家護肩",
+      "announcementName": "Royal Shoulder",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -10924,14 +10924,14 @@
         "item": {
           "itemID": 40954,
           "itemType": "Equip",
-          "name": "皇家護肩",
-          "classification": "護肩",
+          "name": "Royal Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/120",
               "sourceId": "gradeEvidence"
@@ -11002,7 +11002,7 @@
       "displayOrder": 126,
       "sourceIndex": 126,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"138\"]",
-      "announcementName": "終極腰帶",
+      "announcementName": "Extreme Belt",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11022,14 +11022,14 @@
         "item": {
           "itemID": 40953,
           "itemType": "Equip",
-          "name": "終極腰帶",
-          "classification": "腰帶",
+          "name": "Extreme Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/125",
               "sourceId": "gradeEvidence"
@@ -11100,7 +11100,7 @@
       "displayOrder": 127,
       "sourceIndex": 127,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"139\"]",
-      "announcementName": "冒險家的披風",
+      "announcementName": "Adventurer Cape",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11120,14 +11120,14 @@
         "item": {
           "itemID": 40952,
           "itemType": "Equip",
-          "name": "冒險家的披風",
-          "classification": "披風",
+          "name": "Adventurer Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/54",
               "sourceId": "gradeEvidence"
@@ -11198,7 +11198,7 @@
       "displayOrder": 128,
       "sourceIndex": 128,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"140\"]",
-      "announcementName": "佩沙里洛巫師長袍",
+      "announcementName": "Pensalir Mage Robe",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11218,14 +11218,14 @@
         "item": {
           "itemID": 40645,
           "itemType": "Equip",
-          "name": "佩沙里洛巫師長袍",
-          "classification": "套服",
+          "name": "Pensalir Mage Robe",
+          "classification": "Outfit",
           "parts": "LongCoat",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/24",
               "sourceId": "gradeEvidence"
@@ -11296,7 +11296,7 @@
       "displayOrder": 129,
       "sourceIndex": 129,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"141\"]",
-      "announcementName": "佩沙里洛魔導士頭盔",
+      "announcementName": "Pensalir Mage Sallet",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11316,14 +11316,14 @@
         "item": {
           "itemID": 40646,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士頭盔",
-          "classification": "帽子",
+          "name": "Pensalir Mage Sallet",
+          "classification": "Hat",
           "parts": "Cap",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/44",
               "sourceId": "gradeEvidence"
@@ -11394,7 +11394,7 @@
       "displayOrder": 130,
       "sourceIndex": 130,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"142\"]",
-      "announcementName": "佩沙里洛魔導士手套",
+      "announcementName": "Pensalir Mage Gloves",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11414,14 +11414,14 @@
         "item": {
           "itemID": 40647,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士手套",
-          "classification": "手套",
+          "name": "Pensalir Mage Gloves",
+          "classification": "Gloves",
           "parts": "Gloves",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/34",
               "sourceId": "gradeEvidence"
@@ -11492,7 +11492,7 @@
       "displayOrder": 131,
       "sourceIndex": 131,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"143\"]",
-      "announcementName": "佩沙里洛魔導士靴",
+      "announcementName": "Pensalir Mage Boots",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11512,14 +11512,14 @@
         "item": {
           "itemID": 40648,
           "itemType": "Equip",
-          "name": "佩沙里洛魔導士靴",
-          "classification": "鞋子",
+          "name": "Pensalir Mage Boots",
+          "classification": "Shoes",
           "parts": "Shoes",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/39",
               "sourceId": "gradeEvidence"
@@ -11590,7 +11590,7 @@
       "displayOrder": 132,
       "sourceIndex": 132,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"144\"]",
-      "announcementName": "騎士護肩",
+      "announcementName": "Knight Shoulder",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11610,14 +11610,14 @@
         "item": {
           "itemID": 40972,
           "itemType": "Equip",
-          "name": "騎士護肩",
-          "classification": "護肩",
+          "name": "Knight Shoulder",
+          "classification": "Shoulder",
           "parts": "Shoulder",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/165",
               "sourceId": "gradeEvidence"
@@ -11688,7 +11688,7 @@
       "displayOrder": 133,
       "sourceIndex": 133,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"145\"]",
-      "announcementName": "綠色鎖扣腰帶",
+      "announcementName": "Clover Belt",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11708,14 +11708,14 @@
         "item": {
           "itemID": 40971,
           "itemType": "Equip",
-          "name": "綠色鎖扣腰帶",
-          "classification": "腰帶",
+          "name": "Clover Belt",
+          "classification": "Belt",
           "parts": "Belt",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/130",
               "sourceId": "gradeEvidence"
@@ -11786,7 +11786,7 @@
       "displayOrder": 134,
       "sourceIndex": 134,
       "sourceRowKey": "[\"NORMAL\",\"水晶寶箱 (一般) - 輔助武器機率上升活動\",\"146\"]",
-      "announcementName": "佩沙里洛披肩",
+      "announcementName": "Pensalir Cape",
       "officialProbabilityPercentRaw": "1.779",
       "officialExactFractionRaw": "0.01779",
       "identity": {
@@ -11806,14 +11806,14 @@
         "item": {
           "itemID": 40970,
           "itemType": "Equip",
-          "name": "佩沙里洛披肩",
-          "classification": "披風",
+          "name": "Pensalir Cape",
+          "classification": "Cape",
           "parts": "Cape",
           "basicGrade": {
             "code": "Unique",
             "evidenceClass": "SOURCE",
             "languageKey": "Grade_Unique",
-            "localizedText": "罕見",
+            "localizedText": "Unique",
             "source": {
               "locator": "/keyDecisions/29",
               "sourceId": "gradeEvidence"

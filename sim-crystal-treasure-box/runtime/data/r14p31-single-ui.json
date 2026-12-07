@@ -23,7 +23,7 @@
     "chargesCurrency": false
   },
   "resultActivityTime": {
-    "display": "12天04小時",
+    "display": "12d 04h",
     "source": "PLAYER_DECISION",
     "kind": "FIXED_UI_DISPLAY_NOT_LIVE_TIMER"
   }

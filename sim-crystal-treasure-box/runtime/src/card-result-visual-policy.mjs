@@ -8,7 +8,7 @@ export function cardResultVisualPolicy(record, official) {
  const effectiveGrade=exact?item?.effectiveGrade?.code??item?.basicGrade?.code??null:null;
  const originalGrade=official?.officialGrade??record?.result?.officialGrade??null;
  // Announcement-grade fallback is a disclosed Web presentation, never an ItemID/type join.
- const grade=effectiveGrade??({'罕見':'Unique','傳說':'Legendary','神話':'Mythic','古代':'Ancient','混沌':'Chaos'}[originalGrade]??null);
+ const grade=effectiveGrade??({'Unique':'Unique','Legendary':'Legendary','Mythic':'Mythic','Ancient':'Ancient','Chaos':'Chaos','罕見':'Unique','傳說':'Legendary','神話':'Mythic','古代':'Ancient','混沌':'Chaos'}[originalGrade]??null);
  const identity=record?.result?.identity;
  const exception=exact&&admission.playerExceptions.find(e=>e.pool===record?.result?.pool&&e.sourceRowKey===record?.result?.sourceRowKey&&e.sourceRowKey===official?.officialSourceRowKey&&e.itemId===identity.verifiedClientItemId&&e.itemId===official?.clientIdentity?.verifiedClientItemId&&official?.clientIdentity?.identityVerdict==='EXACT_CLIENT_IDENTITY');
  const ownRow=record?.result?.sourceRowKey===official?.officialSourceRowKey&&record?.result?.pool===official?.pool;

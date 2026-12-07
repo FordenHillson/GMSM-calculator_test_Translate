@@ -21,9 +21,9 @@ let pointerDrag = null;
 let scrollActiveTimer = 0;
 
 const unresolvedLabels = {
-  ICON_VISUAL_EQUIVALENCE_ONLY_ITEM_ID_AMBIGUOUS: '舊版顯示圖已確認；ItemID 仍有歧義',
-  ICON_VARIANTS_UNRESOLVED: '舊版顯示圖已確認；原始變體仍未裁定',
-  CONTAINER_VS_EQUIP_UNRESOLVED: '舊版顯示圖已確認；裝備／容器身分仍未裁定',
+  ICON_VISUAL_EQUIVALENCE_ONLY_ITEM_ID_AMBIGUOUS: 'Legacy display icon confirmed; ItemID ambiguous',
+  ICON_VARIANTS_UNRESOLVED: 'Legacy display icon confirmed; source variant unresolved',
+  CONTAINER_VS_EQUIP_UNRESOLVED: 'Legacy display icon confirmed; equip/container unresolved',
 };
 
 // Share one loaded face between the list's Canvas measurements and app.js.
@@ -52,7 +52,7 @@ function measureS1cNameFit(entry) {
   let advances = [];
   let advanceWidth = 0;
   for (; fontSize >= 1; fontSize -= 1) {
-    nameMeasureContext.font = `${fontSize}px FixtureNoto`;
+    nameMeasureContext.font = `${fontSize}px FixtureNoto, sans-serif`;
     advances = chars.map((character) => nameMeasureContext.measureText(character).width);
     advanceWidth = advances.reduce((sum, width) => sum + width, 0) + Math.max(0, chars.length - 1) * spacingX;
     if (advanceWidth <= maxWidth) break;
@@ -91,17 +91,17 @@ function renderS1cNameGlyphs(name, record) {
 function sourceNote(entry) {
   const icon = entry.icon;
   if (icon?.playerDisplayImage) {
-    if (icon.sourceAdmissionClass === 'ICON_VISUAL_EQUIVALENCE_ONLY_ITEM_ID_AMBIGUOUS') return 'S1C 玩家確認圖；ItemID 未唯一';
-    if (icon.sourceAdmissionClass === 'ICON_VARIANTS_UNRESOLVED') return 'S1C 玩家確認圖；來源變體未決';
-    if (icon.sourceAdmissionClass === 'CONTAINER_VS_EQUIP_UNRESOLVED') return 'S1C 玩家確認圖；類別未決';
-    return 'S1C 玩家確認圖；來源身分維持原裁定';
+    if (icon.sourceAdmissionClass === 'ICON_VISUAL_EQUIVALENCE_ONLY_ITEM_ID_AMBIGUOUS') return 'S1C player-confirmed icon; ItemID not unique';
+    if (icon.sourceAdmissionClass === 'ICON_VARIANTS_UNRESOLVED') return 'S1C player-confirmed icon; source variant unresolved';
+    if (icon.sourceAdmissionClass === 'CONTAINER_VS_EQUIP_UNRESOLVED') return 'S1C player-confirmed icon; category unresolved';
+    return 'S1C player-confirmed icon; original source identity kept';
   }
   if (icon?.state === 'SOURCE_ICON_CONNECTED') {
     const ambiguous = entry.clientIdentity?.identityVerdict !== 'EXACT_CLIENT_IDENTITY';
-    const label = icon.sourceAdmissionClass === 'SOURCE_MAPPING_VERIFIED_NOT_UI_CONNECTED' ? 'IconName／PathID 來源已核' : '原始圖示來源已核';
-    return ambiguous ? `${label}；ItemID 仍有歧義` : label;
+    const label = icon.sourceAdmissionClass === 'SOURCE_MAPPING_VERIFIED_NOT_UI_CONNECTED' ? 'IconName/PathID source verified' : 'Original icon source verified';
+    return ambiguous ? `${label}; ItemID ambiguous` : label;
   }
-  return unresolvedLabels[icon?.sourceAdmissionClass] ?? '圖示來源待裁定';
+  return unresolvedLabels[icon?.sourceAdmissionClass] ?? 'Icon source pending';
 }
 
 function iconInfo(entry) {
@@ -113,7 +113,7 @@ function iconInfo(entry) {
       kind: 'PLAYER_VISUAL_CONFIRMED',
       path: player.runtimeAssetPath,
       sha256: player.runtimePngSha256,
-      title: `舊版 S1C 玩家確認展示圖；PNG SHA ${player.legacyPngSha256}；RGBA SHA ${player.legacyRgbaSha256}${sourceLabel ? `；來源 ${sourceLabel}` : ''}`,
+      title: `Legacy S1C player-confirmed display icon; PNG SHA ${player.legacyPngSha256}; RGBA SHA ${player.legacyRgbaSha256}${sourceLabel ? `; Source ${sourceLabel}` : ''}`,
     };
   }
   if (entry.icon?.state === 'SOURCE_ICON_CONNECTED') {
@@ -121,7 +121,7 @@ function iconInfo(entry) {
       kind: 'SOURCE_ICON_CONNECTED',
       path: entry.icon.runtimeAssetPath,
       sha256: entry.icon.runtimePngSha256 ?? entry.icon.sourcePngSha256,
-      title: `原始來源圖示：${entry.icon.iconName ?? 'IconName 未提供'}；PNG SHA ${entry.icon.sourcePngSha256}`,
+      title: `Original source icon: ${entry.icon.iconName ?? 'IconName unavailable'}; PNG SHA ${entry.icon.sourcePngSha256}`,
     };
   }
   return null;
@@ -166,10 +166,10 @@ function setCellSprite() {
 
 let spriteContract = null;
 const s1cSmallIconRows = new Map([
-  ['NORMAL:17', { itemId: 55387, name: '混沌結晶碎片5個 交換券' }],
-  ['NORMAL:18', { itemId: 55614, name: '混沌結晶碎片 10個交換券' }],
-  ['FEVER:49', { itemId: 55387, name: '混沌結晶碎片5個 交換券' }],
-  ['FEVER:50', { itemId: 55614, name: '混沌結晶碎片 10個交換券' }],
+  ['NORMAL:17', { itemId: 55387, name: 'Chaos Crystal Piece x5 Ticket' }],
+  ['NORMAL:18', { itemId: 55614, name: 'Chaos Crystal Piece x10 Ticket' }],
+  ['FEVER:49', { itemId: 55387, name: 'Chaos Crystal Piece x5 Ticket' }],
+  ['FEVER:50', { itemId: 55614, name: 'Chaos Crystal Piece x10 Ticket' }],
 ]);
 
 function iconDisplayPolicy(entry, info) {
@@ -192,8 +192,8 @@ function makeIcon(entry, index) {
   if (!info) {
     const placeholder = document.createElement('span');
     placeholder.className = 'pool-item-placeholder';
-    placeholder.textContent = '圖示待確認';
-    placeholder.title = unresolvedLabels[entry.icon?.sourceAdmissionClass] ?? '此公告列尚無可准入的原始圖示';
+    placeholder.textContent = 'Icon TBD';
+    placeholder.title = unresolvedLabels[entry.icon?.sourceAdmissionClass] ?? 'No admitted source icon for this announcement row';
     return placeholder;
   }
   const img = document.createElement('img');
@@ -219,8 +219,8 @@ function makeIcon(entry, index) {
     }
     const placeholder = document.createElement('span');
     placeholder.className = 'pool-item-placeholder';
-    placeholder.textContent = '載入失敗';
-    placeholder.title = `圖示載入失敗：${info.path}`;
+    placeholder.textContent = 'Load Failed';
+    placeholder.title = `Icon load failed: ${info.path}`;
     img.replaceWith(placeholder);
     updateSummary();
   };
@@ -243,8 +243,8 @@ function makeTile(entry, index) {
   tile.dataset.sourceAdmissionClass = entry.icon?.sourceAdmissionClass ?? 'SOURCE_GAP';
   tile.dataset.officialGrade = entry.officialGrade ?? '';
   tile.dataset.officialProbabilityPercent = entry.officialProbabilityPercentRaw;
-  tile.title = `公告順序 ${index + 1}；${entry.announcementName}；${sourceNote(entry)}。公告列身分以 source row key 為準。`;
-  tile.setAttribute('aria-label', `第 ${index + 1} 項，${entry.announcementName}，${sourceNote(entry)}`);
+  tile.title = `Order ${index + 1}; ${entry.announcementName}; ${sourceNote(entry)}. Row identity is keyed by source row key.`;
+  tile.setAttribute('aria-label', `Item ${index + 1}, ${entry.announcementName}, ${sourceNote(entry)}`);
   const reference = manifest.shopPoolPanelIntegration?.playerReferenceWebLayout;
   const visualRules = reference?.visualRules;
   const gradeColor = visualRules?.gradeColors?.[grade] ?? visualRules?.defaultNameColor ?? '#913ce2';
@@ -253,7 +253,7 @@ function makeTile(entry, index) {
     const badge = document.createElement('span');
     badge.className = 'pool-item-event-badge';
     badge.setAttribute('aria-hidden', 'true');
-    badge.title = 'S1C 玩家參考版面中的活動機率標記；不是本列公告機率或 RNG 結果。';
+    badge.title = 'Event rate badge from S1C player reference layout; not this row\'s odds or RNG result.';
     tile.append(badge);
   }
   tile.append(makeIcon(entry, index));
@@ -299,7 +299,7 @@ function updateSummary() {
   const selected = data.pools.find((pool) => pool.pool === selectedPool);
   const imageCount = selected.entries.filter((entry) => Boolean(iconInfo(entry))).length;
   const playerImageCount = selected.entries.filter((entry) => Boolean(entry.icon?.playerDisplayImage)).length;
-  summary.textContent = `最新玩家 Excel · ${selected.displayName}：${selected.entries.length}/134 項，展示圖示 ${imageCount}/134（舊版玩家確認沿用 ${playerImageCount}）；公告機率總計 ${selected.officialPercentTotalRaw}%（原值）；清單依公告列順序顯示，靜態展示、不執行抽獎。`;
+  summary.textContent = `Latest Pool Data · ${selected.displayName}: ${selected.entries.length}/134 items, ${imageCount}/134 icons (${playerImageCount} legacy confirmed); total listed rate ${selected.officialPercentTotalRaw}% (raw); ordered by announcement row, static display only.`;
 }
 
 function renderPool(pool, { initial = false } = {}) {
@@ -469,7 +469,7 @@ async function init() {
     document.body.dataset.poolPanelReady = 'true';
     window.__releaseMarkReady?.('pool');
   } catch (error) {
-    summary.textContent = `公告獎池面板載入失敗：${String(error)}`;
+    summary.textContent = `Failed to load pool panel: ${String(error)}`;
     summary.setAttribute('aria-invalid', 'true');
     window.crystalChestPoolList = { snapshot: () => ({ error: String(error) }) };
     console.error(error);window.__releaseFail?.(error);

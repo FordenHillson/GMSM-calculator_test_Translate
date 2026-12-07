@@ -790,30 +790,354 @@
     }
   },
   "items": {
-    "59263": {
-      "file": "assets/icons/e9fa8ec95683665eca394ff24efb7420b05ab751bea7c10882d6a2da7a585617.png",
-      "sha256": "e9fa8ec95683665eca394ff24efb7420b05ab751bea7c10882d6a2da7a585617",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/e9fa8ec95683665eca394ff24efb7420b05ab751bea7c10882d6a2da7a585617.png",
-      "bundle": "1695122.msm",
-      "cab": "CAB-3e6dd85177349c0ce34aa1d272419094",
-      "pathID": "5309426500384057747",
+    "40165": {
+      "file": "assets/icons/537cafbc151ef63e58520f0a929dc79b00447ac3a0a76856742c281afb25a718.png",
+      "sha256": "537cafbc151ef63e58520f0a929dc79b00447ac3a0a76856742c281afb25a718",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/537cafbc151ef63e58520f0a929dc79b00447ac3a0a76856742c281afb25a718.png",
+      "bundle": "1468077.msm",
+      "cab": "CAB-6cadf62322adb816da8ff2ddc209665d",
+      "pathID": "7970086077164655994",
       "sourceItem": {
-        "IconName": "Icon_SubWeapon_SiaAstelle_GuidingCompass_Lv02",
-        "ItemCode": "SubWeapon_Sia_Compass_Mythic_B",
-        "ItemID": 59263,
+        "IconName": "Icon_Armor_LongCoat_Mage_A",
+        "ItemCode": "Armor_LongCoat_Mage_Mythic_A_00",
+        "ItemID": 40165,
         "ItemType": "Equip",
-        "LanguageKey": "SubWeapon_Sia_Compass_Mythic_B",
+        "LanguageKey": "LongCoat_Mage_A",
         "basicGrade": "Mythic",
-        "rawLength": 982,
-        "rawOffset": 22110615,
-        "rawSHA256": "f8242c33d3f32219ee3b8108f31e38ceb41abadff4b184c68d8105bb4d9a297f",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_59263.bin"
+        "rawLength": 997,
+        "rawOffset": 156443,
+        "rawSHA256": "69836fd0d30042469b2c003e9c900278d5018c0868e2566bd1df8b3c970802c0",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40165.bin"
       },
       "effectiveGrade": {
         "derived": true,
         "type": 6,
         "code": "Mythic",
-        "rule": "Equip present -> Equip.Grade; source enum Type, not row Level arithmetic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40922": {
+      "file": "assets/icons/7dd8b520a999cfd448df63c3790cc0222a2950db89fa901c59720ea7968fbf78.png",
+      "sha256": "7dd8b520a999cfd448df63c3790cc0222a2950db89fa901c59720ea7968fbf78",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/7dd8b520a999cfd448df63c3790cc0222a2950db89fa901c59720ea7968fbf78.png",
+      "bundle": "9962415.msm",
+      "cab": "CAB-59b3fe589a1a2ea49e90238775945cb6",
+      "pathID": "-3441444384984736574",
+      "sourceItem": {
+        "IconName": "Icon_Cape_022",
+        "ItemCode": "Armor_Cape_Mythic_A_00",
+        "ItemID": 40922,
+        "ItemType": "Equip",
+        "LanguageKey": "Cape_A",
+        "basicGrade": "Mythic",
+        "rawLength": 1070,
+        "rawOffset": 695349,
+        "rawSHA256": "bbec2ac73c7ab31368c972c8342e65df55cc0efd3d2e3c72c7a347bd7176d3b1",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40922.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40923": {
+      "file": "assets/icons/e1aa73b722ff25a38bc2d8f3e872d1d7ecf2a0227273a6a0fb276f71264a854c.png",
+      "sha256": "e1aa73b722ff25a38bc2d8f3e872d1d7ecf2a0227273a6a0fb276f71264a854c",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/e1aa73b722ff25a38bc2d8f3e872d1d7ecf2a0227273a6a0fb276f71264a854c.png",
+      "bundle": "2071893.msm",
+      "cab": "CAB-fb40e90c569f027b62f3cd9464f8aa6e",
+      "pathID": "5032343496030212093",
+      "sourceItem": {
+        "IconName": "Icon_Belt_027_Tenacious_Green_Gilded_Belt",
+        "ItemCode": "Armor_Belt_Mythic_A_00",
+        "ItemID": 40923,
+        "ItemType": "Equip",
+        "LanguageKey": "Belt_A",
+        "basicGrade": "Mythic",
+        "rawLength": 920,
+        "rawOffset": 696419,
+        "rawSHA256": "bd1c6f64b85e5b59e73f4fcc83cf0115b64c60c660279a9e20ea958651de66a5",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40923.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40924": {
+      "file": "assets/icons/3bcf2032d85d20a70fd00c672f01f070c331458ca872387dab5d8d2c1467bf8f.png",
+      "sha256": "3bcf2032d85d20a70fd00c672f01f070c331458ca872387dab5d8d2c1467bf8f",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/3bcf2032d85d20a70fd00c672f01f070c331458ca872387dab5d8d2c1467bf8f.png",
+      "bundle": "3413224.msm",
+      "cab": "CAB-070be8b81429882e497eb3a6b8b1624e",
+      "pathID": "-1130923932872811762",
+      "sourceItem": {
+        "IconName": "Icon_Shoulder_025_Tenacious_Noble_Pauldron",
+        "ItemCode": "Armor_Shoulder_Mythic_A_00",
+        "ItemID": 40924,
+        "ItemType": "Equip",
+        "LanguageKey": "Shoulder_A",
+        "basicGrade": "Mythic",
+        "rawLength": 1151,
+        "rawOffset": 697339,
+        "rawSHA256": "d8472315fc2dacdb2c34936bb0357878c3aeee39066d6a87b99691d6fccb1c40",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40924.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40940": {
+      "file": "assets/icons/c09ee3f3873257859c4338d66ea718486d1ff7ccff3be8fa3a08e45d673a2fef.png",
+      "sha256": "c09ee3f3873257859c4338d66ea718486d1ff7ccff3be8fa3a08e45d673a2fef",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/c09ee3f3873257859c4338d66ea718486d1ff7ccff3be8fa3a08e45d673a2fef.png",
+      "bundle": "9962415.msm",
+      "cab": "CAB-59b3fe589a1a2ea49e90238775945cb6",
+      "pathID": "-1192726685441079478",
+      "sourceItem": {
+        "IconName": "Icon_Cape_056",
+        "ItemCode": "Armor_Cape_Mythic_B_00",
+        "ItemID": 40940,
+        "ItemType": "Equip",
+        "LanguageKey": "Cape_B",
+        "basicGrade": "Mythic",
+        "rawLength": 1070,
+        "rawOffset": 712063,
+        "rawSHA256": "cb83af28bdac8f443b2ae125f4871a0bea715f00c8dfcea2c712f0f59607fce5",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40940.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40941": {
+      "file": "assets/icons/6985a09958a3f2f1e35737b926cc76f1b790636af460a191be7f7d6e70ef26b1.png",
+      "sha256": "6985a09958a3f2f1e35737b926cc76f1b790636af460a191be7f7d6e70ef26b1",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/6985a09958a3f2f1e35737b926cc76f1b790636af460a191be7f7d6e70ef26b1.png",
+      "bundle": "2071893.msm",
+      "cab": "CAB-fb40e90c569f027b62f3cd9464f8aa6e",
+      "pathID": "5808162278861888344",
+      "sourceItem": {
+        "IconName": "Icon_Belt_036_Rising_Sun_Belt",
+        "ItemCode": "Armor_Belt_Mythic_B_00",
+        "ItemID": 40941,
+        "ItemType": "Equip",
+        "LanguageKey": "Belt_B",
+        "basicGrade": "Mythic",
+        "rawLength": 908,
+        "rawOffset": 713133,
+        "rawSHA256": "0f05e893084aca4a15058d9fb4c2994d361265f283bac730ee9e4c219404a9d5",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40941.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40942": {
+      "file": "assets/icons/9ee8e242bd6aa3b09f65a22ad1ebd06f74eada24ebc1c7d363d9465be033f5fe.png",
+      "sha256": "9ee8e242bd6aa3b09f65a22ad1ebd06f74eada24ebc1c7d363d9465be033f5fe",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/9ee8e242bd6aa3b09f65a22ad1ebd06f74eada24ebc1c7d363d9465be033f5fe.png",
+      "bundle": "3413224.msm",
+      "cab": "CAB-070be8b81429882e497eb3a6b8b1624e",
+      "pathID": "-7733062716153220183",
+      "sourceItem": {
+        "IconName": "Icon_Shoulder_Magic_Lv80_00",
+        "ItemCode": "Armor_Shoulder_Mythic_B_00",
+        "ItemID": 40942,
+        "ItemType": "Equip",
+        "LanguageKey": "Shoulder_B",
+        "basicGrade": "Mythic",
+        "rawLength": 1136,
+        "rawOffset": 714041,
+        "rawSHA256": "1d12da64730d6aa76fef5ca2d26d9211052742bbb1349fa3309109a6f00b8ae1",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40942.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40958": {
+      "file": "assets/icons/efd58c02a89d2a0bc6c58a039e442c2f1fc607a1e6c7a486686cc28671069164.png",
+      "sha256": "efd58c02a89d2a0bc6c58a039e442c2f1fc607a1e6c7a486686cc28671069164",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/efd58c02a89d2a0bc6c58a039e442c2f1fc607a1e6c7a486686cc28671069164.png",
+      "bundle": "9962415.msm",
+      "cab": "CAB-59b3fe589a1a2ea49e90238775945cb6",
+      "pathID": "-9134974911463428055",
+      "sourceItem": {
+        "IconName": "Icon_Cape_Common_Pink_Adventurer_Cape",
+        "ItemCode": "Armor_Cape_Mythic_C_00",
+        "ItemID": 40958,
+        "ItemType": "Equip",
+        "LanguageKey": "Cape_C",
+        "basicGrade": "Mythic",
+        "rawLength": 1094,
+        "rawOffset": 728985,
+        "rawSHA256": "a206aa88c68f7b47622708ca18060f4a69f9ab6c375ba7f9dad6f7a76913b378",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40958.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40959": {
+      "file": "assets/icons/0d89e48e07bc495f8ade6d605a7a59d4805bf6a273ed52cc85200643eae22006.png",
+      "sha256": "0d89e48e07bc495f8ade6d605a7a59d4805bf6a273ed52cc85200643eae22006",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/0d89e48e07bc495f8ade6d605a7a59d4805bf6a273ed52cc85200643eae22006.png",
+      "bundle": "2071893.msm",
+      "cab": "CAB-fb40e90c569f027b62f3cd9464f8aa6e",
+      "pathID": "-8045165920407876536",
+      "sourceItem": {
+        "IconName": "Icon_Belt_032_tenacious_ Extreme_Belt",
+        "ItemCode": "Armor_Belt_Mythic_C_00",
+        "ItemID": 40959,
+        "ItemType": "Equip",
+        "LanguageKey": "Belt_C",
+        "basicGrade": "Mythic",
+        "rawLength": 916,
+        "rawOffset": 730079,
+        "rawSHA256": "53d7d146d31e6fae9e31f8a6207c52406e62ffef3c5344906feeaa3fbc7bbb0d",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40959.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40960": {
+      "file": "assets/icons/3b8977eefb1390ffa248db4f89d10f92362f19e45835c030aa57f50f0ec02ab1.png",
+      "sha256": "3b8977eefb1390ffa248db4f89d10f92362f19e45835c030aa57f50f0ec02ab1",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/3b8977eefb1390ffa248db4f89d10f92362f19e45835c030aa57f50f0ec02ab1.png",
+      "bundle": "3413224.msm",
+      "cab": "CAB-070be8b81429882e497eb3a6b8b1624e",
+      "pathID": "-2802915860796083411",
+      "sourceItem": {
+        "IconName": "Icon_Shoulder_026_Tenacious_Royal_Pauldron",
+        "ItemCode": "Armor_Shoulder_Mythic_C_00",
+        "ItemID": 40960,
+        "ItemType": "Equip",
+        "LanguageKey": "Shoulder_C",
+        "basicGrade": "Mythic",
+        "rawLength": 1151,
+        "rawOffset": 730995,
+        "rawSHA256": "44f0ad661cde462d5e33b8f1606aacf7062b2e19f40a9ba380fb3fee44bd1b88",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40960.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40976": {
+      "file": "assets/icons/07b22b904fa2edb213d05bb6b941c999b5d7cd14d01b24eab27059a8710564b0.png",
+      "sha256": "07b22b904fa2edb213d05bb6b941c999b5d7cd14d01b24eab27059a8710564b0",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/07b22b904fa2edb213d05bb6b941c999b5d7cd14d01b24eab27059a8710564b0.png",
+      "bundle": "9962415.msm",
+      "cab": "CAB-59b3fe589a1a2ea49e90238775945cb6",
+      "pathID": "1088077273534518451",
+      "sourceItem": {
+        "IconName": "Icon_Cape_Common_Pensalir_Lv160",
+        "ItemCode": "Armor_Cape_Mythic_D_00",
+        "ItemID": 40976,
+        "ItemType": "Equip",
+        "LanguageKey": "Cape_D",
+        "basicGrade": "Mythic",
+        "rawLength": 1088,
+        "rawOffset": 745789,
+        "rawSHA256": "e4dde1f186bd3048e407e118958db221c1bc16d9762521019709df1c294e4873",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40976.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40977": {
+      "file": "assets/icons/34afb04b564f4956579d596398b02dce5d5db53386cfd6b920994b04ccbafd73.png",
+      "sha256": "34afb04b564f4956579d596398b02dce5d5db53386cfd6b920994b04ccbafd73",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/34afb04b564f4956579d596398b02dce5d5db53386cfd6b920994b04ccbafd73.png",
+      "bundle": "2071893.msm",
+      "cab": "CAB-fb40e90c569f027b62f3cd9464f8aa6e",
+      "pathID": "2080249886257906133",
+      "sourceItem": {
+        "IconName": "Icon_Belt_Normal_Lv60_00",
+        "ItemCode": "Armor_Belt_Mythic_D_00",
+        "ItemID": 40977,
+        "ItemType": "Equip",
+        "LanguageKey": "Belt_D",
+        "basicGrade": "Mythic",
+        "rawLength": 903,
+        "rawOffset": 746877,
+        "rawSHA256": "bf34576d141e2f4fbb7ef38befbf04cd38c68e29b5b5cdafe0d29e6357b1f604",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40977.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "liveResultGrade": "UNKNOWN"
+      }
+    },
+    "40978": {
+      "file": "assets/icons/851fe7dd7286b9698e3bd2d1463f0c1aa34ae4bb2e339587863518477eae3030.png",
+      "sha256": "851fe7dd7286b9698e3bd2d1463f0c1aa34ae4bb2e339587863518477eae3030",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/851fe7dd7286b9698e3bd2d1463f0c1aa34ae4bb2e339587863518477eae3030.png",
+      "bundle": "3413224.msm",
+      "cab": "CAB-070be8b81429882e497eb3a6b8b1624e",
+      "pathID": "-8234671437819669934",
+      "sourceItem": {
+        "IconName": "Icon_Shoulder_Magic_Lv100_00",
+        "ItemCode": "Armor_Shoulder_Mythic_D_00",
+        "ItemID": 40978,
+        "ItemType": "Equip",
+        "LanguageKey": "Shoulder_D",
+        "basicGrade": "Mythic",
+        "rawLength": 1137,
+        "rawOffset": 747780,
+        "rawSHA256": "7a77f989ec414793200ac6a7882422c7d9f06acf5184618bbb347a87cb23f8e7",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40978.bin"
+      },
+      "effectiveGrade": {
+        "derived": true,
+        "type": 6,
+        "code": "Mythic",
+        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
         "liveResultGrade": "UNKNOWN"
       }
     },
@@ -925,354 +1249,30 @@
         "liveResultGrade": "UNKNOWN"
       }
     },
-    "40165": {
-      "file": "assets/icons/537cafbc151ef63e58520f0a929dc79b00447ac3a0a76856742c281afb25a718.png",
-      "sha256": "537cafbc151ef63e58520f0a929dc79b00447ac3a0a76856742c281afb25a718",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/537cafbc151ef63e58520f0a929dc79b00447ac3a0a76856742c281afb25a718.png",
-      "bundle": "1468077.msm",
-      "cab": "CAB-6cadf62322adb816da8ff2ddc209665d",
-      "pathID": "7970086077164655994",
+    "59263": {
+      "file": "assets/icons/e9fa8ec95683665eca394ff24efb7420b05ab751bea7c10882d6a2da7a585617.png",
+      "sha256": "e9fa8ec95683665eca394ff24efb7420b05ab751bea7c10882d6a2da7a585617",
+      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/e9fa8ec95683665eca394ff24efb7420b05ab751bea7c10882d6a2da7a585617.png",
+      "bundle": "1695122.msm",
+      "cab": "CAB-3e6dd85177349c0ce34aa1d272419094",
+      "pathID": "5309426500384057747",
       "sourceItem": {
-        "IconName": "Icon_Armor_LongCoat_Mage_A",
-        "ItemCode": "Armor_LongCoat_Mage_Mythic_A_00",
-        "ItemID": 40165,
+        "IconName": "Icon_SubWeapon_SiaAstelle_GuidingCompass_Lv02",
+        "ItemCode": "SubWeapon_Sia_Compass_Mythic_B",
+        "ItemID": 59263,
         "ItemType": "Equip",
-        "LanguageKey": "LongCoat_Mage_A",
+        "LanguageKey": "SubWeapon_Sia_Compass_Mythic_B",
         "basicGrade": "Mythic",
-        "rawLength": 997,
-        "rawOffset": 156443,
-        "rawSHA256": "69836fd0d30042469b2c003e9c900278d5018c0868e2566bd1df8b3c970802c0",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40165.bin"
+        "rawLength": 982,
+        "rawOffset": 22110615,
+        "rawSHA256": "f8242c33d3f32219ee3b8108f31e38ceb41abadff4b184c68d8105bb4d9a297f",
+        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_59263.bin"
       },
       "effectiveGrade": {
         "derived": true,
         "type": 6,
         "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40924": {
-      "file": "assets/icons/3bcf2032d85d20a70fd00c672f01f070c331458ca872387dab5d8d2c1467bf8f.png",
-      "sha256": "3bcf2032d85d20a70fd00c672f01f070c331458ca872387dab5d8d2c1467bf8f",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/3bcf2032d85d20a70fd00c672f01f070c331458ca872387dab5d8d2c1467bf8f.png",
-      "bundle": "3413224.msm",
-      "cab": "CAB-070be8b81429882e497eb3a6b8b1624e",
-      "pathID": "-1130923932872811762",
-      "sourceItem": {
-        "IconName": "Icon_Shoulder_025_Tenacious_Noble_Pauldron",
-        "ItemCode": "Armor_Shoulder_Mythic_A_00",
-        "ItemID": 40924,
-        "ItemType": "Equip",
-        "LanguageKey": "Shoulder_A",
-        "basicGrade": "Mythic",
-        "rawLength": 1151,
-        "rawOffset": 697339,
-        "rawSHA256": "d8472315fc2dacdb2c34936bb0357878c3aeee39066d6a87b99691d6fccb1c40",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40924.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40923": {
-      "file": "assets/icons/e1aa73b722ff25a38bc2d8f3e872d1d7ecf2a0227273a6a0fb276f71264a854c.png",
-      "sha256": "e1aa73b722ff25a38bc2d8f3e872d1d7ecf2a0227273a6a0fb276f71264a854c",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/e1aa73b722ff25a38bc2d8f3e872d1d7ecf2a0227273a6a0fb276f71264a854c.png",
-      "bundle": "2071893.msm",
-      "cab": "CAB-fb40e90c569f027b62f3cd9464f8aa6e",
-      "pathID": "5032343496030212093",
-      "sourceItem": {
-        "IconName": "Icon_Belt_027_Tenacious_Green_Gilded_Belt",
-        "ItemCode": "Armor_Belt_Mythic_A_00",
-        "ItemID": 40923,
-        "ItemType": "Equip",
-        "LanguageKey": "Belt_A",
-        "basicGrade": "Mythic",
-        "rawLength": 920,
-        "rawOffset": 696419,
-        "rawSHA256": "bd1c6f64b85e5b59e73f4fcc83cf0115b64c60c660279a9e20ea958651de66a5",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40923.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40922": {
-      "file": "assets/icons/7dd8b520a999cfd448df63c3790cc0222a2950db89fa901c59720ea7968fbf78.png",
-      "sha256": "7dd8b520a999cfd448df63c3790cc0222a2950db89fa901c59720ea7968fbf78",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/7dd8b520a999cfd448df63c3790cc0222a2950db89fa901c59720ea7968fbf78.png",
-      "bundle": "9962415.msm",
-      "cab": "CAB-59b3fe589a1a2ea49e90238775945cb6",
-      "pathID": "-3441444384984736574",
-      "sourceItem": {
-        "IconName": "Icon_Cape_022",
-        "ItemCode": "Armor_Cape_Mythic_A_00",
-        "ItemID": 40922,
-        "ItemType": "Equip",
-        "LanguageKey": "Cape_A",
-        "basicGrade": "Mythic",
-        "rawLength": 1070,
-        "rawOffset": 695349,
-        "rawSHA256": "bbec2ac73c7ab31368c972c8342e65df55cc0efd3d2e3c72c7a347bd7176d3b1",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40922.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40942": {
-      "file": "assets/icons/9ee8e242bd6aa3b09f65a22ad1ebd06f74eada24ebc1c7d363d9465be033f5fe.png",
-      "sha256": "9ee8e242bd6aa3b09f65a22ad1ebd06f74eada24ebc1c7d363d9465be033f5fe",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/9ee8e242bd6aa3b09f65a22ad1ebd06f74eada24ebc1c7d363d9465be033f5fe.png",
-      "bundle": "3413224.msm",
-      "cab": "CAB-070be8b81429882e497eb3a6b8b1624e",
-      "pathID": "-7733062716153220183",
-      "sourceItem": {
-        "IconName": "Icon_Shoulder_Magic_Lv80_00",
-        "ItemCode": "Armor_Shoulder_Mythic_B_00",
-        "ItemID": 40942,
-        "ItemType": "Equip",
-        "LanguageKey": "Shoulder_B",
-        "basicGrade": "Mythic",
-        "rawLength": 1136,
-        "rawOffset": 714041,
-        "rawSHA256": "1d12da64730d6aa76fef5ca2d26d9211052742bbb1349fa3309109a6f00b8ae1",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40942.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40941": {
-      "file": "assets/icons/6985a09958a3f2f1e35737b926cc76f1b790636af460a191be7f7d6e70ef26b1.png",
-      "sha256": "6985a09958a3f2f1e35737b926cc76f1b790636af460a191be7f7d6e70ef26b1",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/6985a09958a3f2f1e35737b926cc76f1b790636af460a191be7f7d6e70ef26b1.png",
-      "bundle": "2071893.msm",
-      "cab": "CAB-fb40e90c569f027b62f3cd9464f8aa6e",
-      "pathID": "5808162278861888344",
-      "sourceItem": {
-        "IconName": "Icon_Belt_036_Rising_Sun_Belt",
-        "ItemCode": "Armor_Belt_Mythic_B_00",
-        "ItemID": 40941,
-        "ItemType": "Equip",
-        "LanguageKey": "Belt_B",
-        "basicGrade": "Mythic",
-        "rawLength": 908,
-        "rawOffset": 713133,
-        "rawSHA256": "0f05e893084aca4a15058d9fb4c2994d361265f283bac730ee9e4c219404a9d5",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40941.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40940": {
-      "file": "assets/icons/c09ee3f3873257859c4338d66ea718486d1ff7ccff3be8fa3a08e45d673a2fef.png",
-      "sha256": "c09ee3f3873257859c4338d66ea718486d1ff7ccff3be8fa3a08e45d673a2fef",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/c09ee3f3873257859c4338d66ea718486d1ff7ccff3be8fa3a08e45d673a2fef.png",
-      "bundle": "9962415.msm",
-      "cab": "CAB-59b3fe589a1a2ea49e90238775945cb6",
-      "pathID": "-1192726685441079478",
-      "sourceItem": {
-        "IconName": "Icon_Cape_056",
-        "ItemCode": "Armor_Cape_Mythic_B_00",
-        "ItemID": 40940,
-        "ItemType": "Equip",
-        "LanguageKey": "Cape_B",
-        "basicGrade": "Mythic",
-        "rawLength": 1070,
-        "rawOffset": 712063,
-        "rawSHA256": "cb83af28bdac8f443b2ae125f4871a0bea715f00c8dfcea2c712f0f59607fce5",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40940.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40960": {
-      "file": "assets/icons/3b8977eefb1390ffa248db4f89d10f92362f19e45835c030aa57f50f0ec02ab1.png",
-      "sha256": "3b8977eefb1390ffa248db4f89d10f92362f19e45835c030aa57f50f0ec02ab1",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/3b8977eefb1390ffa248db4f89d10f92362f19e45835c030aa57f50f0ec02ab1.png",
-      "bundle": "3413224.msm",
-      "cab": "CAB-070be8b81429882e497eb3a6b8b1624e",
-      "pathID": "-2802915860796083411",
-      "sourceItem": {
-        "IconName": "Icon_Shoulder_026_Tenacious_Royal_Pauldron",
-        "ItemCode": "Armor_Shoulder_Mythic_C_00",
-        "ItemID": 40960,
-        "ItemType": "Equip",
-        "LanguageKey": "Shoulder_C",
-        "basicGrade": "Mythic",
-        "rawLength": 1151,
-        "rawOffset": 730995,
-        "rawSHA256": "44f0ad661cde462d5e33b8f1606aacf7062b2e19f40a9ba380fb3fee44bd1b88",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40960.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40959": {
-      "file": "assets/icons/0d89e48e07bc495f8ade6d605a7a59d4805bf6a273ed52cc85200643eae22006.png",
-      "sha256": "0d89e48e07bc495f8ade6d605a7a59d4805bf6a273ed52cc85200643eae22006",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/0d89e48e07bc495f8ade6d605a7a59d4805bf6a273ed52cc85200643eae22006.png",
-      "bundle": "2071893.msm",
-      "cab": "CAB-fb40e90c569f027b62f3cd9464f8aa6e",
-      "pathID": "-8045165920407876536",
-      "sourceItem": {
-        "IconName": "Icon_Belt_032_tenacious_ Extreme_Belt",
-        "ItemCode": "Armor_Belt_Mythic_C_00",
-        "ItemID": 40959,
-        "ItemType": "Equip",
-        "LanguageKey": "Belt_C",
-        "basicGrade": "Mythic",
-        "rawLength": 916,
-        "rawOffset": 730079,
-        "rawSHA256": "53d7d146d31e6fae9e31f8a6207c52406e62ffef3c5344906feeaa3fbc7bbb0d",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40959.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40958": {
-      "file": "assets/icons/efd58c02a89d2a0bc6c58a039e442c2f1fc607a1e6c7a486686cc28671069164.png",
-      "sha256": "efd58c02a89d2a0bc6c58a039e442c2f1fc607a1e6c7a486686cc28671069164",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/efd58c02a89d2a0bc6c58a039e442c2f1fc607a1e6c7a486686cc28671069164.png",
-      "bundle": "9962415.msm",
-      "cab": "CAB-59b3fe589a1a2ea49e90238775945cb6",
-      "pathID": "-9134974911463428055",
-      "sourceItem": {
-        "IconName": "Icon_Cape_Common_Pink_Adventurer_Cape",
-        "ItemCode": "Armor_Cape_Mythic_C_00",
-        "ItemID": 40958,
-        "ItemType": "Equip",
-        "LanguageKey": "Cape_C",
-        "basicGrade": "Mythic",
-        "rawLength": 1094,
-        "rawOffset": 728985,
-        "rawSHA256": "a206aa88c68f7b47622708ca18060f4a69f9ab6c375ba7f9dad6f7a76913b378",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40958.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40978": {
-      "file": "assets/icons/851fe7dd7286b9698e3bd2d1463f0c1aa34ae4bb2e339587863518477eae3030.png",
-      "sha256": "851fe7dd7286b9698e3bd2d1463f0c1aa34ae4bb2e339587863518477eae3030",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/851fe7dd7286b9698e3bd2d1463f0c1aa34ae4bb2e339587863518477eae3030.png",
-      "bundle": "3413224.msm",
-      "cab": "CAB-070be8b81429882e497eb3a6b8b1624e",
-      "pathID": "-8234671437819669934",
-      "sourceItem": {
-        "IconName": "Icon_Shoulder_Magic_Lv100_00",
-        "ItemCode": "Armor_Shoulder_Mythic_D_00",
-        "ItemID": 40978,
-        "ItemType": "Equip",
-        "LanguageKey": "Shoulder_D",
-        "basicGrade": "Mythic",
-        "rawLength": 1137,
-        "rawOffset": 747780,
-        "rawSHA256": "7a77f989ec414793200ac6a7882422c7d9f06acf5184618bbb347a87cb23f8e7",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40978.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40977": {
-      "file": "assets/icons/34afb04b564f4956579d596398b02dce5d5db53386cfd6b920994b04ccbafd73.png",
-      "sha256": "34afb04b564f4956579d596398b02dce5d5db53386cfd6b920994b04ccbafd73",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/34afb04b564f4956579d596398b02dce5d5db53386cfd6b920994b04ccbafd73.png",
-      "bundle": "2071893.msm",
-      "cab": "CAB-fb40e90c569f027b62f3cd9464f8aa6e",
-      "pathID": "2080249886257906133",
-      "sourceItem": {
-        "IconName": "Icon_Belt_Normal_Lv60_00",
-        "ItemCode": "Armor_Belt_Mythic_D_00",
-        "ItemID": 40977,
-        "ItemType": "Equip",
-        "LanguageKey": "Belt_D",
-        "basicGrade": "Mythic",
-        "rawLength": 903,
-        "rawOffset": 746877,
-        "rawSHA256": "bf34576d141e2f4fbb7ef38befbf04cd38c68e29b5b5cdafe0d29e6357b1f604",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40977.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
-        "liveResultGrade": "UNKNOWN"
-      }
-    },
-    "40976": {
-      "file": "assets/icons/07b22b904fa2edb213d05bb6b941c999b5d7cd14d01b24eab27059a8710564b0.png",
-      "sha256": "07b22b904fa2edb213d05bb6b941c999b5d7cd14d01b24eab27059a8710564b0",
-      "source": "exports/CrystalChest_P8R3_ReferenceLayout_20261019/WebRuntime/Web/assets/catalog/07b22b904fa2edb213d05bb6b941c999b5d7cd14d01b24eab27059a8710564b0.png",
-      "bundle": "9962415.msm",
-      "cab": "CAB-59b3fe589a1a2ea49e90238775945cb6",
-      "pathID": "1088077273534518451",
-      "sourceItem": {
-        "IconName": "Icon_Cape_Common_Pensalir_Lv160",
-        "ItemCode": "Armor_Cape_Mythic_D_00",
-        "ItemID": 40976,
-        "ItemType": "Equip",
-        "LanguageKey": "Cape_D",
-        "basicGrade": "Mythic",
-        "rawLength": 1088,
-        "rawOffset": 745789,
-        "rawSHA256": "e4dde1f186bd3048e407e118958db221c1bc16d9762521019709df1c294e4873",
-        "rawSource": "E:/MapleM_SkillResearch_20260926/exports/CrystalChest_P0_AssetDiscovery_20261015/evidence/item_lookup/Item_40976.bin"
-      },
-      "effectiveGrade": {
-        "derived": true,
-        "type": 6,
-        "code": "Mythic",
-        "rule": "Derived fixture: direct Item.Equip.Grade reference -> saved Grade.Flyweight.Type enum; no Level/suffix inference",
+        "rule": "Equip present -> Equip.Grade; source enum Type, not row Level arithmetic",
         "liveResultGrade": "UNKNOWN"
       }
     }
@@ -3551,33 +3551,33 @@
         "component": "UIPanel",
         "mClipping": 3,
         "mClipRange": {
-          "x": 252.0,
-          "y": -115.0,
-          "z": 504.0,
-          "w": 240.0
+          "x": 252,
+          "y": -115,
+          "z": 504,
+          "w": 240
         },
         "mDepth": 14,
-        "mAlpha": 1.0
+        "mAlpha": 1
       },
       "feverPanel": {
         "path": "GachaGlobalLucky/Root/Frame/GachaCrystalPage/list/FeverListGrid/ScrollView",
         "component": "UIPanel",
         "mClipping": 3,
         "mClipRange": {
-          "x": 252.0,
-          "y": -115.0,
-          "z": 504.0,
-          "w": 240.0
+          "x": 252,
+          "y": -115,
+          "z": 504,
+          "w": 240
         },
         "mDepth": 14,
-        "mAlpha": 1.0
+        "mAlpha": 1
       },
       "normalScrollView": {
         "movement": 1,
         "scrollWheelFactor": 0.25,
         "customMovement": {
-          "x": 1.0,
-          "y": 0.0
+          "x": 1,
+          "y": 0
         },
         "showScrollBars": 0,
         "contentPivot": 0
@@ -3586,8 +3586,8 @@
         "movement": 1,
         "scrollWheelFactor": 0.25,
         "customMovement": {
-          "x": 1.0,
-          "y": 0.0
+          "x": 1,
+          "y": 0
         },
         "showScrollBars": 0,
         "contentPivot": 0
@@ -3596,9 +3596,9 @@
         "path": "GachaGlobalLuckyListItem",
         "component": "UISprite",
         "localPosition": {
-          "X": 0.0,
-          "Y": 0.0,
-          "Z": 0.0
+          "X": 0,
+          "Y": 0,
+          "Z": 0
         },
         "widget": {
           "mWidth": 120,
@@ -3668,9 +3668,9 @@
         "path": "GachaGlobalLuckyListItem/Item",
         "component": "UITexture",
         "localPosition": {
-          "X": 0.0,
-          "Y": 20.0,
-          "Z": 0.0
+          "X": 0,
+          "Y": 20,
+          "Z": 0
         },
         "widget": {
           "mWidth": 64,
@@ -3684,9 +3684,9 @@
         "path": "GachaGlobalLuckyListItem/txt ",
         "component": "UILabel",
         "localPosition": {
-          "X": 0.0,
-          "Y": -47.0,
-          "Z": 0.0
+          "X": 0,
+          "Y": -47,
+          "Z": 0
         },
         "widget": {
           "mWidth": 110,
@@ -3703,7 +3703,7 @@
             "r": 0.5686275,
             "g": 0.23529412,
             "b": 0.8862745,
-            "a": 1.0
+            "a": 1
           },
           "hex": "#913ce2",
           "evidence": "SOURCE_DIRECT from GachaGlobalLuckyListItem/txt  UILabel mColor"
@@ -3723,9 +3723,9 @@
         "path": "GachaGlobalLucky/Root/Frame/GachaCrystalPage/list/SubItemTabList/SubTab_Normal/BtnSelect/Active",
         "component": "UISprite",
         "localPosition": {
-          "X": 0.0,
-          "Y": 0.0,
-          "Z": 0.0
+          "X": 0,
+          "Y": 0,
+          "Z": 0
         },
         "widget": {
           "mWidth": 268,
@@ -3768,9 +3768,9 @@
         "path": "GachaGlobalLucky/Root/Frame/GachaCrystalPage/list/SubItemTabList/SbuTab_Fever/BtnSelect/Active",
         "component": "UISprite",
         "localPosition": {
-          "X": 0.0,
-          "Y": 0.0,
-          "Z": 0.0
+          "X": 0,
+          "Y": 0,
+          "Z": 0
         },
         "widget": {
           "mWidth": 268,
@@ -3834,11 +3834,11 @@
       "scope": "Previously accepted S1C Web layout; renderer explicitly labels it an inherited browser projection adapter, not NGUI parity.",
       "visualRules": {
         "gradeColors": {
-          "罕見": "#ed8600",
-          "傳說": "#169b35",
-          "神話": "#e92328",
-          "古代": "#163b91",
-          "混沌": "#e746b2"
+          "Unique": "#ed8600",
+          "Legendary": "#169b35",
+          "Mythic": "#e92328",
+          "Ancient": "#163b91",
+          "Chaos": "#e746b2"
         },
         "gradeColorEvidence": "PLAYER_REFERENCE_CALIBRATED from S1C runtime/visual-rules.js; named grade hues are the accepted S1C web rule, exact RGB remains an implementation approximation and is not a live native color reference.",
         "gradeCaptionsVisible": false,

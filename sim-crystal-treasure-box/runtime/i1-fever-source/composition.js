@@ -9,13 +9,13 @@
   if (!model || !canvas) {
     if (errorBox) {
       errorBox.hidden = false;
-      errorBox.textContent = '來源模型或合成畫布無法載入。';
+      errorBox.textContent = 'Source model or composition canvas failed to load.';
     }
     return;
   }
   if (!transformMath) {
     errorBox.hidden = false;
-    errorBox.textContent = 'Transform math 模組無法載入；停止繪製，避免輸出錯位畫面。';
+    errorBox.textContent = 'Transform math module failed to load; rendering stopped to avoid misaligned output.';
     return;
   }
 
@@ -861,10 +861,10 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.globalCompositeOperation = 'source-over';
       status.textContent = renderFailure.code === 'CANVAS_ORIGIN_TAINTED'
-        ? 'Canvas 來源安全限制'
+        ? 'Canvas origin restriction'
         : renderFailure.code === 'TRANSFORM_MATRIX_ERROR'
-          ? 'Transform 矩陣計算失敗'
-          : '合成繪製失敗';
+          ? 'Transform matrix error'
+          : 'Composition render error';
       status.classList.remove('source');
       status.classList.add('warn');
     }
@@ -885,13 +885,13 @@
   function updateErrorBox() {
     const messages = [];
     if (renderFailure?.code === 'CANVAS_ORIGIN_TAINTED') {
-      messages.push('CANVAS_ORIGIN_TAINTED：Canvas 像素讀取被瀏覽器封鎖，通常是頁面或圖片使用 file://／跨來源。請執行 START_LOCAL_PREVIEW.cmd，並從同源 http://127.0.0.1:9171/ 開啟。');
+      messages.push('CANVAS_ORIGIN_TAINTED: Canvas pixel readback was blocked by the browser (likely file:// or cross-origin). Serve over same-origin HTTP.');
     } else if (renderFailure?.code === 'TRANSFORM_MATRIX_ERROR') {
-      messages.push(`Transform 矩陣錯誤：${renderFailure.message}`);
+      messages.push(`Transform matrix error: ${renderFailure.message}`);
     } else if (renderFailure) {
-      messages.push(`COMPOSITION_RENDER_ERROR：${renderFailure.message}`);
+      messages.push(`COMPOSITION_RENDER_ERROR: ${renderFailure.message}`);
     }
-    if (imageFailures.size) messages.push(`來源素材載入失敗：${[...imageFailures].join('、')}`);
+    if (imageFailures.size) messages.push(`Failed to load source assets: ${[...imageFailures].join(', ')}`);
     errorBox.hidden = messages.length === 0;
     errorBox.textContent = messages.join('；');
   }
@@ -1644,7 +1644,7 @@
     browserSmokeButton.addEventListener('click', async () => {
       browserSmokeButton.disabled = true;
       browserSmokeResult.dataset.status = 'RUNNING';
-      browserSmokeResult.textContent = '正在檢查同源圖片、Canvas 像素讀取與六個時間點…';
+      browserSmokeResult.textContent = 'Checking same-origin images, Canvas pixel readback, and 6 timestamps…';
       try {
         const report = await runBrowserSmoke();
         browserSmokeResult.dataset.status = report.status;
@@ -1665,7 +1665,7 @@
     layerAuditButton.addEventListener('click', async () => {
       layerAuditButton.disabled = true;
       layerAuditResult.dataset.status = 'RUNNING';
-      layerAuditResult.textContent = '正在以實際來源合成函式輸出五個時間點的透明圖層與合成 PNG…';
+      layerAuditResult.textContent = 'Exporting transparent layers and composite PNGs for 5 timestamps using source compositing…';
       try {
         const { blob, manifest } = await buildLayerAuditPackage();
         const url = URL.createObjectURL(blob);
@@ -1692,7 +1692,7 @@
     a1AuditButton.addEventListener('click', async () => {
       a1AuditButton.disabled = true;
       a1AuditResult.dataset.status = 'RUNNING';
-      a1AuditResult.textContent = '正在驗證原始 Atlas SHA，並以現有 Canvas 合成函式輸出四個 A1 圖層…';
+      a1AuditResult.textContent = 'Verifying original Atlas SHA and exporting 4 A1 layers via Canvas compositing…';
       try {
         const { blob, manifest } = await buildA1LayerAuditPackage();
         const url = URL.createObjectURL(blob);
@@ -1718,7 +1718,7 @@
     a2AuditButton.addEventListener('click', async () => {
       a2AuditButton.disabled = true;
       a2AuditResult.dataset.status = 'RUNNING';
-      a2AuditResult.textContent = '正在核對兩份完整來源 Atlas SHA，並用既有 R5 合成函式輸出十層診斷…';
+      a2AuditResult.textContent = 'Verifying both full source Atlas SHAs and exporting 10-layer diagnostics via R5 compositing…';
       try {
         const { blob, manifest } = await buildA2DirectSpriteAuditPackage();
         const link = document.createElement('a');
@@ -1743,13 +1743,13 @@
     if (failed.length) {
       const loadedAtlases = uniqueImages.filter(path => imageByPath.has(path)).length;
       const loadedAdaptations = effectImagePaths.filter(path => imageByPath.has(path)).length;
-      status.textContent = `${loadedAtlases}/${uniqueImages.length} 原始/准入貼圖 · ${loadedAdaptations}/${effectImagePaths.length} WEB_ADAPTATION 特效裁切`;
+      status.textContent = `${loadedAtlases}/${uniqueImages.length} source/admitted textures · ${loadedAdaptations}/${effectImagePaths.length} WEB_ADAPTATION effect crops`;
       status.classList.remove('source');
       status.classList.add('warn');
       errorBox.hidden = false;
-      errorBox.textContent = `來源圖集載入失敗：${failed.join('、')}。畫面不會以替代素材填補。`;
+      errorBox.textContent = `Failed to load source atlases: ${failed.join(', ')}. Missing assets are not substituted.`;
     } else {
-      status.textContent = `${uniqueImages.length} 張原始來源貼圖＋${effectImagePaths.length} 張 WEB_ADAPTATION 特效裁切已載入`;
+      status.textContent = `${uniqueImages.length} source textures + ${effectImagePaths.length} WEB_ADAPTATION effect crops loaded`;
     }
     updateErrorBox();
     if (!failed.length && new URLSearchParams(location.search).get('luckyStaticWarm') === '1') {

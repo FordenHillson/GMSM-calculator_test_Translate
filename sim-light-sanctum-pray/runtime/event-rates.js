@@ -39,8 +39,8 @@
         if (!notice && enabled) {
             notice = document.createElement('aside');
             notice.className = 'pray-event-notice';
-            notice.setAttribute('aria-label', '傳說祝福祈禱時刻');
-            notice.innerHTML = '<button type="button" aria-label="關閉活動介紹">×</button><h2>傳說祝福祈禱時刻</h2><p>剩餘時間：12小時04分<br>祈禱時傳說祝福出現機率增加30%！</p>';
+            notice.setAttribute('aria-label', 'Legendary Blessing Prayer Time');
+            notice.innerHTML = '<button type="button" aria-label="Close event info">×</button><h2>Legendary Blessing Prayer Time</h2><p>Time remaining: 12h 04m<br>Legendary blessing rate increased by 30% while praying!</p>';
             notice.querySelector('button').addEventListener('click', () => showNotice(false));
             document.getElementById('surface').appendChild(notice);
         }

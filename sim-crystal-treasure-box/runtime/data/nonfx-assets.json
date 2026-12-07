@@ -42,25 +42,124 @@
     "root": {
       "gameObject": "VideoPlayer/VideoPlayer/SkipButtonTopRight",
       "transformPathId": "-4094010290132702302",
-      "localPosition": { "x": 740, "y": 360, "z": 0 },
-      "uiAnchor": { "pathId": "4676594138611158395", "side": 4, "relativeOffset": { "x": 0, "y": 0 }, "pixelOffset": { "x": 0, "y": 0 } },
-      "safeAreaAnchor": { "constraintHeight": 1, "portraitConstraintTop": 1, "portraitConstraintBottom": 1, "customAnchor": 0, "useOriginalAnchor": 0 }
+      "localPosition": {
+        "x": 740,
+        "y": 360,
+        "z": 0
+      },
+      "uiAnchor": {
+        "pathId": "4676594138611158395",
+        "side": 4,
+        "relativeOffset": {
+          "x": 0,
+          "y": 0
+        },
+        "pixelOffset": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "safeAreaAnchor": {
+        "constraintHeight": 1,
+        "portraitConstraintTop": 1,
+        "portraitConstraintBottom": 1,
+        "customAnchor": 0,
+        "useOriginalAnchor": 0
+      }
     },
     "button": {
       "gameObject": "VideoPlayer/VideoPlayer/SkipButtonTopRight/TutorialSkipButton",
       "activeSelfSerialized": false,
-      "transform": { "x": -70, "y": -30, "z": 0 },
-      "collider": { "size": { "x": 170, "y": 50, "z": 1 }, "center": { "x": 0, "y": 0, "z": 0 } },
-      "cUIButton": { "pathId": "-5678030572883702261", "depth": 10, "soundPath": "Sound/UI/BtMouseClick", "eventStr": "", "eventIndex": 0, "flashScale": { "x": 1.1, "y": 1.1, "z": 1 } }
+      "transform": {
+        "x": -70,
+        "y": -30,
+        "z": 0
+      },
+      "collider": {
+        "size": {
+          "x": 170,
+          "y": 50,
+          "z": 1
+        },
+        "center": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "cUIButton": {
+        "pathId": "-5678030572883702261",
+        "depth": 10,
+        "soundPath": "Sound/UI/BtMouseClick",
+        "eventStr": "",
+        "eventIndex": 0,
+        "flashScale": {
+          "x": 1.1,
+          "y": 1.1,
+          "z": 1
+        }
+      }
     },
     "art": {
-      "background": { "file": "assets/ui/skip_bg.png", "spriteName": "skip_bg", "componentPathId": "2821907608667317849", "width": 164, "height": 48, "pivot": 4, "depth": 10, "sha256": "463ad6f980e8d9b7347b369481844125ab4f6325f992a2470650693da82163ba" },
-      "arrow": { "file": "assets/ui/skip_arrow.png", "spriteName": "skip_arrow", "componentPathId": "6875596089714770620", "width": 22, "height": 18, "position": { "x": 42, "y": 0 }, "pivot": 4, "depth": 11, "sha256": "e8a722f91f0f86a1562111e1d67bc631d3c866404ad880487e0e8599875e26b1" },
-      "label": { "textKey": "UI_Generic_VideoPlayer_7", "text": "跳過", "componentPathId": "4567209930053296051", "position": { "x": -14, "y": 0 }, "width": 150, "height": 60, "fontSize": 20, "depth": 11, "fontReferencesSerializedNull": true }
+      "background": {
+        "file": "assets/ui/skip_bg.png",
+        "spriteName": "skip_bg",
+        "componentPathId": "2821907608667317849",
+        "width": 164,
+        "height": 48,
+        "pivot": 4,
+        "depth": 10,
+        "sha256": "463ad6f980e8d9b7347b369481844125ab4f6325f992a2470650693da82163ba"
+      },
+      "arrow": {
+        "file": "assets/ui/skip_arrow.png",
+        "spriteName": "skip_arrow",
+        "componentPathId": "6875596089714770620",
+        "width": 22,
+        "height": 18,
+        "position": {
+          "x": 42,
+          "y": 0
+        },
+        "pivot": 4,
+        "depth": 11,
+        "sha256": "e8a722f91f0f86a1562111e1d67bc631d3c866404ad880487e0e8599875e26b1"
+      },
+      "label": {
+        "textKey": "UI_Generic_VideoPlayer_7",
+        "text": "Skip",
+        "componentPathId": "4567209930053296051",
+        "position": {
+          "x": -14,
+          "y": 0
+        },
+        "width": 150,
+        "height": 60,
+        "fontSize": 20,
+        "depth": 11,
+        "fontReferencesSerializedNull": true
+      }
     },
-    "atlas": { "pathId": "3687669207000277166", "texture2DPathId": "2264027443434507031", "texturePayloadSha256": "09093360544cf8d37ade6d89e07f11f0a75188ae2da0bb0df2a505c613783123" },
-    "webLayout": { "anchor": "top-right of the 16:9 movie frame with the bounded P0-E inset", "coordinateSource": "UIAnchor side=4 TopRight + UISafeAreaAnchor; local button offset (-70,-30) is preserved by the P0-E web projection", "responsiveScale": "u = clamp(0.65, stageWidth / 1600, 1); button center inset 94u left and 42u down, as in the already-reviewed P0-E integration", "classification": "SOURCE_CONSTRAINED_WEB_ADAPTATION", "sourceReference": "exports/CrystalChest_Draw_P0E_NativeSkipIntegration_20261021/SupervisorHandoff/NATIVE_SKIP_INTEGRATION.md", "nativeEffectiveSafeAreaProjection": "UNRESOLVED; browser layout is not claimed as native camera/safe-area equivalence" },
-    "webBehavior": { "visibleOnlyWhileMovieActive": true, "onSkip": "same idempotent finishMovie() transition used by HTMLVideoElement ended", "nativeMethod": "CVideoPlayerPopupFunc_SkipButton", "nativeAddress": "0x1819BD380", "fontRendering": "DIAGNOSTIC_FIXTURE; serialized TMP/TrueType/NGUI font references are null" }
+    "atlas": {
+      "pathId": "3687669207000277166",
+      "texture2DPathId": "2264027443434507031",
+      "texturePayloadSha256": "09093360544cf8d37ade6d89e07f11f0a75188ae2da0bb0df2a505c613783123"
+    },
+    "webLayout": {
+      "anchor": "top-right of the 16:9 movie frame with the bounded P0-E inset",
+      "coordinateSource": "UIAnchor side=4 TopRight + UISafeAreaAnchor; local button offset (-70,-30) is preserved by the P0-E web projection",
+      "responsiveScale": "u = clamp(0.65, stageWidth / 1600, 1); button center inset 94u left and 42u down, as in the already-reviewed P0-E integration",
+      "classification": "SOURCE_CONSTRAINED_WEB_ADAPTATION",
+      "sourceReference": "exports/CrystalChest_Draw_P0E_NativeSkipIntegration_20261021/SupervisorHandoff/NATIVE_SKIP_INTEGRATION.md",
+      "nativeEffectiveSafeAreaProjection": "UNRESOLVED; browser layout is not claimed as native camera/safe-area equivalence"
+    },
+    "webBehavior": {
+      "visibleOnlyWhileMovieActive": true,
+      "onSkip": "same idempotent finishMovie() transition used by HTMLVideoElement ended",
+      "nativeMethod": "CVideoPlayerPopupFunc_SkipButton",
+      "nativeAddress": "0x1819BD380",
+      "fontRendering": "DIAGNOSTIC_FIXTURE; serialized TMP/TrueType/NGUI font references are null"
+    }
   },
   "flipAudio": {
     "triggerAddress": "0x183E383B2",

@@ -6,20 +6,20 @@ export function attachMovieLoadingUI(video, stage) {
   let frame=0,waitingTimer=0,hintTimer=0,generation=0;
   function cancel(){clearTimeout(waitingTimer);clearTimeout(hintTimer);if(frame)video.cancelVideoFrameCallback?.(frame);frame=0;}
   function hide(){generation++;cancel();panel.hidden=true;}
-  function show(message='影片準備中…'){
+  function show(message='Preparing video…'){
     if(video.hidden||video.ended)return;panel.hidden=false;text.textContent=message;
-    clearTimeout(hintTimer);hintTimer=setTimeout(()=>{if(!panel.hidden)text.textContent='影片仍在準備中，可按右上角跳過。';},15000);
+    clearTimeout(hintTimer);hintTimer=setTimeout(()=>{if(!panel.hidden)text.textContent='Still preparing video. You can tap Skip in the top right.';},15000);
   }
   function reveal(){
     const token=++generation;cancel();
     if(video.requestVideoFrameCallback){frame=video.requestVideoFrameCallback(()=>{frame=0;if(token===generation)hide();});}
     else hide();
   }
-  function delayed(){clearTimeout(waitingTimer);waitingTimer=setTimeout(()=>show('影片仍在準備中，可按右上角跳過。'),1200);}
+  function delayed(){clearTimeout(waitingTimer);waitingTimer=setTimeout(()=>show('Still preparing video. You can tap Skip in the top right.'),1200);}
   video.addEventListener('loadstart',()=>{hide();delayed();});
   video.addEventListener('waiting',delayed);
   video.addEventListener('playing',reveal);
-  video.addEventListener('error',()=>{cancel();show('影片未能載入，可按右上角跳過。');});
+  video.addEventListener('error',()=>{cancel();show('Failed to load video. You can tap Skip in the top right.');});
   video.addEventListener('ended',hide);
   new MutationObserver(()=>{if(video.hidden)hide();else if(video.readyState<2)delayed();}).observe(video,{attributes:true,attributeFilter:['hidden','src']});
   return {snapshot:()=>({visible:!panel.hidden,text:text.textContent}),clear:hide};
