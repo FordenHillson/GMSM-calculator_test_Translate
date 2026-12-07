@@ -28,7 +28,7 @@
     const scrolls=field.closest('.cr-scroll-selects');
     if(scrolls&&!field.hasAttribute('aria-label')) {
      const caption=scrolls.closest('.setting-row')?.querySelector('.cr-setting-heading')?.textContent.trim();
-     field.setAttribute('aria-label',caption+' #'+([...scrolls.querySelectorAll('select')].indexOf(field)+1));
+     field.setAttribute('aria-label',caption+' 第'+([...scrolls.querySelectorAll('select')].indexOf(field)+1)+'張');
     }
     G.decorateSelect(field,{fitContent:true});
    });

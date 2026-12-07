@@ -120,7 +120,7 @@
       style.textContent = css + `\nhtml,body{width:${WIDTH}px!important;min-height:${HEIGHT}px!important} *,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important} ${options.extraCSS || ""}`;
       doc.head.append(style);
       const shell = document.querySelector(options.rootSelector);
-      if (!shell || (options.contentSelector && !shell.querySelector(options.contentSelector))) throw new Error("Complete table not found");
+      if (!shell || (options.contentSelector && !shell.querySelector(options.contentSelector))) throw new Error("找不到完整表格");
       doc.body.className = document.body.className;
       doc.body.append(doc.importNode(shell, true));
       // SVG images cannot reliably load external image resources. Embed each
@@ -130,12 +130,12 @@
         const url = new URL(icon.getAttribute("src"), document.baseURI).href;
         if (!embeddedImages.has(url)) {
           const response = await fetch(url, { cache: "force-cache" });
-          if (!response.ok) throw new Error("Failed to load material icon");
+          if (!response.ok) throw new Error("材料圖示載入失敗");
           const blob = await response.blob();
           const data = await new Promise((resolve, reject) => {
             const reader = new FileReader();
             reader.onload = () => resolve(reader.result);
-            reader.onerror = () => reject(new Error("Failed to read material icon"));
+            reader.onerror = () => reject(new Error("材料圖示讀取失敗"));
             reader.readAsDataURL(blob);
           });
           embeddedImages.set(url, data);
@@ -236,19 +236,19 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${fullHeight}"><foreignObject width="100%" height="100%">${markup}</foreignObject></svg>`;
       const image = new Image();
       await new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error("Image rendering timed out, please retry")), 20000);
+        const timer = setTimeout(() => reject(new Error("圖片繪製逾時，請重試")), 20000);
         image.onload = () => { clearTimeout(timer); resolve(); };
-        image.onerror = () => { clearTimeout(timer); reject(new Error("This browser does not support this image export method")); };
+        image.onerror = () => { clearTimeout(timer); reject(new Error("瀏覽器不支援此圖片輸出方式")); };
         image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
       });
       const canvas = document.createElement("canvas");
       canvas.width = width * SCALE;
       canvas.height = height * SCALE;
       const context = canvas.getContext("2d");
-      if (!context) throw new Error("Unable to create image canvas");
+      if (!context) throw new Error("無法建立圖片畫布");
       context.drawImage(image, left, top, width, height, 0, 0, canvas.width, canvas.height);
       paintGlassEdges(context, surfaces, left, top);
-      return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG creation failed")), "image/png"));
+      return await new Promise((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG 建立失敗")), "image/png"));
     } finally {
       frame.remove();
     }
@@ -258,12 +258,12 @@
     if (busy) return;
     const analyticsContext = window.GMSMAnalytics?.captureContext?.();
     busy = true;
-    const theme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const theme = document.documentElement.dataset.theme === "dark" ? "夜間" : "日間";
     const heading = options.titleSelector ? document.querySelector(options.titleSelector)?.textContent : "";
-    const title = button.dataset.exportTitle || heading || options.fallbackTitle || "Image";
+    const title = button.dataset.exportTitle || heading || options.fallbackTitle || "圖片";
     button.disabled = true;
     try {
-      toast("Generating the full image from the page styles…");
+      toast("正在依網頁樣式產生完整圖片…");
       const blob = await render(button);
       const filename = button.dataset.exportFilename || title;
       const url = URL.createObjectURL(blob);
@@ -275,10 +275,10 @@
       link.remove();
       window.GMSMAnalytics?.exportImage?.(analyticsContext, 'download');
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      toast("Full PNG created and downloaded");
+      toast("完整 PNG 已建立並下載");
     } catch (error) {
       console.error("Shared DOM image export failed", error);
-      toast(`Image creation failed: ${error.message}`);
+      toast(`圖片建立失敗：${error.message}`);
     } finally {
       busy = false;
       button.disabled = false;

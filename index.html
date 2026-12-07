@@ -1,39 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" class="glass-theme site-theme">
+<html lang="zh-TW" class="glass-theme site-theme">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MapleStory M Maybe-Useful Tools</title>
-    <meta property="og:title" content="MapleStory M Maybe-Useful Tools" />
-    <meta property="og:description" content="A few things you might not need, yet somehow will." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/" />
-    <script>
-        try {
-            if (localStorage.getItem('msm-theme') === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        } catch (error) {
-            // Stay in light mode when the browser has storage disabled.
-        }
-    </script>
-    <link rel="stylesheet" href="style.css?v=20261006-shared-cleanup2">
-    <link rel="stylesheet" href="assets/css/site-theme.css?v=20261005-shared-cleanup1">
+    <title>楓之谷M 也許有用的工具</title>
+  <link rel="canonical" href="https://remus1224.github.io/GMSM-calculator/">
+  <meta name="description" content="楓之谷M 也許有用的工具">
+    <meta property="og:title" content="楓之谷M 也許有用的工具">
+    <meta property="og:description" content="楓之谷M 也許有用的工具">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://remus1224.github.io/GMSM-calculator/">
+    <script src="assets/js/site-theme.js?v=20261202-shared1"></script>
+    <link rel="stylesheet" href="assets/css/tool-layout.css?v=20261202-css-split1">
+<link rel="stylesheet" href="assets/css/tool-layout-responsive.css?v=20261202-css-split1">
+<link rel="stylesheet" href="assets/css/site-theme.css?v=20261005-shared-cleanup1">
     <link rel="stylesheet" href="assets/css/glass.css?v=glass-pilot1">
-    <link rel="stylesheet" href="assets/css/site-components.css?v=20261006-transparent-entry3">
-    <link rel="stylesheet" href="assets/css/home.css?v=20261005-shared-cleanup3">
-    <link rel="stylesheet" href="assets/css/hyper-stat.css?v=css-consolidation3">
+    <link rel="stylesheet" href="assets/css/site-components.css?v=20261015-info-update1">
+    <link rel="stylesheet" href="assets/css/home.css?v=20261202-rune-icon2">
 
-    <link rel="stylesheet" href="assets/css/ignore.css?v=20261005-shared-cleanup3">
-    <link rel="stylesheet" href="assets/css/rune.css?v=20261006-shared-select1">
-    <link rel="stylesheet" href="assets/css/hexa-progress.css?v=20261005-shared-cleanup3">
-    <link rel="stylesheet" href="assets/css/liberation.css?v=20261006-shared-select1">
     <link rel="stylesheet" href="assets/css/hexa-decisions.css?v=20261005-shared-cleanup3">
     <link rel="stylesheet" href="assets/css/simulator-settings.css?v=css-cleanup17">
     <link rel="stylesheet" href="assets/css/calculator-components.css?v=20261005-shared-cleanup3">
     <link rel="icon" href="assets/site/icon_尼尼葉.png" type="image/png">
-<script src="assets/js/site-analytics.js?v=20261006-ga4-tools1" data-site-analytics-surface="main"></script>
-<link rel="stylesheet" href="assets/css/notice.css?v=20261005-shared-cleanup2">
+<script src="assets/js/site-analytics.js?v=20261009-info-home1" data-site-analytics-surface="main"></script>
 <link rel="stylesheet" href="assets/css/tool-shell.css?v=20261005-shared-cleanup3">
 </head>
 <body>
@@ -41,15 +30,15 @@
 <div class="container site-width-motion">
 
     <header class="site-header">
-        <h1 class="site-title">MapleStory M Maybe-Useful Tools</h1>
-        <nav id="site-navigation" class="unified-nav is-home" aria-label="Page navigation">
+        <h1 class="site-title">楓之谷M 也許有用的工具</h1>
+        <nav id="site-navigation" class="unified-nav is-home" aria-label="頁面導覽">
             <span class="nav-glass-light" aria-hidden="true"></span>
             <button id="btn-home" class="unified-home" type="button" onclick="switchTab('home')" hidden>
-                <span class="back-chevron" aria-hidden="true">‹</span><span>Main Menu</span>
+                <span class="back-chevron" aria-hidden="true">‹</span><span>主選單</span>
             </button>
-            <div class="unified-current" aria-current="page"><span id="sub-page-title">Main Menu</span></div>
+            <div class="unified-current" aria-current="page"><span id="sub-page-title">主選單</span></div>
             <div class="theme-seat">
-                <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch to dark mode" aria-pressed="false">
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切換至夜間模式" aria-pressed="false">
                     <span class="icon-sun" aria-hidden="true">☀️</span><span class="icon-moon" aria-hidden="true">🌙</span>
                 </button>
             </div>
@@ -59,7 +48,7 @@
 
     <div id="tab-home" class="tab-content active site-tool-flow">
         <div class="app-grid site-menu-grid site-flow-item" data-site-space="cards">
-            <button type="button" class="app-card app-card-notice app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge site-menu-entry-banner" onclick="switchTab('notice')" data-site-interaction="entry">
+            <a href="notice/" class="app-card app-card-notice app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge site-menu-entry-banner" onclick="if(location.protocol==='file:')this.href='notice/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -68,18 +57,18 @@
                     <img src="assets/menu/icon_公告.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Notice Board</span>
+                    <span class="app-title site-entry-title">布告欄</span>
                 </span>
                 </span>
                 <span id="notice-unread-badge" class="app-status-badge app-status-badge-new app-status-badge-unread" hidden>NEW</span>
-            </button>
+            </a>
 
             <div class="home-menu-category home-menu-category-simulator site-space-item" role="heading" aria-level="2">
-                <span>Simulators</span>
+                <span>模擬器</span>
                 <small>6</small>
             </div>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('transcend')" data-site-interaction="entry">
+            <a href="sim-transcend/" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="if(location.protocol==='file:')this.href='sim-transcend/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -88,12 +77,12 @@
                     <img src="assets/menu/icon_超越模擬器.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Transcendence Simulator</span>
+                    <span class="app-title site-entry-title">超越模擬器</span>
                 </span>
                 </span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="switchTab('craft')" data-site-interaction="entry">
+            <a href="sim-craft/" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('craft');if(location.protocol==='file:')this.href='sim-craft/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -102,13 +91,13 @@
                     <img src="assets/menu/icon_製作模擬器.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Crafting Simulator</span>
+                    <span class="app-title site-entry-title">製作模擬器</span>
                 </span>
                 </span>
-                <span id="menu-badge-craft" class="app-status-badge app-status-badge-update" hidden>New crafting stage</span>
-            </button>
+                <span id="menu-badge-craft" class="app-status-badge app-status-badge-update" hidden>新增製作階段</span>
+            </a>
 
-            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="switchTab('emb-enhance')" data-site-interaction="entry">
+            <a href="sim-emblem-enhance/" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('emb-enhance');if(location.protocol==='file:')this.href='sim-emblem-enhance/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -117,13 +106,13 @@
                     <img src="assets/emblem/icon_紋章模擬.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Emblem Simulator</span>
+                    <span class="app-title site-entry-title">紋章模擬器</span>
                 </span>
                 </span>
                 <span id="menu-badge-emb-enhance" class="app-status-badge app-status-badge-update" hidden>UPDATE</span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('acc-enhance')" data-site-interaction="entry">
+            <a href="sim-accessory-enhance/" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="if(location.protocol==='file:')this.href='sim-accessory-enhance/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -132,26 +121,12 @@
                     <img src="assets/menu/icon_飾品模擬.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Accessory Enhancement Simulator</span>
+                    <span class="app-title site-entry-title">飾品強化模擬器</span>
                 </span>
                 </span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('star')" data-site-interaction="entry">
-                <span class="liquid_glass-cover" aria-hidden="true"></span>
-                <span class="liquid_glass-sharp" aria-hidden="true"></span>
-                <span class="liquid_glass-reflect" aria-hidden="true"></span>
-                <span class="liquid-surface-content">
-                <span class="app-icon site-entry-icon">
-                    <img src="assets/menu/icon_星力模擬.png" class="menu-custom-img" alt="">
-                </span>
-                <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Star Force Simulator</span>
-                </span>
-                </span>
-            </button>
-
-            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('light-sanctum-pray'); window.location.href = window.location.protocol === 'file:' ? 'light-sanctum-pray/index.html' : 'light-sanctum-pray/'" data-site-interaction="entry">
+            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('light-sanctum-pray'); window.location.href = window.location.protocol === 'file:' ? 'sim-light-sanctum-pray/index.html' : 'sim-light-sanctum-pray/'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -160,18 +135,29 @@
                     <img src="assets/menu/icon_光之聖所祈禱模擬器.png" class="menu-custom-img" alt="" onerror="this.style.display='none'">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Light Sanctum Prayer Simulator</span>
+                    <span class="app-title site-entry-title">光之聖所祈禱模擬器</span>
                 </span>
                 </span>
-                <span id="menu-badge-light-sanctum-pray" class="app-status-badge app-status-badge-new" hidden>NEW</span>
+                <span id="menu-badge-light-sanctum-pray" class="app-status-badge app-status-badge-update" hidden>UPDATE</span>
+            </button>
+
+            <button type="button" id="crystal-treasure-box-entry" class="app-card app-card-has-badge site-interactive site-menu-entry-has-badge site-entry glass-surface site-card site-card-entry site-space-item site-menu-entry" onclick="markMenuToolBadgeAsRead('Crystal-Treasure-Box'); window.location.href = window.location.protocol === 'file:' ? 'sim-crystal-treasure-box/index.html' : 'sim-crystal-treasure-box/'" data-site-interaction="entry">
+                <span class="liquid_glass-cover" aria-hidden="true"></span>
+                <span class="liquid_glass-sharp" aria-hidden="true"></span>
+                <span class="liquid_glass-reflect" aria-hidden="true"></span>
+                <span class="liquid-surface-content">
+                    <span class="app-icon site-entry-icon"><img src="assets/menu/icon_Crystal-Treasure-Box.png" class="menu-custom-img" alt=""></span>
+                    <span class="app-info site-entry-copy"><span class="app-title site-entry-title">水晶寶箱模擬器</span></span>
+                </span>
+                <span id="menu-badge-Crystal-Treasure-Box" class="app-status-badge app-status-badge-new" hidden>NEW</span>
             </button>
 
             <div class="home-menu-category home-menu-category-calculator site-space-item" role="heading" aria-level="2">
-                <span>Calculators</span>
+                <span>計算機</span>
                 <small>5</small>
             </div>
 
-            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="switchTab('ignore')" data-site-interaction="entry">
+            <a href="calc-ignore/" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('ignore'); if(location.protocol==='file:')this.href='calc-ignore/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -180,13 +166,13 @@
                     <img src="assets/menu/icon_無視防禦計算機.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Ignore Defense Calculator</span>
+                    <span class="app-title site-entry-title">無視防禦計算機</span>
                 </span>
                 </span>
                 <span id="menu-badge-ignore" class="app-status-badge app-status-badge-update" hidden>UPDATE</span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="switchTab('hyper-stat')" data-site-interaction="entry">
+            <a href="calc-hyper-stat/" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('hyper-stat'); if(location.protocol==='file:')this.href='calc-hyper-stat/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -196,31 +182,28 @@
                         onerror="this.style.display='none'">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Hyper Stat Calculator</span>
+                    <span class="app-title site-entry-title">極限屬性計算機</span>
                 </span>
                 </span>
                 <span id="menu-badge-hyper-stat" class="app-status-badge app-status-badge-new" hidden>NEW</span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="switchTab('rune')" data-site-interaction="entry">
+            <a href="calc-rune/" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('rune'); if(location.protocol==='file:')this.href='calc-rune/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
                 <span class="liquid-surface-content">
                 <span class="app-icon site-entry-icon">
-                    <span class="rune-menu-icon" aria-hidden="true">
-                        <span>✦</span>
-                        <img src="assets/menu/icon_符文計算機.png" alt="" onerror="this.style.display='none'">
-                    </span>
+                    <img src="assets/menu/icon_符文計算機.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Rune Calculator</span>
+                    <span class="app-title site-entry-title">符文計算機</span>
                 </span>
                 </span>
                 <span id="menu-badge-rune" class="app-status-badge app-status-badge-new" hidden>NEW</span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="switchTab('liberation')" data-site-interaction="entry">
+            <a href="calc-liberation/" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('liberation');if(location.protocol==='file:')this.href='calc-liberation/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -229,28 +212,29 @@
                     <img src="assets/menu/icon_解放進度計算機.png" class="menu-custom-img" alt="" onerror="this.style.display='none'">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Genesis Liberation Calculator</span>
+                    <span class="app-title site-entry-title">創世解放計算機</span>
                 </span>
                 </span>
-                <span id="menu-badge-liberation" class="app-status-badge app-status-badge-new" hidden>NEW</span>
-            </button>
+                <span id="menu-badge-liberation" class="app-status-badge app-status-badge-update" hidden>UPDATE</span>
+            </a>
 
-            <a class="app-card app-card-directory site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" href="game-info/?page=pet-food&amp;view=calculator&amp;from=menu" data-site-interaction="entry">
+            <a class="app-card app-card-directory app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" href="calc-pet-food/" data-site-interaction="entry" onclick="markMenuToolBadgeAsRead('pet-food-calculator');if(location.protocol==='file:')this.href='calc-pet-food/index.html'">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
                 <span class="liquid-surface-content">
                     <span class="app-icon site-entry-icon" aria-hidden="true"><img src="assets/menu/icon_寵物食品需求表.png" class="menu-custom-img" alt=""></span>
-                    <span class="app-info site-entry-copy"><span class="app-title site-entry-title">Pet Food Calculator</span></span>
+                    <span class="app-info site-entry-copy"><span class="app-title site-entry-title">寵物食品計算機</span></span>
                 </span>
+                <span id="menu-badge-pet-food-calculator" class="app-status-badge app-status-badge-new" hidden>NEW</span>
             </a>
 
             <div class="home-menu-category home-menu-category-hexa site-space-item" role="heading" aria-level="2">
-                <span>6th Job & HEXA</span>
+                <span>六轉與 HEXA</span>
                 <small>5</small>
             </div>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('hexa-prog')" data-site-interaction="entry">
+            <a href="hexa-progress/" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="if(location.protocol==='file:')this.href='hexa-progress/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -259,12 +243,12 @@
                     <img src="assets/hexa/icon_HEXA矩陣_紫.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">6th Job Progress Calculator</span>
+                    <span class="app-title site-entry-title">六轉進度計算機</span>
                 </span>
                 </span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('hexa-visual')" data-site-interaction="entry">
+            <a href="hexa-stat/" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="markMenuToolBadgeAsRead('hexa-visual'); if(location.protocol==='file:')this.href='hexa-stat/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -273,12 +257,13 @@
                     <img src="assets/menu/icon_HEXA屬性模擬器.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">HEXA Stat Simulator</span>
+                    <span class="app-title site-entry-title">HEXA 屬性模擬器</span>
                 </span>
                 </span>
-            </button>
+                <span id="menu-badge-hexa-visual" class="app-status-badge app-status-badge-update" hidden>UPDATE</span>
+            </a>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('hexa-lazy')" data-site-interaction="entry">
+            <a href="hexa-lazy/" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="if(location.protocol==='file:')this.href='hexa-lazy/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -287,12 +272,12 @@
                     <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">HEXA Quick Decision Table</span>
+                    <span class="app-title site-entry-title">HEXA 懶人重製表</span>
                 </span>
                 </span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('hexa-reset')" data-site-interaction="entry">
+            <a href="hexa-reset/" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="if(location.protocol==='file:')this.href='hexa-reset/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -301,12 +286,12 @@
                     <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">HEXA Reset Decision Simulator</span>
+                    <span class="app-title site-entry-title">HEXA 重置決策模擬</span>
                 </span>
                 </span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('hexa-sim')" data-site-interaction="entry">
+            <a href="hexa-sim/" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="if(location.protocol==='file:')this.href='hexa-sim/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -315,17 +300,17 @@
                     <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">HEXA Target Probability Simulator</span>
+                    <span class="app-title site-entry-title">HEXA 目標機率模擬</span>
                 </span>
                 </span>
-            </button>
+            </a>
 
             <div class="home-menu-category site-space-item" role="heading" aria-level="2">
-                <span>Practice & Others</span>
+                <span>練習與其他</span>
                 <small>2</small>
             </div>
 
-            <button type="button" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="switchTab('will')" data-site-interaction="entry">
+            <a href="tool-will/" class="app-card site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" onclick="if(location.protocol==='file:')this.href='tool-will/index.html'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -334,12 +319,12 @@
                     <img src="assets/menu/icon_威爾練習機.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">Will Phase 2 Practice Tool</span>
+                    <span class="app-title site-entry-title">威爾二階練習機</span>
                 </span>
                 </span>
-            </button>
+            </a>
 
-            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('1204'); window.location.href = window.location.protocol === 'file:' ? '1204/index.html' : '1204/'" data-site-interaction="entry">
+            <button type="button" class="app-card app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" onclick="markMenuToolBadgeAsRead('1204'); window.location.href = window.location.protocol === 'file:' ? 'tool-1204/index.html' : 'tool-1204/'" data-site-interaction="entry">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
@@ -348,25 +333,26 @@
                     <img src="assets/menu/icon_1204產生器.png" class="menu-custom-img" alt="">
                 </span>
                 <span class="app-info site-entry-copy">
-                    <span class="app-title site-entry-title">1204 Generator</span>
+                    <span class="app-title site-entry-title">1204 產生器</span>
                 </span>
                 </span>
                 <span id="menu-badge-1204" class="app-status-badge app-status-badge-new" hidden>NEW</span>
             </button>
 
             <div class="home-menu-category site-space-item" role="heading" aria-level="2">
-                <span>Info</span>
+                <span>資訊</span>
                 <small>1</small>
             </div>
 
-            <a class="app-card app-card-directory site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry" href="game-info/" data-site-interaction="entry">
+            <a class="app-card app-card-directory app-card-has-badge site-entry glass-surface site-card site-card-entry site-interactive site-space-item site-menu-entry site-menu-entry-has-badge" href="game-info/" data-site-interaction="entry" onclick="markMenuToolBadgeAsRead('game-info')">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
                 <span class="liquid-surface-content">
                     <span class="app-icon site-entry-icon" aria-hidden="true"><img src="assets/menu/icon_也許有用的資訊.png" class="menu-custom-img" alt=""></span>
-                    <span class="app-info site-entry-copy"><span class="app-title site-entry-title">Maybe-Useful Info</span></span>
+                    <span class="app-info site-entry-copy"><span class="app-title site-entry-title">也許有用的資訊</span></span>
                 </span>
+                <span id="menu-badge-game-info" class="app-status-badge app-status-badge-update" hidden>UPDATE</span>
             </a>
         </div>
 
@@ -380,8 +366,8 @@
                     <img src="assets/menu/icon_資料備份與還原.webp" alt="" onerror="this.style.display='none'">
                 </span>
                 <div>
-                    <h2 id="data-backup-title">Data Backup & Restore</h2>
-                    <p>Back up your saved calculator inputs so they survive switching devices or clearing your browser.</p>
+                    <h2 id="data-backup-title">資料備份與還原</h2>
+                    <p>備份已儲存的計算機輸入，換裝置或清除瀏覽器前都能保留。</p>
                 </div>
             </div>
             <div class="data-backup-actions">
@@ -389,21 +375,21 @@
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
-                <span class="liquid-surface-content">Export Backup
+                <span class="liquid-surface-content">匯出備份
                 </span>
             </button>
                 <button class="data-backup-btn data-backup-import site-important-action site-button glass-action site-operation glass-action-primary glass-surface site-card site-interactive" type="button" onclick="openSiteDataBackupImport()" data-site-interaction="action">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
-                <span class="liquid-surface-content">Import Backup
+                <span class="liquid-surface-content">匯入備份
                 </span>
             </button>
                 <button class="data-backup-btn data-backup-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" type="button" onclick="clearSavedCalculatorData()" data-site-interaction="action">
                 <span class="liquid_glass-cover" aria-hidden="true"></span>
                 <span class="liquid_glass-sharp" aria-hidden="true"></span>
                 <span class="liquid_glass-reflect" aria-hidden="true"></span>
-                <span class="liquid-surface-content">Clear Calculator Data
+                <span class="liquid-surface-content">清除計算資料
                 </span>
             </button>
                 <input id="data-backup-file-input" type="file" accept=".json,application/json" hidden
@@ -421,2110 +407,33 @@
             <div class="memo-content">
                 <picture class="memo-media">
                     <source srcset="assets/site/image_Discord_ID.webp" type="image/webp">
-                    <img src="assets/site/image_Discord_ID.png" alt="Discord contact info" class="memo-apng"
+                    <img src="assets/site/image_Discord_ID.png" alt="Discord 聯絡資訊" class="memo-apng"
                         loading="lazy" decoding="async">
                 </picture>
                 <div class="memo-text-area">
-                    <div class="memo-title">Bug Reports</div>
-                    <p>If you find any bugs, feel free to add me on Discord </p>
-                    <p class="memo-simple-text">In-game note: Luna - MiniAnAn <br class="mobile-br">(Leave your Discord name so I can confirm the friend request)</p>
+                    <div class="memo-title">Bug 告知</div>
+                    <p>如果有發現什麼 Bug 可以加我的 Discord </p>
+                    <p class="memo-simple-text">紙條：露娜-迷你安安 <br class="mobile-br">（留言 Discord 名稱我方便確認好友）</p>
                 </div>
             </div>
                     </div>
-        </div>
-    </div>
-
-    <div id="tab-notice" class="tab-content">
-        <section class="notice-hero panel" aria-labelledby="notice-latest-title">
-            <div class="notice-hero-icon" aria-hidden="true">
-                <img src="assets/menu/icon_公告.png" alt="" onerror="this.style.display='none'">
-            </div>
-            <div class="notice-hero-content">
-                <div class="notice-hero-meta">
-                    <span class="notice-status">Latest Update</span>
-                    <time datetime="2026-10-04">2026.10.04</time>
-                </div>
-                <h2 id="notice-latest-title">Site UI Update and Mobile Optimization</h2>
-                <p>Unified the glass UI across all tools and refined result info, input fields and mobile layouts.</p>
-            </div>
-        </section>
-
-        <section class="notice-timeline-panel panel" aria-labelledby="notice-timeline-title">
-            <div class="notice-section-heading">
-                <div>
-                    <span class="notice-section-eyebrow">CHANGELOG</span>
-                    <h2 id="notice-timeline-title">Update Timeline</h2>
-                </div>
-            </div>
-
-            <ol class="notice-timeline">
-                <li class="notice-timeline-item is-latest">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header>
-                            <time datetime="2026-10-04">2026 / 10 / 04</time>
-                            <span class="notice-latest-badge">Latest</span>
-                        </header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-update">UI</span><span>Unified the site's glass style, light/dark colors and interaction effects.</span></li>
-                            <li><span class="notice-tag notice-tag-update">Layout</span><span>Reorganized the main menu and tool layouts for better reading and use on phones and desktops.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header>
-                            <time datetime="2026-09-25">2026 / 09 / 25</time>
-                        </header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Light Sanctum Prayer Simulator, recreating the in-game prayer flow and confirmation popup.</span></li>
-                            <li><span class="notice-tag notice-tag-update">Feature</span><span>Supports setting the current level, restarting the simulation, and tracking total Stigma Crystal and Mesos spent.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header>
-                            <time datetime="2026-09-21">2026 / 09 / 21</time>
-                        </header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">New</span><span>1204 Generator. A cat from the Shia group asked for this feature, so here it is.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header>
-                            <time datetime="2026-09-12">2026 / 09 / 12</time>
-                        </header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-update">Improve</span><span>Improved the display and placement of some hint text so instructions are easier to spot.</span></li>
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Ignore Defense Calculator now supports subtraction: enter a negative number (e.g. -2.4) in any field to remove that source multiplicatively.</span></li>
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Ignore Defense Calculator gained new fields (Commanding Force Earring, Genesis Badge, Stellar Resonance) and some fields were renamed.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header>
-                            <time datetime="2026-08-16">2026 / 08 / 16</time>
-                        </header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Genesis Liberation, Genesis Alchemy, and Genesis Alchemy Stone calculators.</span></li>
-                            <li><span class="notice-tag notice-tag-data">Note</span><span>The data has not yet been verified in-game, so treat the in-game values as authoritative. If any veterans going through liberation can help check the numbers, it would be much appreciated.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header>
-                            <time datetime="2026-08-09">2026 / 08 / 09</time>
-                        </header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Chaos AbsoLab crafting.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header>
-                            <time datetime="2026-08-03">2026 / 08 / 03</time>
-                        </header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-update">Update</span><span>Added the official crafting success/failure effects.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header>
-                            <time datetime="2026-07-30">2026 / 07 / 30</time>
-                        </header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Rune Calculator and Hyper Stat Calculator.</span></li>
-                            <li><span class="notice-tag notice-tag-update">Update</span><span>Reworked the Crafting Simulator's barely-noticeable bonus rate system, and added the Premium Chaos Emblem to the Emblem Simulator.</span></li>
-                            <li><span class="notice-tag notice-tag-data">Save</span><span>Calculators now auto-save, with data export, import, and clear functions added.</span></li>
-                            <li><span class="notice-tag notice-tag-update">UI</span><span>Main menu now has tool categories with a two-column card layout on mobile; the Notice Board became an update timeline with unread indicators.</span></li>
-                            <li><span class="notice-tag notice-tag-new">Improve</span><span>Added a back-to-top button on mobile, fixed dark mode persistence, and improved keyboard navigation in the main menu.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header><time datetime="2026-07-04">2026 / 07 / 04</time></header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Emblem, Accessory, and Starforce Enhancement Simulators.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header><time datetime="2026-06-24">2026 / 06 / 24</time></header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-update">UI</span><span>Full UI redesign with a new dark mode.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header><time datetime="2026-06-21">2026 / 06 / 21</time></header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Will Phase 2 Practice Tool.</span></li>
-                        </ul>
-                    </article>
-                </li>
-
-                <li class="notice-timeline-item">
-                    <span class="notice-timeline-dot" aria-hidden="true"></span>
-                    <article class="notice-release">
-                        <header><time datetime="2026-06-06">2026 / 06 / 06</time></header>
-                        <ul class="notice-change-list">
-                            <li><span class="notice-tag notice-tag-new">New</span><span>Crafting Simulator — Chaos deduction scrolls are just too expensive.</span></li>
-                            <li><span class="notice-tag notice-tag-update">Improve</span><span>Inputs now use the numeric keypad directly; Ignore Defense Calculator UI redesigned.</span></li>
-                        </ul>
-                    </article>
-                </li>
-            </ol>
-
-            <details class="notice-older">
-                <summary>View earlier history <span aria-hidden="true"></span></summary>
-                <ol class="notice-timeline notice-timeline-older">
-                    <li class="notice-timeline-item">
-                        <span class="notice-timeline-dot" aria-hidden="true"></span>
-                        <article class="notice-release">
-                            <header><time datetime="2026-05-31">2026 / 05 / 31</time></header>
-                            <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">New</span><span>Something actually practical: the 6th Job Progress Calculator.</span></li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li class="notice-timeline-item">
-                        <span class="notice-timeline-dot" aria-hidden="true"></span>
-                        <article class="notice-release">
-                            <header><time datetime="2026-05-30">2026 / 05 / 30</time></header>
-                            <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">New</span><span>The most true-to-life Transcendence Simulator is complete.</span></li>
-                                <li><span class="notice-tag notice-tag-update">Improve</span><span>Added live tracking of expected value vs. actual consumption, and fixed the bonus rate calculation (5% minimum floor).</span></li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li class="notice-timeline-item">
-                        <span class="notice-timeline-dot" aria-hidden="true"></span>
-                        <article class="notice-release">
-                            <header><time datetime="2026-05-28">2026 / 05 / 28</time></header>
-                            <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-update">Improve</span><span>Reset Decision Simulator now supports cores from Lv.10 to Lv.19 instead of only Lv.10.</span></li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li class="notice-timeline-item">
-                        <span class="notice-timeline-dot" aria-hidden="true"></span>
-                        <article class="notice-release">
-                            <header><time datetime="2026-05-26">2026 / 05 / 26</time></header>
-                            <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-update">Improve</span><span>Strategy mode in the target stat simulation is now more accurate for extreme targets.</span></li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li class="notice-timeline-item">
-                        <span class="notice-timeline-dot" aria-hidden="true"></span>
-                        <article class="notice-release">
-                            <header><time datetime="2026-05-25">2026 / 05 / 25</time></header>
-                            <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-data">Sim</span><span>Added a one-million-run simulation option for more accurate extreme-case data.</span></li>
-                                <li><span class="notice-tag notice-tag-new">New</span><span>HEXA Stat Simulator now includes a 10x enhance button and reset count tracking.</span></li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li class="notice-timeline-item">
-                        <span class="notice-timeline-dot" aria-hidden="true"></span>
-                        <article class="notice-release">
-                            <header><time datetime="2026-05-24">2026 / 05 / 24</time></header>
-                            <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">New</span><span>The HEXA Stat Simulator is born, with some mobile UX polish on the side.</span></li>
-                                <li><span class="notice-tag notice-tag-update">Improve</span><span>Quick Decision Table can now sort by main stat, occurrence rate, and completion rate.</span></li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li class="notice-timeline-item">
-                        <span class="notice-timeline-dot" aria-hidden="true"></span>
-                        <article class="notice-release">
-                            <header><time datetime="2026-05-23">2026 / 05 / 23</time></header>
-                            <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">New</span><span>Added HEXA tools to save you some wasted effort on HEXA stats.</span></li>
-                            </ul>
-                        </article>
-                    </li>
-                    <li class="notice-timeline-item">
-                        <span class="notice-timeline-dot" aria-hidden="true"></span>
-                        <article class="notice-release">
-                            <header><time datetime="2026-05-10">2026 / 05 / 10</time></header>
-                            <ul class="notice-change-list">
-                                <li><span class="notice-tag notice-tag-new">New</span><span>Made a thing that calculates Ignore Defense.</span></li>
-                            </ul>
-                        </article>
-                    </li>
-                </ol>
-            </details>
-        </section>
-
-        <div class="notice-info-grid">
-            <details class="notice-info-card">
-                <summary>
-                    <span class="notice-info-icon" aria-hidden="true">
-                        <img src="assets/site/icon_絕對不負責聲明.png" alt="">
-                    </span>
-                    <span><b>Absolutely-Not-Responsible Disclaimer</b></span>
-                    <span class="notice-detail-arrow" aria-hidden="true"></span>
-                </summary>
-                <div class="notice-info-body">
-                    <p>These tools are made specifically for MapleStory M (GMSM) (other weird features may sprout in the future).</p>
-                    <p><strong>99.9% of the code here was written by AI (Gemini / ChatGPT, etc.)</strong>! I'm just a non-CS newbie who "supervises with words" — my job is divining requirements, supplying formulas, and cheering from the sidelines.</p>
-                    <p>Piecing all this together into a website has been pretty fun for me. But if one day you find the code isn't elegant enough, or a calculated probability sends you into an existential crisis...</p>
-                    <p><strong>👉 Take a deep breath, put down the keyboard, and quietly chant: "Pro game."</strong></p>
-                    <p class="notice-info-wish">May all your Transcendence attempts land and all your crafts succeed!</p>
-                </div>
-            </details>
-
-            <details class="notice-info-card">
-                <summary>
-                    <span class="notice-info-icon" aria-hidden="true">©</span>
-                    <span><b>Copyright Notice</b></span>
-                    <span class="notice-detail-arrow" aria-hidden="true"></span>
-                </summary>
-                <div class="notice-info-body">
-                    <p>This website is a non-profit, fan-made utility intended solely for community discussion and learning. All game images, icons, names, and related assets used on this site are the copyright and trademarks of the original game company (Nexon). This site generates no revenue. If you have any copyright concerns, please contact us and the relevant content will be removed immediately.</p>
-                </div>
-            </details>
-        </div>
-    </div>
-
-    <div id="tab-ignore" class="tab-content">
-        <div class="ignore-layout-wrapper">
-            <div class="left-panel ignore-left-panel">
-                <div class="section-title ignore-input-header">
-                    <span class="ignore-input-title">Custom Value Input</span>
-                    <span class="ignore-input-notice site-note-glow-breath"><span class="ignore-input-notice-icon" aria-hidden="true">i</span><span>Add up double-line Flame IED yourself first</span></span>
-                </div>
-                <div class="grid-container" id="equip-grid" style="flex: 1; margin-top: 10px;"></div>
-            </div>
-
-            <div class="right-panel ignore-right-panel">
-                <div class="panel-absolab" style="margin: 0;">
-                    <div class="section-title">AbsoLab Set (pick one)</div>
-                    <div class="site-radio-group absolab-group" role="group" aria-label="AbsoLab Set">
-                    <div class="site-radio-option">
-                        <input id="site-choice-absolab-0" type="radio" name="absolab" value="0" checked onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-absolab-0">None</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-absolab-3" type="radio" name="absolab" value="3" onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-absolab-3">4set (3%)</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-absolab-6" type="radio" name="absolab" value="6" onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-absolab-6">6set (6%)</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-absolab-10" type="radio" name="absolab" value="10" onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-absolab-10">7set (10%)</label>
-                    </div>
-                    </div>
-                </div>
-
-                <div class="panel-arcane" style="margin: 0;">
-                    <div class="section-title">Arcane Umbra Set (pick one)</div>
-                    <div class="site-radio-group arcane-group" role="group" aria-label="Arcane Umbra Set">
-                    <div class="site-radio-option">
-                        <input id="site-choice-arcane-0" type="radio" name="arcane" value="0" checked onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-arcane-0">None</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-arcane-4" type="radio" name="arcane" value="4" onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-arcane-4">1set (4%)</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-arcane-8" type="radio" name="arcane" value="8" onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-arcane-8">2set (8%)</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-arcane-12" type="radio" name="arcane" value="12" onchange="calculateIgnore()">
-                        <label class="site-radio-text" for="site-choice-arcane-12">4set (12%)</label>
-                    </div>
-                    </div>
-                </div>
-
-                <div class="ignore-result-surface"><div class="result-box result-gradient" id="result-ignore" aria-live="polite">Total Ignore Defense: 0.00%</div></div>
-
-                <button onclick="clearIgnore()" class="btn-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Clear / Reset</span></button>
-                <aside class="ignore-bug-notice" aria-labelledby="ignore-bug-title">
-                    <strong id="ignore-bug-title">⚠ HEXA Known HEXA Ignore Defense BUG</strong>
-                    <p>Based on current testing, including HEXA Stat ignore defense may make this calculator differ slightly from the in-game stat window. (Game version 2026/06, testing)</p>
-                </aside>
-            </div>
-        </div>
-    </div>
-
-    <div id="tab-hyper-stat" class="tab-content">
-        <div class="hint">(Game version: 2026/07)</div>
-
-        <section class="hyper-overview">
-            <div class="hyper-level-field">
-                <label for="hyper-character-level">Character Level</label>
-                <div class="hyper-level-input site-value-control site-value-centered">
-                    <span class="site-value-affix site-value-prefix">Lv.</span>
-                    <input id="hyper-character-level" aria-describedby="hyper-level-hint" type="number" inputmode="numeric" min="1" max="300" value=""
-                        oninput="setHyperCharacterLevel(this.value)" onchange="setHyperCharacterLevel(this.value, true)">
-                </div>
-                <small id="hyper-level-hint">Please enter your character level</small>
-            </div>
-
-            <div class="hyper-overview-stats" aria-live="polite">
-                <div class="hyper-summary-metric hyper-overview-total">
-                    <span>Total Points</span>
-                    <strong id="hyper-total-points">—</strong>
-                </div>
-                <div class="hyper-summary-metric hyper-overview-used">
-                    <span>Used</span>
-                    <strong id="hyper-used-points">0</strong>
-                </div>
-                <div class="hyper-summary-metric" id="hyper-remaining-card">
-                    <span>Remaining</span>
-                    <strong id="hyper-remaining-points">—</strong>
-                    <small id="hyper-budget-status" hidden></small>
-                </div>
-                <div class="hyper-summary-metric hyper-overview-mesos">
-                    <span>Total Cost of Current Build</span>
-                    <div class="hyper-mesos-value">
-                        <img src="assets/common/icon_楓幣.png?v=meso-asset1" alt="" aria-hidden="true">
-                        <strong id="hyper-total-mesos">0</strong>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="hyper-profile-tabs" role="tablist" aria-label="Hyper Stat Profiles">
-            <button id="hyper-profile-btn-boss" class="hyper-profile-tab site-category-check-tab active" type="button" role="tab"
-                aria-controls="hyper-profile-panel-boss" aria-selected="true" tabindex="0" onclick="switchHyperProfile('boss')">
-                <span class="hyper-profile-current site-category-check-marker" aria-hidden="true">✓</span>
-                <span>Bossing</span>
-                <small id="hyper-profile-used-boss">0 pts used</small>
-            </button>
-            <button id="hyper-profile-btn-farm" class="hyper-profile-tab site-category-check-tab" type="button" role="tab"
-                aria-controls="hyper-profile-panel-farm" aria-selected="false" tabindex="-1" onclick="switchHyperProfile('farm')">
-                <span class="hyper-profile-current site-category-check-marker" aria-hidden="true">✓</span>
-                <span>AFK Farming</span>
-                <small id="hyper-profile-used-farm">0 pts used</small>
-            </button>
-        </div>
-
-        <section id="hyper-profile-panel-boss" class="hyper-profile-panel active" role="tabpanel"
-            aria-labelledby="hyper-profile-btn-boss">
-            <div id="hyper-skill-grid-boss" class="hyper-skill-grid"></div>
-        </section>
-
-        <section id="hyper-profile-panel-farm" class="hyper-profile-panel" role="tabpanel"
-            aria-labelledby="hyper-profile-btn-farm" hidden>
-            <div id="hyper-skill-grid-farm" class="hyper-skill-grid"></div>
-        </section>
-
-        <div class="hyper-bottom-actions">
-            <button class="btn-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" type="button" onclick="resetHyperProfile()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Reset Bossing Preset</span></button>
-        </div>
-    </div>
-
-    <div id="tab-rune" class="tab-content">
-        <p class="site-source-note" data-tool-note="rune">Cernium's Mesos enhancement costs are still unconfirmed; Esetra data is used for now.</p>
-
-        <div class="rune-category-switch" role="tablist" aria-label="Rune Type">
-            <button id="rune-tab-arcane" class="rune-category-btn site-category-check-tab site-category-check-balanced active" type="button" role="tab" aria-selected="true" onclick="switchRuneCategory('arcane')">
-                <span class="rune-category-current site-category-check-marker" aria-hidden="true">✓</span>
-                <span class="rune-category-glyph arcane-glyph" aria-hidden="true">
-                    <span>✦</span>
-                    <img src="assets/runes/icon_祕法符文.png" alt="" onerror="this.style.display='none'">
-                </span>
-                <span><b>Arcane Runes</b></span>
-            </button>
-            <button id="rune-tab-authentic" class="rune-category-btn site-category-check-tab site-category-check-balanced" type="button" role="tab" aria-selected="false" onclick="switchRuneCategory('authentic')">
-                <span class="rune-category-current site-category-check-marker" aria-hidden="true">✓</span>
-                <span class="rune-category-glyph authentic-glyph" aria-hidden="true">
-                    <span>◆</span>
-                    <img src="assets/runes/icon_真實符文.png" alt="" onerror="this.style.display='none'">
-                </span>
-                <span><b>Authentic Runes</b></span>
-            </button>
-        </div>
-
-        <section id="rune-panel-arcane" class="rune-category-panel active" role="tabpanel" aria-labelledby="rune-tab-arcane">
-            <div id="rune-cards-grid" class="rune-cards-grid"></div>
-
-            <div class="rune-grand-total" aria-live="polite">
-                <div class="rune-grand-heading">
-                    <span>Arcane Rune Requirements</span>
-                    <small>Calculated live from each card's current settings</small>
-                </div>
-                <div class="rune-grand-results">
-                    <div class="rune-grand-item rune-grand-symbols-panel">
-                        <span class="rune-grand-item-title">Runes Still Needed</span>
-                        <div id="rune-grand-symbol-list" class="rune-grand-symbol-list"></div>
-                    </div>
-                    <div class="rune-grand-item">
-                        <div class="rune-summary-image coin-image">
-                            <span aria-hidden="true">₥</span>
-                            <img src="assets/common/icon_楓幣.png?v=meso-asset1" alt="" onerror="this.style.display='none'">
-                        </div>
-                        <div>
-                            <strong id="rune-grand-mesos">0</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="rune-bottom-actions">
-                <button class="rune-reset-all btn-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" type="button" onclick="resetAllRuneCards()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Reset All</span></button>
-            </div>
-        </section>
-
-        <section id="rune-panel-authentic" class="rune-category-panel" role="tabpanel" aria-labelledby="rune-tab-authentic" hidden>
-            <div id="authentic-rune-list" class="authentic-rune-list"></div>
-
-            <div class="rune-grand-total authentic-grand-total" aria-live="polite">
-                <div class="rune-grand-heading">
-                    <span>Authentic Rune Requirements</span>
-                    <small>Calculated live from each card's current settings</small>
-                </div>
-                <div class="rune-grand-results">
-                    <div class="rune-grand-item rune-grand-symbols-panel">
-                        <span class="rune-grand-item-title">Runes Still Needed</span>
-                        <div id="authentic-grand-symbol-list" class="rune-grand-symbol-list"></div>
-                    </div>
-                    <div class="rune-grand-item">
-                        <div class="rune-summary-image coin-image">
-                            <span aria-hidden="true">₥</span>
-                            <img src="assets/common/icon_楓幣.png?v=meso-asset1" alt="" onerror="this.style.display='none'">
-                        </div>
-                        <div>
-                            <strong id="authentic-grand-mesos">0</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="rune-bottom-actions">
-                <button class="rune-reset-all btn-clear site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" type="button" onclick="resetAllAuthenticRuneCards()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Reset All</span></button>
-            </div>
-        </section>
-    </div>
-
-    <div id="tab-transcend" class="tab-content">
-        <div class="msm-forge-ui" id="game-ui-container">
-            <div class="forge-header">
-                Blacksmith <div class="forge-info-icon"><span>i</span></div>
-            </div>
-
-            <div class="forge-body">
-                <div class="forge-sidebar">
-                    <div class="menu-item">Bonus Stats Change</div>
-                    <div class="menu-item">Transfer</div>
-                    <div class="menu-item active" id="menu-enhance" onclick="tr_switchMode('enhance')">Transcend</div>
-                    <div class="menu-item">Emblem</div>
-                    <div class="menu-item">Refine</div>
-                    <div class="menu-item">Rebirth Flame</div>
-                    <div class="menu-item" id="menu-scroll" onclick="tr_switchMode('scroll')">Scroll</div>
-                </div>
-
-                <div class="forge-main">
-                    <div class="lightning-overlay" id="ui-lightning">
-                        <img class="lightning-img" src="" alt="lightning" onerror="this.style.display='none'">
-                    </div>
-
-                    <div class="sec-top">
-                        <div class="item-col">
-                            <!-- Transcendence main screen -->
-                            <div class="img-box" id="ui-equip-box" style="position: relative;">
-                                <img id="tr-ui-img-equip" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
-                                <div id="tr-ui-diamond-badge" class="emb-diamond-badge emb-bg-purple is-double"><span>15</span></div>
-                                <div id="tr-ui-star-badge" class="equip-badge-star"><span>M</span></div>
-                                <div id="tr-ui-lv-badge" class="equip-badge-lv"><span>Lv.30</span></div>
-                            </div>
-                            <div class="equip-name" id="tr-ui-equip-name" title="Arcane Umbra Celestial Starlight Scepter">Arcane Umbra Celestial Starlight Scepter</div>
-                            <div class="fail-text" id="ui-fails">Fails 0 / 7</div>
-                        </div>
-                        <div class="plus-sign" id="ui-plus-sign">+</div>
-                        <div class="item-col">
-                            <div class="img-box">
-                                <img id="ui-stone-img" src="assets/transcend/Item_超越石.png" alt="stone">
-                            </div>
-                            <div class="equip-name" id="ui-stone-name" style="font-weight: normal; color: #555;">Transcendence Stone 50%</div>
-                        </div>
-                    </div>
-
-                    <div class="sec-white" id="ui-sec-white">
-                        <div class="lv-text" id="ui-level-content">
-                            MAX Lv.<span id="ui-lv-curr">30</span> <span class="lv-arrow">»</span> <span class="lv-next">MAX Lv.<span id="ui-lv-next">32</span></span>
-                        </div>
-                    </div>
-
-                    <div class="sec-grey-mid" id="ui-sec-enhance-grey">
-                        <div class="rate-box" id="ui-rate-wrapper">
-                            <div class="rate-title">Final Success Rate <span class="rate-highlight" id="ui-total-rate">50%</span></div>
-                            <div class="rate-detail">(Material <span id="ui-base-rate">50%</span> + current bonus rate <span id="ui-bonus-rate" style="color:#f3724c;">0%</span>)</div>
-                        </div>
-                        <div class="bonus-row" id="ui-bonus-row">
-                            <span>Bonus rate added on failure</span>
-                            <span id="ui-add-rate" style="color: #888;">+10%</span>
-                        </div>
-                        <hr class="divider" id="ui-divider-line">
-                        <div class="desc-text" id="ui-main-desc">
-                            The bonus rate is the extra chance gained from failed Transcendence attempts.<br>
-                            When attempting Transcendence, using a Transcendence Stone with a higher success rate grants a larger bonus rate.<br>
-                            The bonus rate can accumulate up to 50% on equipment that has attempted Transcendence, and resets on success.
-                        </div>
-                    </div>
-
-                    <div class="sec-bottom" id="ui-sec-bottom">
-                        <div class="coin-box" id="ui-coin-box">
-                            <img src="assets/common/icon_楓幣.png?v=meso-asset1" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;"> 1,204
-                        </div>
-                        <button class="btn-action-tr" id="btn-main-action" onclick="tr_execute_action()">Transcend</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
-            <div class="settings-title">
-                <span>⚙️ Transcendence Simulator Settings</span>
-                <button id="btn-sound-toggle" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="tr_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 Sound: On</span></button>
-            </div>
-            <div class="setting-row">
-                <label>Equipment:</label>
-                <select id="tr-equip-select" onchange="tr_changeEquip()" style="width: 160px;"></select>
-            </div>
-            <div class="setting-row site-radio-row">
-                <span class="site-choice-heading" id="tr-mode-heading">Simulation Mode:</span>
-                <div class="site-radio-group" role="group" aria-labelledby="tr-mode-heading">
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-sim-mode-enhance" name="sim-mode" value="enhance" checked onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-sim-mode-enhance">
-                            <span>Transcendence Mode</span>
-                        </label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-sim-mode-scroll" name="sim-mode" value="scroll" onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-sim-mode-scroll">
-                            <span>Transcendence Deduction Mode</span>
-                        </label>
-                    </div>
-                </div>
-            </div>
-            <div class="setting-row" style="margin-top: 15px;">
-                <label>Equipment Level:</label>
-                <select id="input-equip-lv" onchange="tr_forceStateChange()">
-                    <script>for (let i = 30; i <= 68; i += 2) document.write(`<option value="${i}">${i}</option>`);</script>
-                </select>
-                <label style="margin-left: 20px;">Fail Count:</label>
-                <select id="input-fail-count" onchange="tr_forceStateChange()">
-                    <script>for (let i = 0; i <= 7; i++) document.write(`<option value="${i}">${i}</option>`);</script>
-                </select>
-            </div>
-            <div class="setting-row site-radio-row">
-                <span class="site-choice-heading" id="tr-stone-rate-heading">Transcendence Stone Rate:</span>
-                <div class="site-radio-group" role="group" aria-labelledby="tr-stone-rate-heading">
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-stone-rate-80" name="stone-rate" value="80" onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-stone-rate-80">
-                            <span>80%</span>
-                        </label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-stone-rate-50" name="stone-rate" value="50" checked onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-stone-rate-50">
-                            <span>50%</span>
-                        </label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-stone-rate-30" name="stone-rate" value="30" onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-stone-rate-30">
-                            <span>30%</span>
-                        </label>
-                    </div>
-                    <div class="site-radio-option site-radio-custom">
-                        <input type="radio" id="tr-choice-stone-rate-custom" name="stone-rate" value="custom" onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-stone-rate-custom">
-                            <span>Custom</span>
-                        </label>
-                        <input class="site-field site-field-inner" type="text" inputmode="decimal" id="custom-stone-rate" value="50" min="1" max="100" data-group="stone-rate" aria-label="Custom Transcendence Stone rate, percent" oninput="tr_validateCustomRate(this)" onblur="tr_onBlurCustomRate(this)">
-                        <span class="site-radio-unit" aria-hidden="true">%</span>
-                    </div>
-                </div>
-            </div>
-            <div class="setting-row site-radio-row">
-                <span class="site-choice-heading" id="tr-scroll-rate-heading">Transcendence Deduction Scroll Rate:</span>
-                <div class="site-radio-group" role="group" aria-labelledby="tr-scroll-rate-heading">
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-scroll-rate-27" name="scroll-rate" value="27" checked onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-scroll-rate-27">
-                            <span>27%</span>
-                        </label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-scroll-rate-40" name="scroll-rate" value="40" onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-scroll-rate-40">
-                            <span>40%</span>
-                        </label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-scroll-rate-70" name="scroll-rate" value="70" onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-scroll-rate-70">
-                            <span>70%</span>
-                        </label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input type="radio" id="tr-choice-scroll-rate-100" name="scroll-rate" value="100" onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-scroll-rate-100">
-                            <span>100%</span>
-                        </label>
-                    </div>
-                    <div class="site-radio-option site-radio-custom">
-                        <input type="radio" id="tr-choice-scroll-rate-custom" name="scroll-rate" value="custom" onchange="tr_updateUI()">
-                        <label class="site-radio-text" for="tr-choice-scroll-rate-custom">
-                            <span>Custom</span>
-                        </label>
-                        <input class="site-field site-field-inner" type="text" inputmode="decimal" id="custom-scroll-rate" value="30" min="1" max="100" data-group="scroll-rate" aria-label="Custom Transcendence Deduction Scroll rate, percent" oninput="tr_validateCustomRate(this)" onblur="tr_onBlurCustomRate(this)">
-                        <span class="site-radio-unit" aria-hidden="true">%</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="stats-text">
-                <div style="font-weight:bold; color:var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">Consumption Stats & Expected Value Analysis</div>
-                <div style="display:flex; flex-wrap: wrap; gap: 15px; font-size: 13px;">
-                    <div style="flex: 1; min-width: 140px;">
-                        <strong style="color:#d35400;">[Transcendence Stones Used]</strong><br>
-                        Normal Transcendence: <span id="stat-stone-normal">0</span><br>
-                        Radiant Transcendence: <span id="stat-stone-radiant">0</span><br>
-                        Chaos Transcendence: <span id="stat-stone-chaos">0</span><br>
-                        <div style="margin-top:5px; padding-top:5px; border-top:1px dashed rgba(0,0,0,0.1);">
-                            Actual total used: <strong id="stat-stones-total" style="color:#0071E3; font-size:14px;">0</strong><br>
-                            Theoretical expected: <strong id="stat-stones-ev" style="color:#86868B; font-size:14px;">0.00</strong>
-                        </div>
-                    </div>
-                    <div style="flex: 1; min-width: 140px;">
-                        <strong style="color:#0071E3;">[Deduction Scrolls Used]</strong><br>
-                        Fail deduction scrolls: <span id="stat-scrolls-total">0</span><br>
-                        <div style="margin-top:5px; padding-top:5px; border-top:1px dashed rgba(0,0,0,0.1);">
-                            Actual total used: <strong id="stat-scrolls-total-bottom" style="color:#0071E3; font-size:14px;">0</strong><br>
-                            Theoretical expected: <strong id="stat-scrolls-ev" style="color:#86868B; font-size:14px;">0.00</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="tr_action_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content"> Restart Simulation (clear all state)</span></button>
-        </div></div>
-
-        <div class="modal-backdrop" id="result-modal">
-            
-            <div class="modal-box" id="modal-box-enhance" style="display: none;">
-                <div class="modal-header" id="m-enh-title">Transcendence Success</div>
-                <div class="m-enh-grey-top">
-                    <div class="img-box" style="margin: 0 auto; width: 80px; height: 80px; margin-bottom: 8px; position: relative;">
-                        <img id="tr-m-img" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
-                        <div id="tr-m-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
-                        <div id="tr-m-star-badge" class="equip-badge-star" style="top: 0px; right: -3px; height: 24px;"><span>M</span></div>
-                        <div id="tr-m-lv-badge" class="equip-badge-lv" style="bottom: 3px;right: 3px;display: block;"><span>Lv.30</span></div>
-                    </div>
-                    <div class="m-item-name" id="tr-m-equip-name">Arcane Umbra Celestial Starlight Scepter</div>
-                    <div class="m-fail-text" id="m-enh-fail-text-container">
-                        Fails <span id="m-enh-fail-count">0 / 7</span><span id="m-enh-fail-change" class="m-fail-change"></span>
-                    </div>
-                    <div class="lv-text" style="margin-top: 3px; margin-bottom: 5px;">
-                        MAX Lv.<span id="m-enh-old-lv">30</span> <span class="lv-arrow">»</span> <span class="lv-next">MAX Lv.<span id="m-enh-new-lv">32</span></span>
-                    </div>
-                </div>
-                <div class="m-enh-white-mid">
-                    <div class="m-status-title" id="m-enh-status-title">Transcendence succeeded.</div>
-                    <div id="m-enh-bonus-section">
-                        <div class="m-status-sub" id="m-enh-status-sub">Bonus Transcendence success rate reset</div>
-                        <div class="m-bonus-rate" id="m-enh-bonus-rate">0%</div>
-                        <div class="m-bonus-hint" id="m-enh-bonus-hint"></div>
-                    </div>
-                </div>
-                <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="tr_closeModal()">OK</button>
-                </div>
-            </div>
-
-            <div class="modal-box" id="modal-box-scroll" style="display: none;">
-                <div class="modal-header">Item Use Result</div>
-                <div class="m-scr-white-body">
-                    <div id="m-scr-top-text" style="font-size: 14px; font-weight: bold; color: #555; margin-bottom: 15px;"></div>
-                    <!-- Transcendence popup (scroll) -->
-                    <div class="img-box" style="margin: 0 auto; width: 80px; height: 80px; margin-bottom: 8px; position: relative;">
-                        <img id="tr-m-scr-img" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
-                        <div id="tr-m-scr-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
-                        <div id="tr-m-scr-star-badge" class="equip-badge-star" style="top: -5px; right: -5px;"><span>M</span></div>
-                        <div id="tr-m-scr-lv-badge" class="equip-badge-lv" style="bottom: 2px; right: 2px;"><span>Lv.30</span></div>
-                    </div>
-                    <div class="m-scr-grey-box" id="m-scr-result-box"></div>
-                    <button class="m-btn" onclick="tr_closeModal()" style="margin-top: 15px;">OK</button>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <div id="tab-craft" class="tab-content">
-        <div class="msm-forge-ui" id="cr-game-ui-container" style="position: relative;">
-            <div id="cr-anim-overlay" class="lightning-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 9999; pointer-events: auto; border-radius: 6px; display: none;">
-                <canvas id="cr-effect-canvas" aria-hidden="true"></canvas>
-            </div>
-
-            <div class="forge-header">
-                Blacksmith <div class="forge-info-icon"><span>i</span></div>
-            </div>
-
-            <div class="forge-body">
-                <div class="forge-sidebar">
-                    <div class="menu-item">Transcend</div>
-                    <div class="menu-item">Emblem Enhance</div>
-                    <div class="menu-item">Refine</div>
-                    <div class="menu-item">Rebirth Flame</div>
-                    <div class="menu-item">Alchemy</div>
-                    <div class="menu-item">Accessory Enhance</div>
-                    <div class="menu-item active">Craft</div>
-                </div>
-
-                <div class="forge-main">
-                    <div class="sec-top">
-                        <div class="item-col">
-                            <!-- Crafting main screen -->
-                            <div class="img-box" style="position: relative;">
-                                <img id="cr-equip-from-img" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
-                                <div id="cr-ui-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
-                                <div id="cr-ui-star-badge" class="equip-badge-star"><span>M</span></div>
-                                <div id="cr-ui-lv-badge" class="equip-badge-lv"><span>Lv.60</span></div>
-                            </div>
-                            <div class="equip-name" id="cr-equip-from-name">AbsoLab Wand</div>
-                        </div>
-                        <div class="plus-sign">+</div>
-                        <div class="item-col">
-                            <div class="img-box">
-                                <img id="cr-crystal-img" src="assets/transcend/Item_超越石.png" alt="crystal">
-                            </div>
-                            <div class="equip-name" id="cr-crystal-name" style="font-weight: normal; color: #555;">Chaos Verbell Crystal (Weapon)<br>1/1</div>
-                        </div>
-                        <div class="item-col" id="cr-scroll-col" style="opacity: 0.3; transition: 0.3s;">
-                            <div class="img-box" style="background-color: #f1f2f6;">
-                                <img id="cr-scroll-img" src="" alt="scroll">
-                            </div>
-                            <div class="equip-name" id="cr-scroll-name" style="font-weight: normal; color: #555; font-size: 11px;">Scroll</div>
-                        </div>
-                    </div>
-
-                    <div style="background-color: #f4f5f7; padding: 4px 0; text-align: center; border-top: 1px solid #e1e4e8; border-bottom: 1px solid #f0f0f0; position: relative;">
-                        <div class="txt-sharp" style="font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 40px;">
-                            <span id="cr-stage-from-text" style="color:#CC9ED8;">AbsoLab</span>
-                            <span style="color:#eb6b40; font-size: 20px; transform: translateY(-1px);">»</span> 
-                            <span id="cr-stage-to-text" style="color:#CC9ED8;">Arcane Umbra</span>
-                        </div>
-                        <div style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; background: #344253; color: #fff; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold;">?</div>
-                    </div>
-
-                    <div style="background-color: #ffffff; padding: 8px 0; text-align: center; border-bottom: 1px solid #e1e4e8;">
-                        <div style="font-size: 13px; color: #555; font-weight: bold;" id="cr-desc-text"></div>
-                    </div>
-
-                    <div class="sec-grey-mid" style="padding-top: 12px; padding-bottom: 12px; flex: 1; background-color: #F0F0F0;">
-                        <div id="cr-chaos-tier-list" class="cr-chaos-tier-list">
-                            <div class="cr-chaos-tier-caption">
-                                Chaos-tier equipment can be crafted.<br>See the info panel for details.
-                            </div>
-                            <div class="cr-chaos-route-list">
-                                <div class="cr-chaos-route">
-                                    <span class="cr-chaos-route-source">
-                                        <span class="cr-tier-ancient">Ancient</span><span class="cr-tier-or">or</span><span class="cr-tier-ancient">Empress Ancient</span>
-                                    </span>
-                                    <span class="cr-chaos-route-arrow">»</span>
-                                    <span class="cr-chaos-route-target cr-tier-chaos">Chaos</span>
-                                </div>
-                                <div class="cr-chaos-route">
-                                    <span class="cr-chaos-route-source">
-                                        <span class="cr-tier-ancient">Necro</span><span class="cr-tier-or">or</span><span class="cr-tier-chaos">Chaos</span>
-                                    </span>
-                                    <span class="cr-chaos-route-arrow">»</span>
-                                    <span class="cr-chaos-route-target cr-tier-chaos">Chaos AbsoLab</span>
-                                </div>
-                                <div class="cr-chaos-route">
-                                    <span class="cr-chaos-route-source cr-tier-chaos">Chaos AbsoLab</span>
-                                    <span class="cr-chaos-route-arrow">»</span>
-                                    <span class="cr-chaos-route-target cr-tier-chaos">Chaos Arcane Umbra</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="rate-box" style="margin-bottom: 0; margin-top: 0px;">
-                            <div class="txt-sharp" style="color: #ED7245; font-size: 15px;">
-                                <span id="cr-stage-to-name-color">Arcane Umbra</span> Craft Success Rate :
-                                <span id="cr-total-rate" style="margin-left: 2px;">10 %</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="sec-bottom">
-                        <div class="coin-box" id="cr-coin-box">
-                            <img src="assets/common/icon_楓幣.png?v=meso-asset1" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;"> 
-                            <span id="cr-meso-cost">1,024</span>
-                        </div>
-                        <button class="btn-action-tr" id="btn-craft-action" onclick="cr_showConfirm()">Craft</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
-            <div class="settings-title">
-                <span>⚙️ Crafting Simulator Settings</span>
-                <button id="btn-sound-toggle-cr" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="cr_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 Sound: On</span></button>
-            </div>
-            
-            <div class="setting-row">
-                <label>Equipment:</label>
-                <select id="cr-equip-select" onchange="cr_changeEquip()"></select>
-            </div>
-
-            <div class="setting-row site-radio-row">
-                <span class="site-choice-heading" id="site-heading-cr-stage">Select Crafting Stage:</span>
-                <div class="site-radio-group" role="group" aria-labelledby="site-heading-cr-stage">
-                    <div class="site-radio-option">
-                        <input id="site-choice-cr-stage-necro" type="radio" name="cr-stage" value="necro" onchange="cr_forceStageChange()">
-                        <label class="site-radio-text" for="site-choice-cr-stage-necro">Mythic - Ancient</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-cr-stage-absolab" type="radio" name="cr-stage" value="absolab" onchange="cr_forceStageChange()">
-                        <label class="site-radio-text" for="site-choice-cr-stage-absolab">Necro - AbsoLab</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-cr-stage-chaos_absolab" type="radio" name="cr-stage" value="chaos_absolab" onchange="cr_forceStageChange()">
-                        <label class="site-radio-text" for="site-choice-cr-stage-chaos_absolab">Chaos - AbsoLab</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-cr-stage-arcane" type="radio" name="cr-stage" value="arcane" checked onchange="cr_forceStageChange()">
-                        <label class="site-radio-text" for="site-choice-cr-stage-arcane">AbsoLab - Arcane</label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="setting-row cr-scroll-setting-row" id="cr-scroll-necro-div" style="margin-top: 15px; display: none;">
-                <span class="cr-setting-heading">Lucky Crafting Scroll</span>
-                <div class="cr-scroll-selects">
-                    <select id="cr-scroll-n1" onchange="cr_updateUI()">
-                        <option value="0">None</option>
-                        <option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="4">4%</option>
-                        <option value="5">5%</option><option value="6">6%</option><option value="10">10%</option><option value="15">15%</option>
-                    </select>
-                    <select id="cr-scroll-n2" onchange="cr_updateUI()">
-                        <option value="0">None</option>
-                        <option value="1">1%</option><option value="2">2%</option><option value="3">3%</option><option value="4">4%</option>
-                        <option value="5">5%</option><option value="6">6%</option><option value="10">10%</option><option value="15">15%</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="setting-row cr-scroll-setting-row" id="cr-scroll-chaos-div" style="margin-top: 15px;">
-                <span class="cr-setting-heading">Lucky Chaos Crafting Scroll</span>
-                <div class="cr-scroll-selects">
-                    <select id="cr-scroll-c1" onchange="cr_updateUI()">
-                        <option value="0">None</option>
-                        <option value="3">3%</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option>
-                    </select>
-                    <select id="cr-scroll-c2" onchange="cr_updateUI()">
-                        <option value="0">None</option>
-                        <option value="3">3%</option><option value="5">5%</option><option value="7">7%</option><option value="10">10%</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="stats-text">
-                <div style="font-weight:bold; color:var(--text-main); margin-bottom: 8px; border-bottom: 1px solid var(--glass-border); padding-bottom: 5px;">Consumption Stats & Expected Value Analysis</div>
-                <div style="display:flex; flex-wrap: wrap; gap: 15px; font-size: 13px;">
-                    <div style="flex: 1; min-width: 140px;">
-                        <strong style="color:#d35400;">[Crystals Used]</strong><br>
-                        Successes: <span id="cr-stat-success" style="color: #27ae60; font-weight: bold;">0</span><br>
-                        Total fails: <span id="cr-stat-fails" style="color: #c0392b; font-weight: bold;">0</span><br>
-                        Current fail streak: <span id="cr-stat-pity-fails" style="color: #c0392b; font-weight: bold;">0</span><br>
-                        Fail bonus: <span id="cr-stat-fail-bonus" style="color: #27ae60; font-weight: bold;">0</span>%<br>
-                        Crystals used: <span id="cr-stat-crystals">0</span><br>
-                        Scrolls used: <span id="cr-stat-scrolls">0</span><br>
-                    </div>
-                    <div style="flex: 1; min-width: 140px;">
-                        <div style="margin-bottom: 5px;"><strong style="color:#2980b9;">[Success Expected Value (EV)]</strong></div>
-                        <div style="margin-top:auto; padding-top:5px; border-top:1px dashed #ccc;">
-                            Actual total used: <strong id="cr-stat-total-used" style="color:#c0392b; font-size:14px;">0</strong><br>
-                            Fixed-rate expected: <strong id="cr-ev-fixed-attempts" style="color:#2980b9; font-size:14px;">0.00</strong><br>
-                            Expected w/ fail bonus: <strong id="cr-ev-attempts" style="color:#2980b9; font-size:14px;">0.00</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="cr_action_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content"> Restart Simulation (clear all state)</span></button>
-        </div></div>
-
-        <div class="modal-backdrop" id="cr-confirm-modal">
-            <div class="cr-confirm-box">
-                <div class="cr-confirm-header">Confirmation</div>
-                <div class="cr-confirm-body"></div>
-                <div class="cr-confirm-footer">
-                    <button class="cr-btn-cancel" onclick="cr_cancelConfirm()">Cancel</button>
-                    <button class="cr-btn-confirm" onclick="cr_executeCraft()">Craft</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="modal-backdrop" id="cr-result-modal">
-            <div class="modal-box" id="cr-modal-box" style="max-width: 340px;">
-                <div class="modal-header" id="cr-m-title">Craft Success</div>
-                <div class="m-enh-grey-top">
-                    <div class="img-box" style="margin: 0 auto; background-color: #fff; width: 80px; height: 80px; position: relative; margin-bottom: 8px;">
-                        <img id="cr-m-equip-img" src="assets/equipment/神秘冥界幽靈天之星光權杖.webp" alt="equip">
-                        <div id="cr-m-diamond-badge" class="emb-diamond-badge emb-bg-purple"><span>15</span></div>
-                        <div id="cr-m-star-badge" class="equip-badge-star" style="top: -1px; right: -4px; height: 24px;"><span>M</span></div>
-                        <div id="cr-m-lv-badge" class="equip-badge-lv" bottom: 3px;right: 3px;padding: 1px 7px !important;display: block;"><span>Lv.1</span></div>
-                    </div>
-                    <div class="m-item-name" id="cr-m-equip-name" style="font-size: 15px; margin-top: 15px;">Arcane Umbra Wand</div>
-                    <div class="m-fail-text" id="cr-m-fail-text-container" style="display: none; margin-top: 5px;"></div>
-                    <div class="lv-text" style="margin-top: 12px; margin-bottom: 10px; font-size: 20px;">
-                        <span id="cr-m-stage-from-color" style="color:#b280c4;">Chaos</span> <span class="lv-arrow">»</span> <span id="cr-m-stage-to-color" style="color:#b280c4;">Chaos</span>
-                    </div>
-                </div>
-                <div class="cr-result-stats" id="cr-m-stats-box"></div>
-                <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="cr_closeResult()">OK</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="tab-hexa-prog" class="tab-content">
-        <div class="hexa-progress-panel">
-            <div class="section-title prog-step-heading"><span class="prog-step-number">1</span>Current Core Levels<small>Check the cores to include · Target Lv.30</small></div>
-            <p class="site-source-note" data-tool-note="hexa-prog">Common cores are not released yet; KMSM requirements are used for now.</p>
-            <div id="prog-cores-container"></div>
-        </div>
-        <div class="prog-resource-settings">
-            <div class="hexa-progress-panel prog-stock-panel">
-                <div class="section-title prog-step-heading"><span class="prog-step-number">2</span>Inventory<small>Optional · deducted directly from requirements</small></div>
-                <div class="prog-stock-list"><div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-big"><img src="assets/hexa/icon_靈魂艾爾達斯.png" class="res-icon" alt="">Sol Erda</label><small id="inv-big-unit">1,000 Energy each</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-big" min="0" value="" aria-describedby="inv-big-unit"></div>
-<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-conc"><img src="assets/hexa/icon_濃郁靈魂艾爾達斯氣息.png" class="res-icon" alt="">Concentrated Energy</label><small id="inv-conc-unit">500 Energy each</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-conc" min="0" value="" aria-describedby="inv-conc-unit"></div>
-<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-nrg"><img src="assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" alt="">Energy (200)</label><small id="inv-nrg-unit">200 Energy each</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-nrg" min="0" value="" aria-describedby="inv-nrg-unit"></div>
-<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-nrg100"><img src="assets/hexa/icon_靈魂艾爾達斯氣息100.png" class="res-icon" alt="">Energy (100)</label><small id="inv-nrg100-unit">100 Energy each</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-nrg100" min="0" value="" aria-describedby="inv-nrg100-unit"></div>
-<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-weak"><img src="assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" alt="">Faint Energy</label><small id="inv-weak-unit">10 Energy each</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-weak" min="0" value="" aria-describedby="inv-weak-unit"></div>
-<div class="prog-stock-row"><div class="prog-stock-caption"><label for="inv-frag"><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" alt="">Fragment</label><small id="inv-frag-unit">Owned</small></div><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="inv-frag" min="0" value="" aria-describedby="inv-frag-unit"></div></div>
-            </div>
-            <div class="hexa-progress-panel prog-rate-panel">
-                <div class="section-title prog-step-heading"><span class="prog-step-number">3</span>Resource Gain Rate<small>Fixed weekly: from bosses / Hieros, etc.</small></div>
-                
-                <table class="prog-rate-table"><caption class="site-sr-only">Daily AFK hours and per-hour / per-week material gains</caption><colgroup><col class="prog-rate-caption-column"><col><col></colgroup><tbody><tr class="prog-hours-row"><th scope="row"><label for="farm-hours"><img src="assets/hexa/icon_自動戰鬥卷.png" class="res-icon" alt="">Daily AFK</label></th><td><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-hours" min="0" max="24" value=""><span>hrs</span></div></td><td></td></tr><tr><th scope="row"><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" alt="">Fragment</th><td><label class="site-sr-only" for="farm-frag-hr">Fragments gained per hour</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-frag-hr" min="0" value=""><span aria-hidden="true">/hr</span></div></td><td><label class="site-sr-only" for="farm-frag-wk">Fragments fixed weekly gain</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-frag-wk" min="0" value=""><span aria-hidden="true">/wk</span></div></td></tr>
-<tr><th scope="row"><img src="assets/hexa/icon_濃郁靈魂艾爾達斯氣息.png" class="res-icon" alt="">Concentrated Energy</th><td><span class="prog-rate-unavailable">—<span class="site-sr-only">No per-hour gain setting</span></span></td><td><label class="site-sr-only" for="farm-conc-wk">Concentrated Energy fixed weekly gain</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-conc-wk" min="0" value=""><span aria-hidden="true">/wk</span></div></td></tr>
-<tr><th scope="row"><img src="assets/hexa/icon_靈魂艾爾達斯氣息.png" class="res-icon" alt="">Energy</th><td><label class="site-sr-only" for="farm-nrg-hr">Energy gain per hour</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-nrg-hr" min="0" value=""><span aria-hidden="true">/hr</span></div></td><td><label class="site-sr-only" for="farm-nrg-wk">Energy fixed weekly gain</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-nrg-wk" min="0" value=""><span aria-hidden="true">/wk</span></div></td></tr>
-<tr><th scope="row"><img src="assets/hexa/icon_微弱靈魂艾爾達斯氣息.png" class="res-icon" alt="">Faint Energy</th><td><label class="site-sr-only" for="farm-weak-hr">Faint Energy gain per hour</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-weak-hr" min="0" value=""><span aria-hidden="true">/hr</span></div></td><td><label class="site-sr-only" for="farm-weak-wk">Faint Energy fixed weekly gain</label><div class="prog-rate-input"><input class="prog-number-input site-field site-glass-field" type="text" inputmode="decimal" id="farm-weak-wk" min="0" value=""><span aria-hidden="true">/wk</span></div></td></tr></tbody></table>
-            </div>
-            <button class="action-btn site-important-action prog-calculate-action site-button glass-action site-operation glass-action-primary glass-surface site-card site-interactive" onclick="calcHexaProg()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Calculate 6th Job Progress</span></button>
-        </div>
-        <div id="result-hexa-prog" style="display:none;width:100%;">
-            <div class="hexa-time-surface"><div class="time-box" id="prog-time-result" aria-live="polite"></div></div>
-            <div class="prog-bar-wrap"><div class="prog-resource-grid"><article class="prog-resource-sol"><div class="prog-header"><div><img src="assets/hexa/icon_靈魂艾爾達斯.png" class="res-icon" alt="">Sol Erda</div><strong id="prog-percent-sol">0%</strong></div><div class="prog-bar-bg" role="progressbar" aria-label="Sol Erda achievable progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-bar-fill prog-fill-sol" id="prog-bar-sol" style="width:0%"></div></div><div id="prog-txt-sol"></div></article><article class="prog-resource-frag"><div class="prog-header"><div><img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="res-icon" alt="">Sol Erda Fragment</div><strong id="prog-percent-frag">0%</strong></div><div class="prog-bar-bg" role="progressbar" aria-label="Sol Erda Fragment achievable progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog-bar-fill prog-fill-frag" id="prog-bar-frag" style="width:0%"></div></div><div id="prog-txt-frag"></div></article></div><p class="prog-progress-note">Progress includes invested and inventory amounts; "needed" is what remains after inventory. Energy is converted to Sol Erda.</p></div>
-        </div>
-    </div>
-
-    <div id="tab-liberation" class="tab-content">
-        <p class="site-source-note" data-tool-note="liberation">Data comes from datamining and some values are not yet verified in-game; in-game values take precedence.</p>
-
-        <nav class="genesis-subtabs" role="tablist" aria-label="Genesis system tabs">
-            <button type="button" id="genesis-tab-liberation" class="genesis-subtab is-active site-interaction-exempt" role="tab" tabindex="0" aria-selected="true"
-                aria-controls="genesis-panel-liberation" onclick="switchGenesisPanel('liberation', this)">Genesis Liberation</button>
-            <button type="button" id="genesis-tab-alchemy" class="genesis-subtab site-interaction-exempt" role="tab" tabindex="-1" aria-selected="false"
-                aria-controls="genesis-panel-alchemy" onclick="switchGenesisPanel('alchemy', this)">Genesis Alchemy</button>
-            <button type="button" id="genesis-tab-stone" class="genesis-subtab site-interaction-exempt" role="tab" tabindex="-1" aria-selected="false"
-                aria-controls="genesis-panel-stone" onclick="switchGenesisPanel('stone', this)">Genesis Alchemy Stone</button>
-        </nav>
-
-        <div id="genesis-panel-liberation" class="genesis-panel is-active" role="tabpanel" aria-labelledby="genesis-tab-liberation">
-
-        <div class="liberation-journey-panel">
-            <section class="liberation-hero" aria-labelledby="liberation-title">
-                <div class="liberation-current-stage-visual" id="liberation-progress-ring">
-                    <img id="liberation-current-stage-image" src="" alt="Current liberation stage" hidden
-                        onerror="this.hidden=true; this.nextElementSibling.hidden=false">
-                    <span id="liberation-current-stage-placeholder" class="liberation-current-stage-placeholder">II</span>
-                </div>
-                <div class="liberation-forecast">
-                    <span class="liberation-kicker">Estimated Liberation Date</span>
-                    <strong id="liberation-forecast-date">Set your progress first</strong>
-                    <div class="liberation-forecast-stats">
-                        <div class="liberation-forecast-stat"><span>Remaining</span><strong><b id="liberation-remaining-days">—</b><small>days</small></strong></div>
-                        <div class="liberation-forecast-stat"><span>Needed</span><strong><b id="liberation-remaining-traces">13,500</b><small>Traces</small></strong></div>
-                    </div>
-                </div>
-                <div class="liberation-total-summary">
-                    <span>Owned / needed this stage</span>
-                    <strong id="liberation-current-traces">0 <small>/ 13,500</small></strong>
-                    <span id="liberation-current-stage">Liberation not started</span>
-                </div>
-                <div class="liberation-overall-progress" aria-hidden="true">
-                    <span>Overall liberation progress</span>
-                    <div><i></i></div>
-                    <b id="liberation-progress-label">0%</b>
-                </div>
-            </section>
-
-            
-        </div>
-
-        <div class="genesis-workspace liberation-workspace-panel">
-            <section class="liberation-panel liberation-status-panel">
-                <div class="liberation-section-heading">
-                    <div>
-                        <h2>Liberation Progress Settings</h2>
-                        <p>Select a stage first, then enter the Traces you own for it.</p>
-                    </div>
-                </div>
-
-                <section class="liberation-stage-section">
-                <div class="liberation-section-heading">
-                    <div>
-                        <h2 id="liberation-title">Current Stage</h2>
-                        
-                    </div>
-                </div>
-                <select id="liberation-stage-index" hidden aria-label="Current liberation stage">
-                    <option value=""></option>
-                    <option value="0">Stage II</option>
-                    <option value="1">Stage III</option>
-                    <option value="2">Stage V</option>
-                    <option value="3">Stage VI</option>
-                    <option value="4">Stage VIII</option>
-                    <option value="5">Stage IX</option>
-                    <option value="6">Stage X</option>
-                    <option value="7">Stage XI</option>
-                </select>
-                <div id="liberation-stage-list" class="liberation-stage-list"></div>
-<div class="genesis-stage-description" aria-live="polite"><span>Selected</span><strong id="genesis-stage-description"></strong></div>
-            </section><div class="genesis-unified-controls">
-                    <fieldset class="genesis-unified-field-group genesis-unified-field-group--three">
-                        <legend>Progress Data</legend>
-                        <div>
-                            <label class="genesis-unified-field">
-                                <span>Character Name (optional)</span>
-                                <div class="genesis-editor site-value-control"><input id="liberation-character-name" type="text" placeholder="Optional"></div>
-                            </label>
-                            <label class="genesis-unified-field">
-                                <span>Traces owned this stage</span>
-                                <div class="genesis-editor site-value-control site-value-centered"><input id="liberation-traces-input" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
-                            </label>
-                            <label class="genesis-unified-field">
-                                <span>Reference Date</span>
-                                <div class="genesis-editor site-value-control"><input id="liberation-reference-date" type="date"></div>
-                            </label>
-                        </div>
-                    </fieldset>
-                    <fieldset class="genesis-stone-status-group">
-                        <legend>Completion this period</legend>
-                        <div>
-                            <label class="genesis-stone-status-option">
-                                <input id="liberation-weekly-cleared" type="checkbox">
-                                <span><b>This Week's Bosses</b><small>Cleared</small></span>
-                            </label>
-                            <label class="genesis-stone-status-option">
-                                <input id="liberation-monthly-cleared" type="checkbox">
-                                <span><b>This Month's Black Mage</b><small>Cleared</small></span>
-                            </label>
-                        </div>
-                    </fieldset>
-                    <button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="liberationReset()">Reset Liberation Progress</button>
-                </div>
-            </section>
-
-            <section class="liberation-panel liberation-boss-panel">
-                <div class="liberation-section-heading">
-                    <div>
-                        <h2>Weekly / Monthly Traces</h2>
-                        <p>Select the difficulties you can clear; gains update instantly.</p>
-                    </div>
-                    <label class="liberation-custom-toggle"><input id="liberation-custom-traces" type="checkbox"><span>Custom</span></label>
-                </div>
-                
-                <div class="genesis-reward-help"><dl><div><dt>Entry Ticket</dt><dd>Each ticket adds 1 extra reward.</dd></div><div><dt>Bonus Rule</dt><dd>Counted once based on tickets owned; not included in fixed gains.</dd></div></dl></div>
-                <div class="genesis-income-summary" aria-label="Estimated gains"><div><span>Weekly Fixed</span><strong id="liberation-weekly-income">0</strong></div><div><span>Monthly Fixed</span><strong id="liberation-monthly-income">0</strong></div><div><span>Ticket Bonus</span><strong id="liberation-ticket-income">0</strong></div></div><div id="liberation-boss-list" class="liberation-boss-list"></div>
-            </section>
-        </div>
-        </div>
-
-        <div id="genesis-panel-alchemy" class="genesis-panel" role="tabpanel" aria-labelledby="genesis-tab-alchemy" hidden aria-hidden="true">
-            <section class="liberation-panel genesis-alchemy-settings genesis-alchemy-progress-panel">
-                <div class="liberation-section-heading"><div><h2>Genesis Alchemy Progress</h2><p>Set current and target stages to see material needs and the estimated completion date.</p></div></div>
-                <div class="genesis-progress-layout">
-                    <div class="genesis-unified-controls"><fieldset class="genesis-unified-field-group genesis-unified-field-group--four">
-                        <legend>Progress Data</legend>
-                        <div>
-                            <label class="genesis-unified-field">
-                                <span>Current Alchemy Level</span>
-                                <select id="genesis-alchemy-current-level"></select>
-                            </label>
-                            <label class="genesis-unified-field">
-                                <span>Target Alchemy Level</span>
-                                <select id="genesis-alchemy-target-level"></select>
-                            </label>
-                            <label class="genesis-unified-field">
-                                <span>Afterimages of Darkness owned</span>
-                                <div class="genesis-editor site-value-control site-value-centered"><input id="genesis-alchemy-current-afterimages" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
-                            </label>
-                            <label class="genesis-unified-field">
-                                <span>Reference Date</span>
-                                <div class="genesis-editor site-value-control"><input id="genesis-alchemy-reference-date" type="date"></div>
-                            </label>
-                        </div>
-                    </fieldset><fieldset class="genesis-stone-status-group">
-                        <legend>Completion this period</legend>
-                        <div>
-                            <label class="genesis-stone-status-option">
-                                <input id="genesis-alchemy-weekly-cleared" type="checkbox">
-                                <span><b>This Week's Bosses</b><small>Cleared</small></span>
-                            </label>
-                            <label class="genesis-stone-status-option">
-                                <input id="genesis-alchemy-monthly-cleared" type="checkbox">
-                                <span><b>This Month's Black Mage</b><small>Cleared</small></span>
-                            </label>
-                        </div>
-                    </fieldset><button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="genesisAlchemyReset()">Reset Alchemy Progress</button></div>
-                    <div class="genesis-results">
-                        <div class="genesis-forecast">
-                            <div class="genesis-alchemy-stage-summary"><span id="genesis-alchemy-current-stage-label">Not started</span><span aria-hidden="true">→</span><span id="genesis-alchemy-target-stage-label">Lv.20</span></div>
-                            <span>Estimated completion date</span><strong id="genesis-alchemy-forecast-date">Set clearable bosses</strong>
-                            <small><b id="genesis-alchemy-remaining-days">—</b> days left</small>
-                        </div>
-                        <div class="genesis-resource-grid">
-                            <div class="genesis-resource genesis-resource-material"><img src="assets/liberation/material/黑暗的殘像.png" alt="Afterimage of Darkness"><div><span>Afterimages needed</span><strong id="genesis-alchemy-needed-afterimages">0</strong></div></div>
-                            <div class="genesis-resource genesis-resource-material"><img src="assets/liberation/material/創世鍊成石.png" alt="Genesis Alchemy Stone"><div><span>Alchemy Stones needed</span><strong id="genesis-alchemy-needed-stones">0</strong></div></div>
-                            <div class="genesis-resource genesis-alchemy-mesos"><div><span>Mesos needed</span><div class="genesis-alchemy-amount"><img src="assets/common/icon_楓幣.png?v=meso-asset1" alt="Mesos"><strong id="genesis-alchemy-needed-mesos">0</strong></div></div></div>
-                            <div class="genesis-resource genesis-alchemy-attack-summary"><div><span><span class="genesis-alchemy-label-part">Current total</span><span class="genesis-alchemy-label-part">ATT</span></span><strong id="genesis-alchemy-current-attack">0</strong><small id="genesis-alchemy-attack-gain">Gain at target +0</small></div></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="liberation-panel genesis-alchemy-boss-panel">
-                <div class="liberation-section-heading">
-                    <div>
-                        <h2>Weekly / Monthly Afterimages</h2>
-                        <p>Defaults to the highest-yield difficulty; adjust to your actual progress.</p>
-                    </div>
-                    <label class="liberation-custom-toggle"><input id="genesis-alchemy-custom-traces" type="checkbox"><span>Custom</span></label>
-                </div>
-                <div class="genesis-reward-help"><dl><div><dt>Entry Ticket</dt><dd>Each ticket adds 1 extra reward.</dd></div><div><dt>Bonus Rule</dt><dd>Counted once based on tickets owned; not included in fixed gains.</dd></div></dl></div>
-                <div class="genesis-income-summary" aria-label="Estimated gains"><div><span>Weekly Fixed</span><strong id="genesis-alchemy-weekly-income">0</strong></div><div><span>Monthly Fixed</span><strong id="genesis-alchemy-monthly-income">0</strong></div><div><span>Ticket Bonus</span><strong id="genesis-alchemy-ticket-income">0</strong></div></div><div id="genesis-alchemy-boss-list" class="liberation-boss-list"></div>
-            </section>
-            <section class="liberation-panel genesis-alchemy-table-panel">
-                <div class="liberation-section-heading"><div><h2>Alchemy Requirements</h2><p>Materials, Mesos and ATT for each stage.</p></div></div>
-                <div class="genesis-alchemy-rules"><dl><div><dt>Lv.1</dt><dd>1 Genesis Alchemy Stone</dd></div><div><dt>Lv.2～20</dt><dd>1,000 Afterimages of Darkness per level</dd></div><div><dt>Alchemy Cost</dt><dd>500M Mesos per level · 100% success rate</dd></div></dl></div>
-                <div class="genesis-alchemy-data-table" role="table" aria-label="Alchemy requirements and cumulative ATT per level">
-                    <div class="genesis-alchemy-table-header" role="row"><span role="columnheader">Level</span><span role="columnheader">Materials</span><span role="columnheader">Mesos</span><span role="columnheader">Total<br>ATT</span><span role="columnheader">Level<br>Gain</span></div>
-                    <div id="genesis-alchemy-table-rows" class="genesis-alchemy-table-rows" role="rowgroup"></div>
-                </div>
-            </section>
-        </div>
-
-        <div id="genesis-panel-stone" class="genesis-panel" role="tabpanel" aria-labelledby="genesis-tab-stone" hidden aria-hidden="true">
-            <section class="liberation-panel genesis-stone-settings genesis-stone-progress-panel">
-                <div class="liberation-section-heading"><div><h2>Genesis Alchemy Stone Exchange</h2><p>Enter your Afterimages to see how many stones you can exchange and when the next one is due.</p></div></div>
-                <div class="genesis-progress-layout">
-                    <div class="genesis-unified-controls">
-                        <fieldset class="genesis-unified-field-group"><legend>Progress data</legend><div><label class="genesis-unified-field"><span>Afterimages of Darkness currently owned</span><div class="genesis-editor site-value-control site-value-centered"><input id="genesis-stone-held-afterimages" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div></label>
-                    <label class="genesis-unified-field">
-                        <span>Reference Date</span>
-                        <div class="genesis-editor site-value-control"><input id="genesis-stone-reference-date" type="date"></div>
-                    </label></div></fieldset>
-                        <div class="genesis-stone-exchange-rule"><span>Exchange Rule</span><strong>20,000 <span>Afterimages / stone</span></strong></div>
-                        <fieldset class="genesis-stone-status-group">
-                        <legend>Completion this period</legend>
-                        <div>
-                            <label class="genesis-stone-status-option">
-                                <input id="genesis-stone-weekly-cleared" type="checkbox">
-                                <span><b>This Week's Bosses</b><small>Cleared</small></span>
-                            </label>
-                            <label class="genesis-stone-status-option">
-                                <input id="genesis-stone-monthly-cleared" type="checkbox">
-                                <span><b>This Month's Black Mage</b><small>Cleared</small></span>
-                            </label>
-                        </div>
-                    </fieldset>
-                        <button type="button" class="liberation-reset-btn genesis-stone-reset" onclick="genesisStoneReset()">Reset Exchange Data</button>
-                    </div>
-                    <div class="genesis-results">
-                        <div class="genesis-forecast"><span>Next stone estimated date</span><strong id="genesis-stone-forecast-date">Set clearable bosses</strong><small>Remaining <b id="genesis-stone-remaining-days">—</b> days</small></div>
-                        <div class="genesis-resource-grid">
-                            <div class="genesis-resource genesis-stone-redeemable-card"><img src="assets/liberation/material/創世鍊成石.png" alt="Genesis Alchemy Stone"><div><span>Exchangeable Alchemy Stones</span><strong><b id="genesis-stone-redeemable">0</b> <span>stones</span></strong></div></div>
-                            <div class="genesis-resource"><img src="assets/liberation/material/黑暗的殘像.png" alt="Afterimage of Darkness"><div><span>Afterimages left after exchange</span><strong id="genesis-stone-remainder">0</strong></div></div>
-                            <div class="genesis-resource"><img src="assets/liberation/material/黑暗的殘像.png" alt="Afterimage of Darkness"><div><span>Needed for next stone</span><strong id="genesis-stone-needed">20,000</strong></div></div>
-                            <div class="genesis-resource genesis-stone-progress-card"><div><span>Next stone progress</span><strong><b id="genesis-stone-progress-current">0</b><span>／20,000</span></strong><div class="genesis-stone-progress-track" aria-hidden="true"><i id="genesis-stone-progress-bar"></i></div><small id="genesis-stone-progress-percent">0%</small></div></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="liberation-panel genesis-alchemy-boss-panel genesis-stone-boss-panel">
-                <div class="liberation-section-heading">
-                    <div>
-                        <h2>Weekly / Monthly Afterimages</h2>
-                        <p>Defaults to the highest-yield difficulty; adjust to your actual progress.</p>
-                    </div>
-                    <label class="liberation-custom-toggle"><input id="genesis-stone-custom-traces" type="checkbox"><span>Custom</span></label>
-                </div>
-                <div class="genesis-reward-help"><dl><div><dt>Entry Ticket</dt><dd>Each ticket adds 1 extra reward.</dd></div><div><dt>Bonus Rule</dt><dd>Counted once based on tickets owned; not included in fixed gains.</dd></div></dl></div>
-                <div class="genesis-income-summary" aria-label="Estimated gains"><div><span>Weekly Fixed</span><strong id="genesis-stone-weekly-income">0</strong></div><div><span>Monthly Fixed</span><strong id="genesis-stone-monthly-income">0</strong></div><div><span>Ticket Bonus</span><strong id="genesis-stone-ticket-income">0</strong></div></div><div id="genesis-stone-boss-list" class="liberation-boss-list"></div>
-            </section>
-        </div>
-    </div>
-
-    <div id="tab-hexa-visual" class="tab-content">
-        <div class="visual-container">
-            <div class="visual-header-top">
-                <div class="v-fragment-text">
-                    <img src="assets/hexa/icon_靈魂艾爾達斯碎片.png" class="frag-icon" alt="Fragment">
-                    Total Sol Erda Fragments used: <span id="v-fragments">0</span>
-                </div>
-                <div class="v-top-controls">
-                    <button class="v-btn-top" id="btn-mute-v" onclick="toggleMute()">🔊 Sound: On</button>
-                    <button class="v-btn-top" onclick="resetFragments()">Clear Fragments</button>
-                </div>
-            </div>
-
-            <div class="v-core-title">HEXA Stat Core I (<span id="v-clicks">0</span>/20)</div>
-
-            <div class="visual-box">
-                <img src="assets/hexa/icon_HEXA矩陣_紫.png" class="hexa-img" alt="Main Stat">
-                <div class="v-content">
-                    <div class="v-header-row">
-                        <div>
-                            <div class="v-title-main">Main Stat</div>
-                            <div class="v-stat-name">Max Damage Increase</div>
-                        </div>
-                        <div class="v-prob" id="vprob-a">Enhance Rate: 35%</div>
-                    </div>
-                    <div class="v-bar" id="vbar-a"></div>
-                </div>
-            </div>
-
-            <div class="visual-box">
-                <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="hexa-img" alt="Additional Stat">
-                <div class="v-content">
-                    <div class="v-header-row">
-                        <div>
-                            <div class="v-title-sub">Additional Stat</div>
-                            <div class="v-stat-name">Ignore Defense Rate (%) Increase</div>
-                        </div>
-                        <div class="v-prob" id="vprob-b">Enhance Rate: 32.5%</div>
-                    </div>
-                    <div class="v-bar" id="vbar-b"></div>
-                </div>
-            </div>
-
-            <div class="visual-box">
-                <img src="assets/hexa/icon_HEXA矩陣_藍.png" class="hexa-img" alt="Additional Stat">
-                <div class="v-content">
-                    <div class="v-header-row">
-                        <div>
-                            <div class="v-title-sub">Additional Stat</div>
-                            <div class="v-stat-name">Final Damage (%) Increase</div>
-                        </div>
-                        <div class="v-prob" id="vprob-c">Enhance Rate: 32.5%</div>
-                    </div>
-                    <div class="v-bar" id="vbar-c"></div>
-                </div>
-            </div>
-
-            <div class="visual-controls">
-                <div class="v-control-group">
-                    <button class="v-btn-reset" id="btn-reset-v" onclick="resetVisual()" disabled style="opacity: 0.5; cursor: not-allowed;">Reset</button>
-                    <span class="v-reset-tracker">Resets: <span id="v-reset-count" style="font-weight:bold; color:#FF9500; font-size:16px;">0</span></span>
-                </div>
-                <div class="v-control-group">
-                    <button class="v-btn-10x" id="btn-enhance-10x" onclick="clickVisualEnhance10x()">Enhance x10</button>
-                    <button class="v-btn" id="btn-enhance-1" onclick="clickVisualEnhance()">Enhance</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="tab-hexa-lazy" class="tab-content">
-        <div class="hint">Target: [Main Stat 8 or any Additional Stat 10]. After the first 10 rolls,<br class="mobile-br">check the table below to decide whether to keep going.<br class="mobile-br">For Main Stat 9+ decisions, use the HEXA Reset Decision Simulator.</div>
-        <div class="panel hexa-website-panel">
-            <div id="lazy-table-wrapper" class="lazy-table-container">
-                <div class="loader" id="lazy-loader">Generating the decision table from 100,000 deep-simulation runs, please wait...</div>
-            </div>
-            <div class="hexa-note" style="font-size: 12px; text-align: center; margin-top: 10px;">
-                💡 The table hides extremely rare combinations (occurrence rate &lt; 0.05%) and ones that cannot reach Main Stat 8 or Additional Stat 10, to keep things tidy.
-            </div>
-        </div>
-    </div>
-
-    <div id="tab-hexa-reset" class="tab-content">
-        <div class="hint">Enter your current core levels, remaining enhance attempts, and completion target.<br class="mobile-br">The system will instantly compare your remaining win rate against a fresh core in a decision showdown.</div>
-        <div class="panel hexa-website-panel">
-            <div class="section-title">Current Core Status</div>
-            <div class="hexa-inputs">
-                <div><label>Main Stat (A)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="reset-a" min="0" max="10" value=""></div>
-                <div><label>Sub Stat (B)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="reset-b" min="0" max="10" value=""></div>
-                <div><label>Sub Stat (C)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="reset-c" min="0" max="10" value=""></div>
-                <div><label>Rolls Left</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="reset-rolls" min="1" max="20" value="10"></div>
-            </div>
-            
-            <div class="target-divider"></div>
-            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">Completion Target (enter 0 to skip that stat)</div>
-            <div class="hexa-inputs">
-                <div><label>Target Main &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="reset-target-a" min="0" max="10" value=""></div>
-                <div><label>Target Sub &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="reset-target-sub" min="0" max="10" value=""></div>
-                <div><label>Target Sub &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="reset-target-sub2" min="0" max="10" value=""></div>
-            </div>
-
-            <div class="setting-row site-radio-row hexa-choice-row">
-                <span class="site-choice-heading" id="site-heading-reset-condition">Completion Condition:</span>
-                <div class="site-radio-group" role="group" aria-labelledby="site-heading-reset-condition">
-                    <div class="site-radio-option">
-                        <input id="site-choice-reset-condition-or" type="radio" name="reset-condition" value="or" checked>
-                        <label class="site-radio-text" for="site-choice-reset-condition-or">Any target met</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-reset-condition-and" type="radio" name="reset-condition" value="and">
-                        <label class="site-radio-text" for="site-choice-reset-condition-and">All targets met</label>
-                    </div>
-                </div>
-            </div>
-
-            <div style="display:flex; flex-direction: column; gap: 8px;  margin-bottom: 15px;">
-                <label class="checkbox-label" style="color: #e67e22; justify-content: flex-start;" title="Raises the run count from 30,000 to 1,000,000 — ideal for extreme targets">
-                    <input type="checkbox" id="sim-million-reset"> ⚠️ Enable extreme computation (1,000,000 runs; may freeze for 1–3 seconds)
-                </label>
-                <div class="hexa-note" style="font-size: 12px; text-align: left; padding-left: 28px;">
-                    💡 Tip: If your target is Main Stat 9 or 10, enabling extreme computation is strongly recommended for more accurate data.
-                </div>
-            </div>
-
-            <div class="btn-group">
-                <button class="action-btn site-important-action site-button glass-action site-operation glass-action-primary glass-surface site-card site-interactive" onclick="checkHexaReset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Analyze Reset Decision</span></button>
-                <button class="action-btn clear-btn site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="clearReset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Clear</span></button>
-            </div>
-        </div>
-        
-        <div id="res-main-panel" class="panel hexa-website-panel hexa-website-result site-tinted-card site-result-enter" style="display: none; margin-top: 1px;">
-            <div id="result-hexa-reset-main"></div>
-        </div>
-        <div id="res-detail-panel" class="panel hexa-website-panel hexa-website-result site-tinted-card site-result-enter" style="display: none; margin-top: 1px;">
-            <div id="result-hexa-reset-details"></div>
-        </div>
-    </div>
-
-    <div id="tab-hexa-sim" class="tab-content">
-        <div class="hint">Set your starting point and completion target, and the system will run a deep simulation<br class="mobile-br">to calculate the success probability and estimated fragments needed.</div>
-        <div class="panel hexa-website-panel">
-            <div class="section-title">Simulation Settings</div>
-            
-            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">Current Status</div>
-            <div class="hexa-inputs">
-                <div><label>Main (A)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="sim-a" min="0" max="10" value=""></div>
-                <div><label>Sub (B)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="sim-b" min="0" max="10" value=""></div>
-                <div><label>Sub (C)</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="sim-c" min="0" max="10" value=""></div>
-                <div><label>Rolls Left</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="sim-rolls" min="1" max="20" value=""></div>
-            </div>
-
-            <div class="target-divider"></div>
-            
-            <div style="text-align: center; font-size: 14px; font-weight: bold; margin-bottom: 10px; color: var(--text-main);">Completion Target (enter 0 to skip that stat)</div>
-            <div class="hexa-inputs">
-                <div><label>Target Main &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="target-a" min="0" max="10" value=""></div>
-                <div><label>Target Sub &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="target-sub" min="0" max="10" value=""></div>
-                <div><label>Target Sub &gt;=</label><input class="site-field site-glass-field" type="text" inputmode="decimal" id="target-sub2" min="0" max="10" value=""></div>
-            </div>
-
-            <div style="display:flex; flex-direction: column; gap: 8px; margin-top: 15px; margin-bottom: 15px;">
-                <label class="checkbox-label" style="justify-content: flex-start; color:#3498db;" title="If the remaining rolls make the target absolutely impossible, the run fails early to save fragments">
-                    <input type="checkbox" id="sim-stoploss" checked>Enable strategy mode (with stop-loss and reset decisions)
-                </label>
-                <div class="hexa-note" style="font-size: 12px; text-align: left; padding-left: 28px; line-height: 1.6;">
-                    💡 <strong>Early stop-loss</strong>: When the remaining rolls make the target absolutely impossible, give up early to save fragments.<br>
-                    💡 <strong>Reset decision</strong>: Only applies to the two hardest single targets, [Main 9] and [Main 10].<br>
-                      🎯 Going for Main 10: reset decisively if Main Stat is below 5 after the first 10 rolls.<br>
-                      🎯 Going for Main 9: reset decisively if Main Stat is below 4 after the first 10 rolls.
-                </div>
-
-                <label class="checkbox-label" style="color: #e67e22; justify-content: flex-start; margin-top: 10px;">
-                    <input type="checkbox" id="sim-million"> ⚠️ Enable extreme computation (1,000,000 runs; may take 1–2 seconds)
-                </label>
-                <div class="hexa-note" style="font-size: 12px; text-align: left; padding-left: 28px;">
-                    💡 Tip: If your target is Main Stat 9 or 10, enabling extreme computation is strongly recommended for a more accurate expected value.
-                </div>
-            </div>
-
-            <div class="btn-group">
-                <button class="action-btn site-important-action site-button glass-action site-operation glass-action-primary glass-surface site-card site-interactive" onclick="runHexaSimulation()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Run Target Simulation</span></button>
-                <button class="action-btn clear-btn site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="clearSim()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Clear</span></button>
-            </div>
-        </div>
-        
-        <div class="panel hexa-website-panel hexa-website-result site-tinted-card hexa-sim-result-surface" hidden>
-            <div id="result-hexa-sim" aria-live="polite" style="display: none;"></div>
-        </div>
-    </div>
-
-    <div id="tab-will" class="tab-content">
-        <div class="hint">On mobile, landscape fullscreen is recommended.<br class="mobile-br">On iOS, swipe up slightly to hide the address bar before tapping fullscreen.</div>
-        <div id="will-game-wrapper" class="will-strict-boundary">
-            <div id="will-inner-container">
-                
-                <canvas id="willCanvas"></canvas>
-
-                <div id="ms-player-hud">
-                    <div class="ms-hud-name-row">
-                        <span class="ms-lv">LV.999</span> 
-                        <span id="ms-name-text">nickname1204</span>
-                    </div>
-                    <div class="ms-bar-row">
-                        <div class="ms-bar-bg"><div class="ms-bar-fill ms-hp-fill" id="ms-hp-bar"></div></div>
-                        <span class="ms-bar-text" id="ms-hp-text">1,204,000</span>
-                    </div>
-                    <div class="ms-bar-row">
-                        <div class="ms-bar-bg"><div class="ms-bar-fill ms-mp-fill"></div></div>
-                        <span class="ms-bar-text">120,400</span>
-                    </div>
-                    <div class="ms-stat-row will-mt-3">
-                        <div class="ms-icon ms-icon-cp"></div>
-                        <span class="ms-stat-text">12,041,204</span>
-                    </div>
-                    <div class="ms-stat-row ms-dark-pill">
-                        <div class="ms-icon ms-icon-map"></div>
-                        <span class="ms-stat-text">Deep Mirror</span>
-                    </div>
-                    <div class="ms-stat-row ms-dark-pill ms-hit-pill">
-                        <div class="ms-icon ms-icon-hit"></div>
-                        <span class="ms-stat-text will-hit-red" id="ms-hit-text">Times hit: 0</span>
-                    </div>
-                </div>
-                    
-                <div id="will-status-container">
-                    <div id="will-status">Ready...</div>
-                    <div id="will-timer"> </div>
-                </div>
-
-                <div id="joystick-base">
-                    <div id="joystick-stick"></div>
-                </div>  
-
-                <button id="will-restart-btn" class="glass-btn-restart" onclick="will_showStartScreen()">Back to Settings</button>
-
-                <div id="will-start-overlay" class="will-overlay">
-                    <div class="start-card will-start-card">
-                        <div class="will-game-title">Will Minigame Practice Tool</div>
-                        
-                        <div class="will-rule-box">
-                            <span class="will-rule-green">[No cracks in background]:</span>
-                            <span><span class="will-rule-highlight green-line">Dodge</span> the spider legs</span>
-                            
-                            <span class="will-rule-red">[Cracks in background]:</span>
-                            <span><span class="will-rule-highlight red-line">Catch</span> the spider legs</span>
-                        </div>
-                        
-                        <div class="will-input-group">
-                            <input type="text" id="will-player-name" class="glass-input start-custom-input" placeholder="Name (optional)" autocomplete="off">
-                            <button id="will-start-btn" class="glass-btn-start start-custom-btn" onclick="will_startGame()">Start</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="will-result-overlay" class="will-overlay" style="display: none;">
-                    <div class="result-card">
-                        <div class="result-stat">
-                            <span class="stat-label">Player Name</span>
-                            <span id="res-name" class="stat-value"></span>
-                        </div>
-                        <div class="result-stat">
-                            <span class="stat-label">Will Difficulty</span>
-                            <span id="res-diff" class="stat-value">Chaos</span>
-                        </div>
-                        <div class="result-stat">
-                            <span class="stat-label">Game Mode</span>
-                            <span id="res-mode" class="stat-value">All mechanics x1</span>
-                        </div>
-                        <div class="result-stat">
-                            <span class="stat-label">Mechanic Hints</span>
-                            <span id="res-hint" class="stat-value">Off</span>
-                        </div>
-                        
-                        <div class="result-stat result-total">
-                            <span class="stat-label will-res-title">Total Hits Taken</span>
-                            <span class="stat-value will-res-hit-val">
-                                <span id="res-hits" class="will-res-hit-num">0</span><span class="will-ml-4"></span>
-                            </span>
-                        </div>
-                        
-                        <div class="will-res-btn-group">
-                            <button class="glass-btn-start btn-res-secondary" onclick="will_showStartScreen()">Back to Settings</button>
-                            <button class="glass-btn-start btn-res-primary" onclick="will_playAgain()">Play Again</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="glass-controls-top" class="glass-panel will-z-1000">
-                    <button id="btn-will-pause" class="glass-btn" onclick="will_togglePauseState()" title="Pause/Resume">⏸&#xFE0E;</button>
-                    <button id="btn-will-restart" class="glass-btn will-font-20" onclick="will_showStartScreen()" title="End & Restart">↻&#xFE0E;</button>
-                    <button id="btn-will-end" class="glass-btn" onclick="will_forceEndGame()" title="Finish Early">⏭&#xFE0E;</button>
-                    <button class="glass-btn" onclick="toggleWillFullscreen()" title="Fullscreen/Exit">⛶</button>
-                </div>
-
-                <div id="glass-controls-mid" class="glass-panel will-z-1000">
-                    <button id="btn-will-hint" class="glass-btn hint-bulb-btn" onclick="will_toggleHintClick()" title="Mechanic Hints">💡&#xFE0E;</button>
-                </div>
-
-                <div id="glass-controls-bottom" class="glass-panel will-z-1000">
-                    <button class="glass-btn" onclick="will_zoomStep(-0.1)" title="Zoom Out">-</button>
-                    <div id="zoom-glass-val" class="zoom-text">1.3x</div>
-                    <button class="glass-btn" onclick="will_zoomStep(0.1)" title="Zoom In">+</button>
-                </div>
-                
-            </div> 
-        </div>
-
-        <div class="will-settings-wrapper">
-            <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
-                <div class="settings-title">⚙️ Will Practice Tool Settings</div>
-                
-            <div class="setting-row site-radio-row">
-                <span class="site-choice-heading" id="site-heading-will-mode">Will Difficulty:</span>
-                <div class="site-radio-group" role="group" aria-labelledby="site-heading-will-mode">
-                    <div class="site-radio-option">
-                        <input id="site-choice-will-mode-chaos" type="radio" name="will-mode" value="chaos" checked onchange="will_updateSettings()">
-                        <label class="site-radio-text" for="site-choice-will-mode-chaos">Chaos</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-will-mode-hard" type="radio" name="will-mode" value="hard" onchange="will_updateSettings()">
-                        <label class="site-radio-text" for="site-choice-will-mode-hard">Hard</label>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-will-mode-random" type="radio" name="will-mode" value="random" onchange="will_updateSettings()">
-                        <label class="site-radio-text" for="site-choice-will-mode-random">Dynamic Random</label>
-                    </div>
-                </div>
-            </div>
-
-            <div class="setting-row site-radio-row">
-                <span class="site-choice-heading" id="site-heading-will-length">Game Mode:</span>
-                <div class="site-radio-group" role="group" aria-labelledby="site-heading-will-length">
-                    <div class="site-radio-option">
-                        <input id="site-choice-will-length-normal" type="radio" name="will-length" value="normal" checked onchange="will_updateSettings()">
-                        <label class="site-radio-text" for="site-choice-will-length-normal">All mechanics x1</label>
-                    </div>
-                    <div class="site-radio-option site-radio-custom">
-                        <input type="radio" name="will-length" value="custom" id="radio-custom-length" onchange="will_updateSettings()">
-                        <label class="site-radio-text" for="radio-custom-length">All mechanics</label>
-                        <input type="text" id="will-custom-rounds" value="" inputmode="numeric" pattern="[0-9]*" 
-                               onfocus="document.getElementById('radio-custom-length').checked = true; will_updateSettings()" 
-                               oninput="will_updateSettings()" 
-                               class="custom-num-input site-field site-field-inner" aria-label="Custom number of full-mechanic rounds">
-                        <span class="site-radio-unit" aria-hidden="true">rounds</span>
-                    </div>
-                    <div class="site-radio-option">
-                        <input id="site-choice-will-length-endless" type="radio" name="will-length" value="endless" onchange="will_updateSettings()">
-                        <label class="site-radio-text" for="site-choice-will-length-endless">Endless Practice</label>
-                    </div>
-                </div>
-            </div>
-
-                <div class="setting-row">
-                    <label class="site-toggle-control" for="will-hint-toggle">Mechanic Hints
-                        <input type="checkbox" id="will-hint-toggle" onchange="will_updateSettings()" class="will-checkbox">
-                    </label>
-                    
-                    <div class="will-vol-group-wrapper">
-                        <label class="site-toggle-control" for="will-bgm-toggle">BGM
-                            <input type="checkbox" id="will-bgm-toggle" checked onchange="will_updateSettings()" class="will-checkbox">
-                        </label>
-                        <div class="vol-group">
-                            <span class="will-vol-label">Volume</span>
-                            <input type="range" id="will-bgm-volume" min="0" max="1" step="0.01" value="0.3" oninput="will_updateVolume()" class="will-vol-slider">
-                        </div>
-                    </div>
-                </div>
-            </div></div>
-
-            <div class="settings-panel instructions-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
-                <h3 class="settings-title will-inst-title">📖 Manual</h3>
-
-                <div class="inst-section inst-section-compact">
-                    <div class="inst-subtitle inst-subtitle-compact">Will Difficulty</div>
-                    <ul class="inst-list inst-list-compact">
-                        <li><b>Chaos:</b> full pool of 7 patterns.</li>
-                        <li><b>Hard:</b> full pool of 3 patterns.</li>
-                        <li><b>Dynamic Random:</b> every set of spider legs is generated on the fly by an algorithm, following the game's original mechanics.<br>
-                        <span class="will-inst-hint">(💡 Note: this mode is computed in real time and is meant for random fun. If you run into an extreme formation or an unexpected small bug, please bear with it!)</span></li>
-                    </ul>
-                </div>
-
-                <div class="inst-section" style="border: none; background: transparent; padding: 5px 0;">
-                    <div class="inst-btn-grid">
-                        <div class="inst-btn-item">
-                            <div class="inst-mock-glass-panel">
-                                <div class="glass-btn mock-btn">⏸&#xFE0E;</div>
-                            </div>
-                            <div class="inst-btn-text"><b>Pause</b> / <b>Resume</b></div>
-                        </div>
-                        <div class="inst-btn-item">
-                            <div class="inst-mock-glass-panel">
-                                <div class="glass-btn mock-btn">↻&#xFE0E;</div>
-                            </div>
-                            <div class="inst-btn-text"><b>End & Restart</b></div>
-                        </div>
-                        <div class="inst-btn-item">
-                            <div class="inst-mock-glass-panel">
-                                <div class="glass-btn mock-btn">⏭&#xFE0E;</div>
-                            </div>
-                            <div class="inst-btn-text"><b>Finish Early</b></div>
-                        </div>
-                        <div class="inst-btn-item">
-                            <div class="inst-mock-glass-panel">
-                                <div class="glass-btn mock-btn">⛶</div>
-                            </div>
-                            <div class="inst-btn-text"><b>Fullscreen</b> / <b>Exit</b></div>
-                        </div>
-                        
-                        <div class="inst-btn-item span-special">
-                            <div class="inst-mock-glass-panel">
-                                <div class="glass-btn mock-btn">-</div>
-                                <div class="glass-btn mock-btn inst-zoom-text">1.3x</div>
-                                <div class="glass-btn mock-btn">+</div>
-                            </div>
-                            <div class="inst-btn-text"><b>Camera Zoom</b></div>
-                        </div>
-                        <div class="inst-btn-item span-special">
-                            <div class="inst-mock-glass-panel">
-                                <div class="glass-btn mock-btn hint-bulb-btn">💡</div>
-                            </div>
-                            <div class="inst-btn-text" style="line-height: 1.3;"><b>Mechanic Hints</b><br><span>Shows the correct path when on <span class="mobile-break-hint">(💡 Note: shown in the results)</span></span></div>
-                        </div>
-                    </div>
-                </div>
-            </div></div>
-        </div> 
-    </div>
-
-    <div id="tab-star" class="tab-content">
-        <div class="sarcasm-banner">
-            <div class="sarcasm-title">⚠️ Developer's Note</div>
-            <div class="sarcasm-content">
-                The Starforce Simulator hit an insurmountable technical bottleneck.<br>
-                The reason:<br class="mobile-br">we simply don't know the <span class="highlight-red">true rates</span> of Starforce enhancement.<br><br>
-                So I gave up.<br>
-                After all, no ordinary random number generator<br class="mobile-br">could ever perfectly reproduce that <span class="highlight-red">malice-filled</span>...<br>
-                I mean, that <span class="highlight-gold">"surprise-filled"</span> game experience.
-            </div>
-        
-            <img src="assets/starforce/image_星力UI.png" class="sarcasm-img" alt="starui">
-        </div>
-    </div>
-
-    <div id="tab-acc-enhance" class="tab-content">
-        <div class="msm-forge-ui" id="acc-game-ui-container">
-
-            <div class="forge-header">
-                Blacksmith <div class="forge-info-icon"><span>i</span></div>
-            </div>
-
-            <div class="forge-body">
-                <div class="forge-sidebar">
-                    <div class="menu-item">Transcend</div>
-                    <div class="menu-item">Emblem Enhance</div>
-                    <div class="menu-item">Refine</div>
-                    <div class="menu-item">Rebirth Flame</div>
-                    <div class="menu-item">Alchemy</div>
-                    <div class="menu-item active">Accessory Enhance</div>
-                    <div class="menu-item">Craft</div>
-                </div>
-
-                <div class="forge-main">
-                    
-                    <div id="acc-anim-overlay" class="lightning-overlay">
-                        <img class="lightning-img" src="" onerror="this.style.display='none'">
-                    </div>
-
-                    <div class="sec-top">
-                        <div class="item-col">
-                            <div class="img-box" style="position: relative; overflow: visible;">
-                                <img id="acc-ui-img-main" src="" alt="equip" onerror="this.style.display='none'">
-                                <div class="acc-star-badge" style="display: none;">
-                                    <span id="acc-overlay-star">0</span>
-                                </div>
-                            </div>
-                            <div class="equip-name acc-equip-placeholder" id="acc-equip-name-display">Basic</div>
-                        </div>
-
-                        <div class="item-col">
-                            <div class="img-box">
-                                <img id="acc-ui-img-mat" src="" alt="material" onerror="this.style.display='none'">
-                            </div>
-                            <div class="equip-name acc-equip-placeholder" id="acc-mat-name-display">Material</div>
-                        </div>
-                    </div>
-
-                    <div class="sec-white" id="acc-ui-lv-sec">
-                        <div class="lv-text" id="acc-ui-lv-text">
-                            +<span id="acc-star-curr">0</span> 
-                            <span class="acc-lv-arrow">»</span> 
-                            <span class="lv-next">+<span id="acc-star-next">1</span></span>
-                        </div>
-                    </div>
-
-                    <div class="sec-grey-mid" id="acc-ui-grey-sec">
-                        <div class="acc-stat-container">
-                            <div id="acc-stat-detail" class="acc-stat-wrapper">
-                                <div class="acc-placeholder-text">
-                                    <div class="acc-placeholder-main">You can use two identical accessories to enhance Starforce stats.</div>
-                                    <div class="acc-placeholder-sub">Check the info in the menu above for detailed conditions.</div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <hr class="divider">
-                        
-                        <div class="acc-prob-container">
-                            <div class="acc-prob-wrapper">
-                                <div class="acc-prob-row">
-                                    <span class="acc-prob-label-s">Success</span>
-                                    <span id="acc-ui-prob-s" class="val-success">0.00%</span>
-                                </div>
-                                <div class="acc-prob-row">
-                                    <span class="acc-prob-label">Maintain</span>
-                                    <span id="acc-ui-prob-m" class="val-neutral">0.00%</span>
-                                </div>
-                                <div class="acc-prob-row">
-                                    <span class="acc-prob-label">Drop</span>
-                                    <span id="acc-ui-prob-d" class="val-neutral">0.00%</span>
-                                </div>
-                                <div class="acc-prob-row">
-                                    <span class="acc-prob-label">Reset</span>
-                                    <span id="acc-ui-prob-r" class="val-neutral">0.00%</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="sec-bottom">
-                        <div class="coin-box">
-                            <img src="assets/common/icon_楓幣.png?v=meso-asset1" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'"> 
-                            <span>1,204</span>
-                        </div>
-                        <button class="btn-action-tr" id="btn-acc-action" onclick="acc_executeEnhance()">Enhance</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
-            <div class="settings-title">
-                <span>⚙️ Accessory Enhancement Simulator Settings</span>
-                <button id="btn-sound-toggle-acc" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="acc_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 Sound: On</span></button>
-            </div>
-            
-            <div class="setting-row">
-                <label>Accessory:</label>
-                <select id="acc-item-select" onchange="acc_forceStateChange()" style="flex: 1; max-width: 250px;"></select>
-            </div>
-            
-            <div class="setting-row">
-                <label>Current Starforce:</label>
-                <select id="acc-star-select" onchange="acc_forceStateChange()" style="width: 80px;">
-                    <script>for(let i=0; i<=9; i++) document.write(`<option value="${i}">+ ${i}</option>`);</script>
-                </select>
-            </div>
-            
-            <div class="setting-row">
-                <label for="acc-in-s">Custom Rate(%)：</label>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-                    <div class="site-value-control accessory-rate-control"><input class="site-field-inner" type="text" inputmode="decimal" id="acc-in-s" oninput="acc_customProbChange()"><span class="accessory-rate-caption">Success</span></div>
-                    <span style="font-size: 12px; color: var(--text-muted); font-weight: normal;">(Starforce is kept automatically on failure)</span>
-                </div>
-            </div>
-
-            <div class="stats-text" id="acc-stats-container"></div>
-
-            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="acc_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Restart Simulation (clear all state)</span></button>
-        </div></div>
-
-        <div class="modal-backdrop" id="acc-result-modal">
-            <div class="modal-box acc-modal-box" id="modal-box-acc">
-                <div class="modal-header" id="acc-m-title">Enhancement Success</div>
-                
-                <div class="m-enh-grey-top">
-                    <div class="img-box" style="margin: 0 auto; background-color: #fff; position: relative; overflow: visible;">
-                        <img id="acc-m-img" src="" alt="equip" onerror="this.style.display='none'">
-                        <div class="acc-star-badge">
-                            <span id="acc-m-star-tag">1</span>
-                        </div>
-                    </div>
-                    <div class="m-item-name" id="acc-m-equip-name">Black Will Belt</div>
-                    <div class="m-fail-text acc-m-attempts" id="acc-m-attempts-text">Total attempts: <span class="acc-m-attempts-num">0</span></div>
-                    <div class="lv-text" style="margin-top: 10px; margin-bottom: 10px; font-size: 20px;">
-                        <span style="color: #7f8c8d;">+<span id="acc-m-old-star">0</span></span> 
-                        <span class="lv-arrow">»</span> 
-                        <span id="acc-m-new-color" style="color: #f3724c;">+<span id="acc-m-new-star">1</span></span>
-                    </div>
-                </div>
-
-                <div class="m-enh-white-mid" id="acc-m-white-mid"></div>
-
-                <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="acc_closeResult()">OK</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="tab-emb-enhance" class="tab-content">
-        <div class="msm-forge-ui" id="emb-game-ui-container">
-
-            <div class="forge-header">
-                Blacksmith <div class="forge-info-icon"><span>i</span></div>
-            </div>
-
-            <div class="forge-body">
-                <div class="forge-sidebar">
-                    <div class="menu-item">Fuse</div>
-                    <div class="menu-item">Starforce Enhance</div>
-                    <div class="menu-item">Change Stats</div>
-                    <div class="menu-item">Bonus Stats Change</div>
-                    <div class="menu-item">Transfer</div>
-                    <div class="menu-item">Transcend</div>
-                    <div class="menu-item active">Emblem</div>
-                </div>
-
-                <div class="forge-main">
-                    
-                    <div id="emb-anim-overlay" class="lightning-overlay">
-                        <img class="lightning-img" src="" alt="lightning" onerror="this.style.display='none'">
-                    </div>
-
-                    <div class="emb-tabs">
-                        <div class="emb-tab active">Enhance</div>
-                        <div class="emb-tab inactive">Disassemble</div>
-                    </div>
-
-                    <div class="emb-top-section">
-                        <div class="emb-equip-col">
-                            <div class="emb-img-box">
-                                <img id="emb-ui-img-equip" src="" alt="equip" onerror="this.style.display='none'">
-                                <div id="emb-ui-diamond-badge" class="emb-diamond-badge emb-bg-blue">
-                                    <span id="emb-ui-diamond-lv">5</span>
-                                </div>
-                                <div id="emb-ui-star-badge" class="equip-badge-star"><span>M</span></div>
-                                <div id="emb-ui-lv-badge" class="equip-badge-lv"><span>Lv.70</span></div>
-                            </div>
-                            <div class="emb-equip-name" id="emb-ui-equip-name">AbsoLab Cross Hammer</div>
-                        </div>
-
-                        <div class="emb-stat-col">
-                            <div class="emb-emblem-name">Cruel Emblem</div>
-                            <div class="emb-lv-row">
-                                <span class="emb-lv-text">Lv.<span id="emb-ui-curr-lv">5</span></span>
-                                <span class="emb-lv-arrow">»</span>
-                                <span class="emb-lv-next">Lv.<span id="emb-ui-next-lv">6</span></span>
-                            </div>
-                            
-                            <div class="emb-stat-inner-box">
-                                <div class="emb-stat-list" id="emb-ui-stat-list"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="emb-mid-section">
-                        <div class="emb-mid-hint">
-                            When enhancing, spending extra Mesos and materials<br>increases the success rate.
-                        </div>
-
-                        <div class="emb-mat-area">
-                            <div class="emb-mat-box">
-                                <img id="emb-ui-img-mat" src="assets/emblem/Item_紋章的痕跡.png" alt="material">
-                            </div>
-                            <div class="emb-rate-col">
-                                <div class="emb-rate-row">
-                                    <span class="emb-rate-label">Success Rate</span>
-                                    <span class="emb-rate-val-s" id="emb-ui-prob-s">20%</span>
-                                </div>
-                                <div class="emb-rate-row">
-                                    <span class="emb-rate-label">Maintain Rate</span>
-                                    <span class="emb-rate-val-m" id="emb-ui-prob-m">80%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="emb-controller-wrap" id="emb-ui-controller-wrap">
-                            <button class="emb-ctrl-btn emb-ctrl-btn-minus" onclick="emb_changeMat(-1)">−</button>
-                            <div class="emb-ctrl-display"><span id="emb-ui-mat-curr">1</span> / <span id="emb-ui-mat-max">5</span></div>
-                            <button class="emb-ctrl-btn emb-ctrl-btn-plus" onclick="emb_changeMat(1)">+</button>
-                            <button class="emb-ctrl-btn emb-ctrl-max" id="emb-ui-mat-max-btn" onclick="emb_setMaxMat()">Max</button>
-                        </div>
-                    </div>
-
-                    <div class="sec-bottom" style="background-color: #FCFCFC;">
-                        <div class="coin-box">
-                            <img src="assets/common/icon_楓幣.png?v=meso-asset1" alt="Mesos" style="width: 22px; height: 22px; object-fit: contain;" onerror="this.style.display='none'"> 
-                            <span>1,204</span>
-                        </div>
-                        <button class="btn-action-tr" id="btn-emb-action" onclick="emb_executeEnhance()">Emblem Enhance</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="emb-premium-external-panel is-disabled" id="emb-ui-premium-row" aria-disabled="true">
-            <div class="emb-premium-label" role="img" aria-label="Premium Chaos Emblem Trace" title="Premium Chaos Emblem Trace">
-                <img src="assets/emblem/Item_優質混沌紋章的痕跡.png" alt="" onerror="this.style.display='none'">
-            </div>
-            <div class="emb-controller-wrap emb-premium-controller" id="emb-ui-premium-controller">
-                <button class="emb-ctrl-btn emb-ctrl-btn-minus" onclick="emb_changePremiumMat(-1)" disabled>−</button>
-                <div class="emb-ctrl-display emb-premium-display">
-                    <span id="emb-ui-premium-curr">0</span>
-                </div>
-                <button class="emb-ctrl-btn emb-ctrl-btn-plus" onclick="emb_changePremiumMat(1)" disabled>+</button>
-                <button class="emb-ctrl-btn emb-ctrl-max" onclick="emb_setMaxPremiumMat()" disabled>Max</button>
-            </div>
-        </div>
-
-        <div class="settings-panel simulator-settings-surface site-calculator glass-surface site-card site-card-input"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><div class="liquid-surface-content">
-            <div class="settings-title">
-                <span>⚙️ Emblem Simulator Settings</span>
-                <button id="btn-sound-toggle-emb" class="btn-sound glass-action site-sound-control glass-surface site-card site-interactive" onclick="emb_toggleSound()" data-site-interaction="toggle"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">🔊 Sound: On</span></button>
-            </div>
-
-            <div class="setting-row">
-                <label>Equipment:</label>
-                <select id="emb-equip-select" onchange="emb_changeEquip()" style="width: 160px;"></select>
-            </div>
-            
-            <div class="setting-row">
-                <label>Current Emblem Level:</label>
-                <select id="emb-lv-select" onchange="emb_forceStateChange()" style="width: 80px;">
-                    <option value="1">Lv.1</option>
-                    <option value="2">Lv.2</option>
-                    <option value="3">Lv.3</option>
-                    <option value="4">Lv.4</option>
-                    <option value="5">Lv.5</option>
-                    <option value="6">Lv.6</option>
-                    <option value="7">Lv.7</option>
-                    <option value="8">Lv.8</option>
-                    <option value="9">Lv.9</option>
-                    <option value="10">Lv.10</option>
-                    <option value="11">Lv.11</option>
-                    <option value="12">Lv.12</option>
-                    <option value="13">Lv.13</option>
-                    <option value="14">Lv.14</option>
-                </select>
-            </div>
-
-            <div class="stats-text" id="emb-stats-container"></div>
-            <button class="btn-reset-tr site-button glass-action site-operation glass-action-danger glass-surface site-card site-interactive" onclick="emb_reset()" data-site-interaction="action"><span class="liquid_glass-cover" aria-hidden="true"></span><span class="liquid_glass-sharp" aria-hidden="true"></span><span class="liquid_glass-reflect" aria-hidden="true"></span><span class="liquid-surface-content">Restart Simulation (clear all state)</span></button>
-        </div></div>
-
-        <div class="modal-backdrop" id="emb-result-modal">
-            <div class="modal-box acc-modal-box">
-                <div class="modal-header" id="emb-m-title">Emblem Enhancement Success</div>
-                
-                <div class="m-enh-grey-top">
-                    <div class="emb-img-box">
-                        <img id="emb-m-img" src="" alt="equip" onerror="this.style.display='none'">
-                        <div id="emb-m-diamond-badge" class="emb-diamond-badge emb-bg-blue">
-                            <span id="emb-m-diamond-lv">6</span>
-                        </div>
-                        <div id="emb-m-star-badge" class="equip-badge-star"><span>M</span></div>
-                        <div id="emb-m-lv-badge" class="equip-badge-lv"><span>Lv.70</span></div>
-                    </div>
-                    
-                    <div class="m-item-name" id="emb-m-equip-name">AbsoLab Cross Hammer</div>
-                    <div class="m-fail-text acc-m-attempts" id="emb-m-attempts-text">Total attempts: <span class="acc-m-attempts-num">0</span></div>
-                    
-                    <div class="emb-m-lv-row">
-                        <span class="emb-m-lv-old">Lv.<span id="emb-m-old-lv">5</span> Emblem</span>
-                        <span class="emb-m-lv-arr">>></span>
-                        <span class="emb-m-lv-new" id="emb-m-new-lv-color">Lv.<span id="emb-m-new-lv">6</span> Emblem</span>
-                    </div>
-                </div>
-
-                <div class="emb-modal-body">
-                    <div class="emb-m-stat-list" id="emb-m-stat-list"></div>
-                    <div class="emb-m-bottom-cost" id="emb-m-bottom-cost"></div>
-                </div>
-
-                <div class="m-enh-grey-bot">
-                    <button class="m-btn" onclick="emb_closeResult()">OK</button>
-                </div>
-            </div>
         </div>
     </div>
 
 <button id="mobile-back-to-top" class="mobile-back-to-top" type="button"
-    aria-label="Back to top of page" title="Back to Top" onclick="scrollToPageTop()">
+    aria-label="返回頁面頂部" title="返回頂部" onclick="scrollToPageTop()">
     <span aria-hidden="true">↑</span>
 </button>
 
-<script>
-    window.CRAFT_EFFECT_DATA = Object.create(null);
-    window.MAPLEM_EFFECT_DATA = null;
-</script>
-<script src="assets/craft/effects/effect_古代製作_成功.js"></script>
-<script>
-    window.CRAFT_EFFECT_DATA['upgrade-success'] = window.MAPLEM_EFFECT_DATA;
-    window.MAPLEM_EFFECT_DATA = null;
-</script>
-<script src="assets/craft/effects/effect_古代製作_失敗.js"></script>
-<script>
-    window.CRAFT_EFFECT_DATA['upgrade-fail'] = window.MAPLEM_EFFECT_DATA;
-    window.MAPLEM_EFFECT_DATA = null;
-</script>
-<script src="assets/craft/effects/effect_混沌製作_成功.js"></script>
-<script>
-    window.CRAFT_EFFECT_DATA['chaos-success'] = window.MAPLEM_EFFECT_DATA;
-    window.MAPLEM_EFFECT_DATA = null;
-</script>
-<script src="assets/craft/effects/effect_混沌製作_失敗.js"></script>
-<script>
-    window.CRAFT_EFFECT_DATA['chaos-fail'] = window.MAPLEM_EFFECT_DATA;
-    window.MAPLEM_EFFECT_DATA = null;
-</script>
-<script src="craft-effects.js"></script>
 <script src="assets/js/glass.js?v=composite-hover2"></script>
 <script src="assets/js/site-notify.js?v=20261005-shared1"></script>
-<script src="assets/js/hexa-progress.js?v=20261005-shared-cleanup2"></script>
-<script src="script.js?v=20261006-ga4-tools1"></script>
-<script src="assets/js/simulator-settings.js?v=summary-film1"></script>
-<script src="assets/js/site-pilot.js?v=20261006-shared-select2"></script>
+<script src="assets/js/hexa-rules.js?v=20261201-standalone1"></script>
+<script src="assets/js/notice-state.js?v=20261202-shared1"></script>
+<script src="assets/js/site-back-to-top.js?v=20261202-shared1"></script>
+<script src="script.js?v=20261202-home-cleanup1"></script>
+<script src="assets/js/site-pilot.js?v=20261202-home-cleanup1"></script>
 
-<script src="assets/js/tool-shell.js?v=20261005-shared-cleanup1"></script>
+<script src="assets/js/tool-shell.js?v=20261112-genesis-version1"></script>
 <script src="assets/js/site-view-switch.js?v=20261005-shared1"></script>
-<script src="assets/js/genesis-layout.js?v=20261005-shared-cleanup2"></script>
 </body>
 </html>

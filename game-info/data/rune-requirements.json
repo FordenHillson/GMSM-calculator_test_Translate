@@ -1,9 +1,9 @@
 {
   "schema": "MapleStoryM.RuneRequirements.V1",
   "updatedAt": "2026-10-06",
-  "title": "Rune Requirements",
+  "title": "符文需求表",
   "gameVersion": "2026/07",
-  "source": "Main site Rune Calculator",
+  "source": "主網站符文計算機",
   "sourceVariables": {
     "arcane": [
       "runeUpgradeRequirements",
@@ -17,15 +17,15 @@
   },
   "types": {
     "arcane": {
-      "title": "Arcane Runes",
+      "title": "祕法符文",
       "icon": "../assets/runes/icon_祕法符文.png",
       "symbols": [
-        { "name": "Vanishing Journey", "icon": "../assets/runes/icon_消逝的旅途.png" },
-        { "name": "Chu Chu Island", "icon": "../assets/runes/icon_啾啾艾爾蘭.png" },
-        { "name": "Lachelein", "icon": "../assets/runes/icon_拉契爾恩.png" },
-        { "name": "Arcana", "icon": "../assets/runes/icon_阿爾卡娜.png" },
-        { "name": "Morass", "icon": "../assets/runes/icon_魔菈斯.png" },
-        { "name": "Esfera", "icon": "../assets/runes/icon_艾斯佩拉.png" }
+        { "name": "消逝的旅途", "icon": "../assets/runes/icon_消逝的旅途.png" },
+        { "name": "啾啾艾爾蘭", "icon": "../assets/runes/icon_啾啾艾爾蘭.png" },
+        { "name": "拉契爾恩", "icon": "../assets/runes/icon_拉契爾恩.png" },
+        { "name": "阿爾卡娜", "icon": "../assets/runes/icon_阿爾卡娜.png" },
+        { "name": "魔菈斯", "icon": "../assets/runes/icon_魔菈斯.png" },
+        { "name": "艾斯佩拉", "icon": "../assets/runes/icon_艾斯佩拉.png" }
       ],
       "rows": [
         {
@@ -145,11 +145,11 @@
       ]
     },
     "authentic": {
-      "title": "Authentic Runes",
+      "title": "真實符文",
       "icon": "../assets/runes/icon_真實符文.png",
       "symbols": [
-        { "name": "Esetra", "icon": "../assets/runes/icon_埃賽特拉.png" },
-        { "name": "Cernium", "icon": "../assets/runes/icon_賽爾尼溫.png" }
+        { "name": "埃賽特拉", "icon": "../assets/runes/icon_埃賽特拉.png" },
+        { "name": "賽爾尼溫", "icon": "../assets/runes/icon_賽爾尼溫.png" }
       ],
       "rows": [
         {

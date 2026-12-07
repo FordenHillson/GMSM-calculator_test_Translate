@@ -4,11 +4,7 @@
 A free, community-maintained toolbox for Global MapleStory M players.
 
 **線上使用 / Live site:**  
-Original Version  
 https://remus1224.github.io/GMSM-calculator/
-
-EN Version  
-https://fordenhillson.github.io/GMSM-calculator_test_Translate/
 
 > 本專案為非官方社群工具，與 NEXON、MapleStory 或 MapleStory M 官方無隸屬、合作或背書關係。
 
@@ -20,39 +16,40 @@ GMSM-calculator 收錄多種楓之谷M相關模擬器、計算機與 HEXA 工具
 
 ### 模擬器（6）
 
-- 超越模擬器
-- 製作模擬器
-- 紋章模擬器
-- 飾品強化模擬器
-- 星力強化模擬器
+- [超越模擬器](https://remus1224.github.io/GMSM-calculator/sim-transcend/)
+- [製作模擬器](https://remus1224.github.io/GMSM-calculator/sim-craft/)
+- [紋章模擬器](https://remus1224.github.io/GMSM-calculator/sim-emblem-enhance/)
+- [飾品強化模擬器](https://remus1224.github.io/GMSM-calculator/sim-accessory-enhance/)
 - 光之聖所祈禱模擬器
+
+- [水晶寶箱模擬器（Crystal Treasure Box）](https://remus1224.github.io/GMSM-calculator/sim-crystal-treasure-box/)
 
 ### 計算機（5）
 
-- 無視防禦計算機
-- 極限屬性計算機
-- 符文計算機
-- 創世解放計算機
-- 寵物食品計算機
+- [無視防禦計算機](https://remus1224.github.io/GMSM-calculator/calc-ignore/)
+- [極限屬性計算機](https://remus1224.github.io/GMSM-calculator/calc-hyper-stat/)（獨立網址）
+- [符文計算機](https://remus1224.github.io/GMSM-calculator/calc-rune/)（獨立網址）
+- [創世解放計算機](https://remus1224.github.io/GMSM-calculator/calc-liberation/)
+- [寵物食品計算機](https://remus1224.github.io/GMSM-calculator/calc-pet-food/)
 
 ### 六轉與 HEXA（5）
 
-- 六轉進度計算機
-- HEXA 屬性模擬器
-- HEXA 懶人重製表
-- HEXA 重置決策模擬
-- HEXA 目標機率模擬
+- [六轉進度計算機](https://remus1224.github.io/GMSM-calculator/hexa-progress/)
+- [HEXA 屬性模擬器](https://remus1224.github.io/GMSM-calculator/hexa-stat/)（獨立網址）
+- [HEXA 懶人重製表](https://remus1224.github.io/GMSM-calculator/hexa-lazy/)
+- [HEXA 重置決策模擬](https://remus1224.github.io/GMSM-calculator/hexa-reset/)
+- [HEXA 目標機率模擬](https://remus1224.github.io/GMSM-calculator/hexa-sim/)
 
 ### 練習與其他（2）
 
-- 威爾二階練習機
+- [威爾二階練習機](https://remus1224.github.io/GMSM-calculator/tool-will/)
 - 1204 產生器
 
 ### 資訊
 
-[也許有用的資訊](game-info/) 收錄九項資訊：創世解放、海洛斯的封印、星座核心、光之聖所 祈禱、六轉核心、寵物食品、輔助武器鍊成、神秘/真實符文與星力強化。
+[也許有用的資訊](game-info/) 收錄十一項資訊：創世解放、海洛斯的封印、六轉核心、星座核心、光之聖所 祈禱、極限屬性、神秘/真實符文、寵物食品、星力強化、輔助武器鍊成與輪迴星火。首頁分為「成長與強化」和「機率與期望值」。
 
-本次新增內容與維護紀錄：[2026/10/06 變更紀錄](docs/releases/2026.10.06.md)。
+資訊館與 GA4 正式里程碑：[2026/10/09 版本紀錄](docs/releases/2026.10.09.md)（[2026/10/06 初始整併紀錄](docs/releases/2026.10.06.md)）。
 
 維護文件：[資料與計算規則](docs/DATA-NOTES.md)、[共通樣式與維護](docs/MAINTENANCE.md)、[上傳內容分類](docs/REPOSITORY-CONTENTS.md)。
 
@@ -66,6 +63,9 @@ GMSM-calculator 收錄多種楓之谷M相關模擬器、計算機與 HEXA 工具
 
 ## 里程碑 / Milestones
 
+- [`2026.12.02`](docs/releases/2026.12.02.md) — HEXA 獨立頁、兩項活動模擬與公告更新
+- [`2026.11.25`](docs/releases/2026.11.25.md) — 水晶寶箱正式入口、共 19 個工具
+- [`2026.10.09`](docs/releases/2026.10.09.md) — 18 個工具、11 項資訊與全站 GA4 追蹤
 - [`2026.10`](docs/releases/2026.10.md) — 全站 Unified Glass UI 與共通視覺基線
 - [`2026.09.1`](docs/releases/2026.09.1.md) — 1204 產生器與光之聖所祈禱模擬器
 - [`2026.09`](docs/releases/2026.09.md) — 第一份 OSS Stable Baseline
@@ -94,6 +94,8 @@ https://remus1224.github.io/GMSM-calculator/
 這是一個由個人持續維護的社群專案。
 
 網站採單一程式與素材來源，測試中的變更使用 Git 分支及本機預覽，不再維護重複的 Beta 目錄。
+
+HEXA 獨立頁位於 `hexa-stat/`，頁面、樣式及模擬程式各自維護，不再由首頁複製產生。共通樣式與基礎機率／費用（`assets/js/hexa-rules.js`）仍共用；執行 `node .github/scripts/verify-hexa-standalone.cjs` 驗證拆分與功能。
 
 專案需求、遊戲邏輯、公式、資料整理、驗證案例、介面方向與發布決策由維護者負責；實作過程會使用 ChatGPT、Codex、Gemini 等 AI 開發工具協助撰寫、重構、檢查與測試程式碼。
 

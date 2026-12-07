@@ -1,1 +1,0 @@
-window.MAPLEM_UI_STATE_FIXTURE = {"id":"asset-default","label":"Original Prefab","forcedActivePaths":{},"textByHierarchyPath":{},"fieldOverridesByHierarchyPath":{},"runtimeState":{},"knownRuntimeInjectedCommonUi":[],"motionActions":[]};

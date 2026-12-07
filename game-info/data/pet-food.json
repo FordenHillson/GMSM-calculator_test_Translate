@@ -1,6 +1,6 @@
 {
   "schema": "MapleStoryM.PetFoodRequirements.V1",
-  "title": "Pet Food Requirements",
+  "title": "寵物食品需求表",
   "updatedAt": "2026-10-05",
   "gameVersion": "2026/09",
   "route": {
@@ -9,7 +9,7 @@
     "maxLevel": 50
   },
   "food": {
-    "name": "Organic Pet Food",
+    "name": "有機寵物食品",
     "experience": 300,
     "packSizes": [20, 30],
     "icon": "assets/icon_寵物食品.png"
@@ -21,7 +21,7 @@
     "worksheet": "LunaPetit 1-50",
     "range": "A1:F50"
   },
-  "notice": "Data comes from a provided Excel workbook; in-game values take precedence.",
+  "notice": "資料來源為提供的 Excel 整理資料，實際請以遊戲內顯示為主。",
   "levels": [
     {
       "fromLevel": 1,

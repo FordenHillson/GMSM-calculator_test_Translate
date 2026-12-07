@@ -6,21 +6,20 @@
  const fieldSelectors='.hexa-inputs,.level-setting-row,.hyper-profile-tabs,.prog-resource-stats';
  const rules={
   // Ignore keeps its original in-place BUG notice and game-version text; share spacing only.
-  ignore:{title:'Ignore Defense Calculator'},
-  'hyper-stat':{title:'Hyper Stat Calculator',gameVersion:'2026/07/29',remove:':scope > .hint'},
-  rune:{title:'Rune Calculator',gameVersion:'2026/07/29',criticalSource:'[data-tool-note=rune]'},
-  transcend:{title:'Transcendence Simulator'},
-  craft:{title:'Crafting Simulator'},
-  'hexa-prog':{title:'6th Job Progress Calculator',criticalSource:'[data-tool-note=hexa-prog]'},
-  liberation:{title:'Genesis Liberation & Alchemy',gameVersion:'2026/07',criticalSource:'[data-tool-note=liberation]'},
-  'hexa-visual':{title:'HEXA Stat Simulator'},
-  'hexa-lazy':{title:'HEXA Quick Decision Table',operationSource:':scope > .hint'},
-  'hexa-reset':{title:'HEXA Reset Decision Simulator',operationSource:':scope > .hint'},
-  'hexa-sim':{title:'HEXA Target Probability Simulator',operationSource:':scope > .hint'},
-  will:{title:'Will Phase 2 Practice Tool',operationSource:':scope > .hint'},
-  star:{title:'Star Force Simulator'},
-  'acc-enhance':{title:'Accessory Enhancement Simulator'},
-  'emb-enhance':{title:'Emblem Simulator'}
+  ignore:{title:'無視防禦計算機'},
+  'hyper-stat':{title:'極限屬性計算機',gameVersion:'2026/07/29',remove:':scope > .hint'},
+  rune:{title:'符文計算機',gameVersion:'2026/07/29',criticalSource:'[data-tool-note=rune]'},
+  transcend:{title:'超越模擬器'},
+  craft:{title:'製作模擬器'},
+  'hexa-prog':{title:'六轉進度計算機',criticalSource:'[data-tool-note=hexa-prog]'},
+  liberation:{title:'創世解放與鍊成',gameVersion:'2026/11',criticalSource:'[data-tool-note=liberation]'},
+  'hexa-visual':{title:'HEXA 屬性模擬器'},
+  'hexa-lazy':{title:'HEXA 懶人重製表',operationSource:':scope > .hint'},
+  'hexa-reset':{title:'HEXA 重置決策模擬',operationSource:':scope > .hint'},
+  'hexa-sim':{title:'HEXA 目標機率模擬',operationSource:':scope > .hint'},
+  will:{title:'威爾二階練習機',operationSource:':scope > .hint'},
+  'acc-enhance':{title:'飾品強化模擬器'},
+  'emb-enhance':{title:'紋章模擬器'}
  };
  const watchers=new WeakSet();
  const mountedRoots=new WeakMap();
@@ -54,7 +53,7 @@
  }
  function dataNote(text,version){
   const month=formatGameMonth(version);
-  return String(text||'')+(month?' (Game version '+month+')':'');
+  return String(text||'')+(month?'（遊戲版本'+month+'）':'');
  }
  function noticeText(text,breathing=false){
   const content=make('span','site-note-text'+(breathing?' site-note-breath':''));
@@ -110,10 +109,10 @@
   if(!root||mountedRoots.get(root)?.parentElement===root)return;
   root.dataset.toolShell=config.id||config.title;
   root.classList.add('site-tool-flow');
-  const critical=(config.critical||take(root,config.criticalSource)).replace(/\s*\(Game version:[^)]*\)/g,'').replace(/^💡\s*Tip\s*:\s*/,''),operation=(config.operation||take(root,config.operationSource)||'').replace(/^↻\s*/, '');
+  const critical=(config.critical||take(root,config.criticalSource)).replace(/（遊戲版本：[^）]*）/g,'').replace(/^💡\s*提示\s*[：:]\s*/,''),operation=(config.operation||take(root,config.operationSource)||'').replace(/^↻\s*/, '');
   if(config.remove)root.querySelectorAll(config.remove).forEach(n=>n.remove());
   const notices=make('aside','site-tool-notices');
-  notices.setAttribute('aria-label','Important notices');
+  notices.setAttribute('aria-label','重要提醒');
   for(const [severity,text]of [['critical',critical],['operation',operation]]){
    if(!text)continue;
    const row=make('p','site-tool-notice');row.dataset.severity=severity;
@@ -129,7 +128,7 @@
    // Keep the prayer table's export hook (.note-panel).
    footer.replaceChildren();
    const version=make('p','');
-   version.append(make('span','site-version-line','Game version '+formatGameMonth(config.gameVersion)));
+   version.append(make('span','site-version-line','遊戲版本 '+formatGameMonth(config.gameVersion)));
    footer.append(version);root.append(footer);material(footer);
   }else config.footerNode?.remove();
   spacing(root);
@@ -188,6 +187,38 @@
   visit(0,[]);
   return best||pages;
  }
+ // Size numeric slots per column/group; units remain outside the measured slot.
+ // The original formatted value is retained, including integers without .0.
+ function tableNumberSlots(root,selector='[data-site-number-group]',groupAttribute='data-site-number-group') {
+  const nodes=[...root.querySelectorAll(selector)],slots=new Map();
+  nodes.forEach(node=>node.style.removeProperty('--site-table-number-width'));
+  nodes.forEach(node=>{
+   const key=node.getAttribute(groupAttribute);
+   if(key===null)return;
+   slots.set(key,Math.max(slots.get(key)||0,Math.ceil(node.getBoundingClientRect().width)));
+  });
+  nodes.forEach(node=>{
+   const width=slots.get(node.getAttribute(groupAttribute));
+   if(width)node.style.setProperty('--site-table-number-width',width+'px');
+  });
+  return slots;
+ }
+ function tableNumbers(root) {
+  let frame=0,disposed=false;
+  const update=()=>{frame=0;if(!disposed)tableNumberSlots(root);};
+  const schedule=()=>{if(!disposed&&!frame)frame=requestAnimationFrame(update);};
+  const resize=new ResizeObserver(schedule);
+  const mutation=new MutationObserver(schedule);
+  resize.observe(root);
+  mutation.observe(root,{childList:true,subtree:true,characterData:true});
+  document.fonts?.ready.then(schedule);
+  document.fonts?.addEventListener('loadingdone',schedule);
+  update();
+  return ()=>{
+   disposed=true;cancelAnimationFrame(frame);resize.disconnect();mutation.disconnect();
+   document.fonts?.removeEventListener('loadingdone',schedule);
+  };
+ }
  function tableRules(root) {
   const tables=[...root.querySelectorAll('table.site-table-rules')];
   let frame=0;
@@ -207,7 +238,7 @@
   tables.forEach(table=>observer.observe(table));schedule();
   return ()=>{observer.disconnect();cancelAnimationFrame(frame);};
  }
- window.GMSMToolShell=Object.freeze({mount,spacing,tableRules,columnPages,formatGameMonth,dataNote});
+ window.GMSMToolShell=Object.freeze({mount,spacing,tableRules,tableNumberSlots,tableNumbers,columnPages,formatGameMonth,dataNote});
  const init=()=>{
   for(const [id,config]of Object.entries(rules))mount(document.getElementById('tab-'+id),{...config,id});
   for(const id of ['home','notice']){
@@ -218,8 +249,8 @@
    });
    root.classList.add('site-tool-flow');spacing(root);
   }
-  if(document.body.classList.contains('generator-tool'))mount(document.querySelector('main.container'),{id:'1204',title:'1204 Generator'});
-  if(document.body.classList.contains('pray-tool'))mount(document.querySelector('main.container'),{id:'pray',title:'Light Sanctum Prayer Simulator',operationSource:'#orientation-hint'});
+  if(document.body.classList.contains('generator-tool'))mount(document.querySelector('main.container'),{id:'1204',title:'1204 產生器'});
+  if(document.body.classList.contains('pray-tool'))mount(document.querySelector('main.container'),{id:'pray',title:'光之聖所祈禱模擬器',operationSource:'#orientation-hint'});
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
