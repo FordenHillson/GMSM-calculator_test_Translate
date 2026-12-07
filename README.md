@@ -4,7 +4,11 @@
 A free, community-maintained toolbox for Global MapleStory M players.
 
 **線上使用 / Live site:**  
+Original Version  
 https://remus1224.github.io/GMSM-calculator/
+
+EN Version  
+https://fordenhillson.github.io/GMSM-calculator_test_Translate/
 
 > 本專案為非官方社群工具，與 NEXON、MapleStory 或 MapleStory M 官方無隸屬、合作或背書關係。
 
